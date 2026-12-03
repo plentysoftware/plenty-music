@@ -1,0 +1,28 @@
+[versions]
+kotlin = "2.4.20"
+gradlePlugins-agp = "9.5.1"
+commons = "7.1.3"
+media3 = "1.8.0"
+app-build-compileSDKVersion = "36"
+app-build-targetSDK = "36"
+app-build-minimumSDK = "26"
+app-build-javaVersion = "VERSION_17"
+app-build-kotlinJVMTarget = "17"
+
+[libraries]
+fossify-commons = { module = "org.fossify:commons", version.ref = "commons" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version = "1.11.0" }
+androidx-documentfile = { module = "androidx.documentfile:documentfile", version = "1.1.0" }
+androidx-recyclerview = { module = "androidx.recyclerview:recyclerview", version = "1.4.0" }
+androidx-work = { module = "androidx.work:work-runtime-ktx", version = "2.10.0" }
+junit = { module = "junit:junit", version = "4.13.2" }
+media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "media3" }
+media3-session = { module = "androidx.media3:media3-session", version.ref = "media3" }
+media3-common = { module = "androidx.media3:media3-common", version.ref = "media3" }
+coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version = "1.10.2" }
+zxing-core = { module = "com.google.zxing:core", version = "3.5.3" }
+smbj = { module = "com.hierynomus:smbj", version = "0.14.0" }
+
+[plugins]
+android = { id = "com.android.application", version.ref = "gradlePlugins-agp" }
+kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }

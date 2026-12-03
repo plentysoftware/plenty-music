@@ -1,0 +1,241 @@
+package family.plenty.music
+
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.text.InputType
+import android.view.Gravity
+import android.view.ViewGroup
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import androidx.media3.common.util.UnstableApi
+import family.plenty.music.sources.JellyfinSource
+import family.plenty.music.sources.Source
+import family.plenty.theme.PlentyTheme
+import family.plenty.ui.PlentyTopBar
+import family.plenty.ui.PlentyUi
+import org.fossify.commons.extensions.setNavigationBarAppearance
+import org.fossify.commons.extensions.setStatusBarAppearance
+import org.fossify.commons.extensions.toast
+import org.fossify.commons.helpers.ensureBackgroundThread
+
+/** Adding (or changing) a music source: pick the kind, then its address and sign-in. Checked before it's saved. */
+@UnstableApi
+class SourceActivity : MusicBase() {
+    private lateinit var top: PlentyTopBar
+    private lateinit var content: LinearLayout
+    private var kind: String? = null
+    private var editing: Account? = null
+    private val fields = LinkedHashMap<String, EditText>()
+    private var busy = false
+    private var message: String? = null
+    private var quickCode: String? = null
+    private var quickSecret: String? = null
+    private val handler = Handler(Looper.getMainLooper())
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        editing = intent.getStringExtra("id")?.let { Library.get(this).account(it) }
+        kind = editing?.kind
+        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        top = PlentyTopBar(this)
+        top.showBack { if (kind != null && editing == null) { kind = null; quickSecret = null; draw() } else finish() }
+        root.addView(top)
+        content = vbox().apply { setPadding(dp(16), dp(12), dp(16), dp(24)) }
+        root.addView(ScrollView(this).apply { addView(content); setBackgroundColor(page) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        setContentView(root)
+        draw()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        top.colour()
+        window.setStatusBarAppearance(PlentyTheme.shownBarColor(this))
+        window.setNavigationBarAppearance(page)
+    }
+
+    override fun onDestroy() {
+        handler.removeCallbacksAndMessages(null)
+        super.onDestroy()
+    }
+
+    private fun draw() {
+        content.removeAllViews()
+        fields.clear()
+        val k = kind
+        if (k == null) {
+            top.setTitle("Add a music source")
+            listOf(
+                Triple("jellyfin", "Jellyfin", "Your Jellyfin server. Sign in with your own Jellyfin account, or Quick Connect."),
+                Triple("subsonic", "Navidrome / Subsonic", "Navidrome, Gonic, Airsonic, Ampache, Nextcloud Music, or any Subsonic server."),
+                Triple("emby", "Emby", "Your Emby server."),
+                Triple("webdav", "WebDAV folder", "A music folder on Nextcloud, a NAS or anything that shares over WebDAV."),
+                Triple("smb", "Network folder (SMB)", "A shared folder on TrueNAS, Windows or Samba."),
+            ).forEach { (id, name, about) ->
+                content.addView(hbox().apply {
+                    background = bg(card, 18)
+                    setPadding(dp(14), dp(14), dp(14), dp(14))
+                    isClickable = true
+                    contentDescription = "$name. $about"
+                    setOnClickListener { kind = id; draw() }
+                    addView(android.widget.FrameLayout(this@SourceActivity).apply {
+                        background = PlentyUi.rounded(this@SourceActivity, bar, 12)
+                        addView(icon(if (id == "webdav" || id == "smb") R.drawable.mu_ic_folder else R.drawable.mu_ic_server, PlentyTheme.onColor(bar), 22), android.widget.FrameLayout.LayoutParams(dp(22), dp(22), Gravity.CENTER))
+                    }, LinearLayout.LayoutParams(dp(44), dp(44)))
+                    val w = vbox().apply { setPadding(dp(12), 0, 0, 0) }
+                    w.addView(text(name, 1.05f, bold = true))
+                    w.addView(text(about, 0.84f, muted, lines = 3))
+                    addView(w, weight())
+                }, matchW(10))
+            }
+            content.addView(note("Songs on this phone are already in: Plenty Music reads Android's media library."))
+            return
+        }
+        top.setTitle(Source.kindName(k))
+        val e = editing
+        fun field(id: String, label: String, hint: String, value: String, password: Boolean = false, url: Boolean = false) {
+            content.addView(text(label, 0.88f, muted, bold = true).apply { setPadding(dp(4), dp(14), 0, dp(4)) })
+            val f = EditText(this).apply {
+                this.hint = hint
+                contentDescription = label
+                setText(value)
+                setTextColor(ink)
+                setHintTextColor(muted)
+                isSingleLine = true
+                inputType = when {
+                    password -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+                    url -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
+                    else -> InputType.TYPE_CLASS_TEXT
+                }
+                background = PlentyUi.rounded(this@SourceActivity, card, 14)
+                setPadding(dp(14), dp(12), dp(14), dp(12))
+                minHeight = dp(52)
+            }
+            fields[id] = f
+            content.addView(f, matchW())
+        }
+        field("name", "Name", Source.kindName(k), e?.name ?: "")
+        when (k) {
+            "jellyfin", "emby", "subsonic" -> {
+                field("url", "Address", if (k == "subsonic") "https://music.example.com" else "http://192.168.1.10:8096", e?.url ?: "", url = true)
+                field("away", "Address away from home (optional)", "https://jellyfin.example.com", e?.awayUrl ?: "", url = true)
+                field("user", "User name", "Your user name on the server", e?.user ?: "")
+                field("password", "Password", if (e != null) "Leave empty to keep the current one" else "Your password", "", password = true)
+            }
+            "webdav" -> {
+                field("url", "Address", "https://cloud.example.com/remote.php/dav/files/you", e?.url ?: "", url = true)
+                field("path", "Music folder", "Music", e?.path ?: "Music")
+                field("user", "User name (optional)", "", e?.user ?: "")
+                field("password", "Password or app password", if (e != null) "Leave empty to keep the current one" else "", "", password = true)
+            }
+            "smb" -> {
+                field("url", "Computer", "192.168.1.10 or truenas.local", e?.url ?: "", url = true)
+                field("path", "Share and folder", "media/music", e?.path ?: "")
+                field("user", "User name", "", e?.user ?: "")
+                field("password", "Password", if (e != null) "Leave empty to keep the current one" else "", "", password = true)
+            }
+        }
+        if (k == "jellyfin" || k == "emby") content.addView(note("Sign in with your own account: what you like and the playlists you make are saved on the server as yours, the same as in the Jellyfin app."))
+        message?.let { content.addView(text(it, 0.9f, if (it.startsWith("✓")) PlentyTheme.textAccent(this) else 0xFFDC2626.toInt(), lines = 0).apply { setPadding(dp(4), dp(14), dp(4), 0) }) }
+        val buttons = hbox().apply { setPadding(0, dp(18), 0, 0) }
+        buttons.addView(button(if (busy) "Checking…" else if (e != null) "Save" else "Sign in and add", null) { if (!busy) save() })
+        if (k == "jellyfin" && e == null) buttons.addView(button("Quick Connect", null, main = false) { if (!busy) quickConnect() }, wrap().apply { marginStart = dp(8) })
+        content.addView(buttons, matchW())
+        quickCode?.let { code ->
+            content.addView(vbox().apply {
+                gravity = Gravity.CENTER_HORIZONTAL
+                background = PlentyUi.rounded(this@SourceActivity, soft, 20)
+                setPadding(dp(16), dp(16), dp(16), dp(16))
+                addView(text("Quick Connect code", 0.9f, muted))
+                addView(text(code, 2.2f, bold = true).apply { letterSpacing = 0.2f })
+                addView(text("In the Jellyfin app or website you're signed in to, go to your profile › Quick Connect and type this code. This page signs in by itself.", 0.85f, muted, lines = 0).apply { gravity = Gravity.CENTER })
+            }, matchW(16))
+        }
+    }
+
+    private fun value(id: String) = fields[id]?.text?.toString()?.trim() ?: ""
+
+    private fun cleanUrl(u: String): String {
+        val t = u.trim().trimEnd('/')
+        if (t.isEmpty()) return t
+        return if (kind == "smb" || t.startsWith("http://") || t.startsWith("https://")) t else "http://$t"
+    }
+
+    private fun save() {
+        val k = kind ?: return
+        val url = cleanUrl(value("url"))
+        if (url.isEmpty()) { message = "Add the address first"; draw(); return }
+        val name = value("name").ifEmpty { Source.kindName(k) }
+        val pass = value("password").ifEmpty { editing?.password ?: "" }
+        busy = true
+        message = null
+        draw()
+        ensureBackgroundThread {
+            try {
+                val account: Account = when (k) {
+                    "jellyfin", "emby" -> {
+                        val p = value("password")
+                        val signed = if (editing != null && p.isEmpty() && editing!!.url == url && editing!!.user == value("user")) editing!!
+                        else JellyfinSource.signIn(this, k, url, value("user"), p, name)
+                        signed.copy(id = editing?.id ?: signed.id, name = name, awayUrl = cleanUrl(value("away")))
+                    }
+                    else -> Account(
+                        id = editing?.id ?: java.util.UUID.randomUUID().toString(), kind = k, name = name, url = url, user = value("user"),
+                        password = pass, awayUrl = cleanUrl(value("away")), path = value("path"),
+                    )
+                }
+                Source.open(this, account).check()
+                Library.get(this).addOrUpdate(account)
+                Library.get(this).refresh(account.id)
+                runOnUiThread {
+                    toast("${account.name} added. Your library is coming in now.")
+                    finish()
+                }
+            } catch (e: Exception) {
+                busy = false
+                message = Library.friendly(e)
+                runOnUiThread { if (!isDestroyed) draw() }
+            }
+        }
+    }
+
+    private fun quickConnect() {
+        val url = cleanUrl(value("url"))
+        if (url.isEmpty()) { message = "Add the address first"; draw(); return }
+        busy = true
+        draw()
+        ensureBackgroundThread {
+            try {
+                val (secret, code) = JellyfinSource.quickConnectStart(this, url)
+                quickSecret = secret
+                quickCode = code
+                busy = false
+                runOnUiThread { draw(); poll(url) }
+            } catch (e: Exception) {
+                busy = false
+                message = if (e is Http.HttpException && e.code == 401) "Quick Connect is turned off on this server. Sign in with your user name and password." else Library.friendly(e)
+                runOnUiThread { draw() }
+            }
+        }
+    }
+
+    private fun poll(url: String) {
+        val secret = quickSecret ?: return
+        handler.postDelayed({
+            ensureBackgroundThread {
+                val a = runCatching { JellyfinSource.quickConnectFinish(this, url, secret, value("name").ifEmpty { "Jellyfin" }) }.getOrNull()
+                runOnUiThread {
+                    if (isDestroyed || quickSecret != secret) return@runOnUiThread
+                    if (a != null) {
+                        val acc = a.copy(awayUrl = cleanUrl(value("away")))
+                        Library.get(this).addOrUpdate(acc)
+                        Library.get(this).refresh(acc.id)
+                        toast("Signed in as ${acc.user}. Your library is coming in now.")
+                        finish()
+                    } else poll(url)
+                }
+            }
+        }, 3000)
+    }
+}
