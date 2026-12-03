@@ -157,31 +157,87 @@ class CarModeActivity : MusicBase() {
 class WakeActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val lib = Library.get(this)
         val what = intent.getStringExtra("play") ?: "liked"
-        val tracks: List<Track> = when {
-            what.startsWith("playlist:") -> {
-                val key = what.removePrefix("playlist:")
-                val p = lib.merged().playlists.firstOrNull { it.key == key }
-                val downloaded = Downloads.get(this)
-                // the playlist's songs: from the server if it can be reached, else the ones downloaded
-                p?.let { runCatching { java.util.concurrent.Executors.newSingleThreadExecutor().submit<List<Track>> { lib.source(it.sourceId)?.playlistTracks(it) }.get(8, java.util.concurrent.TimeUnit.SECONDS) }.getOrNull() }
-                    ?: lib.merged().tracks.filter { downloaded.isDownloaded(it.key) }
-            }
-            what == "mix" -> lib.merged().tracks.filter { it.liked || it.playCount > 2 }
-            else -> lib.liked()
+        if (what == "stop" || what == "pause") {
+            // Plenty Clock's alarm was snoozed or turned off
+            if (MusicPlayer.started) MusicPlayer.exo.pause()
+            setResult(RESULT_OK)
+            finish()
+            return
         }
-        if (tracks.isNotEmpty()) {
-            MusicPlayer.init(this)
-            val fade = intent.getIntExtra("fade_seconds", 30)
-            MusicPlayer.exo.volume = if (fade > 0) 0.05f else 1f
-            MusicPlayer.play(this, tracks.shuffled(), 0, "Wake-up music")
-            if (fade > 0) {
-                val h = android.os.Handler(mainLooper)
-                for (i in 1..20) h.postDelayed({ MusicPlayer.exo.volume = (i / 20f).coerceAtLeast(0.05f) }, fade * 1000L * i / 20)
+        val fade = intent.getIntExtra("fade_seconds", 30).coerceIn(0, 600)
+        val app = applicationContext
+        Thread {
+            val tracks = runCatching { wakeTracks(app, what) }.getOrDefault(emptyList())
+            runOnUiThread {
+                if (tracks.isNotEmpty()) {
+                    MusicPlayer.init(app)
+                    MusicPlayer.exo.volume = if (fade > 0) 0.05f else 1f
+                    MusicPlayer.play(app, tracks.shuffled(), 0, "Wake-up music")
+                    if (fade > 0) {
+                        val h = android.os.Handler(mainLooper)
+                        for (i in 1..20) h.postDelayed({ MusicPlayer.exo.volume = (i / 20f).coerceAtLeast(0.05f) }, fade * 1000L * i / 20)
+                    }
+                }
+                setResult(if (tracks.isNotEmpty()) RESULT_OK else RESULT_CANCELED)
+                finish()
+            }
+        }.start()
+    }
+
+    companion object {
+        /** The songs to wake up to: a playlist (from the server, or what's downloaded if it can't be reached), liked songs or a mix. */
+        fun wakeTracks(context: Context, what: String): List<Track> {
+            val lib = Library.get(context)
+            val downloaded = Downloads.get(context)
+            return when {
+                what.startsWith("playlist:") -> {
+                    val key = what.removePrefix("playlist:")
+                    val p = lib.merged().playlists.firstOrNull { it.key == key }
+                    val fromServer = p?.let { runCatching { lib.source(it.sourceId)?.playlistTracks(it) }.getOrNull() }
+                    fromServer?.takeIf { it.isNotEmpty() } ?: lib.merged().tracks.filter { downloaded.isDownloaded(it.key) }
+                }
+                what == "mix" -> lib.merged().tracks.filter { it.liked || it.playCount > 2 }.ifEmpty { lib.merged().tracks }
+                else -> lib.liked().ifEmpty { lib.merged().tracks.filter { downloaded.isDownloaded(it.key) } }
             }
         }
-        setResult(if (tracks.isNotEmpty()) RESULT_OK else RESULT_CANCELED)
-        finish()
+    }
+}
+
+/** Plenty Clock opens this to pick what an alarm wakes you up to. It hands back "play" and a "name" to show. */
+@UnstableApi
+class WakePickActivity : MusicBase() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        val top = family.plenty.ui.PlentyTopBar(this)
+        top.showBack { setResult(RESULT_CANCELED); finish() }
+        top.setTitle("Wake up to")
+        root.addView(top)
+        val body = vbox().apply { setPadding(dp(16), dp(12), dp(16), dp(24)) }
+        root.addView(android.widget.ScrollView(this).apply { addView(body); setBackgroundColor(page) },
+            LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
+        setContentView(root)
+        val lib = Library.get(this)
+        fun pick(play: String, name: String) {
+            setResult(RESULT_OK, Intent().putExtra("play", play).putExtra("name", name))
+            finish()
+        }
+        fun row(title: String, sub: String, onClick: () -> Unit) {
+            val r = vbox().apply {
+                background = bg(card, 14); setPadding(dp(16), dp(12), dp(16), dp(12)); isClickable = true
+                setOnClickListener { onClick() }
+            }
+            r.addView(text(title, 1f, ink, bold = true))
+            r.addView(text(sub, 0.85f, muted, lines = 2))
+            body.addView(r, matchW(8))
+        }
+        row("Liked songs", "Your liked songs, shuffled") { pick("liked", "Liked songs") }
+        row("A mix of your music", "Liked and most-played songs, shuffled") { pick("mix", "A mix of your music") }
+        val lists = lib.merged().playlists
+        if (lists.isNotEmpty()) body.addView(section("Playlists"), matchW(16))
+        lists.forEach { p -> row(p.name, fmtCount(p.trackCount, "song")) { pick("playlist:${p.key}", p.name) } }
+        body.addView(note("If your server can't be reached when the alarm goes off, the songs downloaded to this phone play. " +
+            "If there's nothing to play, Plenty Clock rings its own sound."), matchW(12))
     }
 }

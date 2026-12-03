@@ -42,7 +42,8 @@ object MusicPlayer {
     val eq = EqProcessor()
     private val main = Handler(Looper.getMainLooper())
     private val listeners = CopyOnWriteArrayList<() -> Unit>()
-    private var started = false
+    var started = false
+        private set
 
     /** The queue, in play order as the person set it (shuffle is ExoPlayer's, on top). */
     var queue: List<Track> = emptyList()

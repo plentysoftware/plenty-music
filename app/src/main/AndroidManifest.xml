@@ -82,6 +82,17 @@
             </intent-filter>
         </activity>
 
+        <!-- Plenty Clock opens this to choose what an alarm wakes you up to -->
+        <activity
+            android:name=".WakePickActivity"
+            android:exported="true"
+            android:excludeFromRecents="true">
+            <intent-filter>
+                <action android:name="family.plenty.music.action.PICK_WAKE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <!-- Plenty Clock opens this to wake you up with music (it finishes straight away) -->
         <activity
             android:name=".WakeActivity"
