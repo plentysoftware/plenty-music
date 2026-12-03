@@ -23,6 +23,7 @@ import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.exoplayer.audio.DefaultAudioSink
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import org.plentysoftware.music.Downloads
+import org.plentysoftware.music.Http
 import org.plentysoftware.music.Library
 import org.plentysoftware.music.MusicPrefs
 import org.plentysoftware.music.PlayLog
@@ -96,8 +97,9 @@ object MusicPlayer {
                 current?.let { t ->
                     playStartedAt = System.currentTimeMillis()
                     applyLevelling(t)
-                    if (MusicPrefs(app).reportPlays) Library.get(app).run { Library.get(app).source(t)?.reportStart(t) }
+                    if (!restoring && MusicPrefs(app).reportPlays) Library.get(app).run { Library.get(app).source(t)?.reportStart(t) }
                 }
+                saveState()
                 if (sleepEndOfSong && reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO) {
                     exo.pause()
                     cancelSleep()
@@ -106,7 +108,7 @@ object MusicPlayer {
             }
 
             override fun onIsPlayingChanged(isPlaying: Boolean) {
-                if (isPlaying) scheduleProgress()
+                if (isPlaying) scheduleProgress() else saveState()
                 changed()
             }
 
@@ -132,6 +134,48 @@ object MusicPlayer {
         })
         watchOutputs()
         applyEq()
+        restoreState()
+    }
+
+    // --- the queue, kept so it's still there after Android closes the app in the background ---
+
+    @kotlinx.serialization.Serializable
+    private data class Saved(val keys: List<String>, val index: Int, val positionMs: Long, val from: String = "")
+
+    private var restoring = false
+    private fun stateFile() = java.io.File(app.filesDir, "queue.json")
+
+    private fun saveState() {
+        if (!started) return
+        val keys = (0 until exo.mediaItemCount).map { exo.getMediaItemAt(it).mediaId }
+        val saved = Saved(keys.take(2000), exo.currentMediaItemIndex, exo.currentPosition.coerceAtLeast(0), queueFrom)
+        Library.get(app).run {
+            runCatching {
+                val f = stateFile()
+                val tmp = java.io.File(f.path + ".tmp")
+                tmp.writeText(Http.json.encodeToString(Saved.serializer(), saved))
+                tmp.renameTo(f)
+            }
+        }
+    }
+
+    /** Puts the last queue back, paused where it was (nothing plays until the person presses play). */
+    private fun restoreState() {
+        val saved = runCatching { Http.json.decodeFromString(Saved.serializer(), stateFile().readText()) }.getOrNull() ?: return
+        val lib = Library.get(app)
+        val pairs = saved.keys.mapIndexedNotNull { i, k -> lib.track(k)?.let { i to it } }
+        if (pairs.isEmpty()) return
+        val at = pairs.indexOfFirst { it.first == saved.index }.let { if (it < 0) 0 else it }
+        restoring = true
+        try {
+            queue = pairs.map { it.second }
+            queueFrom = saved.from
+            exo.setMediaItems(queue.map { item(it) }, at, if (pairs[at].first == saved.index) saved.positionMs else 0)
+            current = queue.getOrNull(at)
+        } finally {
+            // the player tells its listeners about the new queue just after: still quiet then
+            main.post { restoring = false }
+        }
     }
 
     var lastError: String? = null
@@ -180,13 +224,17 @@ object MusicPlayer {
     }
 
     fun move(from: Int, to: Int) {
+        if (!started || from !in 0 until exo.mediaItemCount || to !in 0 until exo.mediaItemCount) return
         exo.moveMediaItem(from, to)
+        // keep the queue in the same order as the player
+        queue = (0 until exo.mediaItemCount).mapNotNull { i -> trackFor(exo.getMediaItemAt(i)) }
         changed()
     }
 
     /** What's coming, in the order it will actually play (shuffle included). */
     fun upNext(): List<Pair<Int, Track>> {
         val out = mutableListOf<Pair<Int, Track>>()
+        if (!started) return out
         val tl = exo.currentTimeline
         if (tl.isEmpty) return out
         var i = exo.currentMediaItemIndex
@@ -347,6 +395,7 @@ object MusicPlayer {
     }
 
     private fun report(t: Track, finished: Boolean) {
+        if (restoring) return
         val heard = if (finished) t.durationMs else exo.currentPosition.coerceAtLeast(0)
         val listened = System.currentTimeMillis() - playStartedAt
         PlayLog.get(app).add(t, minOf(listened, if (t.durationMs > 0) t.durationMs else listened))

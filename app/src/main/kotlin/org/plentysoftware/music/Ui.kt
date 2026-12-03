@@ -36,6 +36,14 @@ abstract class MusicBase : BaseSimpleActivity() {
     override fun getAppLauncherName() = getString(R.string.app_launcher_name)
     override fun getRepositoryName() = null
 
+    @UnstableApi
+    override fun onCreate(savedInstanceState: android.os.Bundle?) {
+        super.onCreate(savedInstanceState)
+        // every screen can show the player: when Android brings back a screen after closing the app in the
+        // background (Now playing, a Jam), the player has to be there before anything asks it
+        MusicPlayer.init(this)
+    }
+
     val page get() = getProperBackgroundColor()
     val ink get() = getProperTextColor()
     val muted get() = PlentyTheme.mix(ink, page, 0.42f)

@@ -142,11 +142,14 @@ object Jam {
                 }
                 path == "/queue" -> {
                     val now = MusicPlayer.current
+                    // the player belongs to the main thread: ask it there
+                    val next = java.util.concurrent.FutureTask { MusicPlayer.upNext().take(20) }.also { main.post(it) }
+                        .let { runCatching { it.get(3, java.util.concurrent.TimeUnit.SECONDS) }.getOrDefault(emptyList()) }
                     val o = buildJsonObject {
                         put("now", now?.let { "${it.title} · ${it.artist}" } ?: "")
                         put("canSkip", prefs.jamGuestsSkip)
                         put("next", buildJsonArray {
-                            MusicPlayer.upNext().take(20).forEach { (_, t) -> add(buildJsonObject { put("title", t.title); put("artist", t.artist); put("by", addedBy[t.key] ?: "") }) }
+                            next.forEach { (_, t) -> add(buildJsonObject { put("title", t.title); put("artist", t.artist); put("by", addedBy[t.key] ?: "") }) }
                         })
                     }
                     send(sock, 200, "application/json", o.toString())
