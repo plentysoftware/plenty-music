@@ -89,6 +89,7 @@ class CarModeActivity : MusicBase() {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         body = vbox().apply { setPadding(dp(18), dp(24), dp(18), dp(26)); setBackgroundColor(dark) }
         setContentView(body)
+        clearOfSystemBars(body)
         MusicPlayer.onChange(changed)
     }
 

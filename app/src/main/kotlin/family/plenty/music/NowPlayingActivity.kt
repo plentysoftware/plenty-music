@@ -52,7 +52,7 @@ class NowPlayingActivity : MusicBase() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         body = vbox().apply { setPadding(dp(22), dp(12), dp(22), dp(24)); setBackgroundColor(dark) }
-        setContentView(ScrollView(this).apply { setBackgroundColor(dark); isFillViewport = true; addView(body) })
+        setContentView(ScrollView(this).apply { setBackgroundColor(dark); isFillViewport = true; addView(body); clearOfSystemBars(this) })
         MusicPlayer.onChange(changed)
         panelKind = if (MusicPrefs(this).showLyrics) "lyrics" else "none"
     }

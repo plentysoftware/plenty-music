@@ -45,6 +45,18 @@ abstract class MusicBase : BaseSimpleActivity() {
     val soft get() = PlentyTheme.mix(card, accent, if (PlentyTheme.isDark(this)) 0.28f else 0.2f)
     fun dp(v: Int) = PlentyUi.dp(this, v)
 
+    /** For full-screen pages with no top bar: keep their content clear of the status bar and the gesture bar. */
+    fun clearOfSystemBars(v: View) {
+        val l = v.paddingLeft; val t = v.paddingTop; val r = v.paddingRight; val b = v.paddingBottom
+        v.setOnApplyWindowInsetsListener { view, insets ->
+            val bars = androidx.core.view.WindowInsetsCompat.toWindowInsetsCompat(insets, view)
+                .getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars() or androidx.core.view.WindowInsetsCompat.Type.displayCutout())
+            view.setPadding(l + bars.left, t + bars.top, r + bars.right, b + bars.bottom)
+            insets
+        }
+        v.requestApplyInsets()
+    }
+
     fun bg(color: Int, radius: Int) = RippleDrawable(
         ColorStateList.valueOf(PlentyTheme.mix(color, if (PlentyTheme.luminance(color) > 0.5) 0xFF000000.toInt() else 0xFFFFFFFF.toInt(), 0.16f)),
         PlentyUi.rounded(this, color, radius, stroke = if (PlentyTheme.isSimple(this) || PlentyTheme.highContrast(this)) muted else 0), null,

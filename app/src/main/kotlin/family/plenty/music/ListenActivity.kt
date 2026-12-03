@@ -47,7 +47,7 @@ class ListenActivity : MusicBase() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         body = vbox().apply { setPadding(dp(18), dp(12), dp(18), dp(24)); setBackgroundColor(dark) }
-        setContentView(ScrollView(this).apply { setBackgroundColor(dark); isFillViewport = true; addView(body) })
+        setContentView(ScrollView(this).apply { setBackgroundColor(dark); isFillViewport = true; addView(body); clearOfSystemBars(this) })
         if (intent.getBooleanExtra(START, false)) start()
     }
 
