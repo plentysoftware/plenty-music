@@ -217,7 +217,7 @@ class ListenActivity : MusicBase() {
                 setPadding(dp(4), dp(8), dp(4), dp(8))
                 minimumHeight = dp(60)
                 isClickable = true
-                setOnClickListener { found = f; state = "found"; links = emptyMap(); draw(); ensureBackgroundThread { links = Links.forFound(this, f); runOnUiThread { draw() } } }
+                setOnClickListener { found = f; state = "found"; links = emptyMap(); draw(); ensureBackgroundThread { links = Links.forFound(this@ListenActivity, f); runOnUiThread { draw() } } }
                 setOnLongClickListener {
                     PlentyDialogs.choose(this@ListenActivity, f.title, f.artist, listOf(PlentyChoice("Remove from finds", danger = true) { hist.remove(f); draw() }))
                     true

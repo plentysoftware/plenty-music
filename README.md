@@ -5,7 +5,7 @@
 <h1 align="center">Plenty Music</h1>
 
 <p align="center">
-  <strong>All your music. Yours.</strong><br>
+  <strong>Your music, your server.</strong><br>
   Free and open source, for Android. Private by design: no account, no ads, no tracking.
 </p>
 
@@ -13,38 +13,69 @@
   <a href="https://github.com/d-plenty/plenty-music/releases"><img alt="Testing version" src="https://img.shields.io/github/v/release/d-plenty/plenty-music?include_prereleases&label=testing&color=ffcd00"></a>
   <img alt="Android 8.0 or newer" src="https://img.shields.io/badge/Android-8.0%2B-0B6E4F">
   <img alt="Licence: GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-0F1F3A">
+  <img alt="No account, no ads, no tracking" src="https://img.shields.io/badge/no%20account%20·%20no%20ads%20·%20no%20tracking-grey">
 </p>
 
 <p align="center">
   <a href="https://github.com/d-plenty/plenty-music/releases/latest"><img alt="Download the APK from GitHub" src="docs/badge-download-apk.svg" height="54"></a>
-  <a href="https://d-plenty.github.io/plenty-fdroid/#install"><img alt="Get it on F-Droid from the Plenty Apps repo" src="docs/badge-fdroid.svg" height="54"></a>
+  <a href="https://d-plenty.github.io/plenty-fdroid/music/#install"><img alt="Get it on F-Droid from the Plenty Apps repo" src="docs/badge-fdroid.svg" height="54"></a>
   <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/d-plenty/plenty-music"><img alt="Get it on Obtainium" src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="62"></a>
 </p>
 
-Plenty Music plays your music from **Jellyfin, Emby, Navidrome (or any Subsonic server), WebDAV and SMB folders, and this phone**, all in one library, with a familiar streaming-app look. **Listen** names a song playing near you and plays it from your library, or opens it in the services you use.
+<p align="center">
+  <a href="#install">Get it</a> ·
+  <a href="#what-it-does">What it does</a> ·
+  <a href="#build">Build it</a> ·
+  <a href="#privacy">Privacy</a> ·
+  <a href="SECURITY.md">Security</a> ·
+  <a href="https://d-plenty.github.io/plenty-fdroid/music/">Website</a> ·
+  <a href="#part-of-plenty-apps">All Plenty apps</a>
+</p>
 
-> **Testing.** Plenty Music is in testing (versions 0.x). It works, but expect rough edges. Releases marked "(testing)" may not have been tried on a phone yet.
+
+Plenty Music plays your own music library from Jellyfin, Emby, Navidrome or any Subsonic server, folders on your NAS, and the songs on your phone, all in one familiar app. Hear a song you like? Listen names it, plays it if you already have it, and can ask your server to get it.
+
+> **Testing.** Plenty Music is in testing (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(testing)" may not have been tried on a phone yet.
 
 ## What it does
 
-- **One library from every source.** Albums, artists, playlists and songs from all your servers and this phone, with duplicates merged (your preferred source wins).
-- **Your server stays in charge.** Likes are your server's favourites, playlists are its playlists, plays are reported to it: what you do here shows up in the Jellyfin app, and the other way round. Sign in with your own account (or Jellyfin Quick Connect).
-- **Listen.** A Shazam-style song finder (Shazam, or AudD / ACRCloud with your own key). Found songs play straight from your library; otherwise open them in Apple Music, Spotify, YouTube Music, Qobuz, Tidal and more (you choose which), or **request** them.
-- **Requests** go to your household's Lidarr through [Plenty Connect](https://github.com/d-plenty/plenty-connect): this song (its single or album), the album, or everything by the artist. Lidarr's key never leaves the server.
-- **Sounds right.** Gapless playback, a 10-band equaliser that remembers a sound for each output (headphones, car, speaker), volume levelling, sleep timer.
-- **Offline.** Download anything, or turn on **smart downloads**: liked songs, most played, new music and chosen playlists, within a limit you set (songs or GB), on Wi-Fi or while charging.
-- **Discover.** New releases from the artists you play (MusicBrainz), recently added albums, artists and songs, song radio.
-- **Bring playlists in, take them out.** Import from Spotify (Exportify, TuneMyMusic, Spotify's data download), Apple Music (library XML or playlist text), M3U, XSPF, JSPF or CSV, with a check screen for near matches. Export any playlist as M3U, CSV or JSPF. Nobody is locked in.
-- **Share playlists** with people on your Jellyfin server: who can listen, who can edit.
-- **Jam.** Friends scan a code and add songs to the queue from their own phones. No app needed.
-- **Play on speakers.** Music Assistant (every room, groups, and Chromecast, AirPlay and Sonos through it) and DLNA speakers and TVs.
-- **Your listening story.** Hours, top artists and songs, your busiest time: for the month, the year or all time. Worked out on your phone.
-- **Car mode** opens by itself when your car's Bluetooth connects. **Plenty Clock** can wake you to a playlist.
-- The Plenty look and settings: Make it yours, accessibility, Move your data, Plenty Connect.
+- **All your music together**: Jellyfin, Emby, Navidrome and Subsonic servers, SMB and WebDAV folders, and this phone, merged into one library with no doubles.
+- **Sounds right**: Gapless playback, a 10-band equaliser saved for each pair of headphones or speaker, volume levelling and a sleep timer.
+- **Listen**: Names the song playing around you, plays it from your library if you have it, or opens it in Apple Music, Spotify, YouTube Music, Qobuz, Tidal and more.
+- **Request**: Ask for a song, album or whole artist and Plenty Connect sends it to Lidarr, with approval if the household wants it.
+- **Discover**: Recently added songs, albums and artists, new releases from artists you have, and your requests.
+- **Smart downloads**: Keeps your favourites and most-played songs on the phone, within a limit you set.
+- **Your server stays in charge**: Likes are your server's favourites, playlists are its playlists and plays are reported to it, so the Jellyfin app sees the same. Share playlists with people on your Jellyfin server.
+- **No lock-in**: Import playlists from Spotify, Apple Music, M3U, XSPF, JSPF or CSV, with a check screen for near matches, and export any playlist the same ways.
+- **Jam and speakers**: Friends on the same Wi-Fi add songs to the queue from their phone's browser, and music plays on Music Assistant and DLNA speakers.
+- **Your listening story**: What you played most, by week, month and year, kept on your phone.
+- **Car mode and alarms**: Big buttons that open by themselves when the phone connects to your car, and Plenty Clock can wake you to a playlist.
+- **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
+- **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.
+- **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
+- **Privacy and security**: App lock (fingerprint, PIN or pattern) and Hide from screenshots.
+- **For tinkerers**: save your settings as a readable JSON file, bring them into another phone, and see exactly what the app stores.
 
-## Privacy
 
-Plenty Music collects nothing. Your sign-ins stay on this phone and music comes straight from your own servers. Listen sends only a fingerprint of the sound (never the recording) to the song finder you chose, and only when you tap it. New releases come from MusicBrainz, lyrics from LRCLIB when your server has none, covers of new releases from the Cover Art Archive.
+> Listen sends a short fingerprint of the sound (never the recording) to Shazam to name the song. Lyrics come from LRCLIB and new releases from MusicBrainz.
+
+## Install
+
+| | |
+|---|---|
+| **F-Droid** (recommended) | Add the Plenty Apps repo: on your phone, open [https://d-plenty.github.io/plenty-fdroid/music/](https://d-plenty.github.io/plenty-fdroid/music/) and tap **Add the Plenty Apps repo**, or in F-Droid go to Settings → Repositories → + and paste the link below. Then search for Plenty Music. |
+| **Obtainium** | [Add Plenty Music to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/d-plenty/plenty-music), or add `https://github.com/d-plenty/plenty-music`. |
+| **APK** | Download it from [Releases](https://github.com/d-plenty/plenty-music/releases/latest). |
+
+```
+https://d-plenty.github.io/plenty-fdroid/repo?fingerprint=DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87
+```
+
+Every Plenty app is signed with the same key, so all three give you exactly the same app. To check you have the
+real thing (SHA-256):
+
+- App signing certificate: `1A:5E:1A:45:D5:A3:11:F2:80:6E:65:D2:73:CE:D9:68:AE:A7:37:F7:D7:0C:9C:5C:8E:B4:BF:E6:2A:45:D8:3B`
+- F-Droid repo key: `DA:44:D6:58:27:E4:71:D6:0B:62:37:02:1C:0D:F3:62:D2:08:F9:90:46:6E:1C:71:A3:60:FD:CD:46:9E:2A:87`
 
 ## Build
 
@@ -56,7 +87,22 @@ cd plenty-music
 
 ## Credits
 
-Inspired by [Finamp](https://github.com/jmshrv/finamp) (MPL-2.0). Listen's fingerprint follows [Audile](https://github.com/aleksey-saenko/MusicRecognizer) and SongRec (GPL-3.0). Built on [Fossify Commons](https://github.com/FossifyOrg/Commons) (GPL-3.0) through [plenty-apps](https://github.com/d-plenty/plenty-apps), AndroidX Media3 (Apache-2.0) and smbj (Apache-2.0).
+Built on [Audile](https://github.com/aleksey-saenko/MusicRecognizer), [SongRec](https://github.com/marin-m/SongRec), [Media3 ExoPlayer](https://github.com/androidx/media), [LRCLIB](https://lrclib.net/), [MusicBrainz](https://musicbrainz.org/) and [Fossify Commons](https://github.com/FossifyOrg/Commons). Thank you to everyone who made them.
+
+## Privacy
+
+No ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own Plenty Connect server if you join one.
+
+## Part of Plenty Apps
+
+<p align="center"><a href="https://d-plenty.github.io/plenty-fdroid/"><img src="https://d-plenty.github.io/plenty-fdroid/brand/plenty-apps-logo.svg" width="300" alt="Plenty Apps"></a></p>
+
+<p align="center">A family of free, open-source, local-first Android apps. Private by design, open for anyone to
+check, and built to keep working for years without anyone's cloud.</p>
+
+<p align="center"><a href="https://d-plenty.github.io/plenty-fdroid/talk/"><img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/talk.svg" width="52" alt="Plenty Talk" title="Plenty Talk"></a> <a href="https://d-plenty.github.io/plenty-fdroid/phone/"><img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/phone.svg" width="52" alt="Plenty Phone" title="Plenty Phone"></a> <a href="https://d-plenty.github.io/plenty-fdroid/messages/"><img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/messages.svg" width="52" alt="Plenty Messages" title="Plenty Messages"></a> <a href="https://d-plenty.github.io/plenty-fdroid/contacts/"><img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/contacts.svg" width="52" alt="Plenty Contacts" title="Plenty Contacts"></a> <a href="https://d-plenty.github.io/plenty-fdroid/calendar/"><img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/calendar.svg" width="52" alt="Plenty Calendar" title="Plenty Calendar"></a> <a href="https://d-plenty.github.io/plenty-fdroid/notes/"><img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/notes.svg" width="52" alt="Plenty Notes" title="Plenty Notes"></a> <a href="https://d-plenty.github.io/plenty-fdroid/to-do/"><img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/to-do.svg" width="52" alt="Plenty To Do" title="Plenty To Do"></a> <a href="https://d-plenty.github.io/plenty-fdroid/clock/"><img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/clock.svg" width="52" alt="Plenty Clock" title="Plenty Clock"></a> <a href="https://d-plenty.github.io/plenty-fdroid/calculator/"><img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/calculator.svg" width="52" alt="Plenty Calculator" title="Plenty Calculator"></a> <a href="https://d-plenty.github.io/plenty-fdroid/voice-recorder/"><img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/voice-recorder.svg" width="52" alt="Plenty Voice Recorder" title="Plenty Voice Recorder"></a> <a href="https://d-plenty.github.io/plenty-fdroid/wallet/"><img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/wallet.svg" width="52" alt="Plenty Wallet" title="Plenty Wallet"></a> <a href="https://d-plenty.github.io/plenty-fdroid/maps/"><img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/maps.svg" width="52" alt="Plenty Maps" title="Plenty Maps"></a> <a href="https://d-plenty.github.io/plenty-fdroid/connect/"><img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/connect.svg" width="52" alt="Plenty Connect" title="Plenty Connect"></a></p>
+
+<p align="center"><a href="https://d-plenty.github.io/plenty-fdroid/">See all the apps</a> · <a href="https://github.com/d-plenty/plenty-apps">The shared code</a></p>
 
 ## Licence
 

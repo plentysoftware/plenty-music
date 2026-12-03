@@ -83,7 +83,8 @@ class Library private constructor(private val context: Context) {
         if (accounts.none { it.kind == "local" }) addOrUpdate(Account("local", "local", "On this phone"))
     }
 
-    fun snapshotOf(id: String): LibrarySnapshot = snapshots[id] ?: run {
+    fun snapshotOf(id: String): LibrarySnapshot {
+        snapshots[id]?.let { return it }
         val f = File(dir, "$id.json")
         val s: LibrarySnapshot = try {
             Http.json.decodeFromString(LibrarySnapshot.serializer(), f.readText())
@@ -91,7 +92,7 @@ class Library private constructor(private val context: Context) {
             LibrarySnapshot(id)
         }
         snapshots[id] = s
-        s
+        return s
     }
 
     private fun enabled() = accounts.filter { it.enabled }
