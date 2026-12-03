@@ -38,7 +38,7 @@ class ListActivity : MusicBase() {
     private var playlist: Playlist? = null
     private var loading = true
     private var problem: String? = null
-    private val changed = { runOnUiThread { if (!isDestroyed) draw() } }
+    private val changed: () -> Unit = { runOnUiThread { if (!isDestroyed) draw() } }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

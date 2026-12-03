@@ -84,7 +84,7 @@ class ListenActivity : MusicBase() {
                     found = f
                     if (MusicPrefs(this).listenHistory) ListenHistory.get(this).add(f)
                     MusicConnect.saveFound(this, f)
-                    links = Links.forFound(this, f)
+                    links = Links.forFound(this@ListenActivity, f)
                     state = "found"
                 }
                 is Listen.Outcome.NoMatch -> { state = if (cancel.get()) "idle" else "none" }
@@ -94,7 +94,7 @@ class ListenActivity : MusicBase() {
         }
     }
 
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == 7 && grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) start()
         else if (requestCode == 7) toast("Listen needs the microphone to hear the song")
@@ -228,7 +228,7 @@ class ListenActivity : MusicBase() {
             w.addView(text(f.title, 1f, white, bold = true))
             w.addView(text("${f.artist} · ${DateUtils.getRelativeTimeSpanString(f.at, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS, DateUtils.FORMAT_ABBREV_RELATIVE)}", 0.82f, dim))
             row.addView(w, weight())
-            if (inLib != null) row.addView(text("IN LIBRARY", 0.68f, PlentyTheme.onColor(PlentyTheme.accentColor(this)), bold = true).apply {
+            if (inLib != null) row.addView(text("IN LIBRARY", 0.68f, PlentyTheme.onColor(PlentyTheme.accentColor(this@ListenActivity)), bold = true).apply {
                 background = PlentyUi.rounded(this@ListenActivity, PlentyTheme.accentColor(this@ListenActivity), 8); setPadding(dp(7), dp(3), dp(7), dp(3))
             })
             body.addView(row, matchW())

@@ -85,7 +85,7 @@ class Library private constructor(private val context: Context) {
 
     fun snapshotOf(id: String): LibrarySnapshot = snapshots[id] ?: run {
         val f = File(dir, "$id.json")
-        val s = try {
+        val s: LibrarySnapshot = try {
             Http.json.decodeFromString(LibrarySnapshot.serializer(), f.readText())
         } catch (_: Exception) {
             LibrarySnapshot(id)

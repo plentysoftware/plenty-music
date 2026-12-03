@@ -25,7 +25,7 @@ class PlayOnActivity : MusicBase() {
     private var ma: List<Speaker>? = null
     private var dlna: List<Speaker>? = null
     private var maProblem: String? = null
-    private val changed = { runOnUiThread { if (!isDestroyed) draw() } }
+    private val changed: () -> Unit = { runOnUiThread { if (!isDestroyed) draw() } }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

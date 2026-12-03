@@ -1,5 +1,6 @@
 package family.plenty.music
 
+import org.fossify.commons.extensions.toast
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Color
@@ -213,7 +214,7 @@ queue();setInterval(queue,5000);
 class JamActivity : MusicBase() {
     private lateinit var top: PlentyTopBar
     private lateinit var content: LinearLayout
-    private val changed = { runOnUiThread { if (!isDestroyed) draw() } }
+    private val changed: () -> Unit = { runOnUiThread { if (!isDestroyed) draw() } }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -228,7 +229,7 @@ class JamActivity : MusicBase() {
         setContentView(root)
         Jam.onChange = changed
         MusicPlayer.onChange(changed)
-        if (!Jam.start(this)) org.fossify.commons.extensions.toast(this, "Connect to Wi-Fi first: guests join on the same Wi-Fi")
+        if (!Jam.start(this)) toast("Connect to Wi-Fi first: guests join on the same Wi-Fi")
     }
 
     override fun onDestroy() {

@@ -64,7 +64,7 @@ object MusicPlayer {
 
     fun onChange(l: () -> Unit) { listeners += l }
     fun removeListener(l: () -> Unit) { listeners -= l }
-    private fun changed() = main.post { listeners.forEach { runCatching { it() } } }
+    private fun changed() { main.post { listeners.forEach { runCatching { it() } } } }
 
     fun init(context: Context) {
         if (started) return
@@ -109,9 +109,9 @@ object MusicPlayer {
                 changed()
             }
 
-            override fun onPlaybackStateChanged(playbackState: Int) = changed()
-            override fun onShuffleModeEnabledChanged(shuffleModeEnabled: Boolean) = changed()
-            override fun onRepeatModeChanged(repeatMode: Int) = changed()
+            override fun onPlaybackStateChanged(playbackState: Int) { changed() }
+            override fun onShuffleModeEnabledChanged(shuffleModeEnabled: Boolean) { changed() }
+            override fun onRepeatModeChanged(repeatMode: Int) { changed() }
 
             override fun onPlayerError(error: PlaybackException) {
                 lastError = when (error.errorCode) {
@@ -271,7 +271,7 @@ object MusicPlayer {
                 val prefs = MusicPrefs(app)
                 prefs.knownOutputs = prefs.knownOutputs + name
                 applyEq()
-                CarMode.outputChanged(app, pick)
+                family.plenty.music.CarMode.outputChanged(app, pick)
                 changed()
             }
         }

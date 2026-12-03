@@ -32,7 +32,7 @@ class SettingsActivity : MusicBase() {
     private lateinit var screen: PlentySettingsScreen
     private val prefs by lazy { MusicPrefs(this) }
     private val lib by lazy { Library.get(this) }
-    private val changed = { runOnUiThread { if (!isDestroyed && ::screen.isInitialized) screen.draw() } }
+    private val changed: () -> Unit = { runOnUiThread { if (!isDestroyed && ::screen.isInitialized) screen.draw() } }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

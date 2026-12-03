@@ -39,7 +39,7 @@ class MainActivity : MusicBase() {
     private val lib by lazy { Library.get(this) }
     private var tab = "home"
     private var query = ""
-    private val changed = { runOnUiThread { if (!isDestroyed) draw() } }
+    private val changed: () -> Unit = { runOnUiThread { if (!isDestroyed) draw() } }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -108,7 +108,7 @@ class MainActivity : MusicBase() {
         }
     }
 
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) lib.refresh("local")
     }

@@ -82,7 +82,7 @@ class CarReceiver : BroadcastReceiver() {
 class CarModeActivity : MusicBase() {
     private lateinit var body: LinearLayout
     private val dark = 0xFF0A0F1F.toInt()
-    private val changed = { runOnUiThread { if (!isDestroyed) draw() } }
+    private val changed: () -> Unit = { runOnUiThread { if (!isDestroyed) draw() } }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

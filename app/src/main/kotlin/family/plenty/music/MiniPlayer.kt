@@ -30,7 +30,7 @@ class MiniPlayer(private val a: MusicBase) : FrameLayout(a) {
             if (isAttachedToWindow) postDelayed(this, 1000)
         }
     }
-    private val changed = { post { draw() } }
+    private val changed: () -> Unit = { post { draw() } }
 
     init {
         val inner = a.hbox().apply {

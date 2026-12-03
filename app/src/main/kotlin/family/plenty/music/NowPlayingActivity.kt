@@ -41,7 +41,7 @@ class NowPlayingActivity : MusicBase() {
     private var lyrics: List<LyricLine> = emptyList()
     private var lyricsFor: String? = null
     private var shownKey: String? = null
-    private val changed = { runOnUiThread { if (!isDestroyed) update() } }
+    private val changed: () -> Unit = { runOnUiThread { if (!isDestroyed) update() } }
     private val tick = object : Runnable {
         override fun run() {
             drawTime()
