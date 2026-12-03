@@ -30,7 +30,7 @@
         android:usesCleartextTraffic="true"
         android:theme="@style/AppTheme">
 
-        <activity
+        <activity android:label="@string/app_home_name"
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
@@ -57,7 +57,7 @@
             android:launchMode="singleTask"
             android:label="@string/music_listen_tile">
             <intent-filter>
-                <action android:name="family.plenty.music.action.LISTEN" />
+                <action android:name="org.plentysoftware.music.action.LISTEN" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
@@ -87,7 +87,7 @@
             android:name=".WakeReceiver"
             android:exported="true">
             <intent-filter>
-                <action android:name="family.plenty.music.action.WAKE_PAUSE" />
+                <action android:name="org.plentysoftware.music.action.WAKE_PAUSE" />
             </intent-filter>
         </receiver>
 
@@ -97,7 +97,7 @@
             android:exported="true"
             android:excludeFromRecents="true">
             <intent-filter>
-                <action android:name="family.plenty.music.action.PICK_WAKE" />
+                <action android:name="org.plentysoftware.music.action.PICK_WAKE" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
@@ -110,7 +110,7 @@
             android:noHistory="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar">
             <intent-filter>
-                <action android:name="family.plenty.music.action.WAKE_PLAY" />
+                <action android:name="org.plentysoftware.music.action.WAKE_PLAY" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>

@@ -1,4 +1,4 @@
--keep class family.plenty.music.** { *; }
+-keep class org.plentysoftware.music.** { *; }
 # SMB (smbj) and its optional parts
 -dontwarn org.slf4j.**
 -dontwarn org.bouncycastle.**

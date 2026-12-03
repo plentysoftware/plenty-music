@@ -36,7 +36,7 @@ Home Assistant tokens are kept only in the app's private storage and never go in
 ## Reporting a problem
 
 Found a way to get at someone's data, or anything else that weakens the promises below? Please tell us privately
-first: open a [security advisory](https://github.com/d-plenty/plenty-music/security/advisories/new) on this repo
+first: open a [security advisory](https://github.com/plentysoftware/plenty-music/security/advisories/new) on this repo
 (only the maintainers can see it). Say what you found and how to repeat it. You'll get an answer within a week,
 and credit in the release notes if you'd like it.
 

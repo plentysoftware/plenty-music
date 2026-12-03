@@ -2,5 +2,6 @@
 <resources>
     <string name="app_name">Plenty Music</string>
     <string name="app_launcher_name">Plenty Music</string>
+    <string name="app_home_name">Music</string>
     <string name="music_listen_tile">Listen</string>
 </resources>
