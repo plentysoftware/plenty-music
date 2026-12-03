@@ -82,6 +82,15 @@
             </intent-filter>
         </activity>
 
+        <!-- Plenty Clock says when an alarm playing music is snoozed -->
+        <receiver
+            android:name=".WakeReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="family.plenty.music.action.WAKE_PAUSE" />
+            </intent-filter>
+        </receiver>
+
         <!-- Plenty Clock opens this to choose what an alarm wakes you up to -->
         <activity
             android:name=".WakePickActivity"

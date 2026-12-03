@@ -120,7 +120,7 @@ class PlaylistFilesTest {
     }
 
     @Test fun csvRoundTrip() {
-        val tracks = listOf(Track("s", "1", "Quote \"me\"", "Art", "Alb", 1000))
+        val tracks = listOf(Track("s", "1", "Quote \"me\"", "Art", "Alb", durationMs = 1000))
         val back = PlaylistFiles.parse(PlaylistFiles.toCsv(tracks).toByteArray(), "x.csv").single()
         assertEquals("Quote \"me\"", back.songs.single().title)
     }

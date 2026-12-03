@@ -157,16 +157,25 @@ class CarModeActivity : MusicBase() {
 class WakeActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (Build.VERSION.SDK_INT >= 27) { setShowWhenLocked(true); setTurnScreenOn(true) }
         val what = intent.getStringExtra("play") ?: "liked"
         if (what == "stop" || what == "pause") {
-            // Plenty Clock's alarm was snoozed or turned off
-            if (MusicPlayer.started) MusicPlayer.exo.pause()
+            pauseForSnooze()
             setResult(RESULT_OK)
             finish()
             return
         }
         val fade = intent.getIntExtra("fade_seconds", 30).coerceIn(0, 600)
         val app = applicationContext
+        if (MusicPlayer.started && snoozedAt > System.currentTimeMillis() - 3 * 3600_000L && MusicPlayer.exo.mediaItemCount > 0) {
+            // ringing again after a snooze: carry on where it stopped
+            snoozedAt = 0
+            fadeIn(fade)
+            MusicPlayer.exo.play()
+            setResult(RESULT_OK)
+            finish()
+            return
+        }
         Thread {
             val tracks = runCatching { wakeTracks(app, what) }.getOrDefault(emptyList())
             runOnUiThread {
@@ -174,10 +183,7 @@ class WakeActivity : Activity() {
                     MusicPlayer.init(app)
                     MusicPlayer.exo.volume = if (fade > 0) 0.05f else 1f
                     MusicPlayer.play(app, tracks.shuffled(), 0, "Wake-up music")
-                    if (fade > 0) {
-                        val h = android.os.Handler(mainLooper)
-                        for (i in 1..20) h.postDelayed({ MusicPlayer.exo.volume = (i / 20f).coerceAtLeast(0.05f) }, fade * 1000L * i / 20)
-                    }
+                    fadeIn(fade)
                 }
                 setResult(if (tracks.isNotEmpty()) RESULT_OK else RESULT_CANCELED)
                 finish()
@@ -186,6 +192,21 @@ class WakeActivity : Activity() {
     }
 
     companion object {
+        @Volatile var snoozedAt = 0L
+
+        fun pauseForSnooze() {
+            if (!MusicPlayer.started) return
+            MusicPlayer.exo.pause()
+            snoozedAt = System.currentTimeMillis()
+        }
+
+        fun fadeIn(seconds: Int) {
+            MusicPlayer.exo.volume = if (seconds > 0) 0.05f else 1f
+            if (seconds <= 0) return
+            val h = android.os.Handler(android.os.Looper.getMainLooper())
+            for (i in 1..20) h.postDelayed({ MusicPlayer.exo.volume = (i / 20f).coerceAtLeast(0.05f) }, seconds * 1000L * i / 20)
+        }
+
         /** The songs to wake up to: a playlist (from the server, or what's downloaded if it can't be reached), liked songs or a mix. */
         fun wakeTracks(context: Context, what: String): List<Track> {
             val lib = Library.get(context)
@@ -201,6 +222,14 @@ class WakeActivity : Activity() {
                 else -> lib.liked().ifEmpty { lib.merged().tracks.filter { downloaded.isDownloaded(it.key) } }
             }
         }
+    }
+}
+
+/** Plenty Clock tells this when an alarm playing music is snoozed. */
+@UnstableApi
+class WakeReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action == "family.plenty.music.action.WAKE_PAUSE") WakeActivity.pauseForSnooze()
     }
 }
 
