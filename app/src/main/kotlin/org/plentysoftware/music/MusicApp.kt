@@ -3,6 +3,7 @@ package org.plentysoftware.music
 import android.content.Context
 import org.plentysoftware.music.listen.Found
 import org.plentysoftware.music.listen.ListenHistory
+import org.plentysoftware.music.sources.Source
 import org.plentysoftware.share.PlentyDataSource
 import org.plentysoftware.share.PlentyExport
 import kotlinx.serialization.Serializable
@@ -15,14 +16,19 @@ class MusicApp : org.fossify.commons.FossifyApp() {
         super.onCreate()
         org.plentysoftware.share.PlentyData.app = MusicData
         Library.get(this).ensureLocal()
+        org.fossify.commons.helpers.ensureBackgroundThread { MusicPrefs(this).lockSecrets() }
         org.plentysoftware.connect.ConnectSync.register(this) { c, _, done ->
             // the only things kept on the server for Plenty Music are song finds and requests; the music itself
             // stays on Jellyfin, Emby or wherever it lives
             org.fossify.commons.helpers.ensureBackgroundThread {
-                val retried = runCatching { ListenHistory.get(c).retryOffline(c) }.getOrDefault(0)
-                if (retried > 0) ListenHistory.get(c).all().take(retried).forEach { org.plentysoftware.music.connect.MusicConnect.saveFound(c, it) }
-                done(null)
+                runCatching { ListenHistory.get(c).retryOffline(c) }
+                val problem = runCatching { org.plentysoftware.music.connect.MusicConnect.syncFinds(c) }.getOrElse { it.message ?: "Finds couldn't be synced" }
+                done(problem)
             }
+        }
+        org.plentysoftware.connect.Connect.onLeft = { c ->
+            ListenHistory.get(c).forgetServer()
+            org.plentysoftware.music.connect.MusicConnect.forget()
         }
         org.plentysoftware.welcome.PlentyWelcome.connectKinds = listOf("finds" to "Songs you found with Listen, and music requests")
         org.plentysoftware.welcome.PlentyWelcome.privacyNote = "Listen" to
@@ -47,9 +53,14 @@ object MusicData : PlentyDataSource {
     )
 
     override fun export(context: Context): PlentyExport {
-        val prefs = context.getSharedPreferences("music", Context.MODE_PRIVATE).all.mapValues { (_, v) ->
-            when (v) { is Set<*> -> "set:" + v.joinToString("\u001f"); else -> "${v!!::class.simpleName}:$v" }
-        }
+        val prefs = context.getSharedPreferences("music", Context.MODE_PRIVATE).all.filterValues { it != null }.mapValues { (k, v) ->
+            when {
+                v is Set<*> -> "set:" + v.joinToString("\u001f")
+                // keys are locked to this phone: the file carries them open, so they work on the new phone
+                k in MusicPrefs.SECRETS && v is String -> "String:" + Secrets.open(v)
+                else -> "${v!!::class.simpleName}:$v"
+            }
+        }.filterKeys { !it.startsWith("problem_") && !it.startsWith("refresh_") }
         val b = Bundle(accounts = Library.get(context).accounts.filter { it.kind != "local" }, settings = prefs,
             finds = ListenHistory.get(context).all(), plays = PlayLog.get(context).all())
         val name = "plenty-music-" + SimpleDateFormat("yyyy-MM-dd-HHmm", Locale.US).format(Date()) + ".json"
@@ -63,7 +74,15 @@ object MusicData : PlentyDataSource {
             throw IllegalArgumentException("That isn't a Plenty Music file. To bring in a playlist, use Import a playlist in Library.")
         }
         val lib = Library.get(context)
-        b.accounts.forEach { a -> if (lib.accounts.none { it.url == a.url && it.user == a.user && it.kind == a.kind }) lib.addOrUpdate(a) }
+        var added = 0
+        b.accounts.filter { it.kind in Source.KINDS && it.kind != "local" }.forEach { a ->
+            if (lib.accounts.none { it.url == a.url && it.user == a.user && it.kind == a.kind }) {
+                // never replace a different source that happens to have the same id
+                val id = if (lib.account(a.id) != null || a.id.isBlank()) java.util.UUID.randomUUID().toString() else a.id
+                lib.addOrUpdate(a.copy(id = id))
+                added++
+            }
+        }
         val e = context.getSharedPreferences("music", Context.MODE_PRIVATE).edit()
         b.settings.forEach { (k, raw) ->
             val type = raw.substringBefore(':')
@@ -74,17 +93,14 @@ object MusicData : PlentyDataSource {
                 "Int" -> v.toIntOrNull()?.let { e.putInt(k, it) }
                 "Long" -> v.toLongOrNull()?.let { e.putLong(k, it) }
                 "Float" -> v.toFloatOrNull()?.let { e.putFloat(k, it) }
-                else -> e.putString(k, v)
+                else -> e.putString(k, if (k in MusicPrefs.SECRETS) Secrets.lock(v) else v)
             }
         }
         e.apply()
-        val hist = ListenHistory.get(context)
-        b.finds.reversed().forEach { hist.add(it) }
-        if (PlayLog.get(context).all().isEmpty()) {
-            val f = java.io.File(context.filesDir, "plays.jsonl")
-            f.writeText(b.plays.joinToString("\n") { Http.json.encodeToString(PlayLog.Play.serializer(), it) } + "\n")
-        }
+        val finds = ListenHistory.get(context).merge(b.finds.filter { it.title.isNotBlank() }.take(500), fromServer = false)
+        val plays = PlayLog.get(context).importIfEmpty(b.plays)
         lib.refresh()
-        return "Added ${b.accounts.size} sources, your settings, ${b.finds.size} song finds and ${b.plays.size} plays"
+        org.plentysoftware.connect.ConnectSync.soon(context)
+        return "Added ${context.fmtCount(added, "source")}, your settings, ${context.fmtCount(finds, "song find")} and ${context.fmtCount(plays, "play")}"
     }
 }

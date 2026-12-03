@@ -44,7 +44,10 @@ import java.util.concurrent.Executors
 @UnstableApi
 object Jam {
     private var server: ServerSocket? = null
-    private val pool = Executors.newCachedThreadPool()
+    /** A few guests at a time is plenty; more connections wait their turn (so nobody can swamp the phone). */
+    private val pool = java.util.concurrent.ThreadPoolExecutor(8, 8, 30, java.util.concurrent.TimeUnit.SECONDS,
+        java.util.concurrent.LinkedBlockingQueue(32), java.util.concurrent.ThreadPoolExecutor.AbortPolicy()).apply { allowCoreThreadTimeOut(true) }
+    private val acceptor = Executors.newSingleThreadExecutor()
     private val main = Handler(Looper.getMainLooper())
     @Volatile var key: String = ""
         private set
@@ -61,14 +64,16 @@ object Jam {
         if (running) return true
         val ip = wifiIp(context) ?: return false
         key = ByteArray(9).also { SecureRandom().nextBytes(it) }.joinToString("") { "%02x".format(it) }
-        val s = try { ServerSocket(8686) } catch (_: Exception) { ServerSocket(0) }
+        // only on the Wi-Fi: not on mobile data or any other network the phone is on
+        val bind = java.net.InetAddress.getByName(ip)
+        val s = try { ServerSocket(8686, 32, bind) } catch (_: Exception) { ServerSocket(0, 32, bind) }
         server = s
         address = "http://$ip:${s.localPort}/?k=$key"
         guests.clear()
-        pool.execute {
+        acceptor.execute {
             while (!s.isClosed) {
                 val c = try { s.accept() } catch (_: Exception) { break }
-                pool.execute { handle(context.applicationContext, c) }
+                try { pool.execute { handle(context.applicationContext, c) } } catch (_: Exception) { runCatching { c.close() } }
             }
         }
         return true
@@ -99,23 +104,32 @@ object Jam {
     private fun handle(context: Context, c: Socket) {
         c.use { sock ->
             sock.soTimeout = 10_000
-            val r = BufferedReader(InputStreamReader(sock.getInputStream()))
-            val first = r.readLine() ?: return
+            val r = BufferedReader(InputStreamReader(sock.getInputStream(), Charsets.UTF_8))
+            val first = line(r) ?: return
             val parts = first.split(' ')
             if (parts.size < 2) return
             val method = parts[0]
             val target = parts[1]
             var len = 0
+            var headers = 0
             while (true) {
-                val h = r.readLine() ?: break
+                val h = line(r) ?: break
                 if (h.isEmpty()) break
+                if (++headers > 60) return
                 if (h.lowercase().startsWith("content-length:")) len = h.substringAfter(':').trim().toIntOrNull() ?: 0
             }
-            val body = if (len in 1..20_000) CharArray(len).also { r.read(it) }.concatToString() else ""
+            if (len > 20_000) return send(sock, 413, "text/plain", "Too much")
+            val body = if (len > 0) {
+                val buf = CharArray(len)
+                var got = 0
+                while (got < len) { val n = r.read(buf, got, len - got); if (n < 0) break; got += n }
+                String(buf, 0, got)
+            } else ""
             val path = target.substringBefore('?')
-            val q = target.substringAfter('?', "").split('&').filter { '=' in it }.associate { URLDecoder.decode(it.substringBefore('='), "UTF-8") to URLDecoder.decode(it.substringAfter('='), "UTF-8") }
-            val form = body.split('&').filter { '=' in it }.associate { URLDecoder.decode(it.substringBefore('='), "UTF-8") to URLDecoder.decode(it.substringAfter('='), "UTF-8") }
-            if ((q["k"] ?: form["k"]) != key) return send(sock, 403, "text/plain", "This Jam has ended, or the link is old. Scan the code again.")
+            val q = params(target.substringAfter('?', ""))
+            val form = params(body)
+            val given = q["k"] ?: form["k"] ?: ""
+            if (key.isEmpty() || !java.security.MessageDigest.isEqual(given.toByteArray(), key.toByteArray())) return send(sock, 403, "text/plain", "This Jam has ended, or the link is old. Scan the code again.")
             val prefs = MusicPrefs(context)
             when {
                 path == "/" && method == "GET" -> send(sock, 200, "text/html; charset=utf-8", PAGE.replace("__KEY__", key))
@@ -160,6 +174,22 @@ object Jam {
         }
     }
 
+    /** One line of the request, at most 4 KB (a line that never ends is cut off there and the guest is turned away). */
+    private fun line(r: BufferedReader): String? {
+        val sb = StringBuilder()
+        while (true) {
+            val c = r.read()
+            if (c < 0) return if (sb.isEmpty()) null else sb.toString()
+            if (c == '\n'.code) return sb.toString().trimEnd('\r')
+            sb.append(c.toChar())
+            if (sb.length > 4096) return null
+        }
+    }
+
+    private fun params(s: String): Map<String, String> = s.split('&').filter { '=' in it }.mapNotNull {
+        runCatching { URLDecoder.decode(it.substringBefore('='), "UTF-8") to URLDecoder.decode(it.substringAfter('='), "UTF-8") }.getOrNull()
+    }.toMap()
+
     /** A guest's song has played: they can add another. */
     fun played(t: Track) {
         val g = addedBy.remove(t.key) ?: return
@@ -168,7 +198,7 @@ object Jam {
 
     private fun send(s: Socket, code: Int, type: String, body: String) {
         val bytes = body.toByteArray()
-        val status = when (code) { 200 -> "OK"; 403 -> "Forbidden"; 404 -> "Not Found"; 429 -> "Too Many Requests"; else -> "OK" }
+        val status = when (code) { 200 -> "OK"; 403 -> "Forbidden"; 404 -> "Not Found"; 413 -> "Payload Too Large"; 429 -> "Too Many Requests"; else -> "OK" }
         val out = s.getOutputStream()
         out.write("HTTP/1.1 $code $status\r\nContent-Type: $type\r\nContent-Length: ${bytes.size}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n".toByteArray())
         out.write(bytes)

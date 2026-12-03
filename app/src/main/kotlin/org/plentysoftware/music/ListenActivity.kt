@@ -48,8 +48,25 @@ class ListenActivity : MusicBase() {
         super.onCreate(savedInstanceState)
         body = vbox().apply { setPadding(dp(18), dp(12), dp(18), dp(24)); setBackgroundColor(dark) }
         setContentView(ScrollView(this).apply { setBackgroundColor(dark); isFillViewport = true; addView(body); clearOfSystemBars(this) })
-        if (intent.getBooleanExtra(START, false)) start()
+        if (startAsked(intent)) start()
     }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (startAsked(intent) && state != "listening") start()
+    }
+
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        draw()
+    }
+
+    /**
+     * Listening straight away is only for Plenty Music's own Listen tile: other apps can open this screen, but the
+     * microphone only starts when the person taps (the tile's intent carries a key only this app knows).
+     */
+    private fun startAsked(i: Intent?) = i?.getBooleanExtra(START, false) == true && i.getStringExtra(KEY) == key
 
     override fun onResume() {
         super.onResume()
@@ -74,23 +91,27 @@ class ListenActivity : MusicBase() {
         found = null
         draw()
         ensureBackgroundThread {
-            val pausedMusic = MusicPlayer.isPlaying
+            val pausedMusic = MusicPlayer.started && MusicPlayer.isPlaying
             if (pausedMusic) runOnUiThread { MusicPlayer.exo.pause() }
             val outcome = Listen.listen(this, { cancel.get() }) { l -> level = l; runOnUiThread { pulse() } }
             if (pausedMusic) runOnUiThread { MusicPlayer.exo.play() }
-            when (outcome) {
-                is Listen.Outcome.Hit -> {
-                    val f = outcome.found
-                    found = f
-                    if (MusicPrefs(this).listenHistory) ListenHistory.get(this).add(f)
-                    MusicConnect.saveFound(this, f)
-                    links = Links.forFound(this@ListenActivity, f)
-                    state = "found"
+            var newLinks: Map<String, String> = emptyMap()
+            if (outcome is Listen.Outcome.Hit) {
+                // with "Keep a list of finds" off, the find isn't kept anywhere: not here, not on the server
+                if (MusicPrefs(this).listenHistory) {
+                    ListenHistory.get(this).add(outcome.found)
+                    MusicConnect.saveFound(this, outcome.found)
                 }
-                is Listen.Outcome.NoMatch -> { state = if (cancel.get()) "idle" else "none" }
-                is Listen.Outcome.Problem -> { state = "problem"; message = outcome.message }
+                newLinks = Links.forFound(this@ListenActivity, outcome.found)
             }
-            runOnUiThread { if (!isDestroyed) draw() }
+            runOnUiThread {
+                when (outcome) {
+                    is Listen.Outcome.Hit -> { found = outcome.found; links = newLinks; state = "found" }
+                    is Listen.Outcome.NoMatch -> { state = if (cancel.get()) "idle" else "none" }
+                    is Listen.Outcome.Problem -> { state = "problem"; message = outcome.message }
+                }
+                if (!isDestroyed) draw()
+            }
         }
     }
 
@@ -219,7 +240,7 @@ class ListenActivity : MusicBase() {
                 isClickable = true
                 setOnClickListener { found = f; state = "found"; links = emptyMap(); draw(); ensureBackgroundThread { links = Links.forFound(this@ListenActivity, f); runOnUiThread { draw() } } }
                 setOnLongClickListener {
-                    PlentyDialogs.choose(this@ListenActivity, f.title, f.artist, listOf(PlentyChoice("Remove from finds", danger = true) { hist.remove(f); draw() }))
+                    PlentyDialogs.choose(this@ListenActivity, f.title, f.artist, listOf(PlentyChoice("Remove from finds", danger = true) { hist.remove(f); org.plentysoftware.connect.ConnectSync.soon(this@ListenActivity); draw() }))
                     true
                 }
             }
@@ -237,5 +258,8 @@ class ListenActivity : MusicBase() {
 
     companion object {
         const val START = "start"
+        const val KEY = "key"
+        /** Made fresh each time the app starts; never leaves the app. */
+        val key: String = java.util.UUID.randomUUID().toString()
     }
 }

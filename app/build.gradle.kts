@@ -94,6 +94,8 @@ dependencies {
     implementation(libs.media3.common)
     implementation(libs.coroutines.android)
     implementation(libs.smbj)
+    // only for WebDAV's PROPFIND, which Android's own HttpURLConnection refuses to send
+    implementation(libs.okhttp)
     implementation(libs.zxing.core)
     testImplementation(libs.junit)
 }

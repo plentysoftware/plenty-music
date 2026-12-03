@@ -9,6 +9,8 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.longOrNull
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.net.HttpURLConnection
@@ -40,6 +42,7 @@ object Http {
         timeoutMs: Int = 20_000,
         maxBytes: Int = 64 * 1024 * 1024,
     ): Response {
+        if (method !in STANDARD) return other(method, url, headers, body, contentType, timeoutMs, maxBytes)
         val conn = URL(url).openConnection() as HttpURLConnection
         try {
             conn.requestMethod = method
@@ -74,6 +77,38 @@ object Http {
             return r
         } finally {
             conn.disconnect()
+        }
+    }
+
+    private val STANDARD = setOf("GET", "POST", "PUT", "DELETE", "HEAD", "OPTIONS", "PATCH")
+
+    private val okClient by lazy { okhttp3.OkHttpClient.Builder().followRedirects(true).build() }
+
+    /** Methods Android's HttpURLConnection won't send (WebDAV's PROPFIND), through OkHttp instead. */
+    private fun other(method: String, url: String, headers: Map<String, String>, body: ByteArray?, contentType: String, timeoutMs: Int, maxBytes: Int): Response {
+        val client = okClient.newBuilder()
+            .connectTimeout(timeoutMs.coerceAtMost(15_000).toLong(), java.util.concurrent.TimeUnit.MILLISECONDS)
+            .readTimeout(timeoutMs.toLong(), java.util.concurrent.TimeUnit.MILLISECONDS).build()
+        val req = okhttp3.Request.Builder().url(url)
+            .header("Accept", "application/json")
+            .header("User-Agent", "PlentyMusic/${BuildConfig.VERSION_NAME} (https://github.com/plentysoftware/plenty-music)")
+            .apply { headers.forEach { (k, v) -> header(k, v) } }
+            .method(method, (body ?: ByteArray(0)).toRequestBody(contentType.toMediaTypeOrNull()))
+            .build()
+        client.newCall(req).execute().use { r ->
+            val out = ByteArrayOutputStream()
+            r.body?.byteStream()?.use { input ->
+                val buf = ByteArray(16 * 1024)
+                while (true) {
+                    val n = input.read(buf)
+                    if (n < 0) break
+                    out.write(buf, 0, n)
+                    if (out.size() > maxBytes) throw IOException("The answer was too big")
+                }
+            }
+            val res = Response(r.code, out.toByteArray(), r.headers.toMultimap())
+            if (r.code >= 400) throw HttpException(r.code, errorText(r.code, res.text))
+            return res
         }
     }
 

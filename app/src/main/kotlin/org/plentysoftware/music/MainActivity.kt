@@ -45,6 +45,8 @@ class MainActivity : MusicBase() {
         super.onCreate(savedInstanceState)
         MusicPlayer.init(this)
         tab = savedInstanceState?.getString("tab") ?: "home"
+        query = savedInstanceState?.getString("query") ?: ""
+        discoverTab = savedInstanceState?.getString("discover") ?: "for"
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         top = PlentyTopBar(this)
         root.addView(top)
@@ -80,6 +82,8 @@ class MainActivity : MusicBase() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putString("tab", tab)
+        outState.putString("query", query)
+        outState.putString("discover", discoverTab)
     }
 
     override fun onDestroy() {
@@ -135,6 +139,7 @@ class MainActivity : MusicBase() {
         if (tab == "search") {
             val field = top.enableSearch("Songs, albums, artists, playlists") { query = it; draw() }
             (field.parent as? View)?.visibility = View.VISIBLE
+            if (query.isNotEmpty() && field.text.isNullOrEmpty()) { field.setText(query); field.setSelection(query.length) }
             field.requestFocus()
         }
         top.colour()
@@ -459,8 +464,12 @@ class MainActivity : MusicBase() {
         content.addView(section("New releases from your artists"))
         val cached = Discover.cached(this)
         if (cached == null) {
+            if (System.currentTimeMillis() - Discover.failedAt < 15 * 60_000L && !Discover.isRefreshing) {
+                content.addView(note("MusicBrainz couldn't be reached just now, so new releases can't be checked. They're tried again in a few minutes."))
+                return
+            }
             content.addView(note("Checking MusicBrainz for new albums and singles…"))
-            ensureBackgroundThread {
+            if (!Discover.isRefreshing) ensureBackgroundThread {
                 Discover.refresh(this)
                 runOnUiThread { if (!isDestroyed && tab == "discover") draw() }
             }

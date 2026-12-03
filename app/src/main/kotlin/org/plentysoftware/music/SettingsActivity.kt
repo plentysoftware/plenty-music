@@ -34,11 +34,28 @@ class SettingsActivity : MusicBase() {
     private val lib by lazy { Library.get(this) }
     private val changed: () -> Unit = { runOnUiThread { if (!isDestroyed && ::screen.isInitialized) screen.draw() } }
 
+    // What the household's Plenty Connect server offers, fetched away from the main thread (Requests and Speakers)
+    @Volatile private var joined = false
+    @Volatile private var server: MusicConnect.Config? = null
+    @Volatile private var mine: List<MusicConnect.MyRequest> = emptyList()
+    @Volatile private var serverChecked = false
+
+    private fun loadServer(fresh: Boolean = false) {
+        ensureBackgroundThread {
+            val j = MusicConnect.joined(this)
+            val c = if (j) MusicConnect.config(this, fresh) else null
+            val m = if (j && c != null) MusicConnect.myRequests(this) else emptyList()
+            joined = j; server = c; mine = m; serverChecked = true
+            changed()
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         screen = PlentySettingsScreen(this, ::page) { row -> if (SharedPages.changesLook(row, this)) recreate() }
         screen.onCreate()
         lib.onChange(changed)
+        loadServer()
     }
 
     override fun onDestroy() {
@@ -64,7 +81,7 @@ class SettingsActivity : MusicBase() {
         ConnectPage.ID -> ConnectPage.page(
             activity = this,
             kinds = listOf("finds" to "Songs you found with Listen, and music requests"),
-            syncNow = { toast(org.fossify.commons.R.string.plenty_connect_syncing); MusicConnect.config(this, fresh = true); runOnUiThread { screen.draw() } },
+            syncNow = { toast(org.fossify.commons.R.string.plenty_connect_syncing); org.plentysoftware.connect.ConnectSync.soon(this, 1); loadServer(fresh = true) },
             redraw = { screen.draw() },
         )
         else -> SharedPages.shared(this, id) { screen.draw() }
@@ -247,7 +264,7 @@ class SettingsActivity : MusicBase() {
             SettingsSection("Finds", listOf(
                 SettingsRow.Toggle("Keep a list of finds", get = { prefs.listenHistory }, set = { prefs.listenHistory = it }),
                 SettingsRow.Toggle("Save with no internet", "Keeps the sound and identifies it once you're back online.", get = { prefs.listenOfflineQueue }, set = { prefs.listenOfflineQueue = it }),
-                SettingsRow.Action("Clear the list of finds", danger = true) { PlentyDialogs.show(this, "Clear your finds?", "The list of songs you found is deleted from this phone.", "Clear", { ListenHistory.get(this).clear() }, "Keep") },
+                SettingsRow.Action("Clear the list of finds", danger = true) { PlentyDialogs.show(this, "Clear your finds?", "The list of songs you found is deleted from this phone, and from Plenty Connect if you've joined.", "Clear", { ListenHistory.get(this).clear(); org.plentysoftware.connect.ConnectSync.soon(this) }, "Keep") },
                 SettingsRow.Note("Add a Listen button to your quick settings: swipe down, tap the pencil, and drag Listen in."),
             )),
         ))
@@ -256,16 +273,16 @@ class SettingsActivity : MusicBase() {
     // ---------------------------------------------------------------- requests and speakers
 
     private fun requests(): SettingsPage {
-        val c = MusicConnect.config(this)
+        val c = server
         val rows = mutableListOf<SettingsRow>()
         rows += SettingsRow.Note(when {
-            !MusicConnect.joined(this) -> "Requests go through your household's Plenty Connect server, which asks Lidarr for you (Lidarr's key stays on the server). Join one in Plenty Connect."
+            !serverChecked -> "Checking your Plenty Connect server…"
+            !joined -> "Requests go through your household's Plenty Connect server, which asks Lidarr for you (Lidarr's key stays on the server). Join one in Plenty Connect."
             c == null -> "Your Plenty Connect server couldn't be reached."
             !c.requests -> c.why ?: "Your Plenty Connect server doesn't have Lidarr connected yet. An admin adds it on the server's Music tab."
             else -> "Lidarr is ready." + (if (c.approval) " An admin approves requests first." else "") + (if (c.wholeArtist) "" else " Whole-artist requests are off.")
         })
         rows += SettingsRow.Toggle("Offer requests", "Show Request for songs and albums that aren't in your library.", get = { prefs.offerRequests }, set = { prefs.offerRequests = it })
-        val mine = if (MusicConnect.joined(this)) MusicConnect.myRequests(this) else emptyList()
         val list = mine.take(30).map { r -> SettingsRow.Action("${r.title} · ${r.artist}", value = { r.status }) {} }
         return SettingsPage(REQUESTS, "Requests", R.drawable.mu_ic_request, "Ask for music that isn't in your library yet.", listOf(
             SettingsSection(null, rows),
@@ -274,10 +291,10 @@ class SettingsActivity : MusicBase() {
     }
 
     private fun speakers(): SettingsPage {
-        val fromServer = MusicConnect.config(this)?.maUrl
+        val fromServer = server?.maUrl
         return SettingsPage(SPEAKERS, "Speakers", R.drawable.mu_ic_speaker, "Play on Music Assistant speakers (and through it Chromecast, AirPlay and Sonos), or DLNA speakers on your Wi-Fi.", listOf(
             SettingsSection("Music Assistant", listOf(
-                SettingsRow.Toggle("Use your household's", "Set up once in Plenty Connect, for everyone.", get = { prefs.maFromConnect }, set = { prefs.maFromConnect = it }, summary = { fromServer ?: "Not set up on your server" }),
+                SettingsRow.Toggle("Use your household's", "Set up once in Plenty Connect, for everyone.", get = { prefs.maFromConnect }, set = { prefs.maFromConnect = it }, summary = { fromServer ?: if (!serverChecked) "Checking…" else if (!joined) "Not joined to Plenty Connect" else "Not set up on your server" }),
                 SettingsRow.Action("Address on this phone", "Only used when Plenty Connect doesn't have it. Like http://192.168.1.10:8095", value = { prefs.maUrl.ifEmpty { "Not set" } }) {
                     PlentyDialogs.ask(this, "Music Assistant address", "http://192.168.1.10:8095", prefs.maUrl) { prefs.maUrl = it.trim().trimEnd('/'); screen.draw() }
                 },

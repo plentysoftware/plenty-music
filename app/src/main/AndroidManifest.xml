@@ -44,17 +44,18 @@
 
         <activity android:name=".NowPlayingActivity" android:exported="false" android:launchMode="singleTop" />
         <activity android:name=".ListActivity" android:exported="false" />
-        <activity android:name=".SourceActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".SourceActivity" android:exported="false" android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
         <activity android:name=".PlayOnActivity" android:exported="false" />
         <activity android:name=".StatsActivity" android:exported="false" />
         <activity android:name=".JamActivity" android:exported="false" />
         <activity android:name=".CarModeActivity" android:exported="false" android:launchMode="singleTask" android:screenOrientation="unspecified" />
-        <activity android:name=".ShareActivity" android:exported="false" />
+        <activity android:name=".ShareActivity" android:exported="false" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
 
         <activity
             android:name=".ListenActivity"
             android:exported="true"
             android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
             android:label="@string/music_listen_tile">
             <intent-filter>
                 <action android:name="org.plentysoftware.music.action.LISTEN" />
@@ -65,6 +66,7 @@
         <activity
             android:name=".ImportActivity"
             android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
             android:windowSoftInputMode="adjustResize">
             <intent-filter android:label="Import into Plenty Music">
                 <action android:name="android.intent.action.SEND" />
@@ -85,7 +87,8 @@
         <!-- Plenty Clock says when an alarm playing music is snoozed -->
         <receiver
             android:name=".WakeReceiver"
-            android:exported="true">
+            android:exported="true"
+            android:permission="org.plentysoftware.permission.FAMILY">
             <intent-filter>
                 <action android:name="org.plentysoftware.music.action.WAKE_PAUSE" />
             </intent-filter>
@@ -95,6 +98,7 @@
         <activity
             android:name=".WakePickActivity"
             android:exported="true"
+            android:permission="org.plentysoftware.permission.FAMILY"
             android:excludeFromRecents="true">
             <intent-filter>
                 <action android:name="org.plentysoftware.music.action.PICK_WAKE" />
@@ -106,6 +110,7 @@
         <activity
             android:name=".WakeActivity"
             android:exported="true"
+            android:permission="org.plentysoftware.permission.FAMILY"
             android:excludeFromRecents="true"
             android:noHistory="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar">

@@ -99,7 +99,10 @@ object Remote {
     }
 
     private fun describe(location: String): Speaker? = try {
-        val xml = Http.get(location, timeoutMs = 4000).text
+        // only speakers on this network: an answer pointing anywhere else is ignored
+        val host = java.net.InetAddress.getByName(URL(location).host)
+        if (!(host.isSiteLocalAddress || host.isLinkLocalAddress)) throw java.io.IOException("Not on this network")
+        val xml = Http.request("GET", location, timeoutMs = 4000, maxBytes = 512 * 1024).text
         val name = Regex("<friendlyName>([^<]*)</friendlyName>").find(xml)?.groupValues?.get(1) ?: "Speaker"
         val udn = Regex("<UDN>([^<]*)</UDN>").find(xml)?.groupValues?.get(1) ?: location
         val service = Regex("<service>(?:(?!</service>).)*AVTransport(?:(?!</service>).)*</service>", RegexOption.DOT_MATCHES_ALL).find(xml)?.value ?: return null
@@ -120,7 +123,7 @@ object Remote {
         if (q.isEmpty() || current == null) { problem = "Play something first, then move it to a speaker"; changed(); return }
         val playable = q.filter { canSend(context, it) }
         if (!canSend(context, current)) {
-            problem = "This song is only on this phone, so ${speaker.name} can't reach it. Songs from your server can play there."
+            problem = "${speaker.name} can't reach this song (it's on this phone, or in a network folder only this phone can open). Songs from Jellyfin, Emby or Navidrome can play there."
             changed()
             return
         }
@@ -186,7 +189,11 @@ object Remote {
 
     val currentTrack: Track? get() = if (active != null) queue.getOrNull(index) else null
 
-    private fun canSend(context: Context, t: Track) = t.sourceId != "local" && Library.get(context).account(t.sourceId)?.kind != "smb"
+    /** A speaker fetches the song itself: not from this phone, an SMB share, or a WebDAV folder that needs a sign-in. */
+    private fun canSend(context: Context, t: Track): Boolean {
+        val a = Library.get(context).account(t.sourceId) ?: return false
+        return a.kind != "local" && a.kind != "smb" && !(a.kind == "webdav" && a.user.isNotEmpty())
+    }
 
     private fun streamUrl(context: Context, t: Track): String {
         val info = Library.get(context).source(t)?.stream(t, null) ?: throw java.io.IOException("Its source was removed")

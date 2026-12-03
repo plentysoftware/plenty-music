@@ -65,6 +65,9 @@ interface Source {
     fun reportStop(track: Track, positionMs: Long, finished: Boolean) {}
 
     companion object {
+        /** Every kind of source there is. */
+        val KINDS = setOf("jellyfin", "emby", "subsonic", "webdav", "smb", "local")
+
         fun open(context: Context, account: Account): Source = when (account.kind) {
             "jellyfin", "emby" -> JellyfinSource(context, account)
             "subsonic" -> SubsonicSource(account)

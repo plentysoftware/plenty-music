@@ -7,6 +7,8 @@ import org.plentysoftware.music.MusicPrefs
 import org.plentysoftware.music.a
 import org.plentysoftware.music.bool
 import org.plentysoftware.music.listen.Found
+import org.plentysoftware.music.listen.ListenHistory
+import org.plentysoftware.music.listen.foundFrom
 import org.plentysoftware.music.o
 import org.plentysoftware.music.obj
 import org.plentysoftware.music.str
@@ -95,11 +97,61 @@ object MusicConnect {
         return if (prefs.maUrl.isNotBlank()) prefs.maUrl to prefs.maToken else null
     }
 
-    /** Song finds, saved to the server too so they're on every phone of yours. */
-    fun saveFound(context: Context, f: Found) {
-        if (!joined(context)) return
-        runCatching {
+    fun forget() { cached = null }
+
+    /** Song finds, saved to the server too so they're on every phone of yours. True when the server has it. */
+    fun saveFound(context: Context, f: Found): Boolean {
+        if (!joined(context)) return false
+        return runCatching {
             Connect.client(context).call("POST", "/api/v1/music/finds", Http.json.encodeToJsonElement(Found.serializer(), f))
+            ListenHistory.get(context).markSent(f)
+        }.isSuccess
+    }
+
+    /** "Not there yet": a server from before finds could be read back or taken off (Plenty Connect 0.11 and older). */
+    private fun missing(e: Throwable) = (e as? org.plentysoftware.connect.ConnectClient.ConnectException)?.status.let { it == 404 || it == 405 }
+
+    /**
+     * Keeps the person's finds the same here and on the server: sends what the server hasn't got, takes off what was
+     * removed here, and brings in what other phones of theirs (or this phone before a reinstall) found.
+     * Returns a problem to show, or null.
+     */
+    fun syncFinds(context: Context): String? {
+        if (!joined(context)) return null
+        val hist = ListenHistory.get(context)
+        if (!MusicPrefs(context).listenHistory) return null
+        val client = Connect.client(context)
+        // 1. what this phone found that the server hasn't got (made offline, or before joining)
+        for (f in hist.unsent().take(500)) {
+            try {
+                client.call("POST", "/api/v1/music/finds", Http.json.encodeToJsonElement(Found.serializer(), f))
+                hist.markSent(f)
+            } catch (e: Exception) {
+                return e.message ?: "Finds couldn't be sent"
+            }
         }
+        // 2. finds taken off the list here
+        val gone = hist.removedHere()
+        if (gone.isNotEmpty()) {
+            try {
+                client.call("POST", "/api/v1/music/finds/remove", buildJsonObject {
+                    put("finds", kotlinx.serialization.json.buildJsonArray {
+                        gone.forEach { k -> add(buildJsonObject { put("at", k.substringBefore('|').toLongOrNull() ?: 0L); put("title", k.substringAfter('|')) }) }
+                    })
+                })
+                hist.forgetRemoved(gone)
+            } catch (e: Exception) {
+                if (!missing(e)) return e.message ?: "Finds couldn't be taken off the server"
+                // an older server can't take finds off yet: kept here, so they're sent when it can
+            }
+        }
+        // 3. the person's finds from the server
+        try {
+            val list = client.call("GET", "/api/v1/music/finds").obj().a("finds").mapNotNull { it.obj() }.map { foundFrom(it) }
+            hist.merge(list)
+        } catch (e: Exception) {
+            if (!missing(e)) return e.message ?: "Finds couldn't be fetched"
+        }
+        return null
     }
 }

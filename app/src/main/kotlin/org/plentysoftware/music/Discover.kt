@@ -29,7 +29,21 @@ object Discover {
         return runCatching { Http.json.decodeFromString(ListSerializer(Release.serializer()), f.readText()) }.getOrNull()
     }
 
+    private val running = java.util.concurrent.atomic.AtomicBoolean(false)
+    /** When MusicBrainz last couldn't be reached: not asked again for 15 minutes. */
+    @Volatile var failedAt = 0L
+        private set
+
+    val isRefreshing get() = running.get()
+
+    /** Refreshes unless a refresh is already going, or the last one couldn't reach MusicBrainz a moment ago. */
     fun refresh(c: Context) {
+        if (System.currentTimeMillis() - failedAt < 15 * 60_000L) return
+        if (!running.compareAndSet(false, true)) return
+        try { refreshNow(c) } finally { running.set(false) }
+    }
+
+    private fun refreshNow(c: Context) {
         val lib = Library.get(c)
         val m = lib.merged()
         val plays = PlayLog.get(c).since(System.currentTimeMillis() - 180L * 86_400_000).groupBy { Match.mainArtist(it.artist) }.mapValues { it.value.size }
@@ -38,9 +52,11 @@ object Discover {
             .distinctBy { it.mbid }.take(25)
         val since = LocalDate.now().minusDays(90).toString()
         val out = mutableListOf<Release>()
+        var reached = artists.isEmpty()
         for (a in artists) {
             try {
                 val r = Http.get("https://musicbrainz.org/ws/2/release-group?artist=${a.mbid}&type=album|ep|single&fmt=json&limit=50", timeoutMs = 15_000).json().obj()
+                reached = true
                 r.a("release-groups").mapNotNull { it.obj() }.forEach { g ->
                     val date = g.str("first-release-date")
                     if (date.length >= 7 && date >= since && g.a("secondary-types").isEmpty()) {
@@ -52,6 +68,8 @@ object Discover {
             }
             Thread.sleep(1100)
         }
+        if (!reached) { failedAt = System.currentTimeMillis(); return }
+        failedAt = 0
         val sorted = out.distinctBy { it.mbid }.sortedByDescending { it.date }
         file(c).writeText(Http.json.encodeToString(ListSerializer(Release.serializer()), sorted))
     }

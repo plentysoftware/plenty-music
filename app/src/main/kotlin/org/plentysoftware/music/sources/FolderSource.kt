@@ -19,7 +19,6 @@ import org.plentysoftware.music.Track
 import org.w3c.dom.Element
 import java.net.URI
 import java.net.URLDecoder
-import javax.xml.parsers.DocumentBuilderFactory
 
 /**
  * A music folder on the network: WebDAV (Nextcloud, a NAS, Apache, rclone serve) or an SMB share (TrueNAS, Windows,
@@ -75,7 +74,9 @@ class FolderSource(private val context: Context, override val account: Account) 
     fun authHeaders(): Map<String, String> = if (account.user.isEmpty()) emptyMap() else
         mapOf("Authorization" to "Basic " + Base64.encodeToString("${account.user}:${account.password}".toByteArray(), Base64.NO_WRAP))
 
-    private fun davRoot() = account.url.trimEnd('/') + "/" + account.path.trim('/').let { if (it.isEmpty()) "" else "$it/" }
+    private fun davRoot() = account.url.trimEnd('/') + "/" + account.path.trim('/').let { p ->
+        if (p.isEmpty()) "" else p.split('/').filter { it.isNotEmpty() }.joinToString("/") { Http.enc(it) } + "/"
+    }
 
     fun davUrl(path: String) = davRoot() + path.trim('/').split('/').joinToString("/") { Http.enc(it) }
 
@@ -91,13 +92,14 @@ class FolderSource(private val context: Context, override val account: Account) 
             val url = if (dir.isEmpty()) davRoot() else davUrl(dir) + "/"
             val body = """<?xml version="1.0"?><d:propfind xmlns:d="DAV:"><d:prop><d:resourcetype/><d:getcontentlength/><d:getlastmodified/></d:prop></d:propfind>"""
             val r = Http.request("PROPFIND", url, authHeaders() + mapOf("Depth" to "1"), body.toByteArray(), "application/xml", 30_000)
-            val doc = DocumentBuilderFactory.newInstance().apply { isNamespaceAware = true }.newDocumentBuilder().parse(r.body.inputStream())
+            val doc = org.plentysoftware.music.PlaylistFiles.xmlDocument(r.text, namespaces = true)
             val responses = doc.getElementsByTagNameNS("DAV:", "response")
             for (i in 0 until responses.length) {
                 val el = responses.item(i) as Element
-                val href = URLDecoder.decode(el.getElementsByTagNameNS("DAV:", "href").item(0)?.textContent ?: continue, "UTF-8")
-                val hrefPath = runCatching { URI(href).path }.getOrDefault(href)
-                val rel = hrefPath.removePrefix(URLDecoder.decode(rootPath, "UTF-8")).trim('/')
+                // the href can be a path or a whole address, and is %-encoded ("+" is a real plus here, not a space)
+                val rawHref = (el.getElementsByTagNameNS("DAV:", "href").item(0)?.textContent ?: continue).trim()
+                val hrefPath = pct(runCatching { URI(rawHref).rawPath }.getOrNull() ?: rawHref)
+                val rel = hrefPath.removePrefix(pct(rootPath)).trim('/')
                 if (rel == dir || rel.isEmpty()) continue
                 val isDir = el.getElementsByTagNameNS("DAV:", "collection").length > 0
                 if (isDir) {
@@ -112,6 +114,8 @@ class FolderSource(private val context: Context, override val account: Account) 
         }
         return out
     }
+
+    private fun pct(s: String): String = runCatching { URLDecoder.decode(s.replace("+", "%2B"), "UTF-8") }.getOrDefault(s)
 
     private fun parseHttpDate(s: String): Long = try {
         java.time.ZonedDateTime.parse(s, java.time.format.DateTimeFormatter.RFC_1123_DATE_TIME).toInstant().toEpochMilli()

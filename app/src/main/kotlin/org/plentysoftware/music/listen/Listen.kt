@@ -227,27 +227,81 @@ object Listen {
     }
 }
 
-/** Songs found with Listen, newest first; kept only on this phone (and on Plenty Connect if the person joined). */
+/** Songs found with Listen, newest first; kept on this phone (and on Plenty Connect if the person joined). */
 class ListenHistory private constructor(context: Context) {
     private val file = File(context.filesDir, "listen_history.json")
     private val pendingFile = File(context.filesDir, "listen_offline")
+    /** Finds Plenty Connect already has ("at|title"), so each one is sent once. */
+    private val sentFile = File(context.filesDir, "listen_sent.txt")
+    /** Finds taken off the list here, so a copy from the server doesn't bring them back (and the server is told). */
+    private val goneFile = File(context.filesDir, "listen_removed.txt")
+    private val lock = Any()
 
-    fun all(): List<Found> = try {
-        Http.json.decodeFromString(ListSerializer(Found.serializer()), file.readText())
-    } catch (_: Exception) {
-        emptyList()
+    fun all(): List<Found> = synchronized(lock) {
+        try {
+            Http.json.decodeFromString(ListSerializer(Found.serializer()), file.readText())
+        } catch (_: Exception) {
+            emptyList()
+        }
     }
 
-    fun add(f: Found) {
-        val list = listOf(f) + all().filterNot { it.title == f.title && it.artist == f.artist && kotlin.math.abs(it.at - f.at) < 600_000 }
-        file.writeText(Http.json.encodeToString(ListSerializer(Found.serializer()), list.take(500)))
+    private fun write(list: List<Found>) {
+        val tmp = File(file.path + ".tmp")
+        tmp.writeText(Http.json.encodeToString(ListSerializer(Found.serializer()), list.sortedByDescending { it.at }.take(500)))
+        tmp.renameTo(file)
     }
 
-    fun remove(f: Found) {
-        file.writeText(Http.json.encodeToString(ListSerializer(Found.serializer()), all().filterNot { it.at == f.at && it.title == f.title }))
+    fun add(f: Found) = synchronized(lock) {
+        write(listOf(f) + all().filterNot { same(it, f) })
     }
 
-    fun clear() = file.delete()
+    fun remove(f: Found) = synchronized(lock) {
+        write(all().filterNot { it.at == f.at && it.title == f.title })
+        lines(goneFile, lines(goneFile) + key(f))
+    }
+
+    fun clear() = synchronized(lock) {
+        lines(goneFile, lines(goneFile) + all().map { key(it) })
+        file.delete()
+    }
+
+    // --- with Plenty Connect ---
+
+    /** The finds the server doesn't have yet, oldest first. */
+    fun unsent(): List<Found> = synchronized(lock) { val sent = lines(sentFile); all().filter { key(it) !in sent }.reversed() }
+
+    fun markSent(f: Found) = synchronized(lock) { lines(sentFile, (lines(sentFile) + key(f)).toList().takeLast(1000).toSet()) }
+
+    /** Taken off here, waiting to be taken off the server too. */
+    fun removedHere(): Set<String> = synchronized(lock) { lines(goneFile) }
+
+    fun forgetRemoved(keys: Collection<String>) = synchronized(lock) { lines(goneFile, lines(goneFile) - keys.toSet()) }
+
+    /**
+     * The person's finds from the server (another phone of theirs, or before a reinstall): adds the ones this phone
+     * hasn't got, never the ones taken off here. Returns how many were added.
+     */
+    fun merge(finds: List<Found>, fromServer: Boolean = true): Int = synchronized(lock) {
+        val gone = lines(goneFile)
+        val have = all()
+        val add = finds.filter { f -> f.title.isNotBlank() && key(f) !in gone && have.none { same(it, f) } }
+        if (add.isNotEmpty()) write(have + add)
+        if (fromServer) lines(sentFile, (lines(sentFile) + finds.map { key(it) }).toList().takeLast(1000).toSet())
+        add.size
+    }
+
+    /** Leaving Plenty Connect: what was sent no longer counts, so joining a server again sends everything. */
+    fun forgetServer() = synchronized(lock) { sentFile.delete(); goneFile.delete() }
+
+    private fun same(a: Found, b: Found) = a.title == b.title && a.artist == b.artist && kotlin.math.abs(a.at - b.at) < 600_000
+
+    private fun lines(f: File): Set<String> = try { f.readLines().filter { it.isNotBlank() }.toSet() } catch (_: Exception) { emptySet() }
+
+    private fun lines(f: File, v: Set<String>) {
+        val tmp = File(f.path + ".tmp")
+        tmp.writeText(v.joinToString("\n"))
+        tmp.renameTo(f)
+    }
 
     /** Clips recorded with no internet, to identify once there is a connection. */
     fun saveOffline(pcm: ShortArray) {
@@ -275,6 +329,9 @@ class ListenHistory private constructor(context: Context) {
     }
 
     companion object {
+        /** How a find is known between this phone and the server: when it was found, and the song. */
+        fun key(f: Found) = "${f.at}|${f.title.replace('\n', ' ')}"
+
         @Volatile private var instance: ListenHistory? = null
         fun get(context: Context) = instance ?: synchronized(this) { instance ?: ListenHistory(context.applicationContext).also { instance = it } }
     }

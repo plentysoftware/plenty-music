@@ -17,15 +17,38 @@ class PlayLog private constructor(context: Context) {
     @Serializable
     data class Play(val key: String, val title: String, val artist: String, val album: String, val at: Long, val ms: Long, val cover: String? = null, val sourceId: String = "")
 
+    /** Read from the file once, then kept in step with it (the screens ask for plays every time they draw). */
+    private var cache: List<Play>? = null
+
     fun add(t: Track, listenedMs: Long) {
         if (listenedMs < 10_000) return // skips don't count
-        val line = Http.json.encodeToString(Play.serializer(), Play(t.key, t.title, t.artist, t.album, System.currentTimeMillis(), listenedMs, t.cover, t.sourceId))
-        synchronized(lock) { file.appendText(line + "\n") }
+        val play = Play(t.key, t.title, t.artist, t.album, System.currentTimeMillis(), listenedMs, t.cover, t.sourceId)
+        val line = Http.json.encodeToString(Play.serializer(), play)
+        synchronized(lock) {
+            file.appendText(line + "\n")
+            cache = cache?.plus(play)
+        }
     }
 
-    fun all(): List<Play> = synchronized(lock) {
-        if (!file.exists()) return emptyList()
-        file.readLines().mapNotNull { runCatching { Http.json.decodeFromString(Play.serializer(), it) }.getOrNull() }
+    fun all(): List<Play> {
+        synchronized(lock) {
+            cache?.let { return it }
+            val list = if (!file.exists()) emptyList() else file.readLines().mapNotNull { runCatching { Http.json.decodeFromString(Play.serializer(), it) }.getOrNull() }
+            cache = list
+            return list
+        }
+    }
+
+    /** Brings plays in from a Plenty Music file (Import): only when this phone has none, so nothing is counted twice. */
+    fun importIfEmpty(plays: List<Play>): Int {
+        synchronized(lock) {
+            if (all().isNotEmpty() || plays.isEmpty()) return 0
+            val tmp = File(file.path + ".tmp")
+            tmp.writeText(plays.joinToString("\n") { Http.json.encodeToString(Play.serializer(), it) } + "\n")
+            tmp.renameTo(file)
+            cache = plays
+            return plays.size
+        }
     }
 
     fun since(ms: Long) = all().filter { it.at >= ms }
@@ -34,7 +57,7 @@ class PlayLog private constructor(context: Context) {
     fun top(sinceMs: Long, limit: Int): List<Pair<Play, Int>> =
         since(sinceMs).groupBy { it.key }.map { (_, l) -> l.last() to l.size }.sortedByDescending { it.second }.take(limit)
 
-    fun clear() = synchronized(lock) { file.delete() }
+    fun clear() = synchronized(lock) { file.delete(); cache = emptyList() }
 
     fun export(): String = Http.json.encodeToString(ListSerializer(Play.serializer()), all())
 

@@ -153,13 +153,24 @@ object PlaylistFiles {
 
     // --- XML: XSPF, Apple Music library ---
 
-    private fun xml(text: String, name: String): List<Parsed> {
-        val doc = DocumentBuilderFactory.newInstance().apply {
-            isNamespaceAware = false
-            runCatching { setFeature("http://apache.org/xml/features/disallow-doctype-decl", false) }
+    /**
+     * XML from a file or a server, read safely: a doctype is fine (Apple's library export has one), but entities are
+     * refused, so a crafted file can't make the reader expand itself to gigabytes or reach for files on the phone.
+     */
+    fun xmlDocument(text: String, namespaces: Boolean = false): org.w3c.dom.Document {
+        if (Regex("<!ENTITY", RegexOption.IGNORE_CASE).containsMatchIn(text)) throw IllegalArgumentException("That file uses XML entities, which aren't allowed")
+        return DocumentBuilderFactory.newInstance().apply {
+            isNamespaceAware = namespaces
+            runCatching { setFeature(javax.xml.XMLConstants.FEATURE_SECURE_PROCESSING, true) }
+            runCatching { setFeature("http://xml.org/sax/features/external-general-entities", false) }
+            runCatching { setFeature("http://xml.org/sax/features/external-parameter-entities", false) }
             runCatching { setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false) }
             isExpandEntityReferences = false
         }.newDocumentBuilder().parse(text.byteInputStream())
+    }
+
+    private fun xml(text: String, name: String): List<Parsed> {
+        val doc = xmlDocument(text)
         val root = doc.documentElement
         if (root.tagName == "playlist") {
             val title = root.getElementsByTagName("title").item(0)?.takeIf { it.parentNode == root }?.textContent ?: name

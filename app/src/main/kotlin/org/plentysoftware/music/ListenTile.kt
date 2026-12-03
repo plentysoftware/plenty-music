@@ -9,7 +9,7 @@ import android.service.quicksettings.TileService
 class ListenTile : TileService() {
     override fun onClick() {
         super.onClick()
-        val intent = Intent(this, ListenActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra(ListenActivity.START, true)
+        val intent = Intent(this, ListenActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra(ListenActivity.START, true).putExtra(ListenActivity.KEY, ListenActivity.key)
         if (Build.VERSION.SDK_INT >= 34) {
             startActivityAndCollapse(PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
         } else {

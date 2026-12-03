@@ -28,6 +28,8 @@ class SourceActivity : MusicBase() {
     private var kind: String? = null
     private var editing: Account? = null
     private val fields = LinkedHashMap<String, EditText>()
+    /** What the person has typed, kept when the page is drawn again (Save, an error, turning the phone). */
+    private val typed = HashMap<String, String>()
     private var busy = false
     private var message: String? = null
     private var quickCode: String? = null
@@ -37,10 +39,12 @@ class SourceActivity : MusicBase() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         editing = intent.getStringExtra("id")?.let { Library.get(this).account(it) }
-        kind = editing?.kind
+        kind = savedInstanceState?.getString("kind") ?: editing?.kind
+        savedInstanceState?.getBundle("typed")?.let { b -> b.keySet().forEach { k -> b.getString(k)?.let { typed[k] = it } } }
+        message = savedInstanceState?.getString("message")
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         top = PlentyTopBar(this)
-        top.showBack { if (kind != null && editing == null) { kind = null; quickSecret = null; draw() } else finish() }
+        top.showBack { if (kind != null && editing == null) { kind = null; quickSecret = null; quickCode = null; typed.clear(); message = null; draw() } else finish() }
         root.addView(top)
         content = vbox().apply { setPadding(dp(16), dp(12), dp(16), dp(24)) }
         root.addView(ScrollView(this).apply { addView(content); setBackgroundColor(page) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
@@ -48,11 +52,24 @@ class SourceActivity : MusicBase() {
         draw()
     }
 
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        if (!isDestroyed) draw()
+    }
+
     override fun onResume() {
         super.onResume()
         top.colour()
         window.setStatusBarAppearance(PlentyTheme.shownBarColor(this))
         window.setNavigationBarAppearance(page)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString("kind", kind)
+        // passwords aren't kept in the saved state: they're typed again after the app was closed in the background
+        outState.putBundle("typed", Bundle().apply { typed.filterKeys { it != "password" }.forEach { (k, v) -> putString(k, v) } })
+        outState.putString("message", message)
     }
 
     override fun onDestroy() {
@@ -99,10 +116,16 @@ class SourceActivity : MusicBase() {
             val f = EditText(this).apply {
                 this.hint = hint
                 contentDescription = label
-                setText(value)
+                setText(typed[id] ?: value)
+                addTextChangedListener(object : android.text.TextWatcher {
+                    override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+                    override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+                    override fun afterTextChanged(s: android.text.Editable?) { typed[id] = s?.toString() ?: "" }
+                })
                 setTextColor(ink)
                 setHintTextColor(muted)
                 isSingleLine = true
+                isEnabled = !busy
                 inputType = when {
                     password -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
                     url -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
@@ -154,7 +177,8 @@ class SourceActivity : MusicBase() {
         }
     }
 
-    private fun value(id: String) = fields[id]?.text?.toString()?.trim() ?: ""
+    /** What's in a field: what was typed, else what it started with. Read on the main thread before any work starts. */
+    private fun value(id: String) = (typed[id] ?: fields[id]?.text?.toString())?.trim() ?: ""
 
     private fun cleanUrl(u: String): String {
         val t = u.trim().trimEnd('/')
@@ -167,7 +191,12 @@ class SourceActivity : MusicBase() {
         val url = cleanUrl(value("url"))
         if (url.isEmpty()) { message = "Add the address first"; draw(); return }
         val name = value("name").ifEmpty { Source.kindName(k) }
-        val pass = value("password").ifEmpty { editing?.password ?: "" }
+        val typedPassword = fields["password"]?.text?.toString() ?: typed["password"] ?: ""
+        val pass = typedPassword.ifEmpty { editing?.password ?: "" }
+        val user = value("user")
+        val away = cleanUrl(value("away"))
+        val path = value("path")
+        val was = editing
         busy = true
         message = null
         draw()
@@ -175,14 +204,13 @@ class SourceActivity : MusicBase() {
             try {
                 val account: Account = when (k) {
                     "jellyfin", "emby" -> {
-                        val p = value("password")
-                        val signed = if (editing != null && p.isEmpty() && editing!!.url == url && editing!!.user == value("user")) editing!!
-                        else JellyfinSource.signIn(this, k, url, value("user"), p, name)
-                        signed.copy(id = editing?.id ?: signed.id, name = name, awayUrl = cleanUrl(value("away")))
+                        val signed = if (was != null && typedPassword.isEmpty() && was.url == url && was.user == user) was
+                        else JellyfinSource.signIn(this, k, url, user, typedPassword, name)
+                        signed.copy(id = was?.id ?: signed.id, name = name, awayUrl = away)
                     }
                     else -> Account(
-                        id = editing?.id ?: java.util.UUID.randomUUID().toString(), kind = k, name = name, url = url, user = value("user"),
-                        password = pass, awayUrl = cleanUrl(value("away")), path = value("path"),
+                        id = was?.id ?: java.util.UUID.randomUUID().toString(), kind = k, name = name, url = url, user = user,
+                        password = pass, awayUrl = away, path = path, enabled = was?.enabled ?: true,
                     )
                 }
                 Source.open(this, account).check()
@@ -193,9 +221,11 @@ class SourceActivity : MusicBase() {
                     finish()
                 }
             } catch (e: Exception) {
-                busy = false
-                message = Library.friendly(e)
-                runOnUiThread { if (!isDestroyed) draw() }
+                runOnUiThread {
+                    busy = false
+                    message = Library.friendly(e)
+                    if (!isDestroyed) draw()
+                }
             }
         }
     }
@@ -208,14 +238,18 @@ class SourceActivity : MusicBase() {
         ensureBackgroundThread {
             try {
                 val (secret, code) = JellyfinSource.quickConnectStart(this, url)
-                quickSecret = secret
-                quickCode = code
-                busy = false
-                runOnUiThread { draw(); poll(url) }
+                runOnUiThread {
+                    quickSecret = secret
+                    quickCode = code
+                    busy = false
+                    if (!isDestroyed) { draw(); poll(url) }
+                }
             } catch (e: Exception) {
-                busy = false
-                message = if (e is Http.HttpException && e.code == 401) "Quick Connect is turned off on this server. Sign in with your user name and password." else Library.friendly(e)
-                runOnUiThread { draw() }
+                runOnUiThread {
+                    busy = false
+                    message = if (e is Http.HttpException && e.code == 401) "Quick Connect is turned off on this server. Sign in with your user name and password." else Library.friendly(e)
+                    if (!isDestroyed) draw()
+                }
             }
         }
     }
@@ -223,8 +257,9 @@ class SourceActivity : MusicBase() {
     private fun poll(url: String) {
         val secret = quickSecret ?: return
         handler.postDelayed({
+            val name = value("name").ifEmpty { "Jellyfin" }
             ensureBackgroundThread {
-                val a = runCatching { JellyfinSource.quickConnectFinish(this, url, secret, value("name").ifEmpty { "Jellyfin" }) }.getOrNull()
+                val a = runCatching { JellyfinSource.quickConnectFinish(this, url, secret, name) }.getOrNull()
                 runOnUiThread {
                     if (isDestroyed || quickSecret != secret) return@runOnUiThread
                     if (a != null) {

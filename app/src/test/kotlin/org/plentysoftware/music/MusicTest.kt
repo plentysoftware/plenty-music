@@ -169,3 +169,36 @@ class FftTest {
         assertNotNull(peak)
     }
 }
+
+class XmlSafetyTest {
+    @Test fun entitiesAreRefused() {
+        val bomb = """<?xml version="1.0"?><!DOCTYPE lolz [<!ENTITY lol "lol"><!ENTITY lol2 "&lol;&lol;&lol;&lol;">]>
+            <playlist xmlns="http://xspf.org/ns/0/"><trackList><track><title>&lol2;</title><creator>Sam</creator></track></trackList></playlist>"""
+        var refused = false
+        try { PlaylistFiles.xmlDocument(bomb) } catch (_: IllegalArgumentException) { refused = true }
+        assertTrue(refused)
+        var parsedAnything = true
+        try { parsedAnything = PlaylistFiles.parse(bomb.toByteArray(), "bomb.xspf").isNotEmpty() } catch (_: Exception) { parsedAnything = false }
+        assertTrue(!parsedAnything)
+    }
+
+    @Test fun appleLibraryWithDoctypeStillReads() {
+        val plist = """<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>Tracks</key><dict><key>1</key><dict><key>Track ID</key><integer>1</integer><key>Name</key><string>Song</string><key>Artist</key><string>Sam</string></dict></dict>
+<key>Playlists</key><array><dict><key>Name</key><string>Mine</string><key>Playlist Items</key><array><dict><key>Track ID</key><integer>1</integer></dict></array></dict></array>
+</dict></plist>"""
+        val p = PlaylistFiles.parse(plist.toByteArray(), "Library.xml")
+        assertEquals(1, p.size)
+        assertEquals("Mine", p[0].name)
+        assertEquals("Song", p[0].songs[0].title)
+    }
+}
+
+class FindKeyTest {
+    @Test fun keyIsWhenAndTitle() {
+        val f = org.plentysoftware.music.listen.Found("Song\nTwo", "Sam", at = 1234L)
+        assertEquals("1234|Song Two", org.plentysoftware.music.listen.ListenHistory.key(f))
+    }
+}

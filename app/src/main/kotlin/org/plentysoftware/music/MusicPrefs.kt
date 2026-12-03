@@ -4,6 +4,11 @@ import android.content.Context
 
 /** Plenty Music's own settings (the look, accessibility and Plenty Connect are kept by the shared code). */
 class MusicPrefs(context: Context) {
+    companion object {
+        /** The settings that are keys or tokens: locked here, opened for Export everything. */
+        val SECRETS = setOf("audd_token", "acr_key", "acr_secret", "odesli_key", "ma_token")
+    }
+
     private val p = context.applicationContext.getSharedPreferences("music", Context.MODE_PRIVATE)
 
     private fun b(k: String, d: Boolean) = p.getBoolean(k, d)
@@ -14,6 +19,14 @@ class MusicPrefs(context: Context) {
     private fun setI(k: String, v: Int) = p.edit().putInt(k, v).apply()
     private fun set(k: String): Set<String> = p.getStringSet(k, null)?.toSet() ?: emptySet()
     private fun setSet(k: String, v: Set<String>) = p.edit().putStringSet(k, v).apply()
+    /** Keys and tokens: locked on the phone (see [Secrets]). */
+    private fun secret(k: String) = Secrets.open(s(k, ""))
+    private fun setSecret(k: String, v: String) = setS(k, Secrets.lock(v))
+
+    /** Keys saved before they were locked: lock them now (once, when the app starts). */
+    fun lockSecrets() {
+        SECRETS.forEach { k -> val v = s(k, ""); if (v.isNotEmpty() && !Secrets.isLocked(v)) setSecret(k, v) }
+    }
 
     // Library
     var mergeDuplicates get() = b("merge", true); set(v) = setB("merge", v)
@@ -58,15 +71,15 @@ class MusicPrefs(context: Context) {
 
     // Listen
     var recognizer get() = s("recognizer", "shazam"); set(v) = setS("recognizer", v)
-    var auddToken get() = s("audd_token", ""); set(v) = setS("audd_token", v)
+    var auddToken get() = secret("audd_token"); set(v) = setSecret("audd_token", v)
     var acrHost get() = s("acr_host", ""); set(v) = setS("acr_host", v)
-    var acrKey get() = s("acr_key", ""); set(v) = setS("acr_key", v)
-    var acrSecret get() = s("acr_secret", ""); set(v) = setS("acr_secret", v)
+    var acrKey get() = secret("acr_key"); set(v) = setSecret("acr_key", v)
+    var acrSecret get() = secret("acr_secret"); set(v) = setSecret("acr_secret", v)
     var listenHistory get() = b("listen_history", true); set(v) = setB("listen_history", v)
     var listenSaveLocation get() = b("listen_location", false); set(v) = setB("listen_location", v)
     var listenOfflineQueue get() = b("listen_offline", true); set(v) = setB("listen_offline", v)
     var offerRequests get() = b("offer_requests", true); set(v) = setB("offer_requests", v)
-    var odesliKey get() = s("odesli_key", ""); set(v) = setS("odesli_key", v)
+    var odesliKey get() = secret("odesli_key"); set(v) = setSecret("odesli_key", v)
     /** Which services' links show; Apple Music, Spotify and YouTube Music to start with. */
     var linkServices: Set<String>
         get() = p.getStringSet("link_services", null)?.toSet() ?: setOf("appleMusic", "spotify", "youtubeMusic")
@@ -74,7 +87,7 @@ class MusicPrefs(context: Context) {
 
     // Music Assistant directly (when not set up in Plenty Connect)
     var maUrl get() = s("ma_url", ""); set(v) = setS("ma_url", v)
-    var maToken get() = s("ma_token", ""); set(v) = setS("ma_token", v)
+    var maToken get() = secret("ma_token"); set(v) = setSecret("ma_token", v)
     var maFromConnect get() = b("ma_connect", true); set(v) = setB("ma_connect", v)
 
     // Car mode

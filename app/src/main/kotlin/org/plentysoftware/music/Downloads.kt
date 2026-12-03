@@ -155,7 +155,12 @@ class Downloads private constructor(private val context: Context) {
                 entries[key] = Entry(key, f.absolutePath, f.length(), manual, System.currentTimeMillis())
                 pending.remove(key)
             } catch (e: Exception) {
-                lastProblem = "${t.title}: ${Library.friendly(e)}"
+                lastProblem = "${t.title}: ${if (e is NoSpace) e.message else Library.friendly(e)}"
+                // no connection or no room: the rest wait for next time (nothing is forgotten); anything else skips this song
+                if (e is NoSpace || e is java.net.UnknownHostException || e is java.net.ConnectException || e is java.net.SocketTimeoutException || e is java.net.NoRouteToHostException) {
+                    save()
+                    break
+                }
                 pending.remove(key)
             }
             save()
@@ -171,6 +176,22 @@ class Downloads private constructor(private val context: Context) {
         val safe = t.key.replace(Regex("[^A-Za-z0-9._-]"), "_").takeLast(120)
         val target = File(dir, safe)
         val tmp = File(dir, "$safe.part")
+        // room for the song, and some left over for the phone itself
+        if (dir.usableSpace < estimateBytes(t) * 3 / 2 + 200L * 1024 * 1024) throw NoSpace()
+        try {
+            copyTo(t, src, q, tmp)
+        } catch (e: Exception) {
+            tmp.delete()
+            throw if (e is java.io.IOException && dir.usableSpace < 50L * 1024 * 1024) NoSpace() else e
+        }
+        if (tmp.length() < 1024) { tmp.delete(); throw java.io.IOException("The file came back empty") }
+        tmp.renameTo(target)
+        return target
+    }
+
+    class NoSpace : java.io.IOException("This phone is nearly full, so downloads have stopped")
+
+    private fun copyTo(t: Track, src: org.plentysoftware.music.sources.Source, q: Int?, tmp: File) {
         if (t.location.isNotEmpty() && src is FolderSource && src.account.kind == "smb") {
             val (input, _) = src.openSmb(t.location)
             input.use { i -> tmp.outputStream().use { o -> i.copyTo(o, 64 * 1024) } }
@@ -187,9 +208,6 @@ class Downloads private constructor(private val context: Context) {
                 conn.disconnect()
             }
         }
-        if (tmp.length() < 1024) { tmp.delete(); throw java.io.IOException("The file came back empty") }
-        tmp.renameTo(target)
-        return target
     }
 
     fun scheduleSmart() {

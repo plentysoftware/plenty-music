@@ -41,6 +41,11 @@ class ShareActivity : MusicBase() {
         load()
     }
 
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        if (!isDestroyed) draw()
+    }
+
     override fun onResume() {
         super.onResume()
         top.colour()

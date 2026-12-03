@@ -37,14 +37,21 @@ class Library private constructor(private val context: Context) {
     }
 
     private fun load(): List<Account> = try {
-        Http.json.decodeFromString(ListSerializer(Account.serializer()), accountsFile.readText())
+        val stored = Http.json.decodeFromString(ListSerializer(Account.serializer()), accountsFile.readText())
+        val list = stored.map { Secrets.open(it) }
+        // sign-ins saved before they were locked: lock them now
+        if (stored.any { (it.token.isNotEmpty() && !Secrets.isLocked(it.token)) || (it.password.isNotEmpty() && !Secrets.isLocked(it.password)) }) write(list)
+        list
     } catch (_: Exception) {
         emptyList()
     }
 
-    private fun save() {
+    private fun save() = write(accounts)
+
+    @Synchronized
+    private fun write(list: List<Account>) {
         val tmp = File(accountsFile.path + ".tmp")
-        tmp.writeText(Http.json.encodeToString(ListSerializer(Account.serializer()), accounts))
+        tmp.writeText(Http.json.encodeToString(ListSerializer(Account.serializer()), list.map { Secrets.lock(it) }))
         tmp.renameTo(accountsFile)
     }
 
@@ -61,6 +68,7 @@ class Library private constructor(private val context: Context) {
     fun remove(id: String) {
         accounts = accounts.filter { it.id != id }
         snapshots.remove(id)
+        byId.remove(id)
         File(dir, "$id.json").delete()
         save()
         Downloads.get(context).forgetSource(id)
@@ -173,9 +181,15 @@ class Library private constructor(private val context: Context) {
 
     fun liked(only: String? = null) = merged(only).tracks.filter { it.liked }
 
+    /** Each source's songs by id, made once per copy of its library (finding a song is asked for a lot). */
+    private val byId = ConcurrentHashMap<String, Pair<LibrarySnapshot, Map<String, Track>>>()
+
     fun track(key: String): Track? {
         val (src, id) = key.split('|', limit = 2).let { it[0] to it.getOrElse(1) { "" } }
-        return snapshotOf(src).tracks.firstOrNull { it.id == id }
+        val snap = snapshotOf(src)
+        val cached = byId[src]
+        val index = if (cached != null && cached.first === snap) cached.second else snap.tracks.associateBy { it.id }.also { byId[src] = snap to it }
+        return index[id]
     }
 
     /** Quick search of the phone's copy (instant, works offline). */

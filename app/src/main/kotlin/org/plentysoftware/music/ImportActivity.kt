@@ -55,6 +55,11 @@ class ImportActivity : MusicBase() {
         draw()
     }
 
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        if (!isDestroyed) draw()
+    }
+
     override fun onResume() {
         super.onResume()
         top.colour()
@@ -68,8 +73,12 @@ class ImportActivity : MusicBase() {
             Intent.ACTION_SEND -> @Suppress("DEPRECATION") (i.getParcelableExtra(Intent.EXTRA_STREAM) as? Uri)
             else -> null
         }
-        if (uri != null) read(uri)
-        else if (i?.action == Intent.ACTION_SEND) i.getStringExtra(Intent.EXTRA_TEXT)?.let { load(it.toByteArray(), "Shared playlist.txt") }
+        if (uri != null) {
+            // only files handed over by another app (content://), never a path straight into this app's own files
+            if (uri.scheme == "content") read(uri) else toast("That file couldn't be read")
+        } else if (i?.action == Intent.ACTION_SEND) i.getStringExtra(Intent.EXTRA_TEXT)?.let { text ->
+            if (text.length > MAX_BYTES) toast("That's too much to import at once") else parseInBackground(text.toByteArray(), "Shared playlist.txt")
+        }
     }
 
     private fun read(uri: Uri) {
@@ -77,18 +86,41 @@ class ImportActivity : MusicBase() {
         draw()
         ensureBackgroundThread {
             try {
-                val name = contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c -> if (c.moveToFirst()) c.getString(0) else null }
-                val bytes = contentResolver.openInputStream(uri)?.use { it.readBytes() } ?: ByteArray(0)
-                runOnUiThread { load(bytes, name) }
+                val name = runCatching { contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c -> if (c.moveToFirst()) c.getString(0) else null } }.getOrNull()
+                val bytes = contentResolver.openInputStream(uri)?.use { input ->
+                    val out = java.io.ByteArrayOutputStream()
+                    val buf = ByteArray(64 * 1024)
+                    while (true) {
+                        val n = input.read(buf)
+                        if (n < 0) break
+                        out.write(buf, 0, n)
+                        if (out.size() > MAX_BYTES) throw TooBig()
+                    }
+                    out.toByteArray()
+                } ?: ByteArray(0)
+                val p = try { PlaylistFiles.parse(bytes, name) } catch (_: Exception) { emptyList() }
+                runOnUiThread { if (!isDestroyed) loaded(p) }
+            } catch (e: TooBig) {
+                runOnUiThread { working = null; toast("That file is too big to import (the most is 64 MB)"); if (!isDestroyed) draw() }
             } catch (e: Exception) {
-                working = null
-                runOnUiThread { toast("That file couldn't be read"); draw() }
+                runOnUiThread { working = null; toast("That file couldn't be read"); if (!isDestroyed) draw() }
             }
         }
     }
 
-    private fun load(bytes: ByteArray, fileName: String?) {
-        parsed = try { PlaylistFiles.parse(bytes, fileName) } catch (_: Exception) { emptyList() }
+    private class TooBig : Exception()
+
+    private fun parseInBackground(bytes: ByteArray, fileName: String?) {
+        working = "Reading the file…"
+        draw()
+        ensureBackgroundThread {
+            val p = try { PlaylistFiles.parse(bytes, fileName) } catch (_: Exception) { emptyList() }
+            runOnUiThread { if (!isDestroyed) loaded(p) }
+        }
+    }
+
+    private fun loaded(p: List<PlaylistFiles.Parsed>) {
+        parsed = p
         working = null
         when {
             parsed.isEmpty() -> toast("No songs found in that file. Try a CSV, M3U, XSPF or JSPF file.")
@@ -245,4 +277,9 @@ class ImportActivity : MusicBase() {
     }
 
     private val pickFile = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) read(uri) }
+
+    companion object {
+        /** A whole Apple Music library export can be big; anything past this isn't a playlist. */
+        const val MAX_BYTES = 64 * 1024 * 1024
+    }
 }

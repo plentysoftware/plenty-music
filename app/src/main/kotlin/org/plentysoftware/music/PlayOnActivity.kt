@@ -25,6 +25,7 @@ class PlayOnActivity : MusicBase() {
     private var ma: List<Speaker>? = null
     private var dlna: List<Speaker>? = null
     private var maProblem: String? = null
+    @Volatile private var maSetUp = true
     private val changed: () -> Unit = { runOnUiThread { if (!isDestroyed) draw() } }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -61,8 +62,9 @@ class PlayOnActivity : MusicBase() {
         ma = null; dlna = null; maProblem = null
         draw()
         ensureBackgroundThread {
+            maSetUp = org.plentysoftware.music.connect.MusicConnect.musicAssistant(this) != null
             ma = try { Remote.musicAssistantSpeakers(this) } catch (e: Exception) { maProblem = Library.friendly(e); emptyList() }
-            runOnUiThread { draw() }
+            runOnUiThread { if (!isDestroyed) draw() }
             dlna = Remote.dlnaSpeakers(this)
             runOnUiThread { if (!isDestroyed) draw() }
         }
@@ -101,7 +103,7 @@ class PlayOnActivity : MusicBase() {
         when {
             ma == null -> content.addView(note("Looking…"))
             maProblem != null -> content.addView(note("Music Assistant couldn't be reached: $maProblem"))
-            org.plentysoftware.music.connect.MusicConnect.musicAssistant(this) == null -> content.addView(note("Not set up. Your Plenty Connect server can share it with everyone, or add it just for this phone in Settings › Speakers."))
+            !maSetUp -> content.addView(note("Not set up. Your Plenty Connect server can share it with everyone, or add it just for this phone in Settings › Speakers."))
             ma!!.isEmpty() -> content.addView(note("No speakers are available in Music Assistant right now."))
             else -> ma!!.forEach { s -> content.addView(speakerRow(R.drawable.mu_ic_speaker, s.name, s.detail, active?.id == s.id) { Remote.start(this, s) }) }
         }
