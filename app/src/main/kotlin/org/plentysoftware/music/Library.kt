@@ -244,6 +244,8 @@ class Library private constructor(private val context: Context) {
             is java.net.ConnectException, is java.net.SocketTimeoutException -> "Can't reach the server right now"
             is javax.net.ssl.SSLException -> "The server's secure connection couldn't be checked"
             is UnsupportedOperationException -> "This source can't do that"
+            is SecurityException -> "Plenty Music isn't allowed to see the music on this phone. Allow Music and audio for it in Android's settings."
+            is java.io.FileNotFoundException -> "That file isn't there any more"
             else -> e.message?.take(160) ?: "Something went wrong"
         }
     }

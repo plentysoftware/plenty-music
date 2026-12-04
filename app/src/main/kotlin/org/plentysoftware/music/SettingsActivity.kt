@@ -101,9 +101,11 @@ class SettingsActivity : MusicBase() {
                     SettingsRow.Page("Listen", R.drawable.mu_ic_listen, LISTEN, summary = { when (prefs.recognizer) { "audd" -> "AudD"; "acrcloud" -> "ACRCloud"; else -> "Shazam" } }),
                     SettingsRow.Page("Requests", R.drawable.mu_ic_request, REQUESTS),
                     SettingsRow.Page("Speakers", R.drawable.mu_ic_speaker, SPEAKERS),
-                    SettingsRow.Page("Car mode", R.drawable.mu_ic_car, CAR, summary = { if (prefs.carAuto) "Opens by itself in the car" else "Off" }),
+                    SettingsRow.Page("Car mode", R.drawable.mu_ic_car, CAR, summary = { if (prefs.carAuto) "Opens by itself" else "Off" }),
                 )),
             ),
+            // nothing in Plenty Music goes to a recycle bin (sources, downloads and finds are asked about first)
+            bin = false,
             helpUrl = "$REPO#readme",
             aboutPage = ABOUT,
         )
@@ -179,6 +181,8 @@ class SettingsActivity : MusicBase() {
             val value = text(fmtDb(gains[i]), 0.82f, muted).apply { minWidth = dp(48); gravity = Gravity.END }
             row.addView(SeekBar(a).apply {
                 max = 24; progress = (gains[i] + 12).toInt(); contentDescription = "$label hertz"
+                val tint = android.content.res.ColorStateList.valueOf(org.plentysoftware.theme.PlentyTheme.accentColor(this@SettingsActivity))
+                thumbTintList = tint; progressTintList = tint
                 setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
                     override fun onProgressChanged(sb: SeekBar, p: Int, fromUser: Boolean) {
                         if (!fromUser) return

@@ -123,9 +123,9 @@ class CarModeActivity : MusicBase() {
         body.addView(now, matchW())
         val controls = hbox().apply { gravity = Gravity.CENTER }
         controls.addView(iconButton(R.drawable.mu_ic_previous, "Previous", white, 0x1AFFFFFF, 100) { MusicPlayer.previous() })
-        controls.addView(android.view.View(this), weight())
+        controls.addView(android.view.View(this), spacer())
         controls.addView(iconButton(if (MusicPlayer.isPlaying) R.drawable.mu_ic_pause else R.drawable.mu_ic_play, if (MusicPlayer.isPlaying) "Pause" else "Play", dark, yellow, 120) { MusicPlayer.toggle() })
-        controls.addView(android.view.View(this), weight())
+        controls.addView(android.view.View(this), spacer())
         controls.addView(iconButton(R.drawable.mu_ic_next, "Next", white, 0x1AFFFFFF, 100) { MusicPlayer.next() })
         body.addView(controls, matchW(8))
         body.addView(android.view.View(this), LinearLayout.LayoutParams(1, 0, 1f))

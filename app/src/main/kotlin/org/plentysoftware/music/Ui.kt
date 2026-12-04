@@ -79,6 +79,8 @@ abstract class MusicBase : BaseSimpleActivity() {
     fun wrap() = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT)
     fun matchW(top: Int = 0) = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(top) }
     fun weight() = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+    /** An empty gap that takes the spare width in a row (a bare View set to wrap would take all the height too). */
+    fun spacer() = LinearLayout.LayoutParams(0, 1, 1f)
 
     fun icon(res: Int, tint: Int, sizeDp: Int = 24) = ImageView(this).apply {
         setImageResource(res)

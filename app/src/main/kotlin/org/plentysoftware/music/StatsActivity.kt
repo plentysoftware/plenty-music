@@ -58,7 +58,7 @@ class StatsActivity : MusicBase() {
         val yellow = PlentyTheme.accentColor(this)
         val head = hbox()
         head.addView(iconButton(R.drawable.mu_ic_back, "Back", white, 0x1AFFFFFF) { finish() })
-        head.addView(View(this), weight())
+        head.addView(View(this), spacer())
         val seg = hbox().apply { background = PlentyUi.rounded(this@StatsActivity, 0x1AFFFFFF, 18); setPadding(dp(3), dp(3), dp(3), dp(3)) }
         listOf("month" to "Month", "year" to "Year", "all" to "All time").forEach { (id, label) ->
             seg.addView(text(label, 0.82f, if (range == id) dark else white, bold = true).apply {
@@ -69,7 +69,7 @@ class StatsActivity : MusicBase() {
             })
         }
         head.addView(seg)
-        head.addView(View(this), weight())
+        head.addView(View(this), spacer())
         head.addView(iconButton(R.drawable.mu_ic_share, "Share", white, 0x1AFFFFFF) { share() })
         body.addView(head, matchW())
         val story = PlayLog.get(this).story(since())

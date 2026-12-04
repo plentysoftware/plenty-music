@@ -95,7 +95,9 @@ class NowPlayingActivity : MusicBase() {
         body.addView(topRow, matchW())
         // cover
         val coverBox = FrameLayout(this).apply { setPadding(0, dp(18), 0, dp(18)) }
-        val size = (resources.displayMetrics.widthPixels / resources.displayMetrics.density).toInt() - 44
+        // as wide as the screen allows, but never so tall that the controls are pushed off it (sideways, small phones)
+        val dm = resources.displayMetrics
+        val size = minOf((dm.widthPixels / dm.density).toInt() - 44, (dm.heightPixels / dm.density * 0.42f).toInt()).coerceAtLeast(120)
         coverBox.addView(cover(t.sourceId, t.cover, t.album.ifEmpty { t.title }, size.coerceAtMost(420), 24), FrameLayout.LayoutParams(dp(size.coerceAtMost(420)), dp(size.coerceAtMost(420)), Gravity.CENTER))
         body.addView(coverBox, matchW())
         // title and like
@@ -139,14 +141,14 @@ class NowPlayingActivity : MusicBase() {
         // controls
         val controls = hbox().apply { gravity = Gravity.CENTER }
         controls.addView(iconButton(R.drawable.mu_ic_shuffle, "Shuffle", if (MusicPlayer.exo.shuffleModeEnabled) yellow else dim) { MusicPlayer.setShuffle(!MusicPlayer.exo.shuffleModeEnabled) }.apply { tag = "shuffle" })
-        controls.addView(View(this), weight())
+        controls.addView(View(this), spacer())
         controls.addView(iconButton(R.drawable.mu_ic_previous, "Previous", white, size = 56) { MusicPlayer.previous() })
-        controls.addView(View(this), weight())
+        controls.addView(View(this), spacer())
         playBtn = iconButton(R.drawable.mu_ic_pause, "Pause", dark, yellow, 76) { MusicPlayer.toggle() }
         controls.addView(playBtn)
-        controls.addView(View(this), weight())
+        controls.addView(View(this), spacer())
         controls.addView(iconButton(R.drawable.mu_ic_next, "Next", white, size = 56) { MusicPlayer.next() })
-        controls.addView(View(this), weight())
+        controls.addView(View(this), spacer())
         controls.addView(iconButton(R.drawable.mu_ic_repeat, "Repeat", dim) { MusicPlayer.cycleRepeat() }.apply { tag = "repeat" })
         body.addView(controls, matchW(10))
         // the three pills: Play on, Lyrics, Up next
