@@ -33,6 +33,13 @@
 </p>
 
 
+<p align="center">
+  <img src="https://apps.plentysoftware.org/music/shots/1.webp" width="200" alt="Plenty Music: main screen">
+  <img src="https://apps.plentysoftware.org/music/shots/2.webp" width="200" alt="Plenty Music: Search, tab 2 of 4">
+  <img src="https://apps.plentysoftware.org/music/shots/3.webp" width="200" alt="Plenty Music: Library, tab 3 of 4">
+  <img src="https://apps.plentysoftware.org/music/shots/4.webp" width="200" alt="Plenty Music: Discover, tab 4 of 4">
+</p>
+
 Plenty Music plays your own music library from Jellyfin, Emby, Navidrome or any Subsonic server, folders on your NAS, and the songs on your phone, all in one familiar app. Hear a song you like? Listen names it, plays it if you already have it, and can ask your server to get it.
 
 > **Testing.** Plenty Music is in testing (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(testing)" may not have been tried on a phone yet.
@@ -88,6 +95,14 @@ cd plenty-music
 ## Credits
 
 Built on [Audile](https://github.com/aleksey-saenko/MusicRecognizer), [SongRec](https://github.com/marin-m/SongRec), [Media3 ExoPlayer](https://github.com/androidx/media), [LRCLIB](https://lrclib.net/), [MusicBrainz](https://musicbrainz.org/) and [Fossify Commons](https://github.com/FossifyOrg/Commons). Thank you to everyone who made them.
+
+| Also uses | Licence |
+|---|---|
+| [Media3 ExoPlayer](https://github.com/androidx/media) | Apache-2.0 |
+| [OkHttp](https://github.com/square/okhttp) | Apache-2.0 |
+| [smbj](https://github.com/hierynomus/smbj) | Apache-2.0 |
+
+And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): [every one, with its licence](https://apps.plentysoftware.org/credits/).
 
 ## Privacy
 
