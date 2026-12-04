@@ -30,7 +30,7 @@ jobs:
           - name: screens-tablet
             setup: 'adb shell wm size 1600x2560 && adb shell wm density 320'
           - name: screens-sideways
-            setup: 'adb shell settings put system accelerometer_rotation 0 && adb shell settings put system user_rotation 1'
+            setup: 'adb shell settings put system accelerometer_rotation 0 && adb shell wm user-rotation lock 1 && adb shell settings put system user_rotation 1'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
