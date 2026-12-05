@@ -90,19 +90,27 @@ class ListenActivity : MusicBase() {
         state = "listening"
         found = null
         draw()
+        // The player may only be touched on the main thread: read it here, before going to the background
+        // (reading it from the background thread is what closed the app in 0.3.0).
+        val pausedMusic = MusicPlayer.isPlaying
+        if (pausedMusic) MusicPlayer.exo.pause()
         ensureBackgroundThread {
-            val pausedMusic = MusicPlayer.started && MusicPlayer.isPlaying
-            if (pausedMusic) runOnUiThread { MusicPlayer.exo.pause() }
-            val outcome = Listen.listen(this, { cancel.get() }) { l -> level = l; runOnUiThread { pulse() } }
-            if (pausedMusic) runOnUiThread { MusicPlayer.exo.play() }
+            val outcome = try {
+                Listen.listen(this, { cancel.get() }) { l -> level = l; runOnUiThread { pulse() } }
+            } catch (e: Throwable) {
+                Listen.Outcome.Problem("The microphone couldn't be used. Close other apps that are recording and try again.")
+            }
+            if (pausedMusic) runOnUiThread { if (MusicPlayer.started) MusicPlayer.exo.play() }
             var newLinks: Map<String, String> = emptyMap()
             if (outcome is Listen.Outcome.Hit) {
-                // with "Keep a list of finds" off, the find isn't kept anywhere: not here, not on the server
-                if (MusicPrefs(this).listenHistory) {
-                    ListenHistory.get(this).add(outcome.found)
-                    MusicConnect.saveFound(this, outcome.found)
+                runCatching {
+                    // with "Keep a list of finds" off, the find isn't kept anywhere: not here, not on the server
+                    if (MusicPrefs(this).listenHistory) {
+                        ListenHistory.get(this).add(outcome.found)
+                        MusicConnect.saveFound(this, outcome.found)
+                    }
                 }
-                newLinks = Links.forFound(this@ListenActivity, outcome.found)
+                newLinks = runCatching { Links.forFound(this@ListenActivity, outcome.found) }.getOrDefault(emptyMap())
             }
             runOnUiThread {
                 when (outcome) {

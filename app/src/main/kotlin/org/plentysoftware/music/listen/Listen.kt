@@ -68,8 +68,13 @@ object Listen {
     @SuppressLint("MissingPermission")
     fun listen(context: Context, cancelled: () -> Boolean, level: (Float) -> Unit): Outcome {
         val min = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
-        val rec = AudioRecord(MediaRecorder.AudioSource.MIC, RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(min, RATE))
-        if (rec.state != AudioRecord.STATE_INITIALIZED) return Outcome.Problem("The microphone couldn't be opened")
+        if (min <= 0) return Outcome.Problem("This phone's microphone can't record for Listen")
+        val rec = try {
+            AudioRecord(MediaRecorder.AudioSource.MIC, RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(min, RATE * 2))
+        } catch (e: Exception) {
+            return Outcome.Problem("The microphone couldn't be opened")
+        }
+        if (rec.state != AudioRecord.STATE_INITIALIZED) { rec.release(); return Outcome.Problem("The microphone couldn't be opened") }
         val all = ShortArray(RATE * 12)
         var have = 0
         val chunk = ShortArray(RATE / 10)
@@ -80,7 +85,8 @@ object Listen {
             rec.startRecording()
             while (have < all.size && !cancelled()) {
                 val n = rec.read(chunk, 0, chunk.size)
-                if (n <= 0) continue
+                if (n < 0) return Outcome.Problem("The microphone stopped recording")
+                if (n == 0) continue
                 val take = minOf(n, all.size - have)
                 System.arraycopy(chunk, 0, all, have, take)
                 have += take
