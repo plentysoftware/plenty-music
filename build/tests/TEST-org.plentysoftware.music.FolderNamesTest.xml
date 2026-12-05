@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="org.plentysoftware.music.FolderNamesTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-05T14:34:14.333Z" hostname="runnervm5g69j" time="0.008">
+<testsuite name="org.plentysoftware.music.FolderNamesTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-05T15:15:19.569Z" hostname="runnervm5g69j" time="0.001">
   <properties/>
-  <testcase name="trackNumbers" classname="org.plentysoftware.music.FolderNamesTest" time="0.007"/>
+  <testcase name="trackNumbers" classname="org.plentysoftware.music.FolderNamesTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

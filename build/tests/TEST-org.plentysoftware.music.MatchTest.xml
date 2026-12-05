@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="org.plentysoftware.music.MatchTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-05T14:34:14.368Z" hostname="runnervm5g69j" time="0.028">
+<testsuite name="org.plentysoftware.music.MatchTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-05T15:15:19.588Z" hostname="runnervm5g69j" time="0.024">
   <properties/>
-  <testcase name="missingIsNone" classname="org.plentysoftware.music.MatchTest" time="0.012"/>
-  <testcase name="accentsAndFeaturing" classname="org.plentysoftware.music.MatchTest" time="0.006"/>
+  <testcase name="missingIsNone" classname="org.plentysoftware.music.MatchTest" time="0.009"/>
+  <testcase name="accentsAndFeaturing" classname="org.plentysoftware.music.MatchTest" time="0.005"/>
   <testcase name="remasterIsTheSameSong" classname="org.plentysoftware.music.MatchTest" time="0.002"/>
   <testcase name="wrongArtistIsNotExact" classname="org.plentysoftware.music.MatchTest" time="0.005"/>
-  <testcase name="isrcWins" classname="org.plentysoftware.music.MatchTest" time="0.0"/>
+  <testcase name="isrcWins" classname="org.plentysoftware.music.MatchTest" time="0.001"/>
   <testcase name="exactTitleArtistLength" classname="org.plentysoftware.music.MatchTest" time="0.002"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
