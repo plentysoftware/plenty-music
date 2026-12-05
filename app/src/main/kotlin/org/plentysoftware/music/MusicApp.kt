@@ -60,7 +60,8 @@ object MusicData : PlentyDataSource {
                 k in MusicPrefs.SECRETS && v is String -> "String:" + Secrets.open(v)
                 else -> "${v!!::class.simpleName}:$v"
             }
-        }.filterKeys { !it.startsWith("problem_") && !it.startsWith("refresh_") }
+        // left out: this phone's own state, and its own ids (Carry on's device id, the Listen widget's key)
+        }.filterKeys { !it.startsWith("problem_") && !it.startsWith("refresh_") && !it.startsWith("skipped_") && it != "carry_device" && it != "listen_widget_key" }
         val b = Bundle(accounts = Library.get(context).accounts.filter { it.kind != "local" }, settings = prefs,
             finds = ListenHistory.get(context).all(), plays = PlayLog.get(context).all())
         val name = "plenty-music-" + SimpleDateFormat("yyyy-MM-dd-HHmm", Locale.US).format(Date()) + ".json"
