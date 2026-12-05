@@ -64,6 +64,21 @@ def shot(name):
 
 
 def dump():
+    root = _dump()
+    # the emulator's own launcher sometimes stops answering: tap Wait and carry on
+    for _ in range(4):
+        labels = [label(n) for n in nodes(root)]
+        if not any("isn't responding" in t or "isn’t responding" in t for t in labels):
+            break
+        w = next((n for n in nodes(root) if label(n) == "Wait"), None)
+        if w is None:
+            break
+        tap(w, 1.5)
+        root = _dump()
+    return root
+
+
+def _dump():
     for _ in range(3):
         out = shell("uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; cat /sdcard/ui.xml", timeout=40)
         if "<hierarchy" in out:
@@ -217,6 +232,7 @@ def main():
     note(f"# Music checks: {PKG}\n")
     for p in ("android.permission.READ_MEDIA_AUDIO", "android.permission.RECORD_AUDIO", "android.permission.POST_NOTIFICATIONS"):
         shell(f"pm grant {PKG} {p}")
+    shell("settings put global hide_error_dialogs 1; settings put secure anr_show_background 0")
     shell("settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0")
     adb("logcat", "-c", "-b", "all")
 
