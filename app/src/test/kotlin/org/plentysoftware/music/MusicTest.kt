@@ -247,3 +247,11 @@ class CarryOnTest {
         assertEquals("phone", CarryOn.serverKey(null))
     }
 }
+
+class FileNameTest {
+    @Test fun trackNumberSplitOff() {
+        assertEquals(8 to "Tone AC3", org.plentysoftware.music.sources.FolderSource.splitName("08 Tone AC3"))
+        assertEquals(12 to "Song", org.plentysoftware.music.sources.FolderSource.splitName("12 - Song"))
+        assertEquals(0 to "1999", org.plentysoftware.music.sources.FolderSource.splitName("1999"))
+    }
+}

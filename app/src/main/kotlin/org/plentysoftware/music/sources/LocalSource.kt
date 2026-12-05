@@ -39,9 +39,17 @@ class LocalSource(private val context: Context, override val account: Account) :
                     if (rel.contains("Android/data/org.plentysoftware.music") || rel.contains("/Android/media/org.plentysoftware.music")) continue
                     if (!org.plentysoftware.music.Formats.phonePlays(rel)) { skipped += org.plentysoftware.music.Formats.ext(rel); continue }
                     val albumId = c.getLong(4)
-                    val trackField = c.getInt(7)
+                    var trackField = c.getInt(7)
+                    // a file with no tags: Android uses its file name ("08 Song"), so split off the track number
+                    var title = c.getString(1) ?: ""
+                    val fileName = rel.substringAfterLast('/').substringBeforeLast('.')
+                    if (title.isEmpty() || title == fileName) {
+                        val (no, t) = FolderSource.splitName(fileName)
+                        title = t
+                        if (trackField == 0) trackField = no
+                    }
                     tracks += Track(
-                        sourceId = account.id, id = id.toString(), title = c.getString(1) ?: "", artist = clean(c.getString(2)),
+                        sourceId = account.id, id = id.toString(), title = title, artist = clean(c.getString(2)),
                         album = c.getString(3) ?: "", albumId = albumId.toString(), artistId = c.getLong(5).toString(),
                         albumArtist = clean(c.getString(2)), durationMs = c.getLong(6), trackNo = trackField % 1000, disc = trackField / 1000,
                         year = c.getInt(8), cover = ContentUris.withAppendedId(Uri.parse("content://media/external/audio/albumart"), albumId).toString(),
