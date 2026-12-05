@@ -66,7 +66,8 @@ class ListenActivity : MusicBase() {
      * Listening straight away is only for Plenty Music's own Listen tile: other apps can open this screen, but the
      * microphone only starts when the person taps (the tile's intent carries a key only this app knows).
      */
-    private fun startAsked(i: Intent?) = i?.getBooleanExtra(START, false) == true && i.getStringExtra(KEY) == key
+    private fun startAsked(i: Intent?) = i?.getBooleanExtra(START, false) == true &&
+        i.getStringExtra(KEY).let { it == key || it == ListenWidget.widgetKey(this) }
 
     override fun onResume() {
         super.onResume()

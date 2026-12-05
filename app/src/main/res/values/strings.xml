@@ -4,4 +4,8 @@
     <string name="app_launcher_name">Plenty Music</string>
     <string name="app_home_name">Music</string>
     <string name="music_listen_tile">Listen</string>
+    <string name="music_widget_now_playing">Now playing</string>
+    <string name="music_widget_now_playing_about">What\'s playing, with play, pause and skip</string>
+    <string name="music_widget_listen">Listen</string>
+    <string name="music_widget_listen_about">One tap to find out what song is playing</string>
 </resources>

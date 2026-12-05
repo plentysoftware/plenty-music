@@ -159,6 +159,30 @@
             </intent-filter>
         </receiver>
 
+        <receiver
+            android:name=".NowPlayingWidget"
+            android:exported="false"
+            android:label="@string/music_widget_now_playing">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_now_playing_info" />
+        </receiver>
+
+        <receiver
+            android:name=".ListenWidget"
+            android:exported="false"
+            android:label="@string/music_widget_listen">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_listen_info" />
+        </receiver>
+
         <!-- Android Auto: Plenty Music shows as a media app in the car -->
         <meta-data
             android:name="com.google.android.gms.car.application"

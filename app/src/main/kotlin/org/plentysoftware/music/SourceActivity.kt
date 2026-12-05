@@ -42,6 +42,12 @@ class SourceActivity : MusicBase() {
         kind = savedInstanceState?.getString("kind") ?: editing?.kind
         savedInstanceState?.getBundle("typed")?.let { b -> b.keySet().forEach { k -> b.getString(k)?.let { typed[k] = it } } }
         message = savedInstanceState?.getString("message")
+        // filled in from Plenty Connect (Emby, or a Jellyfin without Quick Connect): only the password is left to type
+        if (savedInstanceState == null && editing == null) intent.getStringExtra("prefill_kind")?.let { k ->
+            kind = k
+            listOf("name", "url", "away", "user").forEach { f -> intent.getStringExtra("prefill_$f")?.takeIf { it.isNotEmpty() }?.let { typed[f] = it } }
+            message = intent.getStringExtra("prefill_message")
+        }
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         top = PlentyTopBar(this)
         top.showBack { if (kind != null && editing == null) { kind = null; quickSecret = null; quickCode = null; typed.clear(); message = null; draw() } else finish() }

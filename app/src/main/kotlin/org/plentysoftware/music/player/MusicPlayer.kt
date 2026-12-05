@@ -138,6 +138,8 @@ object MusicPlayer {
         watchOutputs()
         applyEq()
         restoreState()
+        // the home screen widget follows the song and play/pause
+        onChange { org.plentysoftware.music.NowPlayingWidget.refresh(app) }
     }
 
     // --- the queue, kept so it's still there after Android closes the app in the background ---
