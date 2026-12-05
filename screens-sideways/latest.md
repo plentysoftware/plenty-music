@@ -1,76 +1,133 @@
-# screens-sideways: cancelled
+# screens-sideways: success
 
-- commit: 02f3bf09208fec1d2db7f30ed0541275a7b5eb82
+- commit: 4ba56b5476e48ae35bb542adbce42f4826fdb980
 - ref: main
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/47529182307
-- time: 2026-12-05T14:24:51Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/47531268597
+- time: 2026-12-05T15:21:07Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-Daemon will be stopped at the end of the build 
-Type-safe project accessors is an incubating feature.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:28 'static field PROTOCOL_ICQ: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:28 'static field PROTOCOL_SKYPE: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:28 'static field PROTOCOL_GOOGLE_TALK: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:28 'static field PROTOCOL_QQ: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:28 'static field PROTOCOL_JABBER: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:171:66 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:40 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:64 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/SimpleContact.kt:68:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/SimpleContact.kt:88:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/contacts/Contact.kt:242:34 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/contacts/Contact.kt:261:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/FingerprintTab.kt:22:35 'constructor(): Handler' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:20:37 'constructor(): Handler' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:232:23 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/RenamePatternTab.kt:135:24 Java type mismatch: inferred type is 'Date?', but 'Date' was expected.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:50 'val width: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:50 'val width: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:222:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:235:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:301:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:402:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:328:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:335:20 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:357:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:417:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 
-> Configure project :app
-WARNING: The option setting 'android.enableJetifier=true' is deprecated.
-The current default is 'false'.
-It will be removed in version 10.0 of the Android Gradle plugin.
-Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+> Task :plenty-apps:commons:compileDebugJavaWithJavac
+> Task :plenty-apps:commons:compressDebugJavaRes
+> Task :plenty-apps:commons:bundleLibCompileToJarDebug
+> Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
+> Task :app:mergeLibDexFossDebug
 
-> Configure project :plenty-apps:commons
-WARNING: The option setting 'android.enableJetifier=true' is deprecated.
-The current default is 'false'.
-It will be removed in version 10.0 of the Android Gradle plugin.
-Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+> Task :app:compileFossDebugKotlin
+w: file:///home/runner/work/plenty-music/plenty-music/app/src/main/kotlin/org/plentysoftware/music/Http.kt:75:86 Condition is always 'true'.
+w: file:///home/runner/work/plenty-music/plenty-music/app/src/main/kotlin/org/plentysoftware/music/listen/Listen.kt:99:68 Cast is redundant.
 
-> Task :app:preBuild UP-TO-DATE
-> Task :plenty-apps:commons:preBuild UP-TO-DATE
-> Task :app:preFossDebugBuild UP-TO-DATE
-> Task :plenty-apps:commons:preDebugBuild UP-TO-DATE
-> Task :app:mergeFossDebugNativeDebugMetadata NO-SOURCE
-> Task :plenty-apps:commons:generateDebugResources
+> Task :app:compileFossDebugJavaWithJavac
+> Task :app:compressFossDebugJavaRes
+> Task :app:mergeFossDebugJavaResource
+> Task :app:dexBuilderFossDebug
+> Task :app:mergeProjectDexFossDebug
+> Task :app:packageFossDebug
+> Task :app:createFossDebugApkListingFileRedirect
+> Task :app:assembleFossDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796483199796.json
 
-> Task :app:dataBindingMergeDependencyArtifactsFossDebug
-WARNING: [Processor] Library '/home/runner/.gradle/caches/modules-2/files-2.1/androidx.media3/media3-session/1.8.0/e28b8a1b7941dd4c4da264d5e622274e7c8e6488/media3-session-1.8.0.aar' contains references to both AndroidX and old support library. This seems like the library is partially migrated. Jetifier will try to rewrite the library anyway.
- Example of androidX reference: 'androidx/media3/session/legacy/LegacyParcelableUtil'
- Example of support library reference: 'android/support/v4/media/MediaDescriptionCompat'
+[Incubating] Problems report is available at: file:///home/runner/work/plenty-music/plenty-music/build/reports/problems/problems-report.html
 
-> Task :plenty-apps:commons:packageDebugResources
-> Task :plenty-apps:commons:processDebugNavigationResources
-> Task :plenty-apps:commons:parseDebugLocalResources
-> Task :plenty-apps:commons:dataBindingMergeDependencyArtifactsDebug
-> Task :plenty-apps:commons:generateDebugRFile
-> Task :app:generateFossDebugResources
-> Task :plenty-apps:commons:dataBindingGenBaseClassesDebug
-> Task :plenty-apps:commons:generateDebugAssets UP-TO-DATE
-> Task :plenty-apps:commons:javaPreCompileDebug
-> Task :plenty-apps:commons:mergeDebugAssets
-> Task :plenty-apps:commons:writeDebugAarMetadata
-> Task :plenty-apps:commons:extractDeepLinksDebug
-> Task :plenty-apps:commons:mapDebugSourceSetPaths
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
-> Task :plenty-apps:commons:processDebugManifest
-/home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/AndroidManifest.xml:49:5-51:31 Warning:
-	uses-permission#android.permission.USE_BIOMETRIC was tagged at AndroidManifest.xml:49 to remove other declarations but no other declaration present
-/home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/AndroidManifest.xml:53:5-55:31 Warning:
-	uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION was tagged at AndroidManifest.xml:53 to remove other declarations but no other declaration present
-/home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/AndroidManifest.xml:58:5-60:31 Warning:
-	uses-permission#com.samsung.android.providers.context.permission.WRITE_USE_APP_FEATURE_SURVEY was tagged at AndroidManifest.xml:58 to remove other declarations but no other declaration present
-/home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/main/AndroidManifest.xml:87:9-90:57 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:87 to replace other declarations but no other declaration present
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
 
-> Task :plenty-apps:commons:mergeDebugJniLibFolders
-> Task :plenty-apps:commons:mergeDebugNativeLibs NO-SOURCE
-> Task :plenty-apps:commons:copyDebugJniLibsProjectOnly
-> Task :plenty-apps:commons:compileDebugLibraryResources
-> Task :app:packageFossDebugResources
-> Task :app:processFossDebugNavigationResources
-> Task :app:parseFossDebugLocalResources
-> Task :app:generateFossDebugBuildConfig
-> Task :app:generateFossDebugRFile
-> Task :app:generateFossDebugAssets UP-TO-DATE
-> Task :app:javaPreCompileFossDebug
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 3m 18s
+62 actionable tasks: 62 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+
+## light
+
+- light: tab Library, tab 3 of 4: opened Liked songs, Playlist · 0 songs
+- Settings > Music sources, 1 on: opened a new screen or dialog
+- Settings > Home and Library, Opens on Home: opened a new screen or dialog
+- Settings > Sound, Flat on This phone: opened a new screen or dialog
+- Settings > Streaming and downloads: opened a new screen or dialog
+- Settings > Listen, Shazam: opened a new screen or dialog
+- Settings > Requests: opened a new screen or dialog
+- Settings > Speakers and Music Assistant: opened a new screen or dialog
+- Settings > In the car, Car mode opens by itself: opened a new screen or dialog
+- Settings > Make it yours: opened a new screen or dialog
+- Settings > Accessibility: opened a new screen or dialog
+- Settings > Language and region: opened a new screen or dialog
+- Settings > Notification settings: opened another app (com.android.settings)
+- Settings > About Notification settings: opened a new screen or dialog
+- Settings > Plenty Connect: opened a new screen or dialog
+- Settings > Your data: opened a new screen or dialog
+- Settings > Privacy and security: opened a new screen or dialog
+- Settings > What Plenty Music sends: opened a new screen or dialog
+- Settings > Advanced: opened a new screen or dialog
+- Settings > Help: opened another app (com.android.chrome)
+- Settings > About: opened a new screen or dialog
+
+## dark
+
+- dark: tab Library, tab 3 of 4: opened Liked songs, Playlist · 0 songs
+- Settings > Music sources, 1 on: opened a new screen or dialog
+- Settings > Home and Library, Opens on Home: opened a new screen or dialog
+- Settings > Sound, Flat on This phone: opened a new screen or dialog
+- Settings > Streaming and downloads: opened a new screen or dialog
+- Settings > Listen, Shazam: opened a new screen or dialog
+- Settings > Requests: opened a new screen or dialog
+- Settings > Speakers and Music Assistant: opened a new screen or dialog
+- Settings > In the car, Car mode opens by itself: opened a new screen or dialog
+- Settings > Make it yours: opened a new screen or dialog
+- Settings > Accessibility: opened a new screen or dialog
+- Settings > Language and region: opened a new screen or dialog
+- Settings > Notification settings: opened another app (com.android.settings)
+- Settings > About Notification settings: opened a new screen or dialog
+- Settings > Plenty Connect: opened a new screen or dialog
+- Settings > Your data: opened a new screen or dialog
+- Settings > Privacy and security: opened a new screen or dialog
+- Settings > What Plenty Music sends: opened a new screen or dialog
+- Settings > Advanced: opened a new screen or dialog
+- Settings > Help: opened another app (com.android.chrome)
+- Settings > About: opened a new screen or dialog
+
+## The icon on the home screen
+
+0 problems
 ```
