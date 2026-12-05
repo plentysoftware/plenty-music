@@ -152,6 +152,11 @@ object MusicPlayer {
         if (!started) return
         val keys = (0 until exo.mediaItemCount).map { exo.getMediaItemAt(it).mediaId }
         val saved = Saved(keys.take(2000), exo.currentMediaItemIndex, exo.currentPosition.coerceAtLeast(0), queueFrom)
+        // Carry on elsewhere (Plenty Connect): not while putting the old queue back
+        if (!restoring && keys.isNotEmpty()) {
+            if (exo.isPlaying) org.plentysoftware.music.CarryOn.report(app, keys, saved.index, saved.positionMs, queueFrom)
+            else org.plentysoftware.music.CarryOn.flush(app, keys, saved.index, saved.positionMs, queueFrom)
+        }
         Library.get(app).run {
             runCatching {
                 val f = stateFile()
@@ -200,6 +205,18 @@ object MusicPlayer {
         exo.setMediaItems(tracks.map { item(it) }, if (shuffle && start == 0) (tracks.indices.random()) else start.coerceIn(0, tracks.size - 1), 0)
         exo.prepare()
         exo.play()
+        changed()
+    }
+
+    /** Android Auto (or another controller) set the songs straight on the player: keep the queue in step. */
+    fun adopt(tracks: List<Track>, from: String) {
+        queue = tracks
+        queueFrom = from
+        changed()
+    }
+
+    fun adoptAdded(tracks: List<Track>) {
+        queue = queue + tracks
         changed()
     }
 

@@ -33,7 +33,8 @@ class MusicPrefs(context: Context) {
     var homeSource get() = s("home_source", ""); set(v) = setS("home_source", v)
     var libraryTab get() = s("library_tab", "playlists"); set(v) = setS("library_tab", v)
     var librarySort get() = s("library_sort", "name"); set(v) = setS("library_sort", v)
-    var downloadedOnly get() = b("downloaded_only", false); set(v) = setB("downloaded_only", v)
+    /** Offline mode: only downloaded songs and songs on this phone, and nothing is fetched (kept under the old "downloaded only" key). */
+    var offline get() = b("downloaded_only", false); set(v) = setB("downloaded_only", v)
     fun lastRefresh(id: String) = p.getLong("refresh_$id", 0)
     fun setLastRefresh(id: String, at: Long) = p.edit().putLong("refresh_$id", at).apply()
     /** Files a folder or this phone has in kinds the phone can't play by itself: "ape:12,wma:3". */

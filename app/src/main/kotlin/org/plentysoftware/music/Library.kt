@@ -141,6 +141,7 @@ class Library private constructor(private val context: Context) {
     /** Refreshes anything not refreshed for a while (opening the app does this). */
     fun refreshIfOld(maxAgeMs: Long = 6 * 3600_000L) {
         val prefs = MusicPrefs(context)
+        if (prefs.offline) return
         enabled().filter { System.currentTimeMillis() - prefs.lastRefresh(it.id) > maxAgeMs || snapshotOf(it.id).at == 0L }
             .forEach { refresh(it.id) }
     }
@@ -154,8 +155,38 @@ class Library private constructor(private val context: Context) {
         val playlists: List<Playlist>,
     )
 
-    /** Everything from the chosen sources ([only] = one source id, or null for all). */
+    /** Offline mode is on: only downloaded songs and songs on this phone are shown and played. */
+    val offline get() = MusicPrefs(context).offline
+
+    /** Can play with no connection: on this phone, or downloaded. */
+    fun playableOffline(t: Track) = t.sourceId == "local" || Downloads.get(context).isDownloaded(t.key)
+
+    fun setOffline(on: Boolean) {
+        MusicPrefs(context).offline = on
+        changed()
+    }
+
+    /** Everything from the chosen sources ([only] = one source id, or null for all). In offline mode, only what plays offline. */
     fun merged(only: String? = null): Merged {
+        if (offline) return offlineOnly(mergedAll(only))
+        return mergedAll(only)
+    }
+
+    private fun offlineOnly(m: Merged): Merged {
+        val tracks = m.tracks.filter { playableOffline(it) }
+        val albumKeys = tracks.map { it.sourceId + "|" + it.albumId }.toHashSet()
+        val albumNames = tracks.map { Match.key(it.albumArtist.ifEmpty { it.artist }, it.album) }.toHashSet()
+        val artistNames = tracks.flatMap { listOf(Match.norm(it.artist), Match.norm(it.albumArtist), Match.mainArtist(it.artist)) }.toHashSet()
+        return Merged(
+            tracks,
+            m.albums.filter { it.key in albumKeys || Match.key(it.artist, it.title) in albumNames },
+            m.artists.filter { Match.norm(it.name) in artistNames },
+            // playlists live on the servers
+            emptyList(),
+        )
+    }
+
+    private fun mergedAll(only: String? = null): Merged {
         if (only == null) mergedCache?.let { return it }
         val list = enabled().filter { only == null || it.id == only }
         val snaps = list.map { snapshotOf(it.id) }

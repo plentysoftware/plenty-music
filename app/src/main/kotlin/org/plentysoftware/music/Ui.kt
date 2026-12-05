@@ -250,6 +250,7 @@ abstract class MusicBase : BaseSimpleActivity() {
 
     @UnstableApi
     fun songRadio(t: Track) {
+        if (Library.get(this).offline) { toast("Song radio needs your server. Turn off offline mode first."); return }
         toast("Making a mix…")
         ensureBackgroundThread {
             val mix = runCatching { Library.get(this).source(t)?.instantMix(t) }.getOrNull().orEmpty()

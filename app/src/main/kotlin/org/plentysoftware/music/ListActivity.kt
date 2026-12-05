@@ -51,6 +51,7 @@ class ListActivity : MusicBase() {
         top = PlentyTopBar(this)
         top.showBack { finish() }
         top.setTitle(name)
+        drawPinAction()
         root.addView(top)
         content = vbox().apply { setPadding(dp(16), dp(8), dp(16), dp(24)) }
         root.addView(ScrollView(this).apply { addView(content); setBackgroundColor(page) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
@@ -60,6 +61,26 @@ class ListActivity : MusicBase() {
         MusicPlayer.onChange(changed)
         Downloads.get(this).onChange(changed)
         load()
+    }
+
+    private fun pin(): Pin = when (kind) {
+        "liked" -> Pin("liked", name = "Liked songs")
+        "artist" -> Pin("artist", sourceId, itemId, name, lib.snapshotOf(sourceId).artists.firstOrNull { it.id == itemId }?.image)
+        "playlist" -> Pin("playlist", sourceId, itemId, name, playlist?.cover ?: lib.snapshotOf(sourceId).playlists.firstOrNull { it.id == itemId }?.cover)
+        else -> Pin("album", sourceId, itemId, name, lib.snapshotOf(sourceId).albums.firstOrNull { it.id == itemId }?.cover ?: tracks.firstOrNull()?.cover)
+    }
+
+    /** Pin to Home: shows at the top of Home and Library (and in Android Auto). */
+    private fun drawPinAction() {
+        top.clearActions()
+        val pinned = Pins.isPinned(this, pin())
+        top.addAction(if (pinned) R.drawable.mu_ic_pin_off else R.drawable.mu_ic_pin, if (pinned) "Unpin from Home" else "Pin to Home") {
+            val p = pin().let { if (it.cover == null && tracks.isNotEmpty()) it.copy(cover = tracks.first().cover) else it }
+            if (!Pins.toggle(this, p)) toast("You can pin up to ${Pins.MAX}. Unpin one first (Settings › Home and Library).")
+            else toast(if (pinned) "Unpinned" else "Pinned to Home")
+            drawPinAction()
+            top.colour()
+        }
     }
 
     override fun onDestroy() {
@@ -89,6 +110,17 @@ class ListActivity : MusicBase() {
                 albums = lib.snapshotOf(sourceId).albums.filter { it.artistId == itemId }.sortedByDescending { it.year }
                 tracks = lib.snapshotOf(sourceId).tracks.filter { it.artistId == itemId || Match.mainArtist(it.artist) == Match.norm(name) }
             }
+        }
+        if (lib.offline) {
+            // offline: only what's on the phone, and nothing is fetched
+            tracks = tracks.filter { lib.playableOffline(it) }
+            if (kind == "playlist") {
+                tracks = emptyList()
+                problem = "Playlists come from your server. Turn off offline mode to see this one."
+            }
+            loading = false
+            draw()
+            return
         }
         draw()
         if (kind == "liked") return

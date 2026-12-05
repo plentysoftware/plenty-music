@@ -44,7 +44,7 @@ class MainActivity : MusicBase() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         MusicPlayer.init(this)
-        tab = savedInstanceState?.getString("tab") ?: "home"
+        tab = savedInstanceState?.getString("tab") ?: with(HomeLayout) { this@MainActivity.startTab }.takeIf { t -> HomeLayout.TABS.any { it.first == t } } ?: "home"
         query = savedInstanceState?.getString("query") ?: ""
         discoverTab = savedInstanceState?.getString("discover") ?: "for"
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -102,6 +102,7 @@ class MainActivity : MusicBase() {
         lib.refreshIfOld()
         org.plentysoftware.connect.ConnectSync.schedule(this)
         CarMode.maybeOpen(this)
+        CarryOn.refresh(this) { if (!isDestroyed && tab == "home") draw() }
         draw()
     }
 
@@ -153,6 +154,7 @@ class MainActivity : MusicBase() {
     private fun draw() {
         content.removeAllViews()
         mini.draw()
+        if (lib.offline) content.addView(offlineBanner(), matchW(8))
         when (tab) {
             "home" -> drawHome()
             "search" -> drawSearch()
@@ -185,29 +187,124 @@ class MainActivity : MusicBase() {
         sourceChips()?.let { content.addView(it, matchW(4)) }
         val m = lib.merged(only)
         if (m.tracks.isEmpty()) {
-            content.addView(note(if (lib.isRefreshing) "Getting your library ready… this can take a minute the first time." else "Nothing here yet. Pull your sources in from Settings › Music sources."))
+            content.addView(note(when {
+                lib.offline -> "Nothing to play offline yet. Download albums or playlists (or turn on smart downloads), or turn offline mode off."
+                lib.isRefreshing -> "Getting your library ready… this can take a minute the first time."
+                else -> "Nothing here yet. Pull your sources in from Settings › Music sources."
+            }))
             return
         }
-        // Jump back in: what you played lately, plus your liked songs
         val recent = PlayLog.get(this).since(System.currentTimeMillis() - 30L * 86_400_000).asReversed()
+        HomeLayout.shown(this).forEach { id ->
+            when (id) {
+                "pinned" -> drawPinned()
+                "carry" -> drawCarryOn()
+                "jump" -> drawJumpBackIn(m, recent)
+                "mixes" -> drawMixes(m)
+                "added" -> {
+                    val added = m.albums.sortedByDescending { it.added }.take(15)
+                    if (added.isNotEmpty()) {
+                        content.addView(section("Recently added", "See all") { tabs.select("discover"); tab = "discover"; discoverTab = "added"; setTop(); draw() })
+                        content.addView(tileRow(added.map { al -> tile(al.sourceId, al.cover, al.title, al.artist, 120) { ListActivity.openAlbum(this, al.sourceId, al.id, al.title) } }), matchW())
+                    }
+                }
+                "played" -> {
+                    val tracks = recent.distinctBy { it.key }.mapNotNull { lib.track(it.key) }.filter { !lib.offline || lib.playableOffline(it) }.take(12)
+                    if (tracks.isNotEmpty()) {
+                        content.addView(section("Recently played"))
+                        tracks.forEachIndexed { i, t -> content.addView(trackRow(t, tracks, i, "Recently played")) }
+                    }
+                }
+            }
+        }
+        content.addView(text("Change what's on Home", 0.85f, PlentyTheme.textAccent(this), bold = true).apply {
+            gravity = Gravity.CENTER; setPadding(0, dp(20), 0, dp(8)); isClickable = true
+            setOnClickListener { open(SettingsActivity::class.java) { putExtra(SettingsActivity.PAGE, SettingsActivity.HOME) } }
+        }, matchW())
+    }
+
+    /** Offline mode is on: say so at the top of every tab, with a way out. */
+    private fun offlineBanner(): View = hbox().apply {
+        background = PlentyUi.rounded(this@MainActivity, card, 16)
+        setPadding(dp(12), dp(10), dp(8), dp(10))
+        addView(icon(R.drawable.mu_ic_offline, muted, 20))
+        addView(text("Offline mode: only downloaded music and songs on this phone", 0.84f, lines = 2).apply { setPadding(dp(10), 0, dp(6), 0) }, weight())
+        addView(text("Turn off", 0.88f, PlentyTheme.textAccent(this@MainActivity), bold = true).apply {
+            setPadding(dp(10), dp(8), dp(8), dp(8)); isClickable = true; contentDescription = "Turn off offline mode"
+            setOnClickListener { lib.setOffline(false); lib.refreshIfOld(); draw() }
+        })
+    }
+
+    private fun pinView(p: Pin, size: Int): View {
+        val round = p.kind == "artist"
+        val v = if (p.kind == "liked") vbox().apply {
+            addView(android.widget.FrameLayout(this@MainActivity).apply {
+                background = PlentyUi.rounded(this@MainActivity, bar, 14)
+                addView(icon(R.drawable.mu_ic_heart, PlentyTheme.onColor(bar), 40), android.widget.FrameLayout.LayoutParams(dp(40), dp(40), Gravity.CENTER))
+            }, LinearLayout.LayoutParams(dp(size), dp(size)))
+            addView(text(p.name, 0.88f, bold = true).apply { setPadding(0, dp(6), 0, 0); maxWidth = dp(size) })
+            isClickable = true; contentDescription = p.name
+            setOnClickListener { Pins.open(this@MainActivity, p) }
+        } else tile(p.sourceId, p.cover, p.name, when (p.kind) { "artist" -> "Artist"; "playlist" -> "Playlist"; else -> "Album" }, size, round = round) { Pins.open(this, p) }
+        v.setOnLongClickListener {
+            PlentyDialogs.choose(this, p.name, null, listOf(
+                PlentyChoice("Unpin") { Pins.remove(this, p); draw() },
+                PlentyChoice("Arrange pins") { open(SettingsActivity::class.java) { putExtra(SettingsActivity.PAGE, SettingsActivity.HOME) } },
+            ))
+            true
+        }
+        return v
+    }
+
+    private fun drawPinned() {
+        val pins = Pins.all(this).filter { Pins.usable(this, it) }
+        if (pins.isEmpty()) return
+        content.addView(section("Pinned"))
+        content.addView(tileRow(pins.map { pinView(it, 120) }), matchW())
+    }
+
+    /** Carry on: the last thing playing on another of your phones or tablets (through Plenty Connect). */
+    private fun drawCarryOn() {
+        val other = CarryOn.elsewhere(this) ?: return
+        val t = lib.track(other.keys.getOrNull(other.index) ?: return) ?: return
+        if (lib.offline && !lib.playableOffline(t)) return
+        // already playing it here: nothing to carry on
+        if (MusicPlayer.current?.key == t.key) return
+        content.addView(section("Carry on"))
+        content.addView(hbox().apply {
+            background = bg(card, 18)
+            setPadding(dp(8), dp(8), dp(8), dp(8))
+            addView(cover(t.sourceId, t.cover, t.title, 56, 12))
+            val w = vbox().apply { setPadding(dp(12), 0, dp(8), 0) }
+            w.addView(text(t.title, 1f, bold = true))
+            w.addView(text("${t.artist} · on ${other.device} · ${Match.mmss(other.positionMs)}", 0.82f, muted, lines = 2))
+            addView(w, weight())
+            addView(button("Play here", R.drawable.mu_ic_play) { CarryOn.playHere(this@MainActivity, other) })
+        }, matchW(4))
+    }
+
+    private fun drawJumpBackIn(m: Library.Merged, recent: List<PlayLog.Play>) {
         val jump = mutableListOf<View>()
         val liked = m.tracks.filter { it.liked }
         if (liked.isNotEmpty()) jump += smallTile("", null, "Liked songs", R.drawable.mu_ic_heart) { ListActivity.openLiked(this) }
         recent.map { it.key.substringBefore('|') to it }.distinctBy { (_, p) -> p.album.ifEmpty { p.title } }.take(5).forEach { (src, p) ->
             val t = lib.track(p.key)
-            if (t != null && t.albumId.isNotEmpty()) jump += smallTile(src, t.cover, t.album.ifEmpty { t.title }, null) { ListActivity.openAlbum(this, src, t.albumId, t.album) }
+            if (t != null && t.albumId.isNotEmpty() && (!lib.offline || lib.playableOffline(t))) jump += smallTile(src, t.cover, t.album.ifEmpty { t.title }, null) { ListActivity.openAlbum(this, src, t.albumId, t.album) }
         }
-        if (jump.isNotEmpty()) {
-            content.addView(section("Jump back in"))
-            jump.chunked(2).forEach { pair ->
-                val row = hbox()
-                pair.forEachIndexed { i, v -> row.addView(v, LinearLayout.LayoutParams(0, dp(56), 1f).apply { if (i == 0) marginEnd = dp(8) }) }
-                if (pair.size == 1) row.addView(View(this), LinearLayout.LayoutParams(0, dp(56), 1f))
-                content.addView(row, matchW(8))
-            }
+        if (jump.isEmpty()) return
+        content.addView(section("Jump back in"))
+        jump.chunked(2).forEach { pair ->
+            val row = hbox()
+            pair.forEachIndexed { i, v -> row.addView(v, LinearLayout.LayoutParams(0, dp(56), 1f).apply { if (i == 0) marginEnd = dp(8) }) }
+            if (pair.size == 1) row.addView(View(this), LinearLayout.LayoutParams(0, dp(56), 1f))
+            content.addView(row, matchW(8))
         }
+    }
+
+    private fun drawMixes(m: Library.Merged) {
         // Mixes, all from your own library
         content.addView(section("Mixes for you"))
+        val liked = m.tracks.filter { it.liked }
         val mixes = mutableListOf<View>()
         if (liked.size >= 5) mixes += mixTile("Liked mix", "Your liked songs, shuffled", 0) { MusicPlayer.play(this, liked.shuffled(), 0, "Liked mix") }
         val playedKeys = PlayLog.get(this).since(System.currentTimeMillis() - 365L * 86_400_000).map { it.key }.toSet()
@@ -217,18 +314,6 @@ class MainActivity : MusicBase() {
         if (fresh.isNotEmpty()) mixes += mixTile("Fresh in your library", "Added this month", 6) { MusicPlayer.play(this, fresh.shuffled(), 0, "Fresh in your library") }
         mixes += mixTile("Everything", "${m.tracks.size} songs, shuffled", 1) { MusicPlayer.play(this, m.tracks.shuffled().take(500), 0, "Everything") }
         content.addView(tileRow(mixes), matchW())
-        // Recently added
-        val added = m.albums.sortedByDescending { it.added }.take(15)
-        if (added.isNotEmpty()) {
-            content.addView(section("Recently added", "See all") { tabs.select("discover"); tab = "discover"; setTop(); draw() })
-            content.addView(tileRow(added.map { al -> tile(al.sourceId, al.cover, al.title, al.artist, 120) { ListActivity.openAlbum(this, al.sourceId, al.id, al.title) } }), matchW())
-        }
-        val played = recent.distinctBy { it.key }.take(12)
-        if (played.isNotEmpty()) {
-            content.addView(section("Recently played"))
-            val tracks = played.mapNotNull { lib.track(it.key) }
-            tracks.forEachIndexed { i, t -> content.addView(trackRow(t, tracks, i, "Recently played")) }
-        }
     }
 
     private fun smallTile(src: String, coverId: String?, title: String, iconRes: Int?, onClick: () -> Unit): View = hbox().apply {
@@ -292,14 +377,19 @@ class MainActivity : MusicBase() {
         }
     }
 
-    fun listRow(src: String, coverId: String?, title: String, sub: String, round: Boolean = false, badge: String? = null, onClick: () -> Unit): View = hbox().apply {
+    fun listRow(src: String, coverId: String?, title: String, sub: String, round: Boolean = false, badge: String? = null, iconRes: Int? = null, onClick: () -> Unit): View = hbox().apply {
         background = bg(page, 14)
         setPadding(dp(4), dp(6), dp(4), dp(6))
         minimumHeight = dp(64)
         isClickable = true
         contentDescription = "$title, $sub"
         setOnClickListener { onClick() }
-        addView(cover(src, coverId, title, 52, 12, round))
+        // built-in lists (Liked songs, Listen finds) get an icon tile instead of a letter
+        if (iconRes != null) addView(android.widget.FrameLayout(this@MainActivity).apply {
+            background = PlentyUi.rounded(this@MainActivity, bar, 12)
+            addView(icon(iconRes, PlentyTheme.onColor(bar), 26), android.widget.FrameLayout.LayoutParams(dp(26), dp(26), Gravity.CENTER))
+        }, LinearLayout.LayoutParams(dp(52), dp(52)))
+        else addView(cover(src, coverId, title, 52, 12, round))
         val words = vbox().apply { setPadding(dp(12), 0, dp(6), 0) }
         words.addView(text(title, 1f, bold = true))
         words.addView(text(sub, 0.84f, muted))
@@ -314,33 +404,37 @@ class MainActivity : MusicBase() {
         content.addView(chips(items, prefs.libraryTab) { prefs.libraryTab = it; draw() }, matchW(4))
         sourceChips()?.let { content.addView(it, matchW(8)) }
         val m = lib.merged(only)
-        val dl = Downloads.get(this)
-        val showOnlyDownloaded = prefs.downloadedOnly && prefs.libraryTab != "downloads"
-        val tracks = if (showOnlyDownloaded) m.tracks.filter { dl.isDownloaded(it.key) || it.sourceId == "local" } else m.tracks
+        val tracks = m.tracks
+        if (with(HomeLayout) { this@MainActivity.libraryTop }) drawLibraryTop()
         val badges = lib.accounts.count { it.enabled } > 1
         fun badge(src: String) = if (badges) sourceName(src).uppercase().take(10) else null
         if (prefs.libraryTab != "downloads") {
             content.addView(hbox().apply {
                 setPadding(dp(2), dp(10), dp(2), dp(4))
                 addView(text(sortLabel(), 0.85f, muted).apply { isClickable = true; setOnClickListener { pickSort() } }, weight())
-                addView(text(if (prefs.downloadedOnly) "Downloaded only ✓" else "Downloaded only", 0.85f, PlentyTheme.textAccent(this@MainActivity), bold = true).apply {
-                    isClickable = true; setPadding(dp(8), dp(8), dp(4), dp(8)); setOnClickListener { prefs.downloadedOnly = !prefs.downloadedOnly; draw() }
+                addView(hbox().apply {
+                    gravity = Gravity.CENTER_VERTICAL
+                    isClickable = true; setPadding(dp(8), dp(8), dp(4), dp(8))
+                    contentDescription = if (lib.offline) "Offline mode is on. Tap to turn it off" else "Offline mode is off. Tap to turn it on"
+                    addView(icon(R.drawable.mu_ic_offline, PlentyTheme.textAccent(this@MainActivity), 18).apply { (layoutParams as? LinearLayout.LayoutParams)?.marginEnd = dp(6) })
+                    addView(text(if (lib.offline) "Offline ✓" else "Offline", 0.85f, PlentyTheme.textAccent(this@MainActivity), bold = true))
+                    setOnClickListener { toggleOffline() }
                 })
             })
         }
         when (prefs.libraryTab) {
             "playlists" -> {
                 val liked = tracks.filter { it.liked }
-                content.addView(listRow("", null, "Liked songs", "Playlist · ${fmtCount(liked.size, "song")}") { ListActivity.openLiked(this) })
-                content.addView(listRow("", null, "Songs found with Listen", "Your finds, in and out of your library") { open(ListenActivity::class.java) { putExtra("history", true) } })
+                content.addView(listRow("", null, "Liked songs", "Playlist · ${fmtCount(liked.size, "song")}", iconRes = R.drawable.mu_ic_heart) { ListActivity.openLiked(this) })
+                content.addView(listRow("", null, "Songs found with Listen", "Your finds, in and out of your library", iconRes = R.drawable.mu_ic_listen) { open(ListenActivity::class.java) { putExtra("history", true) } })
+                if (lib.offline) content.addView(note("Playlists come from your servers, so they're hidden in offline mode. Downloaded songs from them are under Downloads."))
                 val pls = sorted(m.playlists, { it.name }, { 0L })
                 if (pls.isEmpty()) content.addView(note("No playlists yet. Tap + to make one, or the import button to bring one in from Spotify, Apple Music or a file."))
                 pls.forEach { p -> content.addView(listRow(p.sourceId, p.cover, p.name, "Playlist · ${fmtCount(p.trackCount, "song")}", badge = badge(p.sourceId)) { ListActivity.openPlaylist(this, p) }) }
             }
             "downloads" -> drawDownloads()
             "albums" -> {
-                val keys = tracks.map { it.sourceId + "|" + it.albumId }.toSet()
-                val albums = sorted(m.albums.filter { !showOnlyDownloaded || (it.sourceId + "|" + it.id) in keys }, { it.title }, { it.added })
+                val albums = sorted(m.albums, { it.title }, { it.added })
                 if (albums.isEmpty()) content.addView(note("No albums here."))
                 albums.take(400).forEach { al -> content.addView(listRow(al.sourceId, al.cover, al.title, listOfNotNull(al.artist.ifEmpty { null }, al.year.takeIf { it > 0 }?.toString()).joinToString(" · "), badge = badge(al.sourceId)) { ListActivity.openAlbum(this, al.sourceId, al.id, al.title) }) }
                 if (albums.size > 400) content.addView(note("Showing 400 of ${albums.size}. Search to find the rest."))
@@ -364,6 +458,33 @@ class MainActivity : MusicBase() {
                 if (genres.isEmpty()) content.addView(note("Your songs don't have genres yet."))
                 genres.forEach { (g, list) -> content.addView(listRow("", null, g, fmtCount(list.size, "song")) { MusicPlayer.play(this, list.shuffled(), 0, "Genre · $g") }) }
             }
+        }
+    }
+
+    private fun toggleOffline() {
+        val on = !lib.offline
+        lib.setOffline(on)
+        if (!on) lib.refreshIfOld()
+        toast(if (on) "Offline mode on: only music you can play with no connection" else "Offline mode off")
+        draw()
+    }
+
+    /** Pinned items and what you played lately, above the Library lists. */
+    private fun drawLibraryTop() {
+        val pins = Pins.all(this).filter { Pins.usable(this, it) }
+        if (pins.isNotEmpty()) {
+            content.addView(section("Pinned"))
+            content.addView(tileRow(pins.map { pinView(it, 96) }), matchW())
+        }
+        val recent = PlayLog.get(this).since(System.currentTimeMillis() - 30L * 86_400_000).asReversed()
+            .distinctBy { it.album.ifEmpty { it.key } }.mapNotNull { lib.track(it.key) }.filter { !lib.offline || lib.playableOffline(it) }.take(10)
+        if (recent.isNotEmpty()) {
+            content.addView(section("Recently played"))
+            content.addView(tileRow(recent.map { t ->
+                tile(t.sourceId, t.cover, t.album.ifEmpty { t.title }, t.albumArtist.ifEmpty { t.artist }, 96) {
+                    if (t.albumId.isNotEmpty()) ListActivity.openAlbum(this, t.sourceId, t.albumId, t.album) else MusicPlayer.play(this, listOf(t), 0, "Recently played")
+                }
+            }), matchW())
         }
     }
 
@@ -450,6 +571,7 @@ class MainActivity : MusicBase() {
         }
         if (discoverTab == "for" || discoverTab == "radio") {
             content.addView(section("Radio from your favourite artists"))
+            if (lib.offline) { content.addView(note("Radio mixes come from your server. Turn off offline mode to use them.")); return }
             val top = PlayLog.get(this).top(System.currentTimeMillis() - 90L * 86_400_000, 40).mapNotNull { lib.track(it.first.key) }
                 .ifEmpty { m.tracks.filter { it.liked }.ifEmpty { m.tracks.sortedByDescending { it.playCount }.take(40) } }
             val seeds = top.distinctBy { Match.mainArtist(it.artist) }.take(8)
@@ -462,6 +584,7 @@ class MainActivity : MusicBase() {
 
     private fun drawNewReleases(m: Library.Merged, full: Boolean) {
         content.addView(section("New releases from your artists"))
+        if (lib.offline) { content.addView(note("New releases are checked online. Turn off offline mode to see them.")); return }
         val cached = Discover.cached(this)
         if (cached == null) {
             if (System.currentTimeMillis() - Discover.failedAt < 15 * 60_000L && !Discover.isRefreshing) {
