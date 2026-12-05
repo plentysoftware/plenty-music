@@ -202,3 +202,48 @@ class FindKeyTest {
         assertEquals("1234|Song Two", org.plentysoftware.music.listen.ListenHistory.key(f))
     }
 }
+
+class FormatsTest {
+    @Test fun phonePlaysCommonFormats() {
+        listOf("song.mp3", "a/b/Song.FLAC", "x.m4a", "x.ogg", "x.opus", "x.wav", "x.mka", "x.ac3", "flac", "m4a", "mp3,mp2").forEach {
+            assertTrue(it, Formats.phonePlays(it))
+        }
+    }
+
+    @Test fun serverOnlyFormats() {
+        listOf("x.wma", "x.ape", "x.wv", "x.aiff", "x.dsf", "x.dff", "x.tta", "ape", "asf", "dsf").forEach {
+            assertTrue(it, !Formats.phonePlays(it))
+        }
+    }
+
+    @Test fun unknownIsTried() {
+        assertTrue(Formats.phonePlays(""))
+        assertTrue(Formats.phonePlays("mystery"))
+    }
+
+    @Test fun folderListsEveryKnownAudioFile() {
+        assertTrue(org.plentysoftware.music.sources.FolderSource.isAudio("Music/A/B/01 x.ape"))
+        assertTrue(org.plentysoftware.music.sources.FolderSource.isAudio("Music/A/B/01 x.flac"))
+        assertTrue(!org.plentysoftware.music.sources.FolderSource.isAudio("Music/A/B/cover.jpg"))
+    }
+}
+
+@androidx.media3.common.util.UnstableApi
+class CarryOnTest {
+    @Test fun sameServerSameKeyOnEveryPhone() {
+        val a = Account("phone-a-id", "jellyfin", "Home", url = "http://192.168.1.10:8096/", userId = "ABC")
+        val b = Account("phone-b-id", "jellyfin", "Jellyfin", url = "http://192.168.1.10:8096", userId = "abc")
+        assertEquals(CarryOn.serverKey(a), CarryOn.serverKey(b))
+    }
+
+    @Test fun differentUserDifferentKey() {
+        val a = Account("1", "jellyfin", "Home", url = "http://nas:8096", userId = "declan")
+        val b = Account("2", "jellyfin", "Home", url = "http://nas:8096", userId = "emily")
+        assertTrue(CarryOn.serverKey(a) != CarryOn.serverKey(b))
+    }
+
+    @Test fun phoneSongsMatchByName() {
+        assertEquals("phone", CarryOn.serverKey(Account("local", "local", "This phone")))
+        assertEquals("phone", CarryOn.serverKey(null))
+    }
+}
