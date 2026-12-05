@@ -24,6 +24,7 @@ class LocalSource(private val context: Context, override val account: Account) :
     override fun snapshot(progress: (String) -> Unit): LibrarySnapshot {
         progress("Songs on this phone")
         val tracks = mutableListOf<Track>()
+        val skipped = mutableListOf<String>()
         val uri = MediaStore.Audio.Media.EXTERNAL_CONTENT_URI
         val cols = mutableListOf(
             MediaStore.Audio.Media._ID, MediaStore.Audio.Media.TITLE, MediaStore.Audio.Media.ARTIST, MediaStore.Audio.Media.ALBUM,
@@ -36,6 +37,7 @@ class LocalSource(private val context: Context, override val account: Account) :
                     val id = c.getLong(0)
                     val rel = c.getString(11) ?: ""
                     if (rel.contains("Android/data/org.plentysoftware.music") || rel.contains("/Android/media/org.plentysoftware.music")) continue
+                    if (!org.plentysoftware.music.Formats.phonePlays(rel)) { skipped += org.plentysoftware.music.Formats.ext(rel); continue }
                     val albumId = c.getLong(4)
                     val trackField = c.getInt(7)
                     tracks += Track(
@@ -51,6 +53,7 @@ class LocalSource(private val context: Context, override val account: Account) :
         } catch (_: SecurityException) {
             // no permission yet: nothing to show until it's given
         }
+        org.plentysoftware.music.MusicPrefs(context).setSkipped(account.id, skipped)
         val albums = tracks.groupBy { it.albumId }.map { (id, list) ->
             val first = list.first()
             Album(account.id, id, first.album.ifEmpty { "Unknown album" }, first.albumArtist, first.artistId, first.year, first.cover, list.size, list.maxOf { it.added })

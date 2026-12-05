@@ -36,6 +36,9 @@ class MusicPrefs(context: Context) {
     var downloadedOnly get() = b("downloaded_only", false); set(v) = setB("downloaded_only", v)
     fun lastRefresh(id: String) = p.getLong("refresh_$id", 0)
     fun setLastRefresh(id: String, at: Long) = p.edit().putLong("refresh_$id", at).apply()
+    /** Files a folder or this phone has in kinds the phone can't play by itself: "ape:12,wma:3". */
+    fun skipped(id: String): Map<String, Int> = s("skipped_$id", "").split(',').mapNotNull { e -> e.split(':').takeIf { it.size == 2 }?.let { it[0] to (it[1].toIntOrNull() ?: 0) } }.toMap()
+    fun setSkipped(id: String, exts: List<String>) = setS("skipped_$id", exts.groupingBy { it }.eachCount().entries.joinToString(",") { "${it.key}:${it.value}" })
     fun problem(id: String): String? = p.getString("problem_$id", null)
     fun setProblem(id: String, v: String?) = setS("problem_$id", v)
 

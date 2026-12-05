@@ -121,8 +121,14 @@ class SubsonicSource(override val account: Account) : Source {
 
     override fun stream(track: Track, maxKbps: Int?): StreamInfo {
         val p = mutableMapOf<String, Any?>("id" to track.id)
-        if (maxKbps != null) { p["maxBitRate"] = maxKbps; p["format"] = "mp3" } else p["format"] = "raw"
-        return StreamInfo(url("stream", p), transcoded = maxKbps != null)
+        val phonePlays = org.plentysoftware.music.Formats.phonePlays(track.container)
+        when {
+            maxKbps != null -> { p["maxBitRate"] = maxKbps; p["format"] = "mp3" }
+            // WMA, APE, DSD...: the server converts them (Navidrome's highest-quality MP3; it has no lossless converter by default)
+            !phonePlays -> { p["maxBitRate"] = 320; p["format"] = "mp3" }
+            else -> p["format"] = "raw"
+        }
+        return StreamInfo(url("stream", p), transcoded = maxKbps != null || !phonePlays)
     }
 
     override fun coverUrl(cover: String?, size: Int): String? = cover?.takeIf { it.isNotEmpty() }?.let { url("getCoverArt", mapOf("id" to it, "size" to size)) }

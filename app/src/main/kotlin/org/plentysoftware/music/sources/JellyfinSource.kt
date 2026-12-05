@@ -153,13 +153,17 @@ class JellyfinSource(private val context: Context, override val account: Account
 
     override fun stream(track: Track, maxKbps: Int?): StreamInfo {
         val token = account.token
-        return if (maxKbps == null) {
+        val phonePlays = org.plentysoftware.music.Formats.phonePlays(track.container)
+        return if (maxKbps == null && phonePlays) {
             StreamInfo("$base/Audio/${track.id}/stream?static=true&api_key=${Http.enc(token)}", headers())
         } else {
+            // Either a lower quality was asked for (converted to MP3), or the phone can't open this kind of file
+            // (WMA, APE, DSD...): then the server converts it to FLAC, so nothing is lost.
+            val lossless = maxKbps == null
             val q = Http.query(mapOf(
-                "UserId" to account.userId, "DeviceId" to deviceId, "MaxStreamingBitrate" to maxKbps * 1000,
-                "Container" to "opus,mp3,aac,m4a,flac,webma,webm,wav,ogg", "TranscodingContainer" to "mp3", "TranscodingProtocol" to "http",
-                "AudioCodec" to "mp3", "api_key" to token,
+                "UserId" to account.userId, "DeviceId" to deviceId, "MaxStreamingBitrate" to (maxKbps ?: 100_000) * 1000,
+                "Container" to "opus,mp3,aac,m4a,m4b,flac,webma,webm,wav,ogg,oga,mka,ac3,eac3", "TranscodingContainer" to if (lossless) "flac" else "mp3",
+                "TranscodingProtocol" to "http", "AudioCodec" to if (lossless) "flac" else "mp3", "api_key" to token,
             ))
             StreamInfo("$base/Audio/${track.id}/universal?$q", headers(), transcoded = true)
         }

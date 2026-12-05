@@ -37,7 +37,10 @@ class FolderSource(private val context: Context, override val account: Account) 
 
     override fun snapshot(progress: (String) -> Unit): LibrarySnapshot {
         progress("Reading folders")
-        val files = list("", recursive = true) { progress("Reading folders ($it)") }.filter { isAudio(it.path) }
+        val all = list("", recursive = true) { progress("Reading folders ($it)") }.filter { isAudio(it.path) }
+        // the phone can't open some kinds of file on its own (WMA, APE...): count them so Settings can say so
+        val files = all.filter { org.plentysoftware.music.Formats.phonePlays(it.path) }
+        org.plentysoftware.music.MusicPrefs(context).setSkipped(account.id, all.filterNot { org.plentysoftware.music.Formats.phonePlays(it.path) }.map { org.plentysoftware.music.Formats.ext(it.path) })
         val tracks = files.map { f ->
             val parts = f.path.trim('/').split('/')
             val file = parts.last()
@@ -186,8 +189,7 @@ class FolderSource(private val context: Context, override val account: Account) 
     }
 
     companion object {
-        private val AUDIO = setOf("mp3", "flac", "m4a", "aac", "ogg", "opus", "wav", "wma", "alac", "aiff", "aif", "ape", "wv", "mka", "webm", "oga")
-        fun isAudio(path: String) = path.substringAfterLast('.', "").lowercase() in AUDIO
+        fun isAudio(path: String) = org.plentysoftware.music.Formats.ext(path) in org.plentysoftware.music.Formats.ALL
 
         /** "01 - Song", "1. Song", "01 Song" -> (1, "Song") */
         fun splitName(name: String): Pair<Int, String> {

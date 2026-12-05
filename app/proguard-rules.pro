@@ -7,3 +7,5 @@
 -dontwarn net.engio.mbassy.**
 -keep class com.hierynomus.** { *; }
 -keep class net.engio.mbassy.** { *; }
+# The FFmpeg audio decoder is found by name at run time
+-keep class androidx.media3.decoder.ffmpeg.** { *; }

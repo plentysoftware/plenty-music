@@ -72,7 +72,10 @@ object MusicPlayer {
         if (started) return
         started = true
         app = context.applicationContext
+        // FFmpeg's decoders step in for anything the phone's own can't play (ALAC on older phones, AC-3, DTS, TrueHD)
         val renderers = object : DefaultRenderersFactory(app) {
+            init { setExtensionRendererMode(EXTENSION_RENDERER_MODE_ON) }
+
             override fun buildAudioSink(context: Context, enableFloatOutput: Boolean, enableAudioTrackPlaybackParams: Boolean): AudioSink =
                 DefaultAudioSink.Builder(context)
                     .setEnableFloatOutput(false)

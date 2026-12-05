@@ -92,6 +92,7 @@ dependencies {
     implementation(libs.media3.exoplayer)
     implementation(libs.media3.session)
     implementation(libs.media3.common)
+    implementation(libs.media3.ffmpeg)
     implementation(libs.coroutines.android)
     implementation(libs.smbj)
     // only for WebDAV's PROPFIND, which Android's own HttpURLConnection refuses to send
