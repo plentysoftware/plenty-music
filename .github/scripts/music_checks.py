@@ -52,6 +52,7 @@ def note(line):
 def problem(line):
     problems.append(line)
     note("**Problem:** " + line)
+    shot("Problem: " + line.split("\n")[0][:50])
 
 
 def shot(name):
@@ -296,24 +297,36 @@ def main():
             note(f"- {name}: plays.")
         shell("input swipe 540 600 540 1700 300")
 
-    # Listen while music plays: closed the app in 0.3.0
+    # Listen while music plays: closed the app in 0.3.0. With music playing the screen never sits still, so the
+    # screen reader often can't read it: open Listen directly and tap its big button where it is drawn.
     note("\n## Listen while music plays\n")
     tap_text(made.get("MP3", made["WAV"])[3:].rsplit(".", 1)[0], wait=3)
-    if not tap_text("Listen: find out what's playing", wait=2):
-        problem("The Listen button isn't in the top bar.")
+    before = playing()
+    shell(f"am start -n {PKG}/org.plentysoftware.music.ListenActivity")
+    time.sleep(2.5)
+    n = find("Tap to listen")
+    if n is not None:
+        tap(n, 1)
     else:
-        if not tap_text("Tap to listen", wait=1):
-            problem("Listen's big button wasn't found.")
-        time.sleep(7)
-        shot("Listen, started while music played")
-        c = crashed()
-        if c:
-            problem(f"Listen closed the app.\n```\n{c}\n```")
-        elif "ListenActivity" not in top():
-            problem(f"Listen didn't stay open (on {top()} now).")
-        else:
-            note("- Listen started with music playing and the app stayed open: " + (texts()[:200]))
-        back()
+        size = re.findall(r"(\d+)x(\d+)", shell("wm size"))
+        w, h = (int(size[-1][0]), int(size[-1][1])) if size else (1080, 2400)
+        dens = re.findall(r"(\d+)", shell("wm density"))
+        d = int(dens[-1]) / 160 if dens else 2.625
+        shell(f"input tap {w // 2} {int(270 * d)}")
+        time.sleep(1)
+    time.sleep(7)
+    shot(f"Listen, started while music played (player was {before})")
+    c = crashed()
+    if c:
+        problem(f"Listen closed the app.\n```\n{c}\n```")
+    elif "ListenActivity" not in top():
+        problem(f"Listen didn't stay open (on {top()} now).")
+    else:
+        note(f"- Listen started with music playing (player was {before}) and the app stayed open.")
+    back()
+    # the rest is checked with the music paused, so the screen can be read
+    shell("input keyevent KEYCODE_MEDIA_PAUSE")
+    time.sleep(2)
 
     # offline mode
     note("\n## Offline mode\n")
