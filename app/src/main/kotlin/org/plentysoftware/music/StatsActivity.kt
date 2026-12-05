@@ -86,7 +86,8 @@ class StatsActivity : MusicBase() {
         left.addView(text("Top artist", 0.78f, dim))
         val artist = story.topArtist
         val art = lib.merged().artists.firstOrNull { Match.norm(it.name) == Match.norm(artist) }
-        left.addView(cover(art?.sourceId ?: "", art?.image, artist.ifEmpty { "?" }, 56, 0, round = true), wrap().apply { topMargin = dp(6) })
+        // keep the avatar's own size (a wrap-content size squashed it into an oval)
+        left.addView(cover(art?.sourceId ?: "", art?.image, artist.ifEmpty { "?" }, 56, 0, round = true), android.widget.LinearLayout.LayoutParams(dp(56), dp(56)).apply { topMargin = dp(6) })
         left.addView(text(artist.ifEmpty { "Not yet" }, 1f, white, bold = true).apply { setPadding(0, dp(6), 0, 0) })
         if (story.topArtistPlays > 0) left.addView(text(fmtCount(story.topArtistPlays, "play"), 0.8f, dim))
         grid.addView(left, weight())

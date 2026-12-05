@@ -70,6 +70,9 @@ object Jam {
         server = s
         address = "http://$ip:${s.localPort}/?k=$key"
         guests.clear()
+        lastActivity = System.currentTimeMillis()
+        main.removeCallbacks(watchdog)
+        main.postDelayed(watchdog, CHECK_MS)
         acceptor.execute {
             while (!s.isClosed) {
                 val c = try { s.accept() } catch (_: Exception) { break }
@@ -79,7 +82,23 @@ object Jam {
         return true
     }
 
+    /** The last time a guest did anything (or the music was playing). */
+    @Volatile private var lastActivity = 0L
+    private const val CHECK_MS = 5 * 60_000L
+    /** A Jam nobody uses ends by itself: no guests and no music for 30 minutes. */
+    private const val IDLE_MS = 30 * 60_000L
+
+    private val watchdog: Runnable = object : Runnable {
+        override fun run() {
+            if (!running) return
+            if (MusicPlayer.isPlaying) lastActivity = System.currentTimeMillis()
+            if (System.currentTimeMillis() - lastActivity > IDLE_MS) { stop(); onChange?.invoke(); return }
+            main.postDelayed(this, CHECK_MS)
+        }
+    }
+
     fun stop() {
+        main.removeCallbacks(watchdog)
         runCatching { server?.close() }
         server = null
         address = null
@@ -102,6 +121,7 @@ object Jam {
     }
 
     private fun handle(context: Context, c: Socket) {
+        lastActivity = System.currentTimeMillis()
         c.use { sock ->
             sock.soTimeout = 10_000
             val r = BufferedReader(InputStreamReader(sock.getInputStream(), Charsets.UTF_8))
@@ -254,8 +274,9 @@ class JamActivity : MusicBase() {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         top = PlentyTopBar(this)
-        top.showBack { finish() }
+        top.showBack { leave() }
         top.setTitle("Jam")
+        onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPressedCallback(true) { override fun handleOnBackPressed() = leave() })
         root.addView(top)
         content = vbox().apply { setPadding(dp(16), dp(12), dp(16), dp(24)) }
         root.addView(ScrollView(this).apply { addView(content); setBackgroundColor(page) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
@@ -263,6 +284,14 @@ class JamActivity : MusicBase() {
         Jam.onChange = changed
         MusicPlayer.onChange(changed)
         if (!Jam.start(this)) toast("Connect to Wi-Fi first: guests join on the same Wi-Fi")
+    }
+
+    /** Leaving the Jam screen asks whether to keep it going (before, it kept running unseen). */
+    private fun leave() {
+        if (!Jam.running) { finish(); return }
+        org.plentysoftware.ui.PlentyDialogs.show(this, "Keep the Jam going?",
+            "Guests can keep adding songs while you use other apps. It ends by itself after 30 minutes with no guests and no music.",
+            "Keep it going", { finish() }, "End the Jam", { Jam.stop(); finish() })
     }
 
     override fun onDestroy() {

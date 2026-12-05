@@ -296,7 +296,7 @@ class NowPlayingActivity : MusicBase() {
         choices += PlentyChoice("Sleep timer", if (MusicPlayer.sleepAt > 0 || MusicPlayer.sleepEndOfSong) sleepText() else "Stop the music after a while") { sleepMenu() }
         choices += PlentyChoice("Sound and equaliser", "${MusicPrefs(this).eqPreset(MusicPlayer.output)} on ${MusicPlayer.output}") { open(SettingsActivity::class.java) { putExtra(SettingsActivity.PAGE, SettingsActivity.SOUND) } }
         choices += PlentyChoice("Play on…", MusicPlayer.output) { open(PlayOnActivity::class.java) }
-        choices += PlentyChoice("Start a Jam", "Friends add songs from their phones") { open(JamActivity::class.java) }
+        choices += PlentyChoice(if (Jam.running) "Jam (on now)" else "Start a Jam", if (Jam.running) "See who's in, or end it" else "Friends add songs from their phones") { open(JamActivity::class.java) }
         choices += PlentyChoice("Car mode", "Big buttons for driving") { open(CarModeActivity::class.java) }
         val caps = Library.get(this).source(t)?.caps ?: emptySet()
         if (Cap.INSTANT_MIX in caps) choices += PlentyChoice("Song radio") { songRadio(t) }
