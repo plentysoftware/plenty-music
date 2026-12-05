@@ -52,7 +52,7 @@ class SettingsActivity : MusicBase() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        screen = PlentySettingsScreen(this, ::page) { row -> if (SharedPages.changesLook(row, this)) recreate() }
+        screen = PlentySettingsScreen(this, ::page) { row -> if (SharedPages.changesLook(row, this)) { Widgets.refreshAll(this); recreate() } }
         screen.onCreate()
         lib.onChange(changed)
         loadServer()
