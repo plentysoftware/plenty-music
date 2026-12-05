@@ -48,7 +48,13 @@ Plenty Music plays your own music library from Jellyfin, Emby, Navidrome or any 
 ## What it does
 
 - **All your music together**: Jellyfin, Emby, Navidrome and Subsonic servers, SMB and WebDAV folders, and this phone, merged into one library with no doubles.
+- **Plays nearly everything**: MP3, AAC, ALAC, FLAC, Ogg, Opus, WAV, WebM, AMR, AC-3, E-AC-3, DTS and TrueHD on the phone. WMA, APE, WavPack, AIFF, DSD, TTA and Musepack play from Jellyfin, Emby and Navidrome, which convert them as they play.
 - **Sounds right**: Gapless playback, a 10-band equaliser saved for each pair of headphones or speaker, volume levelling and a sleep timer.
+- **Android Auto**: your pins, Liked songs, playlists, albums, artists and downloads on the car's screen, and "Hey Google, play … on Plenty Music".
+- **Home your way**: pin albums, artists and playlists; choose which sections Home shows and in what order, and which tab it opens on. Recently played and pinned items sit at the top of Library too.
+- **Offline mode**: one switch shows only downloaded songs and music on the phone, and nothing is fetched.
+- **Carry on elsewhere**: start a song on your phone and pick it up at the same spot on your tablet (through Plenty Connect).
+- **Widgets**: Now playing on your home screen, and a one-tap Listen button.
 - **Listen**: Names the song playing around you, plays it from your library if you have it, or opens it in Apple Music, Spotify, YouTube Music, Qobuz, Tidal and more.
 - **Request**: Ask for a song, album or whole artist and Plenty Connect sends it to Lidarr, with approval if the household wants it.
 - **Discover**: Recently added songs, albums and artists, new releases from artists you have, and your requests.
@@ -127,7 +133,35 @@ Yes, to Music Assistant (set up on the server) and DLNA speakers. **Jam** lets f
 <details>
 <summary><b>Can I listen offline?</b></summary>
 
-Smart downloads keep your favourites and most-played songs on the phone, within a limit you set.
+Yes. Download albums and playlists, or turn on **Smart downloads** (Settings › Streaming and downloads) to keep your favourites and most-played songs on the phone within a limit you set. Then turn on **Offline mode** (in Library, next to Sort, or in Settings › Streaming and downloads): only music that plays with no connection shows, and nothing is fetched.
+
+</details>
+
+<details>
+<summary><b>Which kinds of music file does it play?</b></summary>
+
+On the phone: MP3, AAC and ALAC (M4A), FLAC, Ogg Vorbis, Opus, WAV, WebM and Matroska audio, AMR, AC-3, E-AC-3, DTS and TrueHD. Files the phone can't open by itself (WMA, APE, WavPack, AIFF, DSD, TTA, Musepack, TAK) play from Jellyfin and Emby, which convert them to FLAC as they play, or from Navidrome (converted to MP3). In a folder or on the phone, those files are counted under Settings › Music sources instead of failing to play.
+
+</details>
+
+<details>
+<summary><b>Can my household's Jellyfin be set up once for everyone?</b></summary>
+
+Yes, with Plenty Connect. An admin signs the server in to Jellyfin on its **Music** page and says which Jellyfin user each person is (or lets people pick). Then on any phone: Settings › Music sources › **Add from Plenty Connect**, and you're signed in without typing a password. Your sources, pins and settings are in your phone's backups on the server, so a new phone gets them back. (Emby has no Quick Connect: the address and user name are filled in and you type the password once.)
+
+</details>
+
+<details>
+<summary><b>Does it work with Android Auto?</b></summary>
+
+Yes. Plug in or connect to your car and Plenty Music is there with Home (pins, Liked songs, Recently played), Playlists, Albums, Artists and Downloads. If it doesn't show, open Android Auto's settings on the phone and turn Plenty Music on under Customise launcher.
+
+</details>
+
+<details>
+<summary><b>What's "Carry on"?</b></summary>
+
+If you've joined Plenty Connect, Home on your other phone or tablet shows what you were playing and where you were up to, with **Play here**. Only your own devices see it. Turn it off in Settings › Home and Library.
 
 </details>
 
@@ -353,6 +387,7 @@ Built on [Audile](https://github.com/aleksey-saenko/MusicRecognizer), [SongRec](
 | Also uses | Licence |
 |---|---|
 | [Media3 ExoPlayer](https://github.com/androidx/media) | Apache-2.0 |
+| [Jellyfin's Media3 FFmpeg decoder](https://github.com/jellyfin/jellyfin-androidx-media) and [FFmpeg](https://ffmpeg.org/) | GPL-3.0 |
 | [OkHttp](https://github.com/square/okhttp) | Apache-2.0 |
 | [smbj](https://github.com/hierynomus/smbj) | Apache-2.0 |
 

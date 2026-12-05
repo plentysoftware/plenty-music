@@ -33,6 +33,29 @@ can check it against the code.
 
 Home Assistant tokens are kept only in the app's private storage and never go into settings files.
 
+## Plenty Music in particular
+
+- **Sign-ins** (Jellyfin and Emby tokens, Subsonic, WebDAV and SMB passwords, and keys for AudD, ACRCloud, Odesli
+  and Music Assistant) are locked with a key in Android's keystore. They go into *Move your data* files and your
+  phone's backups on your own Plenty Connect server, so a new phone works straight away: lock export files with a
+  password.
+- **Signing in through Plenty Connect** uses Jellyfin's Quick Connect: the phone starts it, the server approves it
+  for the Jellyfin user an admin linked to you, and the phone gets its own key. The admin's Jellyfin key never
+  leaves the server.
+- **Listen** only uses the microphone while its screen is listening and you started it (or its own widget or Quick
+  Settings tile did). Other apps can open the screen but can't start the microphone.
+- **Android Auto and other controllers**: anything can play, pause and skip (that's how Bluetooth and the lock
+  screen work), but only Plenty Music, Android Auto, the system and other trusted controllers can browse your
+  library.
+- **Jam** only listens on your Wi-Fi, with a one-time key in the QR code, and ends by itself after 30 minutes with
+  no guests and no music.
+- **Speakers** (Music Assistant, DLNA) get the song's web address from your server, which includes a sign-in key for
+  that song. Only play on speakers you trust.
+- **What it talks to**: your own servers; Shazam (a sound fingerprint, only while Listen listens) or AudD/ACRCloud if
+  you choose them; MusicBrainz and the Cover Art Archive (Discover); LRCLIB (lyrics your server doesn't have);
+  Odesli (Listen's "open in" links, through Plenty Connect when you've joined). Offline mode stops all of these.
+  Settings › Privacy and security › What Plenty Music sends lists the same, with switches.
+
 ## Reporting a problem
 
 Found a way to get at someone's data, or anything else that weakens the promises below? Please tell us privately
