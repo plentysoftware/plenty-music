@@ -934,7 +934,7 @@ Settings > About > About Fossify
 
 - Settings > About > About Fossify: opened a dialog
 
-- Settings > About > Finamp: opened another app (com.android.chrome)
+- Settings > About > Finamp: opened a web page in the browser
 
 - Settings > About > Audile: opened another app (com.android.chrome)
 

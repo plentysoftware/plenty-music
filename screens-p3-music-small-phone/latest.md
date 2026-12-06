@@ -1,9 +1,9 @@
 # screens-p3-music-small-phone: success
 
-- commit: edc8f86e2b0f8b8de3c1d0325ef6526c35618b01
+- commit: 1bf1a5b6e2490a223ff97711881c6b4239d87754
 - ref: p3-music
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/47652864795
-- time: 2026-12-06T16:37:13Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/47683347449
+- time: 2026-12-06T22:01:36Z
 
 ## Errors
 ```
@@ -98,7 +98,7 @@
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
-- Settings > About > Finamp: opened another app (com.android.chrome)
+- Settings > About > Finamp: opened a web page in the browser
 - Settings > About > Audile: opened another app (com.android.chrome)
 - Settings > About > SongRec: opened another app (com.android.chrome)
 - Settings > About > Jellyfin's FFmpeg decoder: opened another app (com.android.chrome)
