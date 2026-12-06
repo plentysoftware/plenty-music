@@ -2,7 +2,6 @@
 
 ## Problems
 
-- The screen size 2400x1080 (density 420) didn't take, so this run checks the normal screen
 - Nothing happened after tapping **Settings > Music sources > Refresh every source now, Up to date**
 - Nothing happened after tapping **Settings > Home and Library > Put Home back the way it was**
 - Nothing happened after tapping **Settings > Streaming and downloads > Space used, 0 B · 0 songs**

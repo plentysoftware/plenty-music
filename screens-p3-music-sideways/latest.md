@@ -1,9 +1,9 @@
 # screens-p3-music-sideways: success
 
-- commit: edc8f86e2b0f8b8de3c1d0325ef6526c35618b01
+- commit: 1bf1a5b6e2490a223ff97711881c6b4239d87754
 - ref: p3-music
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/47652864795
-- time: 2026-12-06T17:59:23Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/47683347449
+- time: 2026-12-06T20:37:57Z
 
 ## Errors
 ```
@@ -129,5 +129,5 @@
 
 ## The icon on the home screen
 
-4 problems
+3 problems
 ```
