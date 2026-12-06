@@ -190,65 +190,67 @@ Settings > Your data > Move to a new phone > About From a file
 
 - Settings > Your data > Move to a new phone > About From a file: opened a dialog
 
-![Settings > Your data > Move to a new phone > Scan another phone's code](shots/040-settings-your-data-move-to-a-new-phone-scan-another-phone-s-.png)  
-Settings > Your data > Move to a new phone > Scan another phone's code
+- Settings > Your data > Move to a new phone > Scan another phone's code: opened another app (com.google.android.apps.nexuslauncher)
 
-- Settings > Your data > Move to a new phone > Scan another phone's code: opened a dialog
-
-![Settings > Your data > Move to a new phone > About Scan another phone's code](shots/041-settings-your-data-move-to-a-new-phone-about-scan-another-ph.png)  
+![Settings > Your data > Move to a new phone > About Scan another phone's code](shots/040-settings-your-data-move-to-a-new-phone-about-scan-another-ph.png)  
 Settings > Your data > Move to a new phone > About Scan another phone's code
 
 - Settings > Your data > Move to a new phone > About Scan another phone's code: opened a dialog
 
-![Settings > Your data > About Move to a new phone](shots/042-settings-your-data-about-move-to-a-new-phone.png)  
+![Settings > Your data > About Move to a new phone](shots/041-settings-your-data-about-move-to-a-new-phone.png)  
 Settings > Your data > About Move to a new phone
 
 - Settings > Your data > About Move to a new phone: opened a dialog
 
-![Settings > Your data > What's stored](shots/043-settings-your-data-what-s-stored.png)  
+![Settings > Your data > What's stored](shots/042-settings-your-data-what-s-stored.png)  
 Settings > Your data > What's stored
 
 - Settings > Your data > What's stored: opened a dialog
 
-![Settings > Your data > About What's stored](shots/044-settings-your-data-about-what-s-stored.png)  
+![Settings > Your data > About What's stored](shots/043-settings-your-data-about-what-s-stored.png)  
 Settings > Your data > About What's stored
 
 - Settings > Your data > About What's stored: opened a dialog
 
-![Settings > Music sources](shots/045-settings-music-sources.png)  
+![Settings > Music sources](shots/044-settings-music-sources.png)  
 Settings > Music sources
 
 - Settings > Music sources: opened a new screen
 
-![Settings > Music sources > On this phone, 0 songs](shots/046-settings-music-sources-on-this-phone-0-songs.png)  
+![Settings > Music sources > On this phone, 0 songs](shots/045-settings-music-sources-on-this-phone-0-songs.png)  
 Settings > Music sources > On this phone, 0 songs
 
 - Settings > Music sources > On this phone, 0 songs: opened a dialog
 
-![Settings > Music sources > About On this phone](shots/047-settings-music-sources-about-on-this-phone.png)  
+![Settings > Music sources > About On this phone](shots/046-settings-music-sources-about-on-this-phone.png)  
 Settings > Music sources > About On this phone
 
 - Settings > Music sources > About On this phone: opened a dialog
 
-![Settings > Music sources > Add from Plenty Connect](shots/048-settings-music-sources-add-from-plenty-connect.png)  
+![Settings > Music sources > Add from Plenty Connect](shots/047-settings-music-sources-add-from-plenty-connect.png)  
 Settings > Music sources > Add from Plenty Connect
 
 - Settings > Music sources > Add from Plenty Connect: opened a dialog
 
-![Settings > Music sources > About Add from Plenty Connect](shots/049-settings-music-sources-about-add-from-plenty-connect.png)  
+![Settings > Music sources > About Add from Plenty Connect](shots/048-settings-music-sources-about-add-from-plenty-connect.png)  
 Settings > Music sources > About Add from Plenty Connect
 
 - Settings > Music sources > About Add from Plenty Connect: opened a dialog
 
-![Settings > Music sources > Add a source](shots/050-settings-music-sources-add-a-source.png)  
+![Settings > Music sources > Add a source](shots/049-settings-music-sources-add-a-source.png)  
 Settings > Music sources > Add a source
 
 - Settings > Music sources > Add a source: opened a new screen
 
-![Settings > Music sources > Add a source > Jellyfin. Your Jellyfin server. Sign in with your own Jellyfin account, or Quick Connect.](shots/051-settings-music-sources-add-a-source-jellyfin-your-jellyfin-s.png)  
+![Settings > Music sources > Add a source > Jellyfin. Your Jellyfin server. Sign in with your own Jellyfin account, or Quick Connect.](shots/050-settings-music-sources-add-a-source-jellyfin-your-jellyfin-s.png)  
 Settings > Music sources > Add a source > Jellyfin. Your Jellyfin server. Sign in with your own Jellyfin account, or Quick Connect.
 
 - Settings > Music sources > Add a source > Jellyfin. Your Jellyfin server. Sign in with your own Jellyfin account, or Quick Connect.: opened a new screen
+
+![Settings > Music sources > Add a source > Music sources](shots/051-settings-music-sources-add-a-source-music-sources.png)  
+Settings > Music sources > Add a source > Music sources
+
+- Settings > Music sources > Add a source > Music sources: opened a new screen
 
 ![Settings > Music sources > Add a source > Home and Library](shots/052-settings-music-sources-add-a-source-home-and-library.png)  
 Settings > Music sources > Add a source > Home and Library
@@ -336,7 +338,7 @@ Settings > Music sources > Add a source > About
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:ecc-lOYJ5Mo9qx3PrC55SFsU0K8wjPQnKIlyitnfzA-a4fTHZzI4Yx_gpFYdrEcbkv5EwJeW", "dev_wbsYtnrw.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:FTLzJ6KLBuVtxCBYagZ8VOnl49g07CuMI_eTtln9Q4eoq41h4-DHjQghsY3ZmRjb5cSbQL-n", "dev_VRh6aSEG.", "on", null]], "records": {}}
 
 ![reinstalled: first open 1](shots/068-reinstalled-first-open-1.png)  
 reinstalled: first open 1
@@ -350,7 +352,7 @@ reinstalled: first open 3
 ![reinstalled: after Use Plenty Connect](shots/071-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:ecc-lOYJ5Mo9qx3PrC55SFsU0K8wjPQnKIlyitnfzA-a4fTHZzI4Yx_gpFYdrEcbkv5EwJeW", "dev_wbsYtnrw.", "removed", "dev_hjvAnYvMYGYf"], ["s1:ecc-lOYJ5Mo9qx3PrC55SFsU0K8wjPQnKIlyitnfzA-a4fTHZzI4Yx_gpFYdrEcbkv5EwJeW", "dev_hjvAnYvM.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:FTLzJ6KLBuVtxCBYagZ8VOnl49g07CuMI_eTtln9Q4eoq41h4-DHjQghsY3ZmRjb5cSbQL-n", "dev_VRh6aSEG.", "removed", "dev_d1lSV1Gn72Ov"], ["s1:FTLzJ6KLBuVtxCBYagZ8VOnl49g07CuMI_eTtln9Q4eoq41h4-DHjQghsY3ZmRjb5cSbQL-n", "dev_d1lSV1Gn.", "on", null]], "records": {}}
 
 ![reinstalled: main screen](shots/072-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -364,7 +366,7 @@ left Plenty Connect
 ![join screen](shots/075-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:ecc-lOYJ5Mo9qx3PrC55SFsU0K8wjPQnKIlyitnfzA-a4fTHZzI4Yx_gpFYdrEcbkv5EwJeW", "dev_wbsYtnrw.", "removed", "dev_hjvAnYvMYGYf"], ["s1:ecc-lOYJ5Mo9qx3PrC55SFsU0K8wjPQnKIlyitnfzA-a4fTHZzI4Yx_gpFYdrEcbkv5EwJeW", "dev_hjvAnYvM.", "on", null]], "records": {}}
+- left and joined again: {"devices": [["s1:FTLzJ6KLBuVtxCBYagZ8VOnl49g07CuMI_eTtln9Q4eoq41h4-DHjQghsY3ZmRjb5cSbQL-n", "dev_VRh6aSEG.", "removed", "dev_d1lSV1Gn72Ov"], ["s1:FTLzJ6KLBuVtxCBYagZ8VOnl49g07CuMI_eTtln9Q4eoq41h4-DHjQghsY3ZmRjb5cSbQL-n", "dev_d1lSV1Gn.", "on", null]], "records": {}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -382,5 +384,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.1 on port 8787, data in /tmp/household-Ududap
+Plenty Connect 0.20.2 on port 8787, data in /tmp/household-CrmDkh
 ```
