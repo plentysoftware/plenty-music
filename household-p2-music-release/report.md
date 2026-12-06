@@ -56,18 +56,15 @@ light: top bar Your listening story
 ![light: top bar Listen: find out what's playing](shots/013-light-top-bar-listen-find-out-what-s-playing.png)  
 light: top bar Listen: find out what's playing
 
-![light: top bar New releases](shots/014-light-top-bar-new-releases.png)  
-light: top bar New releases
-
-![light: settings](shots/015-light-settings.png)  
+![light: settings](shots/014-light-settings.png)  
 light: settings
 
-![Settings > Plenty Connect](shots/016-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/015-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen or dialog
 
-![Settings > Plenty Connect > Sync now](shots/017-settings-plenty-connect-sync-now.png)  
+![Settings > Plenty Connect > Sync now](shots/016-settings-plenty-connect-sync-now.png)  
 Settings > Plenty Connect > Sync now
 
 - Settings > Plenty Connect > Sync now: opened a new screen or dialog
@@ -76,32 +73,32 @@ Settings > Plenty Connect > Sync now
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:m1muKAaZkGCt0KgrPruaIDxr3Z_IzmFlaiRAfC4FuBGQwuFkIelSFAXPVZAGpCVw3kPNaski", "dev_lBidQOn7.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:fRc_dg9bdNMt1xAiGMwMWW8DwZk8uYAGnywPWdlg7LlRLMj9GtKmXQjJSfcbz3iCjZZIGjCU", "dev_qv27lIRU.", "on", null]], "records": {}}
 
-![reinstalled: first open 1](shots/018-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/017-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/019-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/018-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/020-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/019-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/021-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/020-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:m1muKAaZkGCt0KgrPruaIDxr3Z_IzmFlaiRAfC4FuBGQwuFkIelSFAXPVZAGpCVw3kPNaski", "dev_lBidQOn7.", "removed", "dev_w-_hNnpzUmj8"], ["s1:m1muKAaZkGCt0KgrPruaIDxr3Z_IzmFlaiRAfC4FuBGQwuFkIelSFAXPVZAGpCVw3kPNaski", "dev_w-_hNnpz.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:fRc_dg9bdNMt1xAiGMwMWW8DwZk8uYAGnywPWdlg7LlRLMj9GtKmXQjJSfcbz3iCjZZIGjCU", "dev_qv27lIRU.", "removed", "dev_TfT3XcxO_GE3"], ["s1:fRc_dg9bdNMt1xAiGMwMWW8DwZk8uYAGnywPWdlg7LlRLMj9GtKmXQjJSfcbz3iCjZZIGjCU", "dev_TfT3XcxO.", "on", null]], "records": {}}
 
-![reinstalled: main screen](shots/022-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/021-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/023-plenty-connect-page.png)  
+![Plenty Connect page](shots/022-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/024-left-plenty-connect.png)  
+![left Plenty Connect](shots/023-left-plenty-connect.png)  
 left Plenty Connect
 
-- left and joined again: {"devices": [["s1:m1muKAaZkGCt0KgrPruaIDxr3Z_IzmFlaiRAfC4FuBGQwuFkIelSFAXPVZAGpCVw3kPNaski", "dev_lBidQOn7.", "removed", "dev_w-_hNnpzUmj8"], ["s1:m1muKAaZkGCt0KgrPruaIDxr3Z_IzmFlaiRAfC4FuBGQwuFkIelSFAXPVZAGpCVw3kPNaski", "dev_w-_hNnpz.", "on", null]], "records": {}}
+- left and joined again: {"devices": [["s1:fRc_dg9bdNMt1xAiGMwMWW8DwZk8uYAGnywPWdlg7LlRLMj9GtKmXQjJSfcbz3iCjZZIGjCU", "dev_qv27lIRU.", "removed", "dev_TfT3XcxO_GE3"], ["s1:fRc_dg9bdNMt1xAiGMwMWW8DwZk8uYAGnywPWdlg7LlRLMj9GtKmXQjJSfcbz3iCjZZIGjCU", "dev_TfT3XcxO.", "on", null]], "records": {}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -119,5 +116,5 @@ left Plenty Connect
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.0 on port 8787, data in /tmp/household-EnZhqE
+Plenty Connect 0.20.0 on port 8787, data in /tmp/household-tOfgnp
 ```

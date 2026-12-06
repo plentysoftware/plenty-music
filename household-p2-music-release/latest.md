@@ -1,9 +1,9 @@
 # household-p2-music-release: success
 
-- commit: 9aa831bd73974ffe70de06f5d5010283479f97ed
+- commit: 762e884edeb09e49de6ae8ea0b4aa9d7d87c932a
 - ref: p2-music
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/47608834152
-- time: 2026-12-06T04:53:06Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/47612562256
+- time: 2026-12-06T06:22:17Z
 
 ## Errors
 ```
@@ -85,13 +85,13 @@ w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/
 > Task :app:mergeFossReleaseJavaResource
 > Task :app:expandFossReleaseArtProfileWildcards
 > Task :app:minifyFossReleaseWithR8
-> Task :app:compileFossReleaseArtProfile
 > Task :app:convertShrunkResourcesToBinaryFossRelease
+> Task :app:compileFossReleaseArtProfile
 > Task :app:optimizeFossReleaseResources
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796532002008.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796537448804.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -101,7 +101,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 10s
+BUILD SUCCESSFUL in 2m 45s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 /home/runner/work/plenty-music/plenty-music/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:m1muKAaZkGCt0KgrPruaIDxr3Z_IzmFlaiRAfC4FuBGQwuFkIelSFAXPVZAGpCVw3kPNaski", "dev_lBidQOn7.", "on", null]], "records": {}}
-- uninstalled and installed again: {"devices": [["s1:m1muKAaZkGCt0KgrPruaIDxr3Z_IzmFlaiRAfC4FuBGQwuFkIelSFAXPVZAGpCVw3kPNaski", "dev_lBidQOn7.", "removed", "dev_w-_hNnpzUmj8"], ["s1:m1muKAaZkGCt0KgrPruaIDxr3Z_IzmFlaiRAfC4FuBGQwuFkIelSFAXPVZAGpCVw3kPNaski", "dev_w-_hNnpz.", "on", null]], "records": {}}
-- left and joined again: {"devices": [["s1:m1muKAaZkGCt0KgrPruaIDxr3Z_IzmFlaiRAfC4FuBGQwuFkIelSFAXPVZAGpCVw3kPNaski", "dev_lBidQOn7.", "removed", "dev_w-_hNnpzUmj8"], ["s1:m1muKAaZkGCt0KgrPruaIDxr3Z_IzmFlaiRAfC4FuBGQwuFkIelSFAXPVZAGpCVw3kPNaski", "dev_w-_hNnpz.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:fRc_dg9bdNMt1xAiGMwMWW8DwZk8uYAGnywPWdlg7LlRLMj9GtKmXQjJSfcbz3iCjZZIGjCU", "dev_qv27lIRU.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:fRc_dg9bdNMt1xAiGMwMWW8DwZk8uYAGnywPWdlg7LlRLMj9GtKmXQjJSfcbz3iCjZZIGjCU", "dev_qv27lIRU.", "removed", "dev_TfT3XcxO_GE3"], ["s1:fRc_dg9bdNMt1xAiGMwMWW8DwZk8uYAGnywPWdlg7LlRLMj9GtKmXQjJSfcbz3iCjZZIGjCU", "dev_TfT3XcxO.", "on", null]], "records": {}}
+- left and joined again: {"devices": [["s1:fRc_dg9bdNMt1xAiGMwMWW8DwZk8uYAGnywPWdlg7LlRLMj9GtKmXQjJSfcbz3iCjZZIGjCU", "dev_qv27lIRU.", "removed", "dev_TfT3XcxO_GE3"], ["s1:fRc_dg9bdNMt1xAiGMwMWW8DwZk8uYAGnywPWdlg7LlRLMj9GtKmXQjJSfcbz3iCjZZIGjCU", "dev_TfT3XcxO.", "on", null]], "records": {}}
 0 problems
 ```
