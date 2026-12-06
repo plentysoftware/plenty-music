@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="org.plentysoftware.music.FindKeyTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-06T13:22:13.704Z" hostname="ip-10-0-141-101" time="0.006">
+<testsuite name="org.plentysoftware.music.FindKeyTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-06T19:00:15.947Z" hostname="runnervm5g69j" time="0.01">
   <properties/>
-  <testcase name="keyIsWhenAndTitle" classname="org.plentysoftware.music.FindKeyTest" time="0.006"/>
+  <testcase name="keyIsWhenAndTitle" classname="org.plentysoftware.music.FindKeyTest" time="0.009"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="org.plentysoftware.music.EqTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-06T13:22:13.688Z" hostname="ip-10-0-141-101" time="0.007">
+<testsuite name="org.plentysoftware.music.EqTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-06T19:00:15.920Z" hostname="runnervm5g69j" time="0.01">
   <properties/>
-  <testcase name="flatFilterIsIdentity" classname="org.plentysoftware.music.EqTest" time="0.007"/>
+  <testcase name="flatFilterIsIdentity" classname="org.plentysoftware.music.EqTest" time="0.01"/>
   <testcase name="limiterNeverClips" classname="org.plentysoftware.music.EqTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
