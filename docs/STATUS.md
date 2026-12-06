@@ -21,8 +21,7 @@ One library from Jellyfin, Emby, Navidrome, Subsonic, SMB, WebDAV and the phone;
 
 ## Known issues
 
-- The normal-phone screen check ran past the shared 90-minute limit once (now 150).
-- None known. See the latest screens report for checker noise.
+- The normal-phone screen check ran past the shared 90-minute limit once (now 150). Otherwise see the latest screens report for checker noise.
 
 ## Click-test first
 
