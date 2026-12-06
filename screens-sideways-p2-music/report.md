@@ -2,11 +2,7 @@
 
 ## Problems
 
-- Nothing happened after tapping **Settings > Music sources > Refresh every source now**
-- Nothing happened after tapping **Settings > Home and Library > Move Pinned up**
-- Nothing happened after tapping **Settings > Home and Library > Move Carry on down**
-- Nothing happened after tapping **Settings > Home and Library > Move Liked songs up**
-- Nothing happened after tapping **Settings > Home and Library > Move Liked songs down**
+None found.
 Screen: normal, 1080x2400
 
 
@@ -54,125 +50,125 @@ light: top bar Your listening story
 ![light: top bar Listen: find out what's playing](shots/013-light-top-bar-listen-find-out-what-s-playing.png)  
 light: top bar Listen: find out what's playing
 
-![light: top bar New releases](shots/014-light-top-bar-new-releases.png)  
-light: top bar New releases
-
-![light: settings](shots/015-light-settings.png)  
+![light: settings](shots/014-light-settings.png)  
 light: settings
 
-![Settings > Plenty Connect](shots/016-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/015-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen or dialog
 
-![Settings > Plenty Connect > Scan the QR code](shots/017-settings-plenty-connect-scan-the-qr-code.png)  
+![Settings > Plenty Connect > Scan the QR code](shots/016-settings-plenty-connect-scan-the-qr-code.png)  
 Settings > Plenty Connect > Scan the QR code
 
 - Settings > Plenty Connect > Scan the QR code: opened a new screen or dialog
 
-![Settings > Plenty Connect > About Scan the QR code](shots/018-settings-plenty-connect-about-scan-the-qr-code.png)  
+![Settings > Plenty Connect > About Scan the QR code](shots/017-settings-plenty-connect-about-scan-the-qr-code.png)  
 Settings > Plenty Connect > About Scan the QR code
 
 - Settings > Plenty Connect > About Scan the QR code: opened a new screen or dialog
 
-![Settings > Plenty Connect > Paste a join link](shots/019-settings-plenty-connect-paste-a-join-link.png)  
+![Settings > Plenty Connect > Paste a join link](shots/018-settings-plenty-connect-paste-a-join-link.png)  
 Settings > Plenty Connect > Paste a join link
 
 - Settings > Plenty Connect > Paste a join link: opened a new screen or dialog
 
-![Settings > Other ways to sync](shots/020-settings-other-ways-to-sync.png)  
+![Settings > Other ways to sync](shots/019-settings-other-ways-to-sync.png)  
 Settings > Other ways to sync
 
 - Settings > Other ways to sync: opened a new screen or dialog
 
-![Settings > Other ways to sync > Sync with your other phone, Off](shots/021-settings-other-ways-to-sync-sync-with-your-other-phone-off.png)  
+![Settings > Other ways to sync > Sync with your other phone, Off](shots/020-settings-other-ways-to-sync-sync-with-your-other-phone-off.png)  
 Settings > Other ways to sync > Sync with your other phone, Off
 
 - Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen or dialog
 
-![Settings > Other ways to sync > About Sync with your other phone](shots/022-settings-other-ways-to-sync-about-sync-with-your-other-phone.png)  
+![Settings > Other ways to sync > About Sync with your other phone](shots/021-settings-other-ways-to-sync-about-sync-with-your-other-phone.png)  
 Settings > Other ways to sync > About Sync with your other phone
 
 - Settings > Other ways to sync > About Sync with your other phone: opened a new screen or dialog
 
-![Settings > Your data](shots/023-settings-your-data.png)  
+![Settings > Your data](shots/022-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen or dialog
 
-![Settings > Your data > Choose what to export](shots/024-settings-your-data-choose-what-to-export.png)  
+![Settings > Your data > Choose what to export](shots/023-settings-your-data-choose-what-to-export.png)  
 Settings > Your data > Choose what to export
 
 - Settings > Your data > Choose what to export: opened a new screen or dialog
 
-![Settings > Your data > About Choose what to export](shots/025-settings-your-data-about-choose-what-to-export.png)  
+![Settings > Your data > About Choose what to export](shots/024-settings-your-data-about-choose-what-to-export.png)  
 Settings > Your data > About Choose what to export
 
 - Settings > Your data > About Choose what to export: opened a new screen or dialog
 
 - Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
 
-![Settings > Your data > About Choose what to import](shots/026-settings-your-data-about-choose-what-to-import.png)  
+![Settings > Your data > About Choose what to import](shots/025-settings-your-data-about-choose-what-to-import.png)  
 Settings > Your data > About Choose what to import
 
 - Settings > Your data > About Choose what to import: opened a new screen or dialog
 
-![Settings > Your data > Move to a new phone](shots/027-settings-your-data-move-to-a-new-phone.png)  
+![Settings > Your data > Move to a new phone](shots/026-settings-your-data-move-to-a-new-phone.png)  
 Settings > Your data > Move to a new phone
 
 - Settings > Your data > Move to a new phone: opened a new screen or dialog
 
-![Settings > Your data > About Move to a new phone](shots/028-settings-your-data-about-move-to-a-new-phone.png)  
+![Settings > Your data > About Move to a new phone](shots/027-settings-your-data-about-move-to-a-new-phone.png)  
 Settings > Your data > About Move to a new phone
 
 - Settings > Your data > About Move to a new phone: opened a new screen or dialog
 
-![Settings > Your data > What's stored](shots/029-settings-your-data-what-s-stored.png)  
+![Settings > Your data > What's stored](shots/028-settings-your-data-what-s-stored.png)  
 Settings > Your data > What's stored
 
 - Settings > Your data > What's stored: opened a new screen or dialog
 
-![Settings > Your data > About What's stored](shots/030-settings-your-data-about-what-s-stored.png)  
+![Settings > Your data > About What's stored](shots/029-settings-your-data-about-what-s-stored.png)  
 Settings > Your data > About What's stored
 
 - Settings > Your data > About What's stored: opened a new screen or dialog
 
-![Settings > Music sources](shots/031-settings-music-sources.png)  
+![Settings > Music sources](shots/030-settings-music-sources.png)  
 Settings > Music sources
 
 - Settings > Music sources: opened a new screen or dialog
 
-![Settings > Music sources > On this phone, 0 songs](shots/032-settings-music-sources-on-this-phone-0-songs.png)  
+![Settings > Music sources > On this phone, 0 songs](shots/031-settings-music-sources-on-this-phone-0-songs.png)  
 Settings > Music sources > On this phone, 0 songs
 
 - Settings > Music sources > On this phone, 0 songs: opened a new screen or dialog
 
-![Settings > Music sources > About On this phone](shots/033-settings-music-sources-about-on-this-phone.png)  
+![Settings > Music sources > About On this phone](shots/032-settings-music-sources-about-on-this-phone.png)  
 Settings > Music sources > About On this phone
 
 - Settings > Music sources > About On this phone: opened a new screen or dialog
 
-![Settings > Music sources > Add a source](shots/034-settings-music-sources-add-a-source.png)  
+![Settings > Music sources > Add a source](shots/033-settings-music-sources-add-a-source.png)  
 Settings > Music sources > Add a source
 
 - Settings > Music sources > Add a source: opened a new screen or dialog
 
-![Settings > Music sources > About Add a source](shots/035-settings-music-sources-about-add-a-source.png)  
+![Settings > Music sources > About Add a source](shots/034-settings-music-sources-about-add-a-source.png)  
 Settings > Music sources > About Add a source
 
 - Settings > Music sources > About Add a source: opened a new screen or dialog
 
 - Settings > Music sources > Merge duplicates: changed something on the page
 
-![Settings > Music sources > Merge duplicates (changed)](shots/036-settings-music-sources-merge-duplicates-changed.png)  
+![Settings > Music sources > Merge duplicates (changed)](shots/035-settings-music-sources-merge-duplicates-changed.png)  
 Settings > Music sources > Merge duplicates (changed)
 
-![Settings > Music sources > About Merge duplicates](shots/037-settings-music-sources-about-merge-duplicates.png)  
+![Settings > Music sources > About Merge duplicates](shots/036-settings-music-sources-about-merge-duplicates.png)  
 Settings > Music sources > About Merge duplicates
 
 - Settings > Music sources > About Merge duplicates: opened a new screen or dialog
 
-- Settings > Music sources > Refresh every source now: **nothing happened**
+- Settings > Music sources > Refresh every source now: changed something on the page
+
+![Settings > Music sources > Refresh every source now (changed)](shots/037-settings-music-sources-refresh-every-source-now-changed.png)  
+Settings > Music sources > Refresh every source now (changed)
 
 ![Settings > Home and Library](shots/038-settings-home-and-library.png)  
 Settings > Home and Library
@@ -188,8 +184,6 @@ Settings > Home and Library > Opens on, Home
 Settings > Home and Library > About Opens on
 
 - Settings > Home and Library > About Opens on: opened a new screen or dialog
-
-- Settings > Home and Library > Move Pinned up: **nothing happened**
 
 - Settings > Home and Library > Move Pinned down: changed something on the page
 
@@ -266,69 +260,65 @@ Settings > Home and Library > Show Recently played on Home (changed)
 ![Settings > Home and Library > Move Carry on up (changed)](shots/055-settings-home-and-library-move-carry-on-up-changed.png)  
 Settings > Home and Library > Move Carry on up (changed)
 
-- Settings > Home and Library > Move Carry on down: **nothing happened**
-
 - Settings > Home and Library > Show Carry on on Home: changed something on the page
 
 ![Settings > Home and Library > Show Carry on on Home (changed)](shots/056-settings-home-and-library-show-carry-on-on-home-changed.png)  
 Settings > Home and Library > Show Carry on on Home (changed)
 
-- Settings > Home and Library > Move Liked songs up: **nothing happened**
+- Settings > Home and Library > Unpin Liked songs: changed something on the page
 
-- Settings > Home and Library > Move Liked songs down: **nothing happened**
+![Settings > Home and Library > Unpin Liked songs (changed)](shots/057-settings-home-and-library-unpin-liked-songs-changed.png)  
+Settings > Home and Library > Unpin Liked songs (changed)
 
-![Settings > Home and Library > Unpin Liked songs](shots/057-settings-home-and-library-unpin-liked-songs.png)  
-Settings > Home and Library > Unpin Liked songs
+![Settings > Home and Library > Pinned and recently played at the top](shots/058-settings-home-and-library-pinned-and-recently-played-at-the-.png)  
+Settings > Home and Library > Pinned and recently played at the top
 
-- Settings > Home and Library > Unpin Liked songs: opened a new screen or dialog
+- Settings > Home and Library > Pinned and recently played at the top: opened a new screen or dialog
 
 
 ## dark (true black)
 
 
-![dark (true black): first open 1](shots/058-dark-true-black-first-open-1.png)  
+![dark (true black): first open 1](shots/059-dark-true-black-first-open-1.png)  
 dark (true black): first open 1
 
-![dark (true black): first open 2](shots/059-dark-true-black-first-open-2.png)  
+![dark (true black): first open 2](shots/060-dark-true-black-first-open-2.png)  
 dark (true black): first open 2
 
-![dark (true black): first open 3](shots/060-dark-true-black-first-open-3.png)  
+![dark (true black): first open 3](shots/061-dark-true-black-first-open-3.png)  
 dark (true black): first open 3
 
-![dark (true black): first open 4](shots/061-dark-true-black-first-open-4.png)  
+![dark (true black): first open 4](shots/062-dark-true-black-first-open-4.png)  
 dark (true black): first open 4
 
-![dark (true black): main screen](shots/062-dark-true-black-main-screen.png)  
+![dark (true black): main screen](shots/063-dark-true-black-main-screen.png)  
 dark (true black): main screen
 
-![dark (true black): tab Home, tab 1 of 4](shots/063-dark-true-black-tab-home-tab-1-of-4.png)  
+![dark (true black): tab Home, tab 1 of 4](shots/064-dark-true-black-tab-home-tab-1-of-4.png)  
 dark (true black): tab Home, tab 1 of 4
 
-![dark (true black): tab Search, tab 2 of 4](shots/064-dark-true-black-tab-search-tab-2-of-4.png)  
+![dark (true black): tab Search, tab 2 of 4](shots/065-dark-true-black-tab-search-tab-2-of-4.png)  
 dark (true black): tab Search, tab 2 of 4
 
-![dark (true black): tab Library, tab 3 of 4](shots/065-dark-true-black-tab-library-tab-3-of-4.png)  
+![dark (true black): tab Library, tab 3 of 4](shots/066-dark-true-black-tab-library-tab-3-of-4.png)  
 dark (true black): tab Library, tab 3 of 4
 
-![dark (true black): tab Library, tab 3 of 4: Liked songs, Playlist · 0 songs](shots/066-dark-true-black-tab-library-tab-3-of-4-liked-songs-playlist-.png)  
+![dark (true black): tab Library, tab 3 of 4: Liked songs, Playlist · 0 songs](shots/067-dark-true-black-tab-library-tab-3-of-4-liked-songs-playlist-.png)  
 dark (true black): tab Library, tab 3 of 4: Liked songs, Playlist · 0 songs
 
 - dark (true black): tab Library, tab 3 of 4: opened Liked songs, Playlist · 0 songs
 
-![dark (true black): tab Library, tab 3 of 4: Liked songs, Playlist · 0 songs > Pin to Home (changed)](shots/067-dark-true-black-tab-library-tab-3-of-4-liked-songs-playlist-.png)  
+![dark (true black): tab Library, tab 3 of 4: Liked songs, Playlist · 0 songs > Pin to Home (changed)](shots/068-dark-true-black-tab-library-tab-3-of-4-liked-songs-playlist-.png)  
 dark (true black): tab Library, tab 3 of 4: Liked songs, Playlist · 0 songs > Pin to Home (changed)
 
-![dark (true black): tab Discover, tab 4 of 4](shots/068-dark-true-black-tab-discover-tab-4-of-4.png)  
+![dark (true black): tab Discover, tab 4 of 4](shots/069-dark-true-black-tab-discover-tab-4-of-4.png)  
 dark (true black): tab Discover, tab 4 of 4
 
-![dark (true black): top bar Your listening story](shots/069-dark-true-black-top-bar-your-listening-story.png)  
+![dark (true black): top bar Your listening story](shots/070-dark-true-black-top-bar-your-listening-story.png)  
 dark (true black): top bar Your listening story
 
-![dark (true black): top bar Listen: find out what's playing](shots/070-dark-true-black-top-bar-listen-find-out-what-s-playing.png)  
+![dark (true black): top bar Listen: find out what's playing](shots/071-dark-true-black-top-bar-listen-find-out-what-s-playing.png)  
 dark (true black): top bar Listen: find out what's playing
-
-![dark (true black): top bar New releases](shots/071-dark-true-black-top-bar-new-releases.png)  
-dark (true black): top bar New releases
 
 ![dark (true black): settings](shots/072-dark-true-black-settings.png)  
 dark (true black): settings
