@@ -113,8 +113,8 @@ class ListenWidget : AppWidgetProvider() {
     companion object {
         /** A key only this app knows (kept on the phone), so only its own widget can start the microphone. */
         fun widgetKey(c: Context): String {
-            val p = c.applicationContext.getSharedPreferences("music", Context.MODE_PRIVATE)
-            return p.getString("listen_widget_key", null) ?: java.util.UUID.randomUUID().toString().also { p.edit().putString("listen_widget_key", it).apply() }
+            val p = MusicPrefs(c)
+            return p.state("listen_widget_key") ?: java.util.UUID.randomUUID().toString().also { p.setState("listen_widget_key", it) }
         }
 
         fun refresh(context: Context) {

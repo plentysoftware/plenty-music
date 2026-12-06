@@ -76,10 +76,10 @@ jobs:
           TAG: ${{ steps.version.outputs.tag }}
         run: |
           v="${TAG#v}"
-          # 0.x versions are testing releases: say so on the release page
+          # 0.x versions are beta releases: say so on the release page
           if [ "${v%%.*}" = "0" ]; then
-            title="Plenty Music $v (testing)"
-            notes="Testing release: it may not have been tried on a phone yet. Please report anything wrong in Issues."
+            title="Plenty Music $v (beta)"
+            notes="Beta release: it may not have been tried on a phone yet. Please report anything wrong in Issues."
           else
             title="Plenty Music $v"
             notes=""

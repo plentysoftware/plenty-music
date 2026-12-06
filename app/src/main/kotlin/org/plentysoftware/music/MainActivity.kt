@@ -491,10 +491,11 @@ class MainActivity : MusicBase() {
     private fun sortLabel() = when (prefs.librarySort) { "added" -> "Sort: recently added"; else -> "Sort: A to Z" }
 
     private fun pickSort() {
+        // the one in use is ticked (and read out as selected)
         PlentyDialogs.choose(this, "Sort by", null, listOf(
             PlentyChoice("A to Z") { prefs.librarySort = "name"; draw() },
             PlentyChoice("Recently added") { prefs.librarySort = "added"; draw() },
-        ))
+        ), picked = if (prefs.librarySort == "added") 1 else 0)
     }
 
     private fun <T> sorted(list: List<T>, name: (T) -> String, added: (T) -> Long) =

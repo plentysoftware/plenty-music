@@ -33,6 +33,13 @@ object MusicConnect {
 
     @Volatile private var cached: Pair<Long, Config>? = null
 
+    /** What Plenty Music keeps on the household's server, in words (Settings › Plenty Connect, and the welcome). */
+    val KINDS = listOf(
+        "finds" to "Songs you found with Listen, and music requests",
+        "nowplaying" to "What's playing, so another phone or tablet of yours can carry on",
+        "settings" to "Your music sources, pins and Plenty Music settings (in this phone's backups on the server)",
+    )
+
     fun joined(context: Context) = runCatching { Connect.client(context).isJoined }.getOrDefault(false)
 
     /** What the household's server offers (cached for 10 minutes). Null when not joined or unreachable. */

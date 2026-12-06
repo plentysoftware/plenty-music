@@ -17,6 +17,29 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
 
+/**
+ * Where plain http may go: only to addresses at home (a server on your Wi-Fi, a Tailscale address), never across the
+ * internet, where sign-ins and stream keys could be read on the way ([PlentyNet.safeToConnect]: a name is looked up,
+ * and every address it has must be at home). Answers are kept a minute, so each song doesn't look the name up again.
+ * Call away from the main thread.
+ */
+object Net {
+    const val HTTP_AWAY = "Plain http is only used for addresses at home. For away from home, use your server's https address."
+    private val seen = java.util.concurrent.ConcurrentHashMap<String, Pair<Long, Boolean>>()
+
+    fun allowed(url: String): Boolean {
+        val u = url.trim()
+        if (u.startsWith("https://", ignoreCase = true)) return true
+        if (!u.startsWith("http://", ignoreCase = true)) return true // smb, content and files on the phone
+        val host = runCatching { java.net.URI(u).host }.getOrNull()?.lowercase() ?: return false
+        val now = System.currentTimeMillis()
+        seen[host]?.let { (at, ok) -> if (now - at < 60_000) return ok }
+        val ok = org.plentysoftware.PlentyNet.safeToConnect(u)
+        seen[host] = now to ok
+        return ok
+    }
+}
+
 /** Small, dependable HTTP: JSON in and out, sensible timeouts, readable errors. */
 object Http {
     val json = Json { ignoreUnknownKeys = true; isLenient = true; explicitNulls = false; encodeDefaults = true }
@@ -42,6 +65,7 @@ object Http {
         timeoutMs: Int = 20_000,
         maxBytes: Int = 64 * 1024 * 1024,
     ): Response {
+        if (!Net.allowed(url)) throw IOException(Net.HTTP_AWAY)
         if (method !in STANDARD) return other(method, url, headers, body, contentType, timeoutMs, maxBytes)
         val conn = URL(url).openConnection() as HttpURLConnection
         try {

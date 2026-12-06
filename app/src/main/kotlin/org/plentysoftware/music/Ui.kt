@@ -46,7 +46,8 @@ abstract class MusicBase : BaseSimpleActivity() {
 
     val page get() = getProperBackgroundColor()
     val ink get() = getProperTextColor()
-    val muted get() = PlentyTheme.mix(ink, page, 0.42f)
+    /** Quieter words: still 4.5:1 (WCAG 2.2 AA) on the page and on cards, whichever is harder to read on. */
+    val muted get() = PlentyTheme.readableHint(ink, if (PlentyTheme.contrastRatio(ink, card) < PlentyTheme.contrastRatio(ink, page)) card else page, softest = 0.42f)
     val card get() = PlentyUi.cardColor(this)
     val accent get() = PlentyTheme.buttonColor(this)
     val bar get() = PlentyTheme.shownBarColor(this)
@@ -89,7 +90,7 @@ abstract class MusicBase : BaseSimpleActivity() {
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
     }
 
-    fun iconButton(res: Int, description: String, tint: Int = ink, back: Int? = null, size: Int = 44, onClick: () -> Unit) = ImageView(this).apply {
+    fun iconButton(res: Int, description: String, tint: Int = ink, back: Int? = null, size: Int = 48, onClick: () -> Unit) = ImageView(this).apply {
         setImageResource(res)
         imageTintList = ColorStateList.valueOf(tint)
         scaleType = ImageView.ScaleType.CENTER
@@ -122,10 +123,22 @@ abstract class MusicBase : BaseSimpleActivity() {
     fun chip(label: String, on: Boolean, onClick: () -> Unit) = text(label, 0.88f, if (on) PlentyTheme.onColor(accent) else ink, bold = on).apply {
         gravity = Gravity.CENTER
         background = bg(if (on) accent else card, 18)
-        minHeight = dp(38)
+        // 48dp to tap (WCAG 2.2 AA and Android's own advice)
+        minHeight = dp(if (PlentyTheme.bigTouch(this@MusicBase)) 56 else 48)
         setPadding(dp(14), 0, dp(14), 0)
         isClickable = true
-        contentDescription = label + if (on) ", selected" else ""
+        isFocusable = true
+        contentDescription = label
+        // screen readers say "selected" for the chip that's on
+        isSelected = on
+        androidx.core.view.ViewCompat.setAccessibilityDelegate(this, object : androidx.core.view.AccessibilityDelegateCompat() {
+            override fun onInitializeAccessibilityNodeInfo(host: View, info: androidx.core.view.accessibility.AccessibilityNodeInfoCompat) {
+                super.onInitializeAccessibilityNodeInfo(host, info)
+                info.className = android.widget.Button::class.java.name
+                info.isCheckable = true
+                info.isChecked = on
+            }
+        })
         setOnClickListener { onClick() }
     }
 
@@ -139,7 +152,8 @@ abstract class MusicBase : BaseSimpleActivity() {
         setPadding(dp(2), dp(18), dp(2), dp(8))
         addView(text(title, 1.18f, bold = true), weight())
         if (action != null && onAction != null) addView(text(action, 0.88f, PlentyTheme.textAccent(this@MusicBase), bold = true).apply {
-            setPadding(dp(8), dp(8), dp(4), dp(8)); isClickable = true; setOnClickListener { onAction() }
+            setPadding(dp(12), dp(8), dp(8), dp(8)); minHeight = dp(48); gravity = Gravity.CENTER_VERTICAL
+            isClickable = true; isFocusable = true; contentDescription = "$action: $title"; setOnClickListener { onAction() }
         })
     }
 
@@ -229,6 +243,7 @@ abstract class MusicBase : BaseSimpleActivity() {
         }
         if (t.albumId.isNotEmpty()) choices += PlentyChoice("Go to the album") { ListActivity.openAlbum(this, t.sourceId, t.albumId, t.album) }
         if (t.artistId.isNotEmpty()) choices += PlentyChoice("Go to the artist") { ListActivity.openArtist(this, t.sourceId, t.artistId, t.artist) }
+        choices += PlentyChoice("Share with someone", "A link, as a QR code or through another app") { MusicShare.song(this, t) }
         choices += extra
         PlentyDialogs.choose(this, t.title, listOf(t.artist, t.album).filter { it.isNotEmpty() }.joinToString(" · "), choices)
     }

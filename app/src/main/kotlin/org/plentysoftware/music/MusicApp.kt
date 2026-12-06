@@ -2,6 +2,7 @@ package org.plentysoftware.music
 
 import android.content.Context
 import org.plentysoftware.music.listen.Found
+import org.plentysoftware.music.connect.MusicConnect
 import org.plentysoftware.music.listen.ListenHistory
 import org.plentysoftware.music.sources.Source
 import org.plentysoftware.share.PlentyDataSource
@@ -15,6 +16,11 @@ class MusicApp : org.fossify.commons.FossifyApp() {
     override fun onCreate() {
         super.onCreate()
         org.plentysoftware.share.PlentyData.app = MusicData
+        // Plenty Music's own settings file, with every setting's default, so Move your data, settings files and phone
+        // sync give a new phone all of them. Keys and tokens never go in it (the shared rules leave them out).
+        org.plentysoftware.settings.PlentySettingsFile.addFile(MusicPrefs.FILE, MusicPrefs.DEFAULTS)
+        org.plentysoftware.settings.PlentySettingsRules.appTextRules = org.plentysoftware.settings.PlentySettingsRules.appTextRules + MusicPrefs.TEXT_RULES
+        MusicPrefs(this).moveState()
         Library.get(this).ensureLocal()
         org.fossify.commons.helpers.ensureBackgroundThread { MusicPrefs(this).lockSecrets() }
         org.plentysoftware.connect.ConnectSync.register(this) { c, _, done ->
@@ -29,8 +35,29 @@ class MusicApp : org.fossify.commons.FossifyApp() {
         org.plentysoftware.connect.Connect.onLeft = { c ->
             ListenHistory.get(c).forgetServer()
             org.plentysoftware.music.connect.MusicConnect.forget()
+            org.plentysoftware.music.connect.ServerFeatures.forget(c)
         }
-        org.plentysoftware.welcome.PlentyWelcome.connectKinds = listOf("finds" to "Songs you found with Listen, and music requests")
+        // Sync with your other phone (Settings › Plenty Connect › Other ways to sync): sources, pins and settings,
+        // never the music itself
+        org.plentysoftware.sync.PlentySync.register(this, MusicPhoneSync)
+        org.plentysoftware.welcome.PlentyWelcome.connectKinds = MusicConnect.KINDS
+        // Settings › Permissions: what each one is for, in Plenty Music's own words
+        org.plentysoftware.settings.PlentyPermissions.why = mapOf(
+            org.plentysoftware.settings.PlentyPermissions.MICROPHONE to "Listen hears the song playing near you, only while the Listen screen is listening. Nothing is recorded.",
+            org.plentysoftware.settings.PlentyPermissions.AUDIO to "Plays the songs stored on this phone, alongside the music on your servers.",
+            org.plentysoftware.settings.PlentyPermissions.STORAGE to "Plays the songs stored on this phone, alongside the music on your servers.",
+            org.plentysoftware.settings.PlentyPermissions.NEARBY to "Knows when your car's Bluetooth connects (for car mode), and which speaker or headphones are playing (each keeps its own sound).",
+            org.plentysoftware.settings.PlentyPermissions.NOTIFICATIONS to "Shows what's playing, with play, pause and skip, on the lock screen and in the notification shade.",
+        )
+        // Settings › Make it yours: the widgets, with how the app looks on your phone
+        org.plentysoftware.settings.SharedPages.makeItYoursExtras = { c ->
+            listOf(
+                org.plentysoftware.settings.SettingsSection("Widgets", listOf(
+                    org.plentysoftware.settings.SettingsRow.Note("Now playing (the cover, play, pause and skip) and a one-tap Listen button. Touch and hold your home screen, tap Widgets, and find Plenty Music."),
+                    org.plentysoftware.settings.SettingsRow.Note("Listen in quick settings: swipe down twice, tap the pencil, and drag Listen in."),
+                )),
+            )
+        }
         org.plentysoftware.welcome.PlentyWelcome.privacyNote = "Listen" to
             "When you tap Listen, a short fingerprint of the sound (not the recording) goes to the song finder you choose. Nothing is sent until you tap it."
         Downloads.get(this).scheduleSmart()
@@ -53,7 +80,7 @@ object MusicData : PlentyDataSource {
     )
 
     override fun export(context: Context): PlentyExport {
-        val prefs = context.getSharedPreferences("music", Context.MODE_PRIVATE).all.filterValues { it != null }.mapValues { (k, v) ->
+        val prefs = context.getSharedPreferences(MusicPrefs.FILE, Context.MODE_PRIVATE).all.filterValues { it != null }.mapValues { (k, v) ->
             when {
                 v is Set<*> -> "set:" + v.joinToString("\u001f")
                 // keys are locked to this phone: the file carries them open, so they work on the new phone
@@ -61,11 +88,32 @@ object MusicData : PlentyDataSource {
                 else -> "${v!!::class.simpleName}:$v"
             }
         // left out: this phone's own state, and its own ids (Carry on's device id, the Listen widget's key)
-        }.filterKeys { !it.startsWith("problem_") && !it.startsWith("refresh_") && !it.startsWith("skipped_") && it != "carry_device" && it != "listen_widget_key" }
+        }.filterKeys { !MusicPrefs.isState(it) }
         val b = Bundle(accounts = Library.get(context).accounts.filter { it.kind != "local" }, settings = prefs,
             finds = ListenHistory.get(context).all(), plays = PlayLog.get(context).all())
         val name = "plenty-music-" + SimpleDateFormat("yyyy-MM-dd-HHmm", Locale.US).format(Date()) + ".json"
         return PlentyExport(name, "application/json", Http.json.encodeToString(Bundle.serializer(), b).toByteArray())
+    }
+
+    /** A setting a Plenty Music file may bring in: one of its own (with its default), a key, a pin or a speaker's sound. */
+    fun settingAllowed(k: String) = !MusicPrefs.isState(k) &&
+        (k in MusicPrefs.DEFAULTS || k in MusicPrefs.SECRETS || k == "pins" || MusicPrefs.PER_OUTPUT_PREFIXES.any { k.startsWith(it) && k.length <= 200 })
+
+    private fun textAllowed(k: String, v: String): Boolean {
+        if (v.length > 20_000 || v.any { it.code < 0x20 && it != '\n' && it != '\t' }) return false
+        MusicPrefs.TEXT_RULES[k]?.let { return runCatching { it(v) }.getOrDefault(false) }
+        return when {
+            k == "pins" -> runCatching { Http.json.decodeFromString(kotlinx.serialization.builtins.ListSerializer(Pin.serializer()), v) }.isSuccess
+            MusicPrefs.PER_OUTPUT_PREFIXES.any { k.startsWith(it) } -> speakerValueOk(k, v)
+            else -> v.length <= 4000
+        }
+    }
+
+    /** A speaker's or car's own sound: a preset's name, or ten slider levels from -12 to 12 dB. */
+    fun speakerValueOk(k: String, v: String): Boolean = when {
+        k.startsWith("eq_preset_") -> v in org.plentysoftware.music.player.Eq.PRESETS.keys || v == "Custom"
+        k.startsWith("eq_custom_") -> v.split(',').let { p -> p.size == 10 && p.all { it.toFloatOrNull()?.let { f -> f in -12f..12f } == true } }
+        else -> false
     }
 
     override fun import(context: Context, bytes: ByteArray, name: String?): String {
@@ -84,17 +132,21 @@ object MusicData : PlentyDataSource {
                 added++
             }
         }
-        val e = context.getSharedPreferences("music", Context.MODE_PRIVATE).edit()
+        val e = context.getSharedPreferences(MusicPrefs.FILE, Context.MODE_PRIVATE).edit()
         b.settings.forEach { (k, raw) ->
+            // only Plenty Music's own settings, each as its own kind and a value it can use: never this phone's
+            // state (another phone's Carry on id), nor anything a file made up
+            if (!settingAllowed(k)) return@forEach
             val type = raw.substringBefore(':')
             val v = raw.substringAfter(':')
+            val kind = MusicPrefs.DEFAULTS[k]
             when (type) {
-                "set" -> e.putStringSet(k, v.split('\u001f').filter { it.isNotEmpty() }.toSet())
-                "Boolean" -> e.putBoolean(k, v == "true")
-                "Int" -> v.toIntOrNull()?.let { e.putInt(k, it) }
-                "Long" -> v.toLongOrNull()?.let { e.putLong(k, it) }
-                "Float" -> v.toFloatOrNull()?.let { e.putFloat(k, it) }
-                else -> e.putString(k, if (k in MusicPrefs.SECRETS) Secrets.lock(v) else v)
+                "set" -> if (kind == null || kind is Set<*>) e.putStringSet(k, v.split('\u001f').filter { it.isNotEmpty() && it.length <= 400 }.take(1000).toSet())
+                "Boolean" -> if (kind == null || kind is Boolean) e.putBoolean(k, v == "true")
+                "Int" -> if (kind == null || kind is Int) v.toIntOrNull()?.let { e.putInt(k, it) }
+                "Long" -> if (kind == null || kind is Long) v.toLongOrNull()?.let { e.putLong(k, it) }
+                "Float" -> if (kind == null || kind is Float) v.toFloatOrNull()?.takeIf { it.isFinite() }?.let { e.putFloat(k, it) }
+                else -> if ((kind == null || kind is String) && textAllowed(k, v)) e.putString(k, if (k in MusicPrefs.SECRETS) Secrets.lock(v) else v)
             }
         }
         e.apply()

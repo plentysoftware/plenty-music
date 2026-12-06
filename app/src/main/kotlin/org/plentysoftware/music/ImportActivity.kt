@@ -74,8 +74,9 @@ class ImportActivity : MusicBase() {
             else -> null
         }
         if (uri != null) {
-            // only files handed over by another app (content://), never a path straight into this app's own files
-            if (uri.scheme == "content") read(uri) else toast("That file couldn't be read")
+            // only files handed over by another app (content://), never a path straight into this app's own files,
+            // and never a link to this app's own providers (that would read its private files for someone else)
+            if (uri.scheme == "content" && org.plentysoftware.security.PlentyInbound.allowed(this, uri)) read(uri) else toast("That file couldn't be read")
         } else if (i?.action == Intent.ACTION_SEND) i.getStringExtra(Intent.EXTRA_TEXT)?.let { text ->
             if (text.length > MAX_BYTES) toast("That's too much to import at once") else parseInBackground(text.toByteArray(), "Shared playlist.txt")
         }

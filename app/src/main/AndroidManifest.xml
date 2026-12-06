@@ -122,13 +122,21 @@
 
         <activity
             android:name=".SettingsActivity"
+            android:exported="false"
+            android:label="@string/settings" />
+
+        <!-- Android's "App settings" button (in the app's info page) opens Settings through this, at the main page:
+             only the app itself can open a page inside Settings -->
+        <activity-alias
+            android:name=".activities.SettingsEntry"
             android:exported="true"
-            android:label="Settings">
+            android:label="@string/settings"
+            android:targetActivity=".SettingsActivity">
             <intent-filter>
                 <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
-        </activity>
+        </activity-alias>
 
         <service
             android:name=".player.PlaybackService"

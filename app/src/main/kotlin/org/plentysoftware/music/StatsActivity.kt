@@ -62,7 +62,7 @@ class StatsActivity : MusicBase() {
         val seg = hbox().apply { background = PlentyUi.rounded(this@StatsActivity, 0x1AFFFFFF, 18); setPadding(dp(3), dp(3), dp(3), dp(3)) }
         listOf("month" to "Month", "year" to "Year", "all" to "All time").forEach { (id, label) ->
             seg.addView(text(label, 0.82f, if (range == id) dark else white, bold = true).apply {
-                gravity = Gravity.CENTER; minHeight = dp(36); setPadding(dp(12), 0, dp(12), 0)
+                gravity = Gravity.CENTER; minHeight = dp(42); setPadding(dp(12), 0, dp(12), 0)
                 background = if (range == id) PlentyUi.rounded(this@StatsActivity, yellow, 16) else null
                 isClickable = true; contentDescription = label + if (range == id) ", selected" else ""
                 setOnClickListener { range = id; draw() }
@@ -133,7 +133,7 @@ class StatsActivity : MusicBase() {
         val v = body
         val bmp = Bitmap.createBitmap(v.width.coerceAtLeast(1), v.height.coerceAtLeast(1), Bitmap.Config.ARGB_8888)
         v.draw(Canvas(bmp))
-        val f = File(cacheDir, "listening-story.png")
+        val f = File(File(cacheDir, "shared").apply { mkdirs() }, "listening-story.png")
         f.outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 95, it) }
         val uri = FileProvider.getUriForFile(this, "$packageName.provider", f)
         startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("image/png").putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), "Share your listening story"))

@@ -7,6 +7,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import org.plentysoftware.connect.Connect
 import org.plentysoftware.music.connect.MusicConnect
+import org.plentysoftware.music.connect.ServerFeatures
 import org.plentysoftware.music.player.MusicPlayer
 import java.util.UUID
 import java.util.concurrent.Executors
@@ -16,7 +17,8 @@ import java.util.concurrent.Executors
  * phone or tablet of yours can pick up at the same spot. Only for people on a Plenty Connect server, and only
  * between their own devices. Songs are matched by their server (the same Jellyfin on both) or by name.
  *
- * Needs Plenty Connect's /api/v1/music/nowplaying; an older server answers 404 and nothing is shown.
+ * Needs Plenty Connect's /api/v1/music/nowplaying (0.20.0, "nowplaying" in its hello's features); with an older
+ * server nothing is sent and nothing is shown.
  */
 @UnstableApi
 object CarryOn {
@@ -37,20 +39,36 @@ object CarryOn {
     /** Another device's session, with its songs found in this phone's library. */
     data class Elsewhere(val device: String, val keys: List<String>, val index: Int, val positionMs: Long, val from: String, val at: Long)
 
-    private val io = Executors.newSingleThreadExecutor()
+    private val io = Executors.newSingleThreadScheduledExecutor()
     @Volatile private var lastSent = 0L
-    @Volatile private var pending = false
+    /** What went last (queue, song, paused or playing): a pause that changes nothing isn't sent again. */
+    @Volatile private var lastSig = ""
+    /** The newest report held back by the 15-second limit; it goes when the 15 seconds are up. */
+    @Volatile private var held: (() -> Unit)? = null
+    @Volatile private var heldScheduled = false
     @Volatile private var latest: Elsewhere? = null
     @Volatile private var fetchedAt = 0L
     @Volatile private var dismissedAt = 0L
 
-    private fun prefs(c: Context) = c.applicationContext.getSharedPreferences("music", Context.MODE_PRIVATE)
+    /** The server takes at most this many songs, and only ids like this (Plenty Connect 0.20.0). */
+    const val MAX_ITEMS = 400
+    private val DEVICE_ID = Regex("^[A-Za-z0-9_-]{8,64}$")
+    private const val EVERY_MS = 15_000L
+
+    private fun prefs(c: Context) = c.applicationContext.getSharedPreferences(MusicPrefs.FILE, Context.MODE_PRIVATE)
 
     /** On by default; Settings › Home and Library can turn it off (then nothing is sent or shown). */
     fun enabled(c: Context) = prefs(c).getBoolean("carry_on", true)
     fun setEnabled(c: Context, on: Boolean) { prefs(c).edit().putBoolean("carry_on", on).apply(); if (!on) latest = null }
 
-    fun deviceId(c: Context): String = prefs(c).getString("carry_device", null) ?: UUID.randomUUID().toString().also { prefs(c).edit().putString("carry_device", it).apply() }
+    /** A random id made once on this install (this phone's own: it never goes to another phone). */
+    fun deviceId(c: Context): String {
+        val p = MusicPrefs(c)
+        p.state("carry_device")?.takeIf { isDeviceId(it) }?.let { return it }
+        return UUID.randomUUID().toString().also { p.setState("carry_device", it) }
+    }
+
+    fun isDeviceId(s: String) = DEVICE_ID.matches(s)
 
     fun deviceName(): String = listOf(Build.MANUFACTURER.replaceFirstChar { it.uppercase() }, Build.MODEL).distinct()
         .joinToString(" ").replace(Regex("^(Google|Samsung) \\1", RegexOption.IGNORE_CASE), "$1").trim()
@@ -61,31 +79,65 @@ object CarryOn {
         else -> a.kind + ":" + a.url.trim().trimEnd('/').lowercase() + "#" + a.userId.ifEmpty { a.user }.lowercase()
     }
 
-    /** Called by the player when the song, the queue or play/pause changes. At most every 15 seconds. */
-    fun report(c: Context, keys: List<String>, index: Int, positionMs: Long, from: String) {
-        if (!enabled(c) || keys.isEmpty() || Library.get(c).offline) return
-        val now = System.currentTimeMillis()
-        if (now - lastSent < 15_000) { pending = true; return }
-        lastSent = now
-        pending = false
-        val app = c.applicationContext
-        io.execute {
-            if (!MusicConnect.joined(app)) return@execute
-            val lib = Library.get(app)
-            // around the playing song: up to 100 before and 300 after
-            val from0 = (index - 100).coerceAtLeast(0)
-            val window = keys.subList(from0, (index + 300).coerceAtMost(keys.size))
-            val items = window.mapNotNull { k -> lib.track(k)?.let { t -> Item(serverKey(lib.account(t.sourceId)), t.id, t.title, t.artist, t.album, t.durationMs) } }
-            if (items.isEmpty()) return@execute
-            val s = Session(deviceId(app), deviceName(), items, (index - from0).coerceIn(0, items.size - 1), positionMs, System.currentTimeMillis(), from)
-            runCatching { Connect.client(app).call("PUT", "/api/v1/music/nowplaying", Http.json.encodeToJsonElement(Session.serializer(), s)) }
-        }
+    /** The songs around [index] the server keeps: up to 100 before and the rest after, never more than [MAX_ITEMS]. */
+    fun window(size: Int, index: Int): IntRange {
+        if (size <= 0) return IntRange.EMPTY
+        val i = index.coerceIn(0, size - 1)
+        val from = (i - 100).coerceAtLeast(0)
+        val to = (from + MAX_ITEMS).coerceAtMost(size)
+        return from until to
     }
 
-    /** Anything held back by the 15-second limit goes when the music pauses. */
+    /**
+     * Called by the player when the song, the queue or play/pause changes, while playing: sent at most every 15
+     * seconds (a change inside the 15 seconds goes when they're up).
+     */
+    fun report(c: Context, keys: List<String>, index: Int, positionMs: Long, from: String) {
+        if (!enabled(c) || keys.isEmpty() || Library.get(c).offline) return
+        val app = c.applicationContext
+        val send = { send(app, keys, index, positionMs, from, playing = true) }
+        val wait = lastSent + EVERY_MS - System.currentTimeMillis()
+        if (wait > 0) {
+            held = send
+            if (!heldScheduled) {
+                heldScheduled = true
+                io.schedule(Runnable { heldScheduled = false; held?.also { held = null }?.invoke() }, wait, java.util.concurrent.TimeUnit.MILLISECONDS)
+            }
+            return
+        }
+        held = null
+        send()
+    }
+
+    /** Paused or stopped: sent once (straight away), unless nothing changed since the last one. */
     fun flush(c: Context, keys: List<String>, index: Int, positionMs: Long, from: String) {
-        lastSent = 0
-        report(c, keys, index, positionMs, from)
+        if (!enabled(c) || keys.isEmpty() || Library.get(c).offline) return
+        held = null
+        send(c.applicationContext, keys, index, positionMs, from, playing = false)
+    }
+
+    private fun send(app: Context, keys: List<String>, index: Int, positionMs: Long, from: String, playing: Boolean) {
+        // the same song, paused at the same spot: nothing new to say
+        val sig = "${keys.size}|${keys.getOrNull(index)}|$index|${if (playing) "p" else positionMs / 1000}"
+        if (!playing && sig == lastSig) return
+        lastSig = sig
+        lastSent = System.currentTimeMillis()
+        io.execute {
+            if (!MusicConnect.joined(app) || !ServerFeatures.has(app, ServerFeatures.NOW_PLAYING)) return@execute
+            val lib = Library.get(app)
+            val range = window(keys.size, index)
+            val picked = range.mapNotNull { i -> lib.track(keys[i])?.let { t -> i to Item(serverKey(lib.account(t.sourceId)), t.id, t.title, t.artist, t.album, t.durationMs) } }
+            if (picked.isEmpty()) return@execute
+            val at = picked.indexOfFirst { it.first >= index }.let { if (it < 0) picked.size - 1 else it }
+            val s = Session(deviceId(app), deviceName(), picked.map { it.second }.take(MAX_ITEMS), at, positionMs.coerceAtLeast(0), System.currentTimeMillis(), from.take(100))
+            try {
+                Connect.client(app).call("PUT", "/api/v1/music/nowplaying", Http.json.encodeToJsonElement(Session.serializer(), s))
+            } catch (e: org.plentysoftware.connect.ConnectClient.ConnectException) {
+                if (e.status == 404 || e.status == 405) ServerFeatures.missing(app)
+            } catch (_: Exception) {
+                // offline: the next change sends it
+            }
+        }
     }
 
     /** Asks the server what's playing on the person's other devices (at most every 2 minutes); [done] on the main thread. */
@@ -95,11 +147,16 @@ object CarryOn {
         fetchedAt = System.currentTimeMillis()
         val app = c.applicationContext
         io.execute {
-            if (!MusicConnect.joined(app)) return@execute
-            val sessions = runCatching {
+            if (!MusicConnect.joined(app) || !ServerFeatures.has(app, ServerFeatures.NOW_PLAYING)) return@execute
+            val sessions = try {
                 val r = Connect.client(app).call("GET", "/api/v1/music/nowplaying").obj()?.get("sessions") ?: return@execute
                 Http.json.decodeFromJsonElement(ListSerializer(Session.serializer()), r)
-            }.getOrNull() ?: return@execute
+            } catch (e: org.plentysoftware.connect.ConnectClient.ConnectException) {
+                if (e.status == 404 || e.status == 405) ServerFeatures.missing(app)
+                return@execute
+            } catch (_: Exception) {
+                return@execute
+            }
             val me = deviceId(app)
             val other = sessions.filter { it.deviceId != me && System.currentTimeMillis() - it.at < 7L * 86_400_000 }.maxByOrNull { it.at }
             latest = other?.let { resolve(app, it) }

@@ -277,7 +277,7 @@ object PlaylistFiles {
     fun exportPicker(a: Activity, name: String, tracks: List<Track>) {
         fun share(ext: String, type: String, body: String) {
             val safe = name.replace(Regex("[^A-Za-z0-9 _-]"), "").trim().ifEmpty { "playlist" }
-            val f = File(a.cacheDir, "$safe.$ext")
+            val f = File(File(a.cacheDir, "shared").apply { mkdirs() }, "$safe.$ext")
             f.writeText(body)
             val uri = FileProvider.getUriForFile(a, a.packageName + ".provider", f)
             a.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType(type).putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), "Save or send $name"))

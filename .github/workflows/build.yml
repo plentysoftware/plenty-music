@@ -1,6 +1,7 @@
 name: Build
 # Builds the debug app and runs the tests on every push. The result (and any errors) goes to the
-# ci-results branch (folder "build"), so it can be read without opening Actions.
+# ci-results branch (folder "build", or "build-<branch>" from a work branch like p2-music), so it can be read
+# without opening Actions.
 on:
   push:
     branches: ['**']
@@ -31,7 +32,10 @@ jobs:
         run: |
           mkdir -p tests
           find app/build/test-results -name '*.xml' -exec cp {} tests/ \; 2>/dev/null || true
-          bash plenty-apps/tools/publish_ci_result.sh "build" "${{ job.status }}" build.log tests
+          # main's result in "build"; a work branch's (p2-...) in its own folder, build-<branch>
+          kind=build
+          if [ "${GITHUB_REF_NAME}" != "main" ]; then kind="build-$(echo "${GITHUB_REF_NAME}" | tr -c 'A-Za-z0-9._\n-' '-')"; fi
+          bash plenty-apps/tools/publish_ci_result.sh "$kind" "${{ job.status }}" build.log tests
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: plenty-music-debug

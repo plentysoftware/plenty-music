@@ -218,7 +218,7 @@ class ListenActivity : MusicBase() {
                 row.addView(text(name, 0.85f, white, bold = true).apply {
                     gravity = Gravity.CENTER
                     background = bg(0x1AFFFFFF, 14)
-                    minHeight = dp(44)
+                    minHeight = dp(48)
                     setPadding(dp(14), 0, dp(14), 0)
                     isClickable = true
                     contentDescription = "Open in $name"

@@ -88,7 +88,7 @@ class ShareActivity : MusicBase() {
             listOf(null to "None", false to "Listen", true to "Edit").forEach { (edit, label) ->
                 val on = (edit == null && now == null) || (edit != null && now != null && now.canEdit == edit)
                 seg.addView(text(label, 0.8f, if (on) PlentyTheme.onColor(accent) else muted, bold = true).apply {
-                    gravity = Gravity.CENTER; minHeight = dp(36); setPadding(dp(10), 0, dp(10), 0)
+                    gravity = Gravity.CENTER; minHeight = dp(42); setPadding(dp(10), 0, dp(10), 0)
                     background = if (on) PlentyUi.rounded(this@ShareActivity, accent, 15) else null
                     isClickable = true; contentDescription = "${user.name}: $label" + if (on) ", selected" else ""
                     setOnClickListener { shares[user.id] = edit?.let { PlaylistShare(user.id, it) }; draw() }
