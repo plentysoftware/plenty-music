@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="org.plentysoftware.music.PlaylistFilesTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-06T04:46:36.130Z" hostname="runnervm5g69j" time="0.032">
+<testsuite name="org.plentysoftware.music.PlaylistFilesTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-06T05:56:28.327Z" hostname="runnervm5g69j" time="0.045">
   <properties/>
-  <testcase name="spotifyDataDownload" classname="org.plentysoftware.music.PlaylistFilesTest" time="0.012"/>
-  <testcase name="csvRoundTrip" classname="org.plentysoftware.music.PlaylistFilesTest" time="0.004"/>
-  <testcase name="exportifyCsv" classname="org.plentysoftware.music.PlaylistFilesTest" time="0.0"/>
+  <testcase name="spotifyDataDownload" classname="org.plentysoftware.music.PlaylistFilesTest" time="0.014"/>
+  <testcase name="csvRoundTrip" classname="org.plentysoftware.music.PlaylistFilesTest" time="0.002"/>
+  <testcase name="exportifyCsv" classname="org.plentysoftware.music.PlaylistFilesTest" time="0.001"/>
   <testcase name="jspf" classname="org.plentysoftware.music.PlaylistFilesTest" time="0.0"/>
-  <testcase name="xspf" classname="org.plentysoftware.music.PlaylistFilesTest" time="0.016"/>
+  <testcase name="xspf" classname="org.plentysoftware.music.PlaylistFilesTest" time="0.027"/>
   <testcase name="m3uWithExtinf" classname="org.plentysoftware.music.PlaylistFilesTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
