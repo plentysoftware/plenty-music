@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="org.plentysoftware.music.Music020Test" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-06T12:31:03.961Z" hostname="ip-10-0-143-48" time="0.041">
+<testsuite name="org.plentysoftware.music.Music020Test" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-06T13:22:13.763Z" hostname="ip-10-0-141-101" time="0.042">
   <properties/>
-  <testcase name="thisPhonesStateNeverMoves" classname="org.plentysoftware.music.Music020Test" time="0.005"/>
-  <testcase name="shareLinks" classname="org.plentysoftware.music.Music020Test" time="0.01"/>
-  <testcase name="deviceIdsTheServerTakes" classname="org.plentysoftware.music.Music020Test" time="0.001"/>
+  <testcase name="thisPhonesStateNeverMoves" classname="org.plentysoftware.music.Music020Test" time="0.006"/>
+  <testcase name="shareLinks" classname="org.plentysoftware.music.Music020Test" time="0.009"/>
+  <testcase name="deviceIdsTheServerTakes" classname="org.plentysoftware.music.Music020Test" time="0.0"/>
   <testcase name="textDefaultsPassTheirOwnRules" classname="org.plentysoftware.music.Music020Test" time="0.0"/>
   <testcase name="carryOnSendsAtMost400Songs" classname="org.plentysoftware.music.Music020Test" time="0.0"/>
   <testcase name="speakersSoundIsChecked" classname="org.plentysoftware.music.Music020Test" time="0.001"/>
   <testcase name="badTextFromAFileIsRefused" classname="org.plentysoftware.music.Music020Test" time="0.0"/>
-  <testcase name="secretsNeverGoInASettingsFile" classname="org.plentysoftware.music.Music020Test" time="0.004"/>
+  <testcase name="secretsNeverGoInASettingsFile" classname="org.plentysoftware.music.Music020Test" time="0.003"/>
   <testcase name="theSameServerIsOneSource" classname="org.plentysoftware.music.Music020Test" time="0.001"/>
   <testcase name="everyDefaultIsAKindTheFileKnows" classname="org.plentysoftware.music.Music020Test" time="0.0"/>
   <testcase name="privacySwitchesAreOnlyTurnedOffByAFile" classname="org.plentysoftware.music.Music020Test" time="0.001"/>
   <testcase name="signInAnswersInPlainWords" classname="org.plentysoftware.music.Music020Test" time="0.001"/>
-  <testcase name="sourcesGoWithTheirSignIn" classname="org.plentysoftware.music.Music020Test" time="0.015"/>
-  <testcase name="thisPhonesOwnSettingsStayHere" classname="org.plentysoftware.music.Music020Test" time="0.0"/>
+  <testcase name="sourcesGoWithTheirSignIn" classname="org.plentysoftware.music.Music020Test" time="0.014"/>
+  <testcase name="thisPhonesOwnSettingsStayHere" classname="org.plentysoftware.music.Music020Test" time="0.001"/>
   <testcase name="everySettingCanTravel" classname="org.plentysoftware.music.Music020Test" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>

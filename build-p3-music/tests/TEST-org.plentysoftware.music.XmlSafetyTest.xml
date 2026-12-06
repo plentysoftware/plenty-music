@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="org.plentysoftware.music.XmlSafetyTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-06T12:31:04.049Z" hostname="ip-10-0-143-48" time="0.005">
+<testsuite name="org.plentysoftware.music.XmlSafetyTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-06T13:22:13.841Z" hostname="ip-10-0-141-101" time="0.005">
   <properties/>
   <testcase name="entitiesAreRefused" classname="org.plentysoftware.music.XmlSafetyTest" time="0.0"/>
   <testcase name="appleLibraryWithDoctypeStillReads" classname="org.plentysoftware.music.XmlSafetyTest" time="0.005"/>
