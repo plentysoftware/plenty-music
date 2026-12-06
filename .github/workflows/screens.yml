@@ -3,11 +3,11 @@ name: Screens
 # button, in light and dark, then the icon on the home screen. Screenshots and a report go to the ci-results
 # branch (folder "screens"). The same again with large text, on a small phone, on a tablet and turned sideways
 # (folders "screens-large-text", "screens-small-phone", "screens-tablet", "screens-sideways").
-# Runs on every push to main, or start it by hand.
+# Runs on every push to main and to the round's work branches (p2-..., folders "<name>-<branch>"), or start it by hand.
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, 'p2-*']
 concurrency:
   group: screens-${{ github.ref }}
   cancel-in-progress: true
@@ -68,4 +68,6 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           [ -f out/report.md ] && cp out/report.md report.md
-          bash plenty-apps/tools/publish_ci_result.sh ${{ matrix.name }} "${{ job.status }}" build.log report.md out/shots
+          folder='${{ matrix.name }}'
+          if [ "${GITHUB_REF_NAME}" != "main" ]; then folder="$folder-$(echo "${GITHUB_REF_NAME}" | tr -c 'A-Za-z0-9._\n-' '-')"; fi
+          bash plenty-apps/tools/publish_ci_result.sh "$folder" "${{ job.status }}" build.log report.md out/shots

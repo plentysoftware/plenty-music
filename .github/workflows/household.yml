@@ -5,7 +5,7 @@ name: Household
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, 'p2-*']
 concurrency:
   group: household-${{ github.ref }}
   cancel-in-progress: true
@@ -19,3 +19,5 @@ jobs:
       apk: 'app/build/outputs/apk/foss/debug'
       dir: '.'
       shared: 'plenty-apps'
+      # a work branch's results in their own folder (household-p2-..., and -release after it)
+      name: ${{ github.ref_name == 'main' && 'household' || format('household-{0}', github.ref_name) }}

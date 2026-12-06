@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Only the folder files are put in to share them (a playlist export, the listening story picture): nothing else of
+     the app's is reachable through its file provider, even with a link someone was given. -->
 <paths>
-    <cache-path name="cache" path="." />
+    <cache-path name="shared" path="shared/" />
 </paths>

@@ -1,8 +1,6 @@
 package org.plentysoftware.music
 
 import android.app.Activity
-import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.view.Gravity
 import android.widget.SeekBar
@@ -22,7 +20,6 @@ import org.plentysoftware.settings.SharedPages
 import org.plentysoftware.ui.PlentyDialogs
 import org.plentysoftware.ui.ask
 import org.plentysoftware.ui.choose
-import org.plentysoftware.ui.showPlenty
 import org.fossify.commons.extensions.toast
 import org.fossify.commons.helpers.ensureBackgroundThread
 
@@ -66,6 +63,8 @@ class SettingsActivity : MusicBase() {
     override fun onResume() {
         super.onResume()
         screen.onResume()
+        // back from Plenty Connect (joined, left, Sync now): what the server offers may have changed
+        if (serverChecked) loadServer(fresh = true)
     }
 
     private fun page(id: String): SettingsPage? = when (id) {
@@ -77,17 +76,13 @@ class SettingsActivity : MusicBase() {
         REQUESTS -> requests()
         SPEAKERS -> speakers()
         CAR -> car()
-        ABOUT -> about()
         HOME -> home()
         PRIVACY_MUSIC -> privacyMusic()
         ConnectPage.ID -> ConnectPage.page(
             activity = this,
-            kinds = listOf(
-                "finds" to "Songs you found with Listen, and music requests",
-                "nowplaying" to "What's playing, so another phone or tablet of yours can carry on",
-                "settings" to "Your music sources, pins and Plenty Music settings (in this phone's backups on the server)",
-            ),
-            syncNow = { toast(org.fossify.commons.R.string.plenty_connect_syncing); org.plentysoftware.connect.ConnectSync.soon(this, 1); loadServer(fresh = true) },
+            kinds = MusicConnect.KINDS,
+            // the page runs Plenty Music's registered sync itself and shows how it went
+            syncNow = { loadServer(fresh = true) },
             redraw = { screen.draw() },
         )
         else -> SharedPages.shared(this, id) { screen.draw() }
@@ -100,22 +95,32 @@ class SettingsActivity : MusicBase() {
             icon = R.drawable.mu_ic_listen,
             description = "Your music from your servers and this phone, in one place.",
             appSections = listOf(
-                SettingsSection("Music", listOf(
-                    SettingsRow.Page("Music sources", R.drawable.mu_ic_server, SOURCES, summary = { "${lib.accounts.count { it.enabled }} on" }),
-                    SettingsRow.Page("Home and Library", R.drawable.mu_ic_home_layout, HOME, summary = { HomeLayout.TABS.firstOrNull { it.first == with(HomeLayout) { this@SettingsActivity.startTab } }?.let { "Opens on ${it.second}" } }),
-                    SettingsRow.Page("Sound", R.drawable.mu_ic_eq, SOUND, summary = { "${prefs.eqPreset(MusicPlayer.output)} on ${MusicPlayer.output}" }),
-                    SettingsRow.Page("Streaming and downloads", R.drawable.mu_ic_download, DOWNLOADS, summary = { if (prefs.offline) "Offline mode on" else if (prefs.smartOn) "Smart downloads on" else null }),
-                    SettingsRow.Page("Listen", R.drawable.mu_ic_listen, LISTEN, summary = { when (prefs.recognizer) { "audd" -> "AudD"; "acrcloud" -> "ACRCloud"; else -> "Shazam" } }),
+                SettingsSection("Plenty Music", listOf(
+                    SettingsRow.Page("Music sources", R.drawable.mu_ic_server, SOURCES),
+                    SettingsRow.Page("Home and Library", R.drawable.mu_ic_home_layout, HOME),
+                    SettingsRow.Page("Sound", R.drawable.mu_ic_eq, SOUND),
+                    SettingsRow.Page("Streaming and downloads", R.drawable.mu_ic_download, DOWNLOADS),
+                    SettingsRow.Page("Listen", R.drawable.mu_ic_listen, LISTEN),
                     SettingsRow.Page("Requests", R.drawable.mu_ic_request, REQUESTS),
                     SettingsRow.Page("Speakers and Music Assistant", R.drawable.mu_ic_speaker, SPEAKERS),
-                    SettingsRow.Page("In the car", R.drawable.mu_ic_car, CAR, summary = { if (prefs.carAuto) "Car mode opens by itself" else null }),
+                    SettingsRow.Page("In the car", R.drawable.mu_ic_car, CAR),
                 )),
             ),
             privacyRows = listOf(SettingsRow.Page("What Plenty Music sends", R.drawable.mu_ic_info, PRIVACY_MUSIC)),
             // nothing in Plenty Music goes to a recycle bin (sources, downloads and finds are asked about first)
             bin = false,
             helpUrl = "$REPO/blob/main/docs/help.md",
-            aboutPage = ABOUT,
+            about = SharedPages.AboutInfo(
+                sourceUrl = REPO,
+                credits = listOf(
+                    "Finamp (MPL-2.0): the inspiration, and much of how a Jellyfin music player should behave" to "https://github.com/jmshrv/finamp",
+                    "Audile (GPL-3.0) and SongRec (GPL-3.0): how Listen makes the Shazam fingerprint" to "https://github.com/marin-m/SongRec",
+                    "Jellyfin's Media3 FFmpeg decoder (GPL-3.0) and FFmpeg: ALAC, AC-3, DTS and TrueHD on every phone" to "https://github.com/jellyfin/jellyfin-androidx-media",
+                    "AndroidX Media3, smbj, OkHttp and ZXing (Apache-2.0)" to null,
+                    "Glide, MusicBrainz, Cover Art Archive, LRCLIB and Odesli" to null,
+                ),
+                extra = listOf(SettingsRow.Note("Plenty Music collects nothing. Your sign-ins stay on this phone (and in your own Plenty Connect server's backups, if you've joined one); songs come straight from your own servers.")),
+            ),
         )
     }
 
@@ -257,11 +262,11 @@ class SettingsActivity : MusicBase() {
         val chosen = prefs.smartPlaylists.toMutableSet()
         val names = pls.map { it.name }.toTypedArray()
         val checked = pls.map { it.key in chosen }.toBooleanArray()
-        androidx.appcompat.app.AlertDialog.Builder(this).setTitle("Keep these playlists")
+        org.plentysoftware.ui.PlentyAlertBuilder(this).setTitle("Keep these playlists")
             .setMultiChoiceItems(names, checked) { _, i, on -> if (on) chosen += pls[i].key else chosen -= pls[i].key }
             .setPositiveButton("Save") { _, _ -> prefs.smartPlaylists = chosen; ensureBackgroundThread { Downloads.get(this).runSmart() }; screen.draw() }
-            .setNegativeButton("Cancel", null)
-            .showPlenty(this)
+            .setNegativeButton(org.fossify.commons.R.string.cancel, null)
+            .show()
     }
 
     // ---------------------------------------------------------------- Listen
@@ -275,12 +280,16 @@ class SettingsActivity : MusicBase() {
             SettingsSection("Recognition", listOf(
                 SettingsRow.Choice("Song finder", "Shazam needs no account. AudD and ACRCloud need your own key from their websites; ACRCloud can also find a song you hum, if your project has humming turned on.",
                     options = { listOf("shazam" to "Shazam", "audd" to "AudD", "acrcloud" to "ACRCloud") }, get = { prefs.recognizer }, set = { prefs.recognizer = it }),
-                SettingsRow.Action("AudD token", value = { if (prefs.auddToken.isEmpty()) "Not set" else "Set" }, visible = { prefs.recognizer == "audd" }) { PlentyDialogs.ask(this, "AudD token", "From dashboard.audd.io", prefs.auddToken) { prefs.auddToken = it; screen.draw() } },
-                SettingsRow.Action("ACRCloud host", value = { prefs.acrHost.ifEmpty { "Not set" } }, visible = { prefs.recognizer == "acrcloud" }) { PlentyDialogs.ask(this, "ACRCloud host", "identify-ap-southeast-1.acrcloud.com", prefs.acrHost) { prefs.acrHost = it; screen.draw() } },
-                SettingsRow.Action("ACRCloud access key", value = { if (prefs.acrKey.isEmpty()) "Not set" else "Set" }, visible = { prefs.recognizer == "acrcloud" }) { PlentyDialogs.ask(this, "Access key", "Access key", prefs.acrKey) { prefs.acrKey = it; screen.draw() } },
+                SettingsRow.Action("AudD token", value = { if (prefs.auddToken.isEmpty()) "Not set" else "Set" }, visible = { prefs.recognizer == "audd" }) { PlentyDialogs.ask(this, "AudD token", "From dashboard.audd.io", "", password = true, note = if (prefs.auddToken.isEmpty()) null else "A token is set. Type a new one to change it.") { prefs.auddToken = it; screen.draw() } },
+                SettingsRow.Action("ACRCloud host", value = { prefs.acrHost.ifEmpty { "Not set" } }, visible = { prefs.recognizer == "acrcloud" }) { PlentyDialogs.ask(this, "ACRCloud host", "identify-ap-southeast-1.acrcloud.com", prefs.acrHost) { v ->
+                    // just the host name, as ACRCloud shows it (an https:// in front is taken off)
+                    val h = v.trim().removePrefix("https://").removePrefix("http://").trimEnd('/')
+                    if (h.isNotEmpty() && h.all { it.isLetterOrDigit() || it in ".-" }) { prefs.acrHost = h; screen.draw() } else toast("That doesn't look like a host name, like identify-ap-southeast-1.acrcloud.com")
+                } },
+                SettingsRow.Action("ACRCloud access key", value = { if (prefs.acrKey.isEmpty()) "Not set" else "Set" }, visible = { prefs.recognizer == "acrcloud" }) { PlentyDialogs.ask(this, "Access key", "Access key", "", password = true, note = if (prefs.acrKey.isEmpty()) null else "A key is set. Type a new one to change it.") { prefs.acrKey = it; screen.draw() } },
                 SettingsRow.Action("ACRCloud access secret", value = { if (prefs.acrSecret.isEmpty()) "Not set" else "Set" }, visible = { prefs.recognizer == "acrcloud" }) { PlentyDialogs.ask(this, "Access secret", "Access secret", "", password = true) { prefs.acrSecret = it; screen.draw() } },
                 SettingsRow.Action("Odesli key", "Odesli (song.link) finds the same song on every service. Plenty Connect does this for the household; without it, add your own key (email developers@song.link), or plain search links are used.", value = { if (prefs.odesliKey.isEmpty()) "Not set" else "Set" }) {
-                    PlentyDialogs.ask(this, "Odesli key", "Key", prefs.odesliKey) { prefs.odesliKey = it; screen.draw() }
+                    PlentyDialogs.ask(this, "Odesli key", "Key", "", password = true, note = if (prefs.odesliKey.isEmpty()) null else "A key is set. Type a new one to change it.") { prefs.odesliKey = it; screen.draw() }
                 },
             )),
             SettingsSection("Finds", listOf(
@@ -335,9 +344,15 @@ class SettingsActivity : MusicBase() {
                 SettingsRow.Note(if (usingServer) "Not needed: your household's is in use." else "For when there's no Plenty Connect server, or it doesn't have Music Assistant."),
                 SettingsRow.Action("Address", "Your Music Assistant's address, like http://192.168.1.10:8095", value = { prefs.maUrl.ifEmpty { "Not set" } }, visible = { !usingServer }) {
                     PlentyDialogs.ask(this, "Music Assistant address", "http://192.168.1.10:8095", prefs.maUrl) { v ->
-                        val u = v.trim().trimEnd('/')
-                        prefs.maUrl = if (u.isNotEmpty() && !u.startsWith("http")) "http://$u" else u
-                        screen.draw()
+                        val t = v.trim().trimEnd('/')
+                        val u = if (t.isNotEmpty() && !t.startsWith("http")) "http://$t" else t
+                        // its token goes with every call: plain http only at home
+                        ensureBackgroundThread {
+                            val ok = Net.allowed(u)
+                            runOnUiThread {
+                                if (ok) { prefs.maUrl = u; screen.draw() } else toast(Net.HTTP_AWAY)
+                            }
+                        }
                     }
                 },
                 SettingsRow.Action("Token", "Make one in Music Assistant: Settings › Users › Create token. It's locked on this phone.", value = { if (prefs.maToken.isEmpty()) "Not set" else "Set" }, visible = { !usingServer }) {
@@ -364,29 +379,6 @@ class SettingsActivity : MusicBase() {
             } + SettingsRow.Note("Bluetooth speakers you've played on show up here.")),
         ))
     }
-
-    private fun about() = SettingsPage(
-        ABOUT, "About Plenty Music", org.fossify.commons.R.drawable.plenty_ic_about, "Free and open source. Your music stays on your servers and your phone.", listOf(
-            SettingsSection(null, listOf(
-                SettingsRow.Action("Version", value = { BuildConfig.VERSION_NAME + if (BuildConfig.VERSION_NAME.startsWith("0.")) " (testing)" else "" }) {},
-                SettingsRow.Action("What's new", value = { "Release notes" }) { open(it, "$REPO/releases") },
-                SettingsRow.Action("Made by", value = { "Plenty Software" }) { open(it, "https://apps.plentysoftware.org") },
-                SettingsRow.Action("Support", value = { "support@plentysoftware.org" }) { a ->
-                    try { a.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:support@plentysoftware.org")).putExtra(Intent.EXTRA_SUBJECT, "Plenty Music ${BuildConfig.VERSION_NAME}")) } catch (_: Exception) {}
-                },
-                SettingsRow.Action("Licence", value = { "GPL-3.0" }) { open(it, "$REPO/blob/main/LICENSE") },
-                SettingsRow.Action("Source code", value = { REPO.removePrefix("https://") }) { open(it, REPO) },
-                SettingsRow.Action("Your listening story", icon = R.drawable.mu_ic_stats) { open(StatsActivity::class.java) },
-            )),
-            SettingsSection("Thanks to", listOf(
-                SettingsRow.Note("Finamp (MPL-2.0): the inspiration and much of how a Jellyfin music player should behave."),
-                SettingsRow.Note("Audile (GPL-3.0, Aleksey Saenko) and SongRec (GPL-3.0): how Listen makes the Shazam fingerprint."),
-                SettingsRow.Note("Jellyfin's Media3 FFmpeg decoder (GPL-3.0) and FFmpeg: ALAC, AC-3, DTS and TrueHD on every phone."),
-                SettingsRow.Note("Fossify Commons (GPL-3.0), AndroidX Media3 (Apache-2.0), smbj (Apache-2.0), OkHttp (Apache-2.0), ZXing (Apache-2.0), Glide, MusicBrainz, Cover Art Archive, LRCLIB and Odesli."),
-            )),
-            SettingsSection(null, listOf(SettingsRow.Note("Plenty Music collects nothing. Your sign-ins stay on this phone (and in your own Plenty Connect server's backups, if you've joined one); songs come straight from your own servers. See Settings › Privacy and security › What Plenty Music sends."))),
-        )
-    )
 
     // ---------------------------------------------------------------- Home and Library
 
@@ -457,7 +449,6 @@ class SettingsActivity : MusicBase() {
             SettingsSection("Listen", listOf(
                 SettingsRow.Note("Only while the Listen screen is listening: a short sound fingerprint (not a recording) goes to Shazam, or the audio clip to AudD or ACRCloud if you picked them. With no internet, the clip waits on this phone until you're back online."),
                 SettingsRow.Toggle("Keep a list of finds", get = { prefs.listenHistory }, set = { prefs.listenHistory = it }),
-                SettingsRow.Toggle("Save where you found a song", "Off by default. The place stays with the find on this phone (and your own server).", get = { prefs.listenSaveLocation }, set = { prefs.listenSaveLocation = it }),
             )),
             SettingsSection("Lookups on the internet", listOf(
                 SettingsRow.Note("Discover asks MusicBrainz about the artists you play most (just their MusicBrainz IDs) and fetches covers from the Cover Art Archive. Lyrics your server doesn't have come from LRCLIB (song name and artist). \"Open in\" links come from Odesli (song name, artist and the song's code), through Plenty Connect when you've joined. Offline mode stops all of these."),
@@ -468,10 +459,6 @@ class SettingsActivity : MusicBase() {
             )),
         ))
 
-    private fun open(activity: Activity, url: String) {
-        try { activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } catch (_: Exception) {}
-    }
-
     companion object {
         const val PAGE = PlentySettingsScreen.EXTRA_PAGE
         const val SOURCES = "sources"
@@ -481,7 +468,6 @@ class SettingsActivity : MusicBase() {
         const val REQUESTS = "requests"
         const val SPEAKERS = "speakers"
         const val CAR = "car"
-        const val ABOUT = "about"
         const val HOME = "home"
         const val PRIVACY_MUSIC = "privacy_music"
         private const val REPO = "https://github.com/plentysoftware/plenty-music"

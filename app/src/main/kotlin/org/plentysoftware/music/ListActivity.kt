@@ -200,8 +200,12 @@ class ListActivity : MusicBase() {
         val src = lib.source(sourceId)
         if (kind != "playlist" && src?.caps?.contains(Cap.EDIT_PLAYLISTS) == true) choices += PlentyChoice("Add all to a playlist") { addToPlaylist(tracks) }
         val p = playlist
+        if (kind == "album") choices += PlentyChoice("Share with someone", "A link, as a QR code or through another app") {
+            MusicShare.album(this, sourceId, itemId, name, tracks.firstOrNull()?.let { it.albumArtist.ifEmpty { it.artist } } ?: "")
+        }
+        if (kind == "playlist" && p != null) choices += PlentyChoice("Share with someone", "A link, as a QR code or through another app") { MusicShare.playlist(this, p) }
         if (kind == "playlist" && p != null && src != null) {
-            if (Cap.SHARE_PLAYLISTS in src.caps) choices += PlentyChoice("Share", "With people on ${lib.account(sourceId)?.name}: who can listen, who can change it") { ShareActivity.open(this, p) }
+            if (Cap.SHARE_PLAYLISTS in src.caps) choices += PlentyChoice("Share with people on ${lib.account(sourceId)?.name ?: "the server"}", "Who can listen, who can change it") { ShareActivity.open(this, p) }
             else if (Cap.PUBLIC_PLAYLISTS in src.caps) choices += PlentyChoice("Make public or private", Source.whyNot(src.account.kind, Cap.SHARE_PLAYLISTS)) { publicChoice(p) }
             else choices += PlentyChoice("Share (not on ${Source.kindName(src.account.kind)})", Source.whyNot(src.account.kind, Cap.SHARE_PLAYLISTS)) {}
             choices += PlentyChoice("Export as M3U, CSV or JSPF") { PlaylistFiles.exportPicker(this, p.name, tracks) }

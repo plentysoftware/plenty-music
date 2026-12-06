@@ -53,6 +53,8 @@ private class RoutingDataSource(private val context: Context, private val normal
     }
 
     override fun open(dataSpec: DataSpec): Long {
+        // a stream's address carries its sign-in key: plain http only at home
+        if (dataSpec.uri.scheme == "http" && !org.plentysoftware.music.Net.allowed(dataSpec.uri.toString())) throw java.io.IOException(org.plentysoftware.music.Net.HTTP_AWAY)
         val ds = if (dataSpec.uri.scheme == "smb") SmbDataSource(context).also { s -> listeners.forEach { s.addTransferListener(it) } } else normal
         current = ds
         return ds.open(dataSpec)

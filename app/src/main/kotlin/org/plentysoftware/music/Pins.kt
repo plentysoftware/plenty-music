@@ -23,14 +23,23 @@ object Pins {
     const val MAX = 12
     private const val PREF = "pins"
 
-    private fun prefs(c: Context) = c.applicationContext.getSharedPreferences("music", Context.MODE_PRIVATE)
+    private fun prefs(c: Context) = c.applicationContext.getSharedPreferences(MusicPrefs.FILE, Context.MODE_PRIVATE)
 
     fun all(c: Context): List<Pin> = runCatching {
         Http.json.decodeFromString(ListSerializer(Pin.serializer()), prefs(c).getString(PREF, null) ?: "[]")
     }.getOrDefault(emptyList())
 
-    private fun save(c: Context, list: List<Pin>) =
+    private fun save(c: Context, list: List<Pin>) {
         prefs(c).edit().putString(PREF, Http.json.encodeToString(ListSerializer(Pin.serializer()), list.take(MAX))).apply()
+        // to your other phone too, if it's paired
+        org.plentysoftware.sync.PlentySync.soon(c)
+    }
+
+    /** Pins from your other phone (Sync with your other phone): they take the place of these. */
+    fun replace(c: Context, list: List<Pin>) =
+        prefs(c).edit().putString(PREF, Http.json.encodeToString(ListSerializer(Pin.serializer()), list.filter { it.name.length <= 300 && it.kind in KINDS }.take(MAX))).apply()
+
+    private val KINDS = setOf("album", "artist", "playlist", "liked")
 
     fun isPinned(c: Context, p: Pin) = all(c).any { it.key == p.key }
 
@@ -85,7 +94,7 @@ object HomeLayout {
 
     val TABS = listOf("home" to "Home", "search" to "Search", "library" to "Library", "discover" to "Discover")
 
-    private fun prefs(c: Context) = c.applicationContext.getSharedPreferences("music", Context.MODE_PRIVATE)
+    private fun prefs(c: Context) = c.applicationContext.getSharedPreferences(MusicPrefs.FILE, Context.MODE_PRIVATE)
 
     /** Every section, in the person's order, with whether it shows. New sections join at the end, switched on. */
     fun sections(c: Context): List<Pair<Section, Boolean>> {

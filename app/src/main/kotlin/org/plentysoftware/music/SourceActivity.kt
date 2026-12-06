@@ -129,13 +129,21 @@ class SourceActivity : MusicBase() {
                     override fun afterTextChanged(s: android.text.Editable?) { typed[id] = s?.toString() ?: "" }
                 })
                 setTextColor(ink)
-                setHintTextColor(muted)
+                // hint words readable on the field's own colour (WCAG 2.2 AA, 4.5:1)
+                PlentyUi.readableHint(this, card)
                 isSingleLine = true
                 isEnabled = !busy
                 inputType = when {
                     password -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
                     url -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
-                    else -> InputType.TYPE_CLASS_TEXT
+                    // names and folders: no autocorrect changing a user name or a path
+                    id == "user" || id == "path" -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+                    else -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_WORDS
+                }
+                // Next moves down the form; the password's Done signs in
+                imeOptions = if (password) android.view.inputmethod.EditorInfo.IME_ACTION_DONE else android.view.inputmethod.EditorInfo.IME_ACTION_NEXT
+                if (password) setOnEditorActionListener { _, action, _ ->
+                    if (action == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) { if (!busy) save(); true } else false
                 }
                 background = PlentyUi.rounded(this@SourceActivity, card, 14)
                 setPadding(dp(14), dp(12), dp(14), dp(12))
@@ -208,6 +216,8 @@ class SourceActivity : MusicBase() {
         draw()
         ensureBackgroundThread {
             try {
+                // plain http only at home: a password or key sent over the internet in the open could be read on the way
+                if (k != "smb") listOf(url, away).filter { it.isNotEmpty() }.firstOrNull { !Net.allowed(it) }?.let { throw java.io.IOException(Net.HTTP_AWAY) }
                 val account: Account = when (k) {
                     "jellyfin", "emby" -> {
                         val signed = if (was != null && typedPassword.isEmpty() && was.url == url && was.user == user) was
@@ -243,6 +253,7 @@ class SourceActivity : MusicBase() {
         draw()
         ensureBackgroundThread {
             try {
+                if (!Net.allowed(url)) throw java.io.IOException(Net.HTTP_AWAY)
                 val (secret, code) = JellyfinSource.quickConnectStart(this, url)
                 runOnUiThread {
                     quickSecret = secret

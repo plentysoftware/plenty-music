@@ -38,10 +38,19 @@ music. If it's in your library, play it; if not, open it in the apps you picked 
   Plenty Music.
 - **Car mode**: big buttons, opens by itself when your car's Bluetooth connects (Settings › In the car).
 
+## Sharing and your other devices
+
+- **Share with someone**: a song's ⋯ menu, or the ⋯ at the top of an album or playlist › **Share with someone**. It
+  sends a link (a QR code their camera reads, or any app on your phone), never the music itself.
+- **Carry on**: with Plenty Connect, Home on your other phone or tablet shows what you were playing, with
+  **Play here** at the same spot. Turn it off in Settings › Home and Library.
+- **Sync with your other phone**: Settings › Plenty Connect › **Other ways to sync**. Your sources, pins and
+  settings go between your own two phones on the same Wi-Fi, end to end encrypted. Songs stay on your servers.
+
 ## Widgets
 
-Hold an empty spot on your home screen › Widgets › Plenty Music. **Now playing** has play, pause and skip;
-**Listen** names a song with one tap.
+Settings › Make it yours shows them too. Hold an empty spot on your home screen › Widgets › Plenty Music.
+**Now playing** has play, pause and skip; **Listen** names a song with one tap.
 
 ## Which files play?
 
@@ -54,8 +63,10 @@ convert them as they play.
 - **A source says "Problem"**: Settings › Music sources, tap it › Change, and check the address and password. Try
   the address in a web browser on the phone.
 - **A song won't play**: try Settings › Streaming and downloads › On Wi-Fi › 320 kbps, so the server converts it.
-- **Listen can't hear**: check Plenty Music is allowed the microphone (Android Settings › Apps › Plenty Music ›
-  Permissions).
+- **Listen can't hear**: Settings › **Permissions** › Microphone should say Allowed (tap it to ask again).
+- **"Plain http is only used for addresses at home"**: away from home, use your server's https address (Settings ›
+  Music sources, tap it › Change › Address away from home). Plain http sends your sign-in in the open, so Plenty
+  Music only uses it on your own network.
 - **Requests or Music Assistant say "not set up"**: an admin sets them up once on the Plenty Connect web page
   (Music tab).
 

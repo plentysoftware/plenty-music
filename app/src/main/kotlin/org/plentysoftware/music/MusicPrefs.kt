@@ -5,11 +5,65 @@ import android.content.Context
 /** Plenty Music's own settings (the look, accessibility and Plenty Connect are kept by the shared code). */
 class MusicPrefs(context: Context) {
     companion object {
+        /** Plenty Music's settings file (registered with the shared code, so it goes to a new phone). */
+        const val FILE = "music"
+
+        /** What this phone is doing (each source's last refresh and problems, Carry on's device id): never moves. */
+        const val STATE_FILE = "music_state"
+
         /** The settings that are keys or tokens: locked here, opened for Export everything. */
         val SECRETS = setOf("audd_token", "acr_key", "acr_secret", "odesli_key", "ma_token")
+
+        /** Keys that are this phone's own state, kept in [STATE_FILE] (before 0.20.0 they were in [FILE]). */
+        private val STATE_PREFIXES = listOf("problem_", "refresh_", "skipped_")
+        private val STATE_KEYS = setOf("carry_device", "listen_widget_key")
+
+        fun isState(key: String) = key in STATE_KEYS || STATE_PREFIXES.any { key.startsWith(it) }
+
+        /** Settings that differ per speaker or car: each name's own (any name), checked like other text. */
+        val PER_OUTPUT_PREFIXES = listOf("eq_preset_", "eq_custom_")
+
+        /**
+         * Every setting a person can change, with its default (its kind): so Move your data, a settings file and
+         * phone sync give a new phone every setting, not only the ones it already has. Secrets aren't here (they never
+         * go in a settings file), nor this phone's own state.
+         */
+        val DEFAULTS: Map<String, Any> = mapOf(
+            "merge" to true, "home_source" to "", "library_tab" to "playlists", "library_sort" to "name", "downloaded_only" to false,
+            "wifi_quality" to "original", "mobile_quality" to "192", "download_quality" to "original",
+            "gapless" to true, "crossfade" to 0, "crossfade_albums" to false, "levelling" to "album", "eq_on" to true,
+            "outputs" to emptySet<String>(), "resume_headphones" to false,
+            "smart_on" to false, "smart_liked" to true, "smart_most" to true, "smart_new" to false, "smart_playlists" to emptySet<String>(),
+            "smart_limit" to "2g", "smart_wifi" to true, "smart_charging" to false, "downloads_wifi" to false,
+            "recognizer" to "shazam", "acr_host" to "", "listen_history" to true, "listen_offline" to true, "offer_requests" to true,
+            "link_services" to setOf("appleMusic", "spotify", "youtubeMusic"),
+            "ma_connect" to true, "car_auto" to true, "car_devices" to emptySet<String>(),
+            "jam_skip" to false, "jam_max" to 3,
+            "show_lyrics" to false, "lyrics_screen_on" to true, "album_colours" to true, "report_plays" to true,
+            "carry_on" to true, "home_sections" to "", "start_tab" to "home", "library_top" to true,
+        )
+
+        private val QUALITY = setOf("original", "320", "192", "128", "96")
+
+        /** The values Plenty Music can use for its own text settings: anything else in a file is left out. */
+        val TEXT_RULES: Map<String, (String) -> Boolean> = mapOf(
+            "wifi_quality" to { v -> v in QUALITY },
+            "mobile_quality" to { v -> v in QUALITY },
+            "download_quality" to { v -> v in QUALITY },
+            "levelling" to { v -> v in setOf("album", "track", "off") },
+            "smart_limit" to { v -> v in setOf("25", "50", "100", "250", "1g", "2g", "5g", "10g") },
+            "recognizer" to { v -> v in setOf("shazam", "audd", "acrcloud") },
+            "library_tab" to { v -> v.length <= 40 && v.all { it.isLetterOrDigit() || it == '_' } },
+            "library_sort" to { v -> v.length <= 40 && v.all { it.isLetterOrDigit() || it == '_' } },
+            "start_tab" to { v -> v in setOf("home", "search", "library", "discover") },
+            "home_sections" to { v -> v.length <= 400 && v.all { it.isLetterOrDigit() || it in ",:_" } },
+            // an address typed on this phone: only a plain host name (the sign-in for it never moves)
+            "acr_host" to { v -> v.length <= 200 && v.all { it.isLetterOrDigit() || it in ".-" } },
+        )
     }
 
-    private val p = context.applicationContext.getSharedPreferences("music", Context.MODE_PRIVATE)
+    private val p = context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+    private val st = context.applicationContext.getSharedPreferences(STATE_FILE, Context.MODE_PRIVATE)
 
     private fun b(k: String, d: Boolean) = p.getBoolean(k, d)
     private fun s(k: String, d: String) = p.getString(k, d) ?: d
@@ -28,6 +82,29 @@ class MusicPrefs(context: Context) {
         SECRETS.forEach { k -> val v = s(k, ""); if (v.isNotEmpty() && !Secrets.isLocked(v)) setSecret(k, v) }
     }
 
+    /**
+     * Before 0.20.0 this phone's own state (last refresh, problems, Carry on's device id) sat in the settings file,
+     * so it would have gone to a new phone with the settings. Moved to its own file once, when the app starts.
+     */
+    fun moveState() {
+        val old = p.all.filterKeys { isState(it) }
+        if (old.isEmpty()) return
+        val to = st.edit()
+        old.forEach { (k, v) ->
+            if (st.contains(k)) return@forEach
+            when (v) {
+                is String -> to.putString(k, v)
+                is Long -> to.putLong(k, v)
+                is Int -> to.putInt(k, v)
+                is Boolean -> to.putBoolean(k, v)
+            }
+        }
+        to.commit()
+        val from = p.edit()
+        old.keys.forEach { from.remove(it) }
+        from.apply()
+    }
+
     // Library
     var mergeDuplicates get() = b("merge", true); set(v) = setB("merge", v)
     var homeSource get() = s("home_source", ""); set(v) = setS("home_source", v)
@@ -35,13 +112,17 @@ class MusicPrefs(context: Context) {
     var librarySort get() = s("library_sort", "name"); set(v) = setS("library_sort", v)
     /** Offline mode: only downloaded songs and songs on this phone, and nothing is fetched (kept under the old "downloaded only" key). */
     var offline get() = b("downloaded_only", false); set(v) = setB("downloaded_only", v)
-    fun lastRefresh(id: String) = p.getLong("refresh_$id", 0)
-    fun setLastRefresh(id: String, at: Long) = p.edit().putLong("refresh_$id", at).apply()
+    fun lastRefresh(id: String) = st.getLong("refresh_$id", 0)
+    fun setLastRefresh(id: String, at: Long) = st.edit().putLong("refresh_$id", at).apply()
     /** Files a folder or this phone has in kinds the phone can't play by itself: "ape:12,wma:3". */
-    fun skipped(id: String): Map<String, Int> = s("skipped_$id", "").split(',').mapNotNull { e -> e.split(':').takeIf { it.size == 2 }?.let { it[0] to (it[1].toIntOrNull() ?: 0) } }.toMap()
-    fun setSkipped(id: String, exts: List<String>) = setS("skipped_$id", exts.groupingBy { it }.eachCount().entries.joinToString(",") { "${it.key}:${it.value}" })
-    fun problem(id: String): String? = p.getString("problem_$id", null)
-    fun setProblem(id: String, v: String?) = setS("problem_$id", v)
+    fun skipped(id: String): Map<String, Int> = (st.getString("skipped_$id", "") ?: "").split(',').mapNotNull { e -> e.split(':').takeIf { it.size == 2 }?.let { it[0] to (it[1].toIntOrNull() ?: 0) } }.toMap()
+    fun setSkipped(id: String, exts: List<String>) = st.edit().putString("skipped_$id", exts.groupingBy { it }.eachCount().entries.joinToString(",") { "${it.key}:${it.value}" }).apply()
+    fun problem(id: String): String? = st.getString("problem_$id", null)
+    fun setProblem(id: String, v: String?) = st.edit().putString("problem_$id", v).apply()
+
+    /** This phone's own state ([STATE_FILE]): Carry on's device id, the Listen widget's key. */
+    fun state(k: String): String? = st.getString(k, null)
+    fun setState(k: String, v: String) = st.edit().putString(k, v).apply()
 
     // Streaming quality: "original", or a bit rate in kbps
     var wifiQuality get() = s("wifi_quality", "original"); set(v) = setS("wifi_quality", v)

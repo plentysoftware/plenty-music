@@ -8,6 +8,7 @@ import org.fossify.commons.extensions.toast
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.plentysoftware.connect.Connect
 import org.plentysoftware.music.connect.MusicConnect
+import org.plentysoftware.music.connect.ServerFeatures
 import org.plentysoftware.music.sources.JellyfinSource
 import org.plentysoftware.music.sources.Source
 import org.plentysoftware.ui.PlentyChoice
@@ -23,7 +24,8 @@ import org.plentysoftware.ui.choose
  * Emby (no Quick Connect): the address and user name are filled in and only the password is typed, once; after that
  * the source is in the phone's backups on Plenty Connect, so a new phone gets it back without asking.
  *
- * Needs Plenty Connect's /api/v1/music/accounts (an older server answers 404, and Add a source is offered instead).
+ * Needs Plenty Connect's /api/v1/music/accounts (0.20.0: "music-accounts" in its hello's features). With an older
+ * server, Add a source is offered instead.
  */
 @UnstableApi
 object LinkedAccounts {
@@ -45,11 +47,29 @@ object LinkedAccounts {
 
     class NotOnServer : Exception()
 
+    /**
+     * The server said no to a sign-in. [password]: the form opens filled in for the password instead (Emby, or
+     * Jellyfin wouldn't approve the code); otherwise [message] says why in plain words.
+     */
+    class Refused(message: String, val password: Boolean) : Exception(message)
+
+    /** Plain words for what Plenty Connect's /accounts/link answered (0.20.0's error codes). */
+    fun refusal(code: String, status: Int, serverMessage: String?): Refused? = when {
+        status == 409 && code == "no-quick-connect" -> Refused(serverMessage ?: "This music server has no Quick Connect: type your password once.", true)
+        status == 409 && code == "quick-connect-failed" -> Refused(serverMessage ?: "Jellyfin didn't approve the sign-in. Type your password once instead (the rest is filled in).", true)
+        status == 403 && code == "not-linked" -> Refused("An admin hasn't said which user you are on this music server yet. Ask them to, on the Plenty Connect web page (Music tab › People).", false)
+        status == 403 && code == "taken" -> Refused("Someone else in your household is already that user. Ask an admin if that's wrong.", false)
+        status == 403 && code == "quick-connect-off" -> Refused("Quick Connect is off on Jellyfin, so you can't sign in without a password. An admin can turn it on (Jellyfin › Dashboard › General), or type your password once.", true)
+        status == 429 -> Refused("Too many tries. Wait a minute and try again.", false)
+        else -> null
+    }
+
     fun fetch(c: android.content.Context): List<Shared> {
+        if (!ServerFeatures.has(c, ServerFeatures.MUSIC_ACCOUNTS, fresh = true)) throw NotOnServer()
         val r = try {
             Connect.client(c).call("GET", "/api/v1/music/accounts").obj()
         } catch (e: org.plentysoftware.connect.ConnectClient.ConnectException) {
-            if (e.status == 404 || e.status == 405) throw NotOnServer() else throw e
+            if (e.status == 404 || e.status == 405) { ServerFeatures.missing(c); throw NotOnServer() } else throw e
         }
         return r.a("accounts").mapNotNull { it.obj() }.map { o ->
             Shared(
@@ -101,11 +121,11 @@ object LinkedAccounts {
     }
 
     /** Emby, or a Jellyfin without Quick Connect: the form, filled in, with only the password to type. */
-    private fun manual(a: MusicBase, s: Shared, userId: String?, userName: String) {
+    private fun manual(a: MusicBase, s: Shared, userId: String?, userName: String, why: String? = null) {
         a.startActivity(Intent(a, SourceActivity::class.java)
             .putExtra("prefill_kind", s.kind).putExtra("prefill_name", s.name).putExtra("prefill_url", s.url).putExtra("prefill_away", s.awayUrl)
-            .putExtra("prefill_user", userName)
-            .putExtra("prefill_message", "From your Plenty Connect server: type your password once. After that, your Plenty Connect backups bring it back on a new phone."))
+            .putExtra("prefill_user", userName.ifEmpty { s.me?.name ?: "" })
+            .putExtra("prefill_message", listOfNotNull(why, "From your Plenty Connect server: type your password once. After that, your Plenty Connect backups bring it back on a new phone.").joinToString("\n\n")))
     }
 
     private fun connect(a: MusicBase, s: Shared, userId: String?, userName: String, done: () -> Unit) {
@@ -123,9 +143,13 @@ object LinkedAccounts {
                 for (url in urls) {
                     try {
                         val (secret, code) = JellyfinSource.quickConnectStart(a, url)
-                        Connect.client(a).call("POST", "/api/v1/music/accounts/link", buildJsonObject {
-                            put("account", s.id); put("code", code); if (userId != null) put("userId", userId)
-                        })
+                        try {
+                            Connect.client(a).call("POST", "/api/v1/music/accounts/link", buildJsonObject {
+                                put("account", s.id); put("code", code); if (userId != null) put("userId", userId)
+                            })
+                        } catch (e: org.plentysoftware.connect.ConnectClient.ConnectException) {
+                            throw refusal(e.code, e.status, e.message?.takeIf { it.isNotBlank() }) ?: e
+                        }
                         // Jellyfin takes a moment to mark the code approved
                         repeat(15) {
                             JellyfinSource.quickConnectFinish(a, url, secret, s.name)?.let { acc ->
@@ -135,6 +159,8 @@ object LinkedAccounts {
                         }
                         throw java.io.IOException("Jellyfin didn't approve the sign-in in time. Check Quick Connect is turned on in Jellyfin (Dashboard › General).")
                     } catch (e: org.plentysoftware.connect.ConnectClient.ConnectException) {
+                        throw e
+                    } catch (e: Refused) {
                         throw e
                     } catch (e: Exception) {
                         lastError = e
@@ -150,7 +176,12 @@ object LinkedAccounts {
                     a.toast("Signed in to ${s.name} as $userName")
                     done()
                 }.onFailure { e ->
-                    PlentyDialogs.show(a, "Couldn't sign in", (e.message ?: "Something went wrong") + "\n\nYou can sign in yourself instead.", "Sign in myself", { manual(a, s, userId, userName) }, "Not now")
+                    when {
+                        // Emby, Quick Connect off or not approved: the form, filled in, needing only the password
+                        e is Refused && e.password -> manual(a, s, userId, userName, e.message)
+                        e is Refused -> PlentyDialogs.show(a, "Couldn't sign in", e.message ?: "", "Sign in myself", { manual(a, s, userId, userName) }, "Not now")
+                        else -> PlentyDialogs.show(a, "Couldn't sign in", (e.message ?: "Something went wrong") + "\n\nYou can sign in yourself instead.", "Sign in myself", { manual(a, s, userId, userName) }, "Not now")
+                    }
                 }
             }
         }

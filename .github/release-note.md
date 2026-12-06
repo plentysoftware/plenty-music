@@ -1,19 +1,22 @@
-**What's new in this testing version**
+**What's new in Plenty Music 0.20.0 (beta)**
 
-- **Listen no longer closes the app.** Tapping "Tap to listen" while music was playing closed Plenty Music. Fixed, and a microphone problem now shows a message instead.
-- **Plays more kinds of file.** ALAC, AC-3, DTS and TrueHD play on every phone (FFmpeg decoder). WMA, APE, WavPack, AIFF, DSD and other files the phone can't open play from Jellyfin, Emby and Navidrome, which convert them as they play (to FLAC on Jellyfin and Emby, so nothing is lost). Files in a folder or on the phone that need a server are counted in Settings › Music sources instead of failing.
-- **Android Auto.** Home (your pins, Liked songs, Recently played), Playlists, Albums, Artists and Downloads on the car's screen, and "Hey Google, play … on Plenty Music".
-- **Home your way.** Pin albums, artists and playlists (the pin at the top of each). Settings › **Home and Library** turns Home's sections on and off, moves them up and down, and picks the tab the app opens on. Library now starts with your pins and what you played lately.
-- **Offline mode.** One switch (Library, next to Sort, or Settings › Streaming and downloads) shows only downloaded music and songs on the phone, and nothing is fetched. A banner says it's on, with Turn off.
-- **Carry on elsewhere.** With Plenty Connect, Home on your other phone or tablet shows what you were playing and where you were up to, with Play here. (Needs a Plenty Connect update; until then nothing shows.)
-- **Widgets**: Now playing (cover, play, pause, skip) and a one-tap Listen button.
-- **Add from Plenty Connect** (Settings › Music sources): sign in to your household's Jellyfin without a password, once an admin has set it up on the server. (Needs a Plenty Connect update; until then it offers Add a source.)
-- **Settings tidied:** Speakers and Music Assistant explains the household's (recommended) and this phone's own, and only shows this phone's when it's needed. **In the car** covers Android Auto and car mode. New **What Plenty Music sends** page under Privacy and security, with every switch in one place. About has What's new, Plenty Software and the support email. Help opens a plain help page.
-- **Fixes:** the Top artist picture on Your listening story is round again; Liked songs and Songs found with Listen have proper icons; leaving a Jam asks whether to keep it going, and an idle Jam ends by itself after 30 minutes.
+Every Plenty app moves to 0.20.0 together, and "testing" is now called **beta**.
+
+- **Sign in to your household's Jellyfin with no password.** Settings › Music sources › **Add from Plenty Connect**: pick who you are (if your admin lets you) and you're in. If your server is Emby, or Quick Connect is off in Jellyfin, the form opens filled in and you type your password once. If something's not right (an admin hasn't said who you are yet, or someone else already is that user), it says so in plain words.
+- **Carry on elsewhere.** Play on your phone, pause, and Home on your tablet offers **Play here** at the same song and spot. Only your own devices see it.
+- **Share with someone.** Any song (its ⋯ menu), album or playlist (the ⋯ at the top): send a link as a QR code their camera reads, or through any app. The link opens it on your music server, and a song or album also gets a search link on the music service you use.
+- **Sync with your other phone.** Settings › Plenty Connect › **Other ways to sync**: pair two phones once with a QR code, and your music sources, pins and settings stay the same on both, over your Wi-Fi, end to end encrypted. The music itself never goes (it stays on your servers).
+- **Settings are in the same order as every Plenty app.** Plenty Connect first, then Your data and Backups, Plenty Music's own settings, Notifications, **Permissions** (each one, what it's for, and whether it's allowed), Make it yours (the widgets are here now), Accessibility, Language and region, Format, Privacy and security, then Help, **Send feedback** (email or GitHub) and About.
+- **Your settings reach a new phone.** Move to a new phone, a settings file and phone sync now bring every Plenty Music setting, not only the ones you'd changed. Keys and passwords never go in a settings file.
+- **Safer.** Plain http is now only used for addresses at home: away from home, use your server's https address, so your sign-in can't be read on the way. Song finder keys are typed hidden and never shown again. Files another app hands to Import a playlist can't reach Plenty Music's own files.
+- **Easier to read and tap.** Quieter grey words are darker, buttons and chips are bigger to tap, screen readers say which chip is selected, and the hints in the add-a-source form are easier to read. Next and Done on the keyboard move through the form.
+- **Fixes:** "Save where you found a song" is gone (it never did anything); Carry on sends what's playing at most every 15 seconds and once when you pause.
+
+**Update your Plenty Connect server to 0.20.0** for Add from Plenty Connect and Carry on. With an older server, Plenty Music quietly does without them: Add from Plenty Connect offers Add a source, and Carry on shows nothing.
 
 **Your data:**
-- Your sources, downloads, plays, finds and settings stay as they are.
-- "Downloaded only" from before is now Offline mode, on or off the same as you left it.
+- Your sources, downloads, pins, plays, finds and settings stay as they are.
+- If one of your sources uses a plain http address that isn't on your home network, it stops playing until you change it to https (Settings › Music sources, tap it › Change).
 - Nothing is deleted from the phone or the server.
 
-This is a testing version.
+This is a beta version.
