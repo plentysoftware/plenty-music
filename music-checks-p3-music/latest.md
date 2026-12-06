@@ -1,9 +1,9 @@
 # music-checks-p3-music: success
 
-- commit: edc8f86e2b0f8b8de3c1d0325ef6526c35618b01
+- commit: 1bf1a5b6e2490a223ff97711881c6b4239d87754
 - ref: p3-music
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/47652864426
-- time: 2026-12-06T13:19:05Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/47683347279
+- time: 2026-12-06T18:26:42Z
 
 ## Errors
 ```
@@ -83,7 +83,7 @@ w: file:///home/runner/work/plenty-music/plenty-music/app/src/main/kotlin/org/pl
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796562528161.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796580982211.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-music/plenty-music/build/reports/problems/problems-report.html
 
@@ -93,7 +93,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 57s
+BUILD SUCCESSFUL in 2m 51s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 # Music checks: org.plentysoftware.music.debug
