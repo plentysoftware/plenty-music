@@ -1,9 +1,9 @@
 # household-p2-music: success
 
-- commit: 9aa831bd73974ffe70de06f5d5010283479f97ed
+- commit: 762e884edeb09e49de6ae8ea0b4aa9d7d87c932a
 - ref: p2-music
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/47608834152
-- time: 2026-12-06T05:02:16Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/47612562256
+- time: 2026-12-06T06:07:57Z
 
 ## Errors
 ```
@@ -77,12 +77,12 @@ w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/
 > Task :plenty-apps:commons:compressDebugJavaRes
 > Task :plenty-apps:commons:bundleLibCompileToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
-> Task :app:mergeLibDexFossDebug
 
 > Task :app:compileFossDebugKotlin
 w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/JoinQr.kt:167:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/SignInActivity.kt:35:50 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
 
+> Task :app:mergeLibDexFossDebug
 > Task :app:compileFossDebugJavaWithJavac
 > Task :app:compressFossDebugJavaRes
 > Task :app:mergeFossDebugJavaResource
@@ -91,7 +91,7 @@ w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796532558514.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796536588104.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -101,7 +101,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 31s
+BUILD SUCCESSFUL in 2m 42s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 /home/runner/work/plenty-music/plenty-music/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:odx287mge0MU8g1KRGD6CUXkmml5MNv1yJbcKGRKpeNhMiKULEPOY6ym6MTipaUHk7JPz9JO", "dev__dB3ZvpW.", "on", null]], "records": {}}
-- uninstalled and installed again: {"devices": [["s1:odx287mge0MU8g1KRGD6CUXkmml5MNv1yJbcKGRKpeNhMiKULEPOY6ym6MTipaUHk7JPz9JO", "dev__dB3ZvpW.", "removed", "dev_0avMGbr3O7Lt"], ["s1:odx287mge0MU8g1KRGD6CUXkmml5MNv1yJbcKGRKpeNhMiKULEPOY6ym6MTipaUHk7JPz9JO", "dev_0avMGbr3.", "on", null]], "records": {}}
-- left and joined again: {"devices": [["s1:odx287mge0MU8g1KRGD6CUXkmml5MNv1yJbcKGRKpeNhMiKULEPOY6ym6MTipaUHk7JPz9JO", "dev__dB3ZvpW.", "removed", "dev_0avMGbr3O7Lt"], ["s1:odx287mge0MU8g1KRGD6CUXkmml5MNv1yJbcKGRKpeNhMiKULEPOY6ym6MTipaUHk7JPz9JO", "dev_0avMGbr3.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:TXMXOd2ORhBi4sTfJNE2dVbYhvjjTm8mOSf0rOPlOqP19rOUyOoycEmlPJsjnAmQcu-9bA2y", "dev_Wshn-8nA.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:TXMXOd2ORhBi4sTfJNE2dVbYhvjjTm8mOSf0rOPlOqP19rOUyOoycEmlPJsjnAmQcu-9bA2y", "dev_Wshn-8nA.", "removed", "dev_1FRzAVDSKkkO"], ["s1:TXMXOd2ORhBi4sTfJNE2dVbYhvjjTm8mOSf0rOPlOqP19rOUyOoycEmlPJsjnAmQcu-9bA2y", "dev_1FRzAVDS.", "on", null]], "records": {}}
+- left and joined again: {"devices": [["s1:TXMXOd2ORhBi4sTfJNE2dVbYhvjjTm8mOSf0rOPlOqP19rOUyOoycEmlPJsjnAmQcu-9bA2y", "dev_Wshn-8nA.", "removed", "dev_1FRzAVDSKkkO"], ["s1:TXMXOd2ORhBi4sTfJNE2dVbYhvjjTm8mOSf0rOPlOqP19rOUyOoycEmlPJsjnAmQcu-9bA2y", "dev_1FRzAVDS.", "on", null]], "records": {}}
 0 problems
 ```
