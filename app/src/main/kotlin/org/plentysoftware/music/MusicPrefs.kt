@@ -43,6 +43,23 @@ class MusicPrefs(context: Context) {
             "carry_on" to true, "home_sections" to "", "start_tab" to "home", "library_top" to true,
         )
 
+        /**
+         * Settings about this phone only, never sent to another phone or put in a settings file (and never taken from
+         * one): the speakers and headphones this phone has played on, and offline mode (on a plane with this phone,
+         * your tablet at home shouldn't go offline too).
+         */
+        val PHONE_ONLY = setOf("outputs", "downloaded_only")
+
+        /**
+         * Privacy switches a file can only turn off, never on (a settings file, Move your data, Export everything, your
+         * other phone): what's playing going to Plenty Connect for Carry on, plays reported to your music server, and
+         * keeping a list of finds (which also go to Plenty Connect).
+         */
+        val PROTECTED: Map<String, Boolean> = mapOf("carry_on" to false, "report_plays" to false, "listen_history" to false)
+
+        /** Whether a file may set [key] to [value] here: protected switches only ever to their safe (off) value. */
+        fun fileMaySet(key: String, value: Any?): Boolean = PROTECTED[key]?.let { safe -> value == safe } ?: true
+
         private val QUALITY = setOf("original", "320", "192", "128", "96")
 
         /** The values Plenty Music can use for its own text settings: anything else in a file is left out. */

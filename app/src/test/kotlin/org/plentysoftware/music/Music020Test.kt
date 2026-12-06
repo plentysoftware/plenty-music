@@ -58,6 +58,33 @@ class Music020Test {
         assertFalse(MusicData.settingAllowed("made_up_setting"))
     }
 
+    @Test fun thisPhonesOwnSettingsStayHere() {
+        // the speakers this phone has met and offline mode never go to another phone, and never come from one
+        MusicPrefs.PHONE_ONLY.forEach { k ->
+            assertTrue("$k should stay on this phone", PlentySettingsRules.isThisPhoneOnly(k, MusicPrefs.PHONE_ONLY))
+            assertFalse("$k came in from a file", MusicData.settingAllowed(k))
+        }
+        val taken = PlentySettingsRules.accept(
+            mapOf("downloaded_only" to false, "gapless" to true),
+            mapOf("downloaded_only" to PlentySettingsRules.Value.Bool(true), "gapless" to PlentySettingsRules.Value.Bool(false)),
+            defaults = MusicPrefs.DEFAULTS, phoneOnly = MusicPrefs.PHONE_ONLY,
+        )
+        assertEquals(mapOf<String, Any>("gapless" to false), taken)
+    }
+
+    @Test fun privacySwitchesAreOnlyTurnedOffByAFile() {
+        MusicPrefs.PROTECTED.keys.forEach { k -> assertTrue("$k should have a default", k in MusicPrefs.DEFAULTS) }
+        val guard = MusicPrefs.PROTECTED.mapValues { (_, v) -> PlentySettingsRules.kindOf(v) }
+        // turned off here: a file can't turn Carry on back on
+        assertTrue(PlentySettingsRules.accept(mapOf("carry_on" to false), mapOf("carry_on" to PlentySettingsRules.Value.Bool(true)), defaults = MusicPrefs.DEFAULTS, guarded = guard).isEmpty())
+        // but it can turn it off
+        assertEquals(false, PlentySettingsRules.accept(mapOf("carry_on" to true), mapOf("carry_on" to PlentySettingsRules.Value.Bool(false)), defaults = MusicPrefs.DEFAULTS, guarded = guard)["carry_on"])
+        // Plenty Music's own file (Export everything) follows the same rule
+        assertFalse(MusicPrefs.fileMaySet("report_plays", true))
+        assertTrue(MusicPrefs.fileMaySet("report_plays", false))
+        assertTrue(MusicPrefs.fileMaySet("gapless", true))
+    }
+
     @Test fun speakersSoundIsChecked() {
         assertTrue(MusicData.speakerValueOk("eq_preset_Headphones", "Flat"))
         assertFalse(MusicData.speakerValueOk("eq_preset_Headphones", "Loud!!"))

@@ -288,7 +288,7 @@ class SettingsActivity : MusicBase() {
                 SettingsRow.Choice("Song finder", "Shazam needs no account. AudD and ACRCloud need your own key from their websites; ACRCloud can also find a song you hum, if your project has humming turned on.",
                     options = { listOf("shazam" to "Shazam", "audd" to "AudD", "acrcloud" to "ACRCloud") }, get = { prefs.recognizer }, set = { prefs.recognizer = it }),
                 SettingsRow.Action("AudD token", value = { if (prefs.auddToken.isEmpty()) "Not set" else "Set" }, visible = { prefs.recognizer == "audd" }) { PlentyDialogs.ask(this, "AudD token", "From dashboard.audd.io", "", password = true, note = if (prefs.auddToken.isEmpty()) null else "A token is set. Type a new one to change it.") { prefs.auddToken = it; screen.draw() } },
-                SettingsRow.Action("ACRCloud host", value = { prefs.acrHost.ifEmpty { "Not set" } }, visible = { prefs.recognizer == "acrcloud" }) { PlentyDialogs.ask(this, "ACRCloud host", "identify-ap-southeast-1.acrcloud.com", prefs.acrHost) { v ->
+                SettingsRow.Action("ACRCloud host", value = { prefs.acrHost.ifEmpty { "Not set" } }, visible = { prefs.recognizer == "acrcloud" }) { PlentyDialogs.ask(this, "ACRCloud host", "identify-ap-southeast-1.acrcloud.com", prefs.acrHost, inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_URI) { v ->
                     // just the host name, as ACRCloud shows it (an https:// in front is taken off)
                     val h = v.trim().removePrefix("https://").removePrefix("http://").trimEnd('/')
                     if (h.isNotEmpty() && h.all { it.isLetterOrDigit() || it in ".-" }) { prefs.acrHost = h; screen.draw() } else toast("That doesn't look like a host name, like identify-ap-southeast-1.acrcloud.com")
@@ -350,7 +350,7 @@ class SettingsActivity : MusicBase() {
             SettingsSection("Music Assistant on this phone only", listOf(
                 SettingsRow.Note(if (usingServer) "Not needed: your household's is in use." else "For when there's no Plenty Connect server, or it doesn't have Music Assistant."),
                 SettingsRow.Action("Address", "Your Music Assistant's address, like http://192.168.1.10:8095", value = { prefs.maUrl.ifEmpty { "Not set" } }, visible = { !usingServer }) {
-                    PlentyDialogs.ask(this, "Music Assistant address", "http://192.168.1.10:8095", prefs.maUrl) { v ->
+                    PlentyDialogs.ask(this, "Music Assistant address", "http://192.168.1.10:8095", prefs.maUrl, inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_URI) { v ->
                         val t = v.trim().trimEnd('/')
                         val u = if (t.isNotEmpty() && !t.startsWith("http")) "http://$t" else t
                         // its token goes with every call: plain http only at home
