@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="org.plentysoftware.music.MatchTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-05T16:21:43.204Z" hostname="runnervm5g69j" time="0.018">
+<testsuite name="org.plentysoftware.music.MatchTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-06T07:20:01.143Z" hostname="runnervm5g69j" time="0.02">
   <properties/>
-  <testcase name="missingIsNone" classname="org.plentysoftware.music.MatchTest" time="0.007"/>
+  <testcase name="missingIsNone" classname="org.plentysoftware.music.MatchTest" time="0.008"/>
   <testcase name="accentsAndFeaturing" classname="org.plentysoftware.music.MatchTest" time="0.004"/>
-  <testcase name="remasterIsTheSameSong" classname="org.plentysoftware.music.MatchTest" time="0.001"/>
+  <testcase name="remasterIsTheSameSong" classname="org.plentysoftware.music.MatchTest" time="0.002"/>
   <testcase name="wrongArtistIsNotExact" classname="org.plentysoftware.music.MatchTest" time="0.004"/>
   <testcase name="isrcWins" classname="org.plentysoftware.music.MatchTest" time="0.0"/>
   <testcase name="exactTitleArtistLength" classname="org.plentysoftware.music.MatchTest" time="0.001"/>
