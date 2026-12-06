@@ -36,6 +36,8 @@ class SettingsActivity : MusicBase() {
     @Volatile private var server: MusicConnect.Config? = null
     @Volatile private var mine: List<MusicConnect.MyRequest> = emptyList()
     @Volatile private var serverChecked = false
+    /** What the last "Refresh every source now" here came to, shown on its row. */
+    private var refreshed: String? = null
 
     private fun loadServer(fresh: Boolean = false) {
         ensureBackgroundThread {
@@ -113,11 +115,12 @@ class SettingsActivity : MusicBase() {
             about = SharedPages.AboutInfo(
                 sourceUrl = REPO,
                 credits = listOf(
-                    "Finamp (MPL-2.0): the inspiration, and much of how a Jellyfin music player should behave" to "https://github.com/jmshrv/finamp",
-                    "Audile (GPL-3.0) and SongRec (GPL-3.0): how Listen makes the Shazam fingerprint" to "https://github.com/marin-m/SongRec",
-                    "Jellyfin's Media3 FFmpeg decoder (GPL-3.0) and FFmpeg: ALAC, AC-3, DTS and TrueHD on every phone" to "https://github.com/jellyfin/jellyfin-androidx-media",
-                    "AndroidX Media3, smbj, OkHttp and ZXing (Apache-2.0)" to null,
-                    "Glide, MusicBrainz, Cover Art Archive, LRCLIB and Odesli" to null,
+                    "Finamp" to "https://github.com/jmshrv/finamp",
+                    "Audile" to "https://github.com/aleksey-saenko/MusicRecognizer",
+                    "SongRec" to "https://github.com/marin-m/SongRec",
+                    "Jellyfin's FFmpeg decoder" to "https://github.com/jellyfin/jellyfin-androidx-media",
+                    "Media3, smbj, OkHttp, ZXing, Glide" to null,
+                    "MusicBrainz, Cover Art Archive, LRCLIB, Odesli" to null,
                 ),
                 extra = listOf(SettingsRow.Note("Plenty Music collects nothing. Your sign-ins stay on this phone (and in your own Plenty Connect server's backups, if you've joined one); songs come straight from your own servers.")),
             ),
@@ -151,7 +154,11 @@ class SettingsActivity : MusicBase() {
             )),
             SettingsSection("Library", listOf(
                 SettingsRow.Toggle("Merge duplicates", "When the same song is in two sources, show it once, from the source higher in this list.", get = { prefs.mergeDuplicates }, set = { prefs.mergeDuplicates = it; lib.refresh() }),
-                SettingsRow.Action("Refresh every source now", value = { if (lib.isRefreshing) "Refreshing…" else null }) { lib.refresh { p -> runOnUiThread { toast(p ?: "Up to date") } } },
+                SettingsRow.Action("Refresh every source now", value = { if (lib.isRefreshing) "Refreshing…" else refreshed }) {
+                    refreshed = "Refreshing…"
+                    screen.draw()
+                    lib.refresh { p -> runOnUiThread { refreshed = if (p == null) "Up to date" else "A problem"; if (p != null) toast(p); if (!isDestroyed) screen.draw() } }
+                },
             )),
             SettingsSection("File types", listOf(SettingsRow.Note(Formats.SUMMARY))),
         ))
@@ -184,7 +191,7 @@ class SettingsActivity : MusicBase() {
                 SettingsRow.Choice(o, "The sound for $o. Custom uses the sliders below.", options = { presetOptions() }, get = { prefs.eqPreset(o) }, set = { prefs.setEqPreset(o, it); MusicPlayer.applyEq() })
             } + SettingsRow.Custom("Custom ($out)") { a -> eqSliders(a, out) }),
             SettingsSection("Playback", listOf(
-                SettingsRow.Toggle("Gapless playback", "No gap between songs that run into each other (live albums, mixes). Always on: Plenty Music plays every song back to back.", get = { true }, set = { toast("Gapless is always on") }),
+                SettingsRow.Note("Gapless playback is always on: no gap between songs that run into each other (live albums, mixes)."),
                 SettingsRow.Choice("Volume levelling", "Evens out loudness using the levels your server worked out (ReplayGain or Jellyfin's normalisation).", options = { listOf("album" to "By album", "track" to "By song", "off" to "Off") }, get = { prefs.levelling }, set = { prefs.levelling = it }),
                 SettingsRow.Toggle("Keep the screen on with lyrics", get = { prefs.keepScreenOnLyrics }, set = { prefs.keepScreenOnLyrics = it }),
             )),
@@ -420,8 +427,9 @@ class SettingsActivity : MusicBase() {
         words.addView(text(about, 0.82f, muted, lines = 2))
         row.addView(words, weight())
         val c = org.plentysoftware.theme.PlentyTheme.textAccent(this)
-        row.addView(iconButton(R.drawable.mu_ic_up, "Move $title up", if (canUp) c else muted, 0) { if (canUp) onMove(true) }.apply { alpha = if (canUp) 1f else 0.3f; isEnabled = canUp })
-        row.addView(iconButton(R.drawable.mu_ic_down, "Move $title down", if (canDown) c else muted, 0) { if (canDown) onMove(false) }.apply { alpha = if (canDown) 1f else 0.3f; isEnabled = canDown })
+        // a move that can't happen (the first up, the last down) leaves its space but no button to tap or hear
+        row.addView(iconButton(R.drawable.mu_ic_up, "Move $title up", c, 0) { if (canUp) onMove(true) }.apply { if (!canUp) { visibility = android.view.View.INVISIBLE; isEnabled = false } })
+        row.addView(iconButton(R.drawable.mu_ic_down, "Move $title down", c, 0) { if (canDown) onMove(false) }.apply { if (!canDown) { visibility = android.view.View.INVISIBLE; isEnabled = false } })
         if (onRemove != null) row.addView(iconButton(R.drawable.mu_ic_close, "Unpin $title", muted, 0) { onRemove() })
         if (on != null && onToggle != null) row.addView(android.widget.Switch(a).apply {
             isChecked = on

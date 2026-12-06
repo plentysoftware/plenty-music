@@ -47,6 +47,7 @@ class MusicApp : org.fossify.commons.FossifyApp() {
             org.plentysoftware.settings.PlentyPermissions.AUDIO to "Plays the songs stored on this phone, alongside the music on your servers.",
             org.plentysoftware.settings.PlentyPermissions.STORAGE to "Plays the songs stored on this phone, alongside the music on your servers.",
             org.plentysoftware.settings.PlentyPermissions.NEARBY to "Knows when your car's Bluetooth connects (for car mode), and which speaker or headphones are playing (each keeps its own sound).",
+            org.plentysoftware.settings.PlentyPermissions.CAMERA to "Scans QR codes: joining Plenty Connect, pairing with your other phone, and things sent to you once.",
             org.plentysoftware.settings.PlentyPermissions.NOTIFICATIONS to "Shows what's playing, with play, pause and skip, on the lock screen and in the notification shade.",
         )
         // Settings › Make it yours: the widgets, with how the app looks on your phone

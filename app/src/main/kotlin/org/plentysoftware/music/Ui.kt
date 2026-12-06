@@ -135,8 +135,7 @@ abstract class MusicBase : BaseSimpleActivity() {
             override fun onInitializeAccessibilityNodeInfo(host: View, info: androidx.core.view.accessibility.AccessibilityNodeInfoCompat) {
                 super.onInitializeAccessibilityNodeInfo(host, info)
                 info.className = android.widget.Button::class.java.name
-                info.isCheckable = true
-                info.isChecked = on
+                if (on) info.stateDescription = getString(org.fossify.commons.R.string.plenty_selected)
             }
         })
         setOnClickListener { onClick() }
