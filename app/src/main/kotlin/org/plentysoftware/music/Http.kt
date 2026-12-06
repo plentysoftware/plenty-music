@@ -64,15 +64,19 @@ object Http {
         contentType: String = "application/json",
         timeoutMs: Int = 20_000,
         maxBytes: Int = 64 * 1024 * 1024,
+        hops: Int = 0,
     ): Response {
         if (!Net.allowed(url)) throw IOException(Net.HTTP_AWAY)
         if (method !in STANDARD) return other(method, url, headers, body, contentType, timeoutMs, maxBytes)
         val conn = URL(url).openConnection() as HttpURLConnection
+        // plain http at home: a redirect is followed here, only once its address is checked too (Android would follow
+        // it to anywhere with the sign-in on board)
+        val plain = url.trim().startsWith("http://", ignoreCase = true)
         try {
             conn.requestMethod = method
             conn.connectTimeout = timeoutMs.coerceAtMost(15_000)
             conn.readTimeout = timeoutMs
-            conn.instanceFollowRedirects = true
+            conn.instanceFollowRedirects = !plain
             conn.setRequestProperty("Accept", "application/json")
             conn.setRequestProperty("User-Agent", "PlentyMusic/${BuildConfig.VERSION_NAME} (https://github.com/plentysoftware/plenty-music)")
             headers.forEach { (k, v) -> conn.setRequestProperty(k, v) }
@@ -85,6 +89,16 @@ object Http {
                 conn.setFixedLengthStreamingMode(0)
             }
             val code = conn.responseCode
+            if (plain && code in REDIRECTS) {
+                val to = conn.getHeaderField("Location")?.let { runCatching { URL(URL(url), it).toString() }.getOrNull() }
+                    ?: throw IOException("The server sent Plenty Music somewhere else without saying where")
+                if (hops >= 5) throw IOException("The server kept sending Plenty Music somewhere else")
+                if (!Net.allowed(to)) throw IOException(Net.HTTP_AWAY)
+                // as Android does: a 303 (and a POST moved by 301 or 302) is fetched again with GET
+                val get = code == 303 || (code in setOf(301, 302) && method == "POST")
+                conn.disconnect()
+                return request(if (get) "GET" else method, to, headers, if (get) null else body, contentType, timeoutMs, maxBytes, hops + 1)
+            }
             val stream = if (code >= 400) conn.errorStream else conn.inputStream
             val out = ByteArrayOutputStream()
             stream?.use { input ->
@@ -105,8 +119,17 @@ object Http {
     }
 
     private val STANDARD = setOf("GET", "POST", "PUT", "DELETE", "HEAD", "OPTIONS", "PATCH")
+    private val REDIRECTS = setOf(301, 302, 303, 307, 308)
 
-    private val okClient by lazy { okhttp3.OkHttpClient.Builder().followRedirects(true).build() }
+    /** Every address a redirect leads to is checked like the first ([Net.allowed]): plain http only at home. */
+    private val okClient by lazy {
+        okhttp3.OkHttpClient.Builder().followRedirects(true)
+            .addNetworkInterceptor { chain ->
+                val u = chain.request().url.toString()
+                if (!Net.allowed(u)) throw IOException(Net.HTTP_AWAY)
+                chain.proceed(chain.request())
+            }.build()
+    }
 
     /** Methods Android's HttpURLConnection won't send (WebDAV's PROPFIND), through OkHttp instead. */
     private fun other(method: String, url: String, headers: Map<String, String>, body: ByteArray?, contentType: String, timeoutMs: Int, maxBytes: Int): Response {

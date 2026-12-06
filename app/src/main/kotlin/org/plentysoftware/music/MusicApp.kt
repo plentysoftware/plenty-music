@@ -19,6 +19,9 @@ class MusicApp : org.fossify.commons.FossifyApp() {
         // Plenty Music's own settings file, with every setting's default, so Move your data, settings files and phone
         // sync give a new phone all of them. Keys and tokens never go in it (the shared rules leave them out).
         org.plentysoftware.settings.PlentySettingsFile.addFile(MusicPrefs.FILE, MusicPrefs.DEFAULTS)
+        // this phone's own (its speakers, offline mode) stay here; privacy switches a file can only turn off
+        org.plentysoftware.settings.PlentySettingsFile.phoneOnly(MusicPrefs.FILE, *MusicPrefs.PHONE_ONLY.toTypedArray())
+        MusicPrefs.PROTECTED.forEach { (k, safe) -> org.plentysoftware.settings.PlentySettingsFile.protect(MusicPrefs.FILE, k, safeValue = safe) }
         org.plentysoftware.settings.PlentySettingsRules.appTextRules = org.plentysoftware.settings.PlentySettingsRules.appTextRules + MusicPrefs.TEXT_RULES
         MusicPrefs(this).moveState()
         Library.get(this).ensureLocal()
@@ -62,6 +65,8 @@ class MusicApp : org.fossify.commons.FossifyApp() {
         org.plentysoftware.welcome.PlentyWelcome.privacyNote = "Listen" to
             "When you tap Listen, a short fingerprint of the sound (not the recording) goes to the song finder you choose. Nothing is sent until you tap it."
         Downloads.get(this).scheduleSmart()
+        // covers: plain http only at home, like songs
+        CoverGuard.install(this)
     }
 }
 
@@ -89,7 +94,7 @@ object MusicData : PlentyDataSource {
                 else -> "${v!!::class.simpleName}:$v"
             }
         // left out: this phone's own state, and its own ids (Carry on's device id, the Listen widget's key)
-        }.filterKeys { !MusicPrefs.isState(it) }
+        }.filterKeys { !MusicPrefs.isState(it) && it !in MusicPrefs.PHONE_ONLY }
         val b = Bundle(accounts = Library.get(context).accounts.filter { it.kind != "local" }, settings = prefs,
             finds = ListenHistory.get(context).all(), plays = PlayLog.get(context).all())
         val name = "plenty-music-" + SimpleDateFormat("yyyy-MM-dd-HHmm", Locale.US).format(Date()) + ".json"
@@ -97,7 +102,7 @@ object MusicData : PlentyDataSource {
     }
 
     /** A setting a Plenty Music file may bring in: one of its own (with its default), a key, a pin or a speaker's sound. */
-    fun settingAllowed(k: String) = !MusicPrefs.isState(k) &&
+    fun settingAllowed(k: String) = !MusicPrefs.isState(k) && k !in MusicPrefs.PHONE_ONLY &&
         (k in MusicPrefs.DEFAULTS || k in MusicPrefs.SECRETS || k == "pins" || MusicPrefs.PER_OUTPUT_PREFIXES.any { k.startsWith(it) && k.length <= 200 })
 
     private fun textAllowed(k: String, v: String): Boolean {
@@ -143,7 +148,8 @@ object MusicData : PlentyDataSource {
             val kind = MusicPrefs.DEFAULTS[k]
             when (type) {
                 "set" -> if (kind == null || kind is Set<*>) e.putStringSet(k, v.split('\u001f').filter { it.isNotEmpty() && it.length <= 400 }.take(1000).toSet())
-                "Boolean" -> if (kind == null || kind is Boolean) e.putBoolean(k, v == "true")
+                // a privacy switch only ever turned off by a file (see MusicPrefs.PROTECTED)
+                "Boolean" -> if ((kind == null || kind is Boolean) && MusicPrefs.fileMaySet(k, v == "true")) e.putBoolean(k, v == "true")
                 "Int" -> if (kind == null || kind is Int) v.toIntOrNull()?.let { e.putInt(k, it) }
                 "Long" -> if (kind == null || kind is Long) v.toLongOrNull()?.let { e.putLong(k, it) }
                 "Float" -> if (kind == null || kind is Float) v.toFloatOrNull()?.takeIf { it.isFinite() }?.let { e.putFloat(k, it) }

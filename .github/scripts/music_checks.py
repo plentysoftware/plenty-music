@@ -362,10 +362,23 @@ def main():
         problem("The test album wasn't in Albums.")
 
     # Home and Library settings
-    shell(f"am start -n {PKG}/org.plentysoftware.music.SettingsActivity --es plenty_settings_page home")
-    time.sleep(2.5)
+    # Settings is private to the app (0.20.0: only its own screens can open a page inside it), so go the way a person
+    # does: the cog on Home, then the row
+    tap_text("Home", exact=True, wait=1.5)
+    if not tap_text("Settings", exact=True, wait=2, scrolls=0):
+        problem("Home's Settings button wasn't found.")
+    if not tap_text("Home and Library", exact=True, wait=2.5, scrolls=8):
+        problem("Settings has no Home and Library row.")
     shot("Settings: Home and Library")
+    # the page is longer than the screen: read it all, a screen at a time
     t = texts()
+    for _ in range(4):
+        shell("input swipe 540 1700 540 700 300")
+        time.sleep(0.8)
+        t += " | " + texts()
+    shell("input swipe 540 700 540 2000 200")
+    shell("input swipe 540 700 540 2000 200")
+    time.sleep(0.8)
     for want in ("Opens on", "Home shows", "Pinned", "Carry on"):
         if want not in t:
             problem(f"Home and Library settings: '{want}' is missing.")

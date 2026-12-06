@@ -69,7 +69,7 @@ object MusicConnect {
         }).obj()
         RequestResult(true, r.str("message").ifEmpty { "Requested" })
     } catch (e: Exception) {
-        RequestResult(false, e.message ?: "The request couldn't be sent")
+        RequestResult(false, problemWords(e, "The request couldn't be sent"))
     }
 
     data class MyRequest(val title: String, val artist: String, val kind: String, val status: String, val at: Long)
@@ -118,6 +118,25 @@ object MusicConnect {
     /** "Not there yet": a server from before finds could be read back or taken off (Plenty Connect 0.11 and older). */
     private fun missing(e: Throwable) = (e as? org.plentysoftware.connect.ConnectClient.ConnectException)?.status.let { it == 404 || it == 405 }
 
+    /** The server's reasons that have plain words of their own (when it sent none of its own). */
+    private val REASONS = setOf(
+        org.plentysoftware.connect.ConnectProblem.TOO_BIG, org.plentysoftware.connect.ConnectProblem.FULL,
+        org.plentysoftware.connect.ConnectProblem.PRIVATE_ONLY, org.plentysoftware.connect.ConnectProblem.TAKEN,
+        org.plentysoftware.connect.ConnectProblem.VIEW_ONLY, org.plentysoftware.connect.ConnectProblem.NOT_OWNER,
+    )
+
+    /**
+     * What went wrong, in plain words for Settings › Plenty Connect: the server's own words, or for a reason it gave
+     * without any ("full", "too-big"...) the shared plain words, never "The server answered 507."
+     */
+    fun problemWords(e: Throwable, fallback: String): String {
+        val c = e as? org.plentysoftware.connect.ConnectClient.ConnectException
+        if (c != null && c.code in REASONS && (c.message.isNullOrBlank() || c.message!!.startsWith("The server answered"))) {
+            return org.plentysoftware.connect.ConnectProblem.wordsFor(c.code)
+        }
+        return e.message?.takeIf { it.isNotBlank() } ?: fallback
+    }
+
     /**
      * Keeps the person's finds the same here and on the server: sends what the server hasn't got, takes off what was
      * removed here, and brings in what other phones of theirs (or this phone before a reinstall) found.
@@ -134,7 +153,7 @@ object MusicConnect {
                 client.call("POST", "/api/v1/music/finds", Http.json.encodeToJsonElement(Found.serializer(), f))
                 hist.markSent(f)
             } catch (e: Exception) {
-                return e.message ?: "Finds couldn't be sent"
+                return problemWords(e, "Finds couldn't be sent")
             }
         }
         // 2. finds taken off the list here
@@ -148,7 +167,7 @@ object MusicConnect {
                 })
                 hist.forgetRemoved(gone)
             } catch (e: Exception) {
-                if (!missing(e)) return e.message ?: "Finds couldn't be taken off the server"
+                if (!missing(e)) return problemWords(e, "Finds couldn't be taken off the server")
                 // an older server can't take finds off yet: kept here, so they're sent when it can
             }
         }
@@ -157,7 +176,7 @@ object MusicConnect {
             val list = client.call("GET", "/api/v1/music/finds").obj().a("finds").mapNotNull { it.obj() }.map { foundFrom(it) }
             hist.merge(list)
         } catch (e: Exception) {
-            if (!missing(e)) return e.message ?: "Finds couldn't be fetched"
+            if (!missing(e)) return problemWords(e, "Finds couldn't be fetched")
         }
         return null
     }

@@ -197,10 +197,7 @@ class Downloads private constructor(private val context: Context) {
             input.use { i -> tmp.outputStream().use { o -> i.copyTo(o, 64 * 1024) } }
         } else {
             val info = src.stream(t, q)
-            val conn = URL(info.url).openConnection() as HttpURLConnection
-            conn.connectTimeout = 15_000
-            conn.readTimeout = 60_000
-            info.headers.forEach { (k, v) -> conn.setRequestProperty(k, v) }
+            val conn = openChecked(info.url, info.headers)
             try {
                 if (conn.responseCode >= 400) throw Http.HttpException(conn.responseCode, "The server wouldn't send it (${conn.responseCode})")
                 conn.inputStream.use { i -> tmp.outputStream().use { o -> i.copyTo(o, 64 * 1024) } }
@@ -208,6 +205,26 @@ class Downloads private constructor(private val context: Context) {
                 conn.disconnect()
             }
         }
+    }
+
+    /** Opens a song's address: plain http only at home, and every redirect is checked the same way (its key is in it). */
+    private fun openChecked(url: String, headers: Map<String, String>): HttpURLConnection {
+        var at = url
+        repeat(6) {
+            if (!Net.allowed(at)) throw java.io.IOException(Net.HTTP_AWAY)
+            val conn = URL(at).openConnection() as HttpURLConnection
+            conn.connectTimeout = 15_000
+            conn.readTimeout = 60_000
+            conn.instanceFollowRedirects = false
+            headers.forEach { (k, v) -> conn.setRequestProperty(k, v) }
+            val code = conn.responseCode
+            if (code !in 300..399 || code == 304) return conn
+            val to = conn.getHeaderField("Location")
+            conn.disconnect()
+            if (to == null) throw java.io.IOException("The server wouldn't send it ($code)")
+            at = URL(URL(at), to).toString()
+        }
+        throw java.io.IOException("The server kept sending Plenty Music somewhere else")
     }
 
     fun scheduleSmart() {
