@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="org.plentysoftware.music.CarryOnTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-06T07:20:01.051Z" hostname="runnervm5g69j" time="0.035">
+<testsuite name="org.plentysoftware.music.CarryOnTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:32:38.926Z" hostname="ip-10-0-138-253" time="0.032">
   <properties/>
-  <testcase name="differentUserDifferentKey" classname="org.plentysoftware.music.CarryOnTest" time="0.03"/>
-  <testcase name="sameServerSameKeyOnEveryPhone" classname="org.plentysoftware.music.CarryOnTest" time="0.001"/>
-  <testcase name="phoneSongsMatchByName" classname="org.plentysoftware.music.CarryOnTest" time="0.0"/>
+  <testcase name="differentUserDifferentKey" classname="org.plentysoftware.music.CarryOnTest" time="0.028"/>
+  <testcase name="sameServerSameKeyOnEveryPhone" classname="org.plentysoftware.music.CarryOnTest" time="0.0"/>
+  <testcase name="phoneSongsMatchByName" classname="org.plentysoftware.music.CarryOnTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
