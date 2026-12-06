@@ -1,9 +1,9 @@
 # screens-p3-music-tablet: success
 
-- commit: edc8f86e2b0f8b8de3c1d0325ef6526c35618b01
+- commit: 1bf1a5b6e2490a223ff97711881c6b4239d87754
 - ref: p3-music
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/47652864795
-- time: 2026-12-06T17:14:42Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/47683347449
+- time: 2026-12-06T22:30:58Z
 
 ## Errors
 ```
@@ -58,7 +58,7 @@
 - Settings > Make it yours > About Corners: opened a dialog
 - Settings > Make it yours > Spacing, Normal: opened another app (com.android.chrome)
 - Settings > Make it yours > About Spacing: **nothing happened**
-- Settings > Make it yours > Names under the tabs, Always: **nothing happened**
+- Settings > Make it yours > Names under the tabs, Always: opened another app (com.android.chrome)
 - Settings > Make it yours > About Names under the tabs: opened a dialog
 - Settings > Accessibility: opened another app (com.android.chrome)
 - Settings > Language and region: opened a new screen
@@ -129,5 +129,5 @@
 
 ## The icon on the home screen
 
-3 problems
+2 problems
 ```

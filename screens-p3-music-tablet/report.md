@@ -4,7 +4,6 @@
 
 - Nothing happened after tapping **Settings > Streaming and downloads > Space used, 0 B · 0 songs**
 - Nothing happened after tapping **Settings > Make it yours > About Spacing**
-- Nothing happened after tapping **Settings > Make it yours > Names under the tabs, Always**
 Screen: tablet, 1600x2560, text 1x
 
 
@@ -666,7 +665,7 @@ Settings > Make it yours > About Corners
 
 - Settings > Make it yours > About Spacing: **nothing happened**
 
-- Settings > Make it yours > Names under the tabs, Always: **nothing happened**
+- Settings > Make it yours > Names under the tabs, Always: opened another app (com.android.chrome)
 
 ![Settings > Make it yours > About Names under the tabs](shots/132-settings-make-it-yours-about-names-under-the-tabs.png)  
 Settings > Make it yours > About Names under the tabs
@@ -872,137 +871,125 @@ dark (true black): first open 3
 ![dark (true black): first open 4](shots/169-dark-true-black-first-open-4.png)  
 dark (true black): first open 4
 
-![dark (true black): first open 5](shots/170-dark-true-black-first-open-5.png)  
-dark (true black): first open 5
-
-![dark (true black): first open 6](shots/171-dark-true-black-first-open-6.png)  
-dark (true black): first open 6
-
-![dark (true black): first open 7](shots/172-dark-true-black-first-open-7.png)  
-dark (true black): first open 7
-
-![dark (true black): first open 8](shots/173-dark-true-black-first-open-8.png)  
-dark (true black): first open 8
-
-![dark (true black): main screen](shots/174-dark-true-black-main-screen.png)  
+![dark (true black): main screen](shots/170-dark-true-black-main-screen.png)  
 dark (true black): main screen
 
-![dark (true black): tab Home, tab 1 of 4](shots/175-dark-true-black-tab-home-tab-1-of-4.png)  
+![dark (true black): tab Home, tab 1 of 4](shots/171-dark-true-black-tab-home-tab-1-of-4.png)  
 dark (true black): tab Home, tab 1 of 4
 
-![dark (true black): tab Search, tab 2 of 4](shots/176-dark-true-black-tab-search-tab-2-of-4.png)  
+![dark (true black): tab Search, tab 2 of 4](shots/172-dark-true-black-tab-search-tab-2-of-4.png)  
 dark (true black): tab Search, tab 2 of 4
 
-![dark (true black): tab Library, tab 3 of 4](shots/177-dark-true-black-tab-library-tab-3-of-4.png)  
+![dark (true black): tab Library, tab 3 of 4](shots/173-dark-true-black-tab-library-tab-3-of-4.png)  
 dark (true black): tab Library, tab 3 of 4
 
-![dark (true black): tab Discover, tab 4 of 4](shots/178-dark-true-black-tab-discover-tab-4-of-4.png)  
+![dark (true black): tab Discover, tab 4 of 4](shots/174-dark-true-black-tab-discover-tab-4-of-4.png)  
 dark (true black): tab Discover, tab 4 of 4
 
-![dark (true black): top bar Your listening story](shots/179-dark-true-black-top-bar-your-listening-story.png)  
+![dark (true black): top bar Your listening story](shots/175-dark-true-black-top-bar-your-listening-story.png)  
 dark (true black): top bar Your listening story
 
-![dark (true black): top bar Listen: find out what's playing](shots/180-dark-true-black-top-bar-listen-find-out-what-s-playing.png)  
+![dark (true black): top bar Listen: find out what's playing](shots/176-dark-true-black-top-bar-listen-find-out-what-s-playing.png)  
 dark (true black): top bar Listen: find out what's playing
 
-![dark (true black): settings](shots/181-dark-true-black-settings.png)  
+![dark (true black): settings](shots/177-dark-true-black-settings.png)  
 dark (true black): settings
 
-![Settings > Plenty Connect](shots/182-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/178-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen
 
-![Settings > Other ways to sync](shots/183-settings-other-ways-to-sync.png)  
+![Settings > Other ways to sync](shots/179-settings-other-ways-to-sync.png)  
 Settings > Other ways to sync
 
 - Settings > Other ways to sync: opened a new screen
 
-![Settings > Your data](shots/184-settings-your-data.png)  
+![Settings > Your data](shots/180-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen
 
-![Settings > Music sources](shots/185-settings-music-sources.png)  
+![Settings > Music sources](shots/181-settings-music-sources.png)  
 Settings > Music sources
 
 - Settings > Music sources: opened a new screen
 
-![Settings > Home and Library](shots/186-settings-home-and-library.png)  
+![Settings > Home and Library](shots/182-settings-home-and-library.png)  
 Settings > Home and Library
 
 - Settings > Home and Library: opened a new screen
 
-![Settings > Sound](shots/187-settings-sound.png)  
+![Settings > Sound](shots/183-settings-sound.png)  
 Settings > Sound
 
 - Settings > Sound: opened a new screen
 
-![Settings > Streaming and downloads](shots/188-settings-streaming-and-downloads.png)  
+![Settings > Streaming and downloads](shots/184-settings-streaming-and-downloads.png)  
 Settings > Streaming and downloads
 
 - Settings > Streaming and downloads: opened a new screen
 
-![Settings > Listen](shots/189-settings-listen.png)  
+![Settings > Listen](shots/185-settings-listen.png)  
 Settings > Listen
 
 - Settings > Listen: opened a new screen
 
-![Settings > Requests](shots/190-settings-requests.png)  
+![Settings > Requests](shots/186-settings-requests.png)  
 Settings > Requests
 
 - Settings > Requests: opened a new screen
 
-![Settings > Speakers and Music Assistant](shots/191-settings-speakers-and-music-assistant.png)  
+![Settings > Speakers and Music Assistant](shots/187-settings-speakers-and-music-assistant.png)  
 Settings > Speakers and Music Assistant
 
 - Settings > Speakers and Music Assistant: opened a new screen
 
-![Settings > In the car](shots/192-settings-in-the-car.png)  
+![Settings > In the car](shots/188-settings-in-the-car.png)  
 Settings > In the car
 
 - Settings > In the car: opened a new screen
 
-![Settings > Notifications](shots/193-settings-notifications.png)  
+![Settings > Notifications](shots/189-settings-notifications.png)  
 Settings > Notifications
 
 - Settings > Notifications: opened a new screen
 
-![Settings > Permissions](shots/194-settings-permissions.png)  
+![Settings > Permissions](shots/190-settings-permissions.png)  
 Settings > Permissions
 
 - Settings > Permissions: opened a new screen
 
-![Settings > Make it yours](shots/195-settings-make-it-yours.png)  
+![Settings > Make it yours](shots/191-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen
 
 - Settings > Accessibility: opened another app (com.android.chrome)
 
-![Settings > Language and region](shots/196-settings-language-and-region.png)  
+![Settings > Language and region](shots/192-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen
 
-![Settings > Format](shots/197-settings-format.png)  
+![Settings > Format](shots/193-settings-format.png)  
 Settings > Format
 
 - Settings > Format: opened a new screen
 
-![Settings > Privacy and security](shots/198-settings-privacy-and-security.png)  
+![Settings > Privacy and security](shots/194-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen
 
-![Settings > What Plenty Music sends](shots/199-settings-what-plenty-music-sends.png)  
+![Settings > What Plenty Music sends](shots/195-settings-what-plenty-music-sends.png)  
 Settings > What Plenty Music sends
 
 - Settings > What Plenty Music sends: opened a new screen
 
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/200-settings-about.png)  
+![Settings > About](shots/196-settings-about.png)  
 Settings > About
 
 - Settings > About: opened a new screen
@@ -1011,5 +998,5 @@ Settings > About
 ## The icon on the home screen
 
 
-![app drawer](shots/201-app-drawer.png)  
+![app drawer](shots/197-app-drawer.png)  
 app drawer
