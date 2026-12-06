@@ -2,9 +2,7 @@
 
 ## Problems
 
-- Home and Library settings: 'Opens on' is missing.
-- Home and Library settings: 'Home shows' is missing.
-- Home and Library settings: 'Carry on' is missing.
+None found.
 
 # Music checks: org.plentysoftware.music.debug
 
@@ -75,20 +73,7 @@ Home with a pin
 ![Settings: Home and Library](shots/006-settings-home-and-library.png)  
 Settings: Home and Library
 
-**Problem:** Home and Library settings: 'Opens on' is missing.
-
-![Problem: Home and Library settings: 'Opens on' is missing.](shots/007-problem-home-and-library-settings-opens-on-is-missing.png)  
-Problem: Home and Library settings: 'Opens on' is missing.
-
-**Problem:** Home and Library settings: 'Home shows' is missing.
-
-![Problem: Home and Library settings: 'Home shows' is missing](shots/008-problem-home-and-library-settings-home-shows-is-missing.png)  
-Problem: Home and Library settings: 'Home shows' is missing
-
-**Problem:** Home and Library settings: 'Carry on' is missing.
-
-![Problem: Home and Library settings: 'Carry on' is missing.](shots/009-problem-home-and-library-settings-carry-on-is-missing.png)  
-Problem: Home and Library settings: 'Carry on' is missing.
+- Home sections move up and down.
 
 
 - No wrong-thread player use in the log.
