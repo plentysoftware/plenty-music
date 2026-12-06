@@ -1,15 +1,18 @@
 # screens-p2-music: success
 
-- commit: 9aa831bd73974ffe70de06f5d5010283479f97ed
+- commit: 762e884edeb09e49de6ae8ea0b4aa9d7d87c932a
 - ref: p2-music
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/47608833421
-- time: 2026-12-06T05:13:35Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/47612562052
+- time: 2026-12-06T06:40:00Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+  n = find(name, clickable_only=True) or n
+/home/runner/work/plenty-music/plenty-music/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  tap(find(name) or n)          # change it back
 /home/runner/work/plenty-music/plenty-music/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
   tap(find(name) or n)          # change it back
 /home/runner/work/plenty-music/plenty-music/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
@@ -76,11 +79,10 @@ Screen: normal, 1080x2400
 - Settings > Music sources > About Add a source: opened a new screen or dialog
 - Settings > Music sources > Merge duplicates: changed something on the page
 - Settings > Music sources > About Merge duplicates: opened a new screen or dialog
-- Settings > Music sources > Refresh every source now: **nothing happened**
+- Settings > Music sources > Refresh every source now: changed something on the page
 - Settings > Home and Library: opened a new screen or dialog
 - Settings > Home and Library > Opens on, Home: opened a new screen or dialog
 - Settings > Home and Library > About Opens on: opened a new screen or dialog
-- Settings > Home and Library > Move Pinned up: **nothing happened**
 - Settings > Home and Library > Move Pinned down: changed something on the page
 - Settings > Home and Library > Show Pinned on Home: changed something on the page
 - Settings > Home and Library > Move Jump back in up: changed something on the page
@@ -96,11 +98,9 @@ Screen: normal, 1080x2400
 - Settings > Home and Library > Move Recently played down: changed something on the page
 - Settings > Home and Library > Show Recently played on Home: changed something on the page
 - Settings > Home and Library > Move Carry on up: changed something on the page
-- Settings > Home and Library > Move Carry on down: **nothing happened**
 - Settings > Home and Library > Show Carry on on Home: changed something on the page
-- Settings > Home and Library > Move Liked songs up: **nothing happened**
-- Settings > Home and Library > Move Liked songs down: **nothing happened**
-- Settings > Home and Library > Unpin Liked songs: opened a new screen or dialog
+- Settings > Home and Library > Unpin Liked songs: changed something on the page
+- Settings > Home and Library > Pinned and recently played at the top: opened a new screen or dialog
 
 ## dark (true black)
 
@@ -129,5 +129,5 @@ Screen: normal, 1080x2400
 
 ## The icon on the home screen
 
-5 problems
+0 problems
 ```
