@@ -1,133 +1,133 @@
 # screens-sideways: success
 
-- commit: 762e884edeb09e49de6ae8ea0b4aa9d7d87c932a
+- commit: 1bf1a5b6e2490a223ff97711881c6b4239d87754
 - ref: main
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/47619985234
-- time: 2026-12-06T07:37:16Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/47715054009
+- time: 2026-12-07T01:49:29Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-music/plenty-music/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-music/plenty-music/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-music/plenty-music/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-music/plenty-music/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-music/plenty-music/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-music/plenty-music/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-music/plenty-music/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-music/plenty-music/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-music/plenty-music/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-music/plenty-music/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-music/plenty-music/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-music/plenty-music/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-music/plenty-music/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-music/plenty-music/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-music/plenty-music/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-music/plenty-music/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-music/plenty-music/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-music/plenty-music/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-music/plenty-music/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-music/plenty-music/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-Screen: normal, 1080x2400
-
-## light
-
-- light: tab Library, tab 3 of 4: opened Liked songs, Playlist · 0 songs
-- Settings > Plenty Connect: opened a new screen or dialog
-- Settings > Plenty Connect > Scan the QR code: opened a new screen or dialog
-- Settings > Plenty Connect > About Scan the QR code: opened a new screen or dialog
-- Settings > Plenty Connect > Paste a join link: opened a new screen or dialog
-- Settings > Other ways to sync: opened a new screen or dialog
-- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen or dialog
-- Settings > Other ways to sync > About Sync with your other phone: opened a new screen or dialog
-- Settings > Your data: opened a new screen or dialog
-- Settings > Your data > Choose what to export: opened a new screen or dialog
-- Settings > Your data > About Choose what to export: opened a new screen or dialog
-- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
-- Settings > Your data > About Choose what to import: opened a new screen or dialog
-- Settings > Your data > Move to a new phone: opened a new screen or dialog
-- Settings > Your data > About Move to a new phone: opened a new screen or dialog
-- Settings > Your data > What's stored: opened a new screen or dialog
-- Settings > Your data > About What's stored: opened a new screen or dialog
-- Settings > Music sources: opened a new screen or dialog
-- Settings > Music sources > On this phone, 0 songs: opened a new screen or dialog
-- Settings > Music sources > About On this phone: opened a new screen or dialog
-- Settings > Music sources > Add a source: opened a new screen or dialog
-- Settings > Music sources > About Add a source: opened a new screen or dialog
-- Settings > Music sources > Merge duplicates: changed something on the page
-- Settings > Music sources > About Merge duplicates: opened a new screen or dialog
-- Settings > Music sources > Refresh every source now: changed something on the page
-- Settings > Home and Library: opened a new screen or dialog
-- Settings > Home and Library > Opens on, Home: opened a new screen or dialog
-- Settings > Home and Library > About Opens on: opened a new screen or dialog
-- Settings > Home and Library > Move Pinned down: changed something on the page
-- Settings > Home and Library > Show Pinned on Home: changed something on the page
-- Settings > Home and Library > Move Jump back in up: changed something on the page
-- Settings > Home and Library > Move Jump back in down: changed something on the page
-- Settings > Home and Library > Show Jump back in on Home: changed something on the page
-- Settings > Home and Library > Move Mixes for you up: changed something on the page
-- Settings > Home and Library > Move Mixes for you down: changed something on the page
-- Settings > Home and Library > Show Mixes for you on Home: changed something on the page
-- Settings > Home and Library > Move Recently added up: changed something on the page
-- Settings > Home and Library > Move Recently added down: changed something on the page
-- Settings > Home and Library > Show Recently added on Home: changed something on the page
-- Settings > Home and Library > Move Recently played up: changed something on the page
-- Settings > Home and Library > Move Recently played down: changed something on the page
-- Settings > Home and Library > Show Recently played on Home: changed something on the page
-- Settings > Home and Library > Move Carry on up: changed something on the page
-- Settings > Home and Library > Show Carry on on Home: changed something on the page
-- Settings > Home and Library > Unpin Liked songs: changed something on the page
-- Settings > Home and Library > Pinned and recently played at the top: opened a new screen or dialog
+- Settings > Speakers and Music Assistant > Use your household's: changed something on the page
+- Settings > Speakers and Music Assistant > About Use your household's: opened a dialog
+- Settings > Speakers and Music Assistant > Address, Not set: opened a dialog
+- Settings > Speakers and Music Assistant > About Address: opened a dialog
+- Settings > Speakers and Music Assistant > Token, Not set: opened a dialog
+- Settings > Speakers and Music Assistant > About Token: opened a dialog
+- Settings > In the car: opened a new screen
+- Settings > In the car > Open by itself in the car: changed something on the page
+- Settings > In the car > About Open by itself in the car: opened a dialog
+- Settings > In the car > Open car mode now: opened a new screen
+- Settings > Notifications: opened a new screen
+- Settings > Notifications > Notification settings: opened another app (com.android.settings)
+- Settings > Notifications > About Notification settings: opened a dialog
+- Settings > Permissions: opened a new screen
+- Settings > Permissions > Notifications, Allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Notifications: opened a dialog
+- Settings > Permissions > Microphone, Allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Microphone: opened a dialog
+- Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Camera: opened a dialog
+- Settings > Permissions > Music and audio, Allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Music and audio: opened a dialog
+- Settings > Permissions > Nearby devices, Allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Nearby devices: opened a dialog
+- Settings > Permissions > App permissions: opened another app (com.android.settings)
+- Settings > Permissions > About App permissions: opened a dialog
+- Settings > Make it yours: opened a new screen
+- Settings > Make it yours > Light or dark, Follow phone: opened a dialog
+- Settings > Make it yours > About Light or dark: opened a dialog
+- Settings > Make it yours > Style, Plenty: opened a dialog
+- Settings > Make it yours > About Style: opened a dialog
+- Settings > Make it yours > True black in dark mode: changed something on the page
+- Settings > Make it yours > About True black in dark mode: opened a dialog
+- Settings > Make it yours > Use the Plenty Apps colours: changed something on the page
+- Settings > Make it yours > About Use the Plenty Apps colours: opened a dialog
+- Settings > Make it yours > Accent colour, Yellow #FACC15: opened a dialog
+- Settings > Make it yours > About Accent colour: opened a dialog
+- Settings > Make it yours > Theme colour, Blue #1D4ED8: opened a dialog
+- Settings > Make it yours > About Theme colour: opened a dialog
+- Settings > Make it yours > Corners, Round: opened a dialog
+- Settings > Make it yours > About Corners: opened a dialog
+- Settings > Make it yours > Spacing, Normal: opened a dialog
+- Settings > Make it yours > About Spacing: opened a dialog
+- Settings > Make it yours > Names under the tabs, Always: opened a dialog
+- Settings > Make it yours > About Names under the tabs: opened a dialog
+- Settings > Accessibility: opened a new screen
+- Settings > Accessibility > Bold text: changed something on the page
+- Settings > Accessibility > About Bold text: opened a dialog
+- Settings > Accessibility > High contrast: changed something on the page
+- Settings > Accessibility > About High contrast: opened a dialog
+- Settings > Accessibility > Easier reading spacing: changed something on the page
+- Settings > Accessibility > About Easier reading spacing: opened a dialog
+- Settings > Accessibility > Show ticks on switches: changed something on the page
+- Settings > Accessibility > About Show ticks on switches: opened a dialog
+- Settings > Accessibility > Bigger buttons: changed something on the page
+- Settings > Accessibility > About Bigger buttons: opened a dialog
+- Settings > Accessibility > No swiping: changed something on the page
+- Settings > Accessibility > About No swiping: opened a dialog
+- Settings > Accessibility > Less motion: changed something on the page
+- Settings > Accessibility > About Less motion: opened a dialog
+- Settings > Accessibility > Messages stay longer: changed something on the page
+- Settings > Accessibility > About Messages stay longer: opened a dialog
+- Settings > Accessibility > Phone's accessibility settings: opened another app (com.android.settings)
+- Settings > Language and region: opened a new screen
+- Settings > Language and region > Language, English: opened a dialog
+- Settings > Language and region > About Language: opened a dialog
+- Settings > Language and region > Region, As the phone: United States: opened a dialog
+- Settings > Language and region > About Region: opened a dialog
+- Settings > Language and region > Format: opened a new screen
+- Settings > Format: opened a new screen
+- Settings > Format > Units, Region default: Imperial: opened a dialog
+- Settings > Format > About Units: opened a dialog
+- Settings > Format > Temperature, Region default: Fahrenheit (°F): opened a dialog
+- Settings > Format > About Temperature: opened a dialog
+- Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
+- Settings > Format > About Currency: opened a dialog
+- Settings > Format > Date format, Region default: 12/07/2026: opened a dialog
+- Settings > Format > About Date format: opened a dialog
+- Settings > Format > Time format, Region default: 12-hour: opened a dialog
+- Settings > Format > About Time format: opened a dialog
+- Settings > Format > First day of the week, Region default: Sunday: opened a dialog
+- Settings > Format > About First day of the week: opened a dialog
+- Settings > Privacy and security: opened a new screen
+- Settings > Privacy and security > App lock, Off: opened a dialog
+- Settings > Privacy and security > About App lock: opened a dialog
+- Settings > Privacy and security > Hide from screenshots: changed something on the page
+- Settings > Privacy and security > About Hide from screenshots: opened a dialog
+- Settings > What Plenty Music sends: opened a new screen
+- Settings > What Plenty Music sends > Report plays to your server: changed something on the page
+- Settings > What Plenty Music sends > About Report plays to your server: opened a dialog
+- Settings > What Plenty Music sends > Carry on between your devices: changed something on the page
+- Settings > What Plenty Music sends > Keep a list of finds: changed something on the page
+- Settings > Help: opened another app (com.android.chrome)
 
 ## dark (true black)
 
-- dark (true black): tab Library, tab 3 of 4: opened Liked songs, Playlist · 0 songs
-- Settings > Plenty Connect: opened a new screen or dialog
-- Settings > Other ways to sync: opened a new screen or dialog
-- Settings > Your data: opened a new screen or dialog
-- Settings > Music sources: opened a new screen or dialog
-- Settings > Home and Library: opened a new screen or dialog
-- Settings > Sound: opened a new screen or dialog
-- Settings > Streaming and downloads: opened a new screen or dialog
-- Settings > Listen: opened a new screen or dialog
-- Settings > Requests: opened a new screen or dialog
-- Settings > Speakers and Music Assistant: opened a new screen or dialog
-- Settings > In the car: opened a new screen or dialog
-- Settings > Notifications: opened a new screen or dialog
-- Settings > Permissions: opened a new screen or dialog
-- Settings > Make it yours: opened a new screen or dialog
-- Settings > Accessibility: opened a new screen or dialog
-- Settings > Language and region: opened a new screen or dialog
-- Settings > Format: opened a new screen or dialog
-- Settings > Privacy and security: opened a new screen or dialog
-- Settings > What Plenty Music sends: opened a new screen or dialog
+- Settings > Plenty Connect: opened a new screen
+- Settings > Other ways to sync: opened a new screen
+- Settings > Your data: opened a new screen
+- Settings > Music sources: opened a new screen
+- Settings > Home and Library: opened a new screen
+- Settings > Sound: opened a new screen
+- Settings > Streaming and downloads: opened a new screen
+- Settings > Listen: opened a new screen
+- Settings > Requests: opened a new screen
+- Settings > Speakers and Music Assistant: opened a new screen
+- Settings > In the car: opened a new screen
+- Settings > Notifications: opened a new screen
+- Settings > Permissions: opened a new screen
+- Settings > Make it yours: opened a new screen
+- Settings > Accessibility: opened a new screen
+- Settings > Language and region: opened a new screen
+- Settings > Format: opened a new screen
+- Settings > Privacy and security: opened a new screen
+- Settings > What Plenty Music sends: opened a new screen
 - Settings > Help: opened another app (com.android.chrome)
-- Settings > About: opened a new screen or dialog
 
 ## The icon on the home screen
 
-0 problems
+3 problems
 ```
