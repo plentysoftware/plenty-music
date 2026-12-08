@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="org.plentysoftware.music.FormatsTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:32:38.988Z" hostname="ip-10-0-138-253" time="0.003">
+<testsuite name="org.plentysoftware.music.FormatsTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:06:23.524Z" hostname="runnervm5g69j" time="0.006">
   <properties/>
   <testcase name="folderListsEveryKnownAudioFile" classname="org.plentysoftware.music.FormatsTest" time="0.001"/>
-  <testcase name="serverOnlyFormats" classname="org.plentysoftware.music.FormatsTest" time="0.001"/>
+  <testcase name="serverOnlyFormats" classname="org.plentysoftware.music.FormatsTest" time="0.002"/>
   <testcase name="unknownIsTried" classname="org.plentysoftware.music.FormatsTest" time="0.0"/>
-  <testcase name="phonePlaysCommonFormats" classname="org.plentysoftware.music.FormatsTest" time="0.0"/>
+  <testcase name="phonePlaysCommonFormats" classname="org.plentysoftware.music.FormatsTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
