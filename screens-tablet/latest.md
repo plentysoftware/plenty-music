@@ -1,9 +1,9 @@
 # screens-tablet: success
 
-- commit: 1bf1a5b6e2490a223ff97711881c6b4239d87754
+- commit: 60b57409f35ee90830ab589a7f95ef15b66f0035
 - ref: main
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/47715054009
-- time: 2026-12-07T01:11:58Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/48148067034
+- time: 2026-12-08T22:07:33Z
 
 ## Errors
 ```
@@ -58,7 +58,7 @@
 - Settings > Make it yours > About Corners: opened a dialog
 - Settings > Make it yours > Spacing, Normal: opened another app (com.android.chrome)
 - Settings > Make it yours > About Spacing: **nothing happened**
-- Settings > Make it yours > Names under the tabs, Always: opened another app (com.android.chrome)
+- Settings > Make it yours > Names under the tabs, Always: **nothing happened**
 - Settings > Make it yours > About Names under the tabs: opened a dialog
 - Settings > Accessibility: opened another app (com.android.chrome)
 - Settings > Language and region: opened a new screen
@@ -74,7 +74,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/07/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -92,7 +92,7 @@
 - Settings > What Plenty Music sends > Keep a list of finds: changed something on the page
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.20.1 (7): changed something on the page
+- Settings > About > Version, 0.20.3 (8): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > What's new: opened another app (com.android.chrome)
@@ -129,5 +129,5 @@
 
 ## The icon on the home screen
 
-2 problems
+3 problems
 ```
