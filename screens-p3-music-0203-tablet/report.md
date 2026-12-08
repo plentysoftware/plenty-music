@@ -1,0 +1,1003 @@
+# Screen check: org.plentysoftware.music.debug
+
+## Problems
+
+- Nothing happened after tapping **Settings > Streaming and downloads > Space used, 0 B · 0 songs**
+- Nothing happened after tapping **Settings > Make it yours > About Spacing**
+- Nothing happened after tapping **Settings > Make it yours > Names under the tabs, Always**
+Screen: tablet, 1600x2560, text 1x
+
+
+## light
+
+
+![light: first open 1](shots/001-light-first-open-1.png)  
+light: first open 1
+
+![light: first open 2](shots/002-light-first-open-2.png)  
+light: first open 2
+
+![light: first open 3](shots/003-light-first-open-3.png)  
+light: first open 3
+
+![light: first open 4](shots/004-light-first-open-4.png)  
+light: first open 4
+
+![light: main screen](shots/005-light-main-screen.png)  
+light: main screen
+
+![light: tab Home, tab 1 of 4](shots/006-light-tab-home-tab-1-of-4.png)  
+light: tab Home, tab 1 of 4
+
+![light: tab Search, tab 2 of 4](shots/007-light-tab-search-tab-2-of-4.png)  
+light: tab Search, tab 2 of 4
+
+![light: tab Library, tab 3 of 4](shots/008-light-tab-library-tab-3-of-4.png)  
+light: tab Library, tab 3 of 4
+
+![light: tab Discover, tab 4 of 4](shots/009-light-tab-discover-tab-4-of-4.png)  
+light: tab Discover, tab 4 of 4
+
+![light: top bar Your listening story](shots/010-light-top-bar-your-listening-story.png)  
+light: top bar Your listening story
+
+![light: top bar Listen: find out what's playing](shots/011-light-top-bar-listen-find-out-what-s-playing.png)  
+light: top bar Listen: find out what's playing
+
+![light: settings](shots/012-light-settings.png)  
+light: settings
+
+![Settings > Plenty Connect](shots/013-settings-plenty-connect.png)  
+Settings > Plenty Connect
+
+- Settings > Plenty Connect: opened a new screen
+
+![Settings > Plenty Connect > Scan the QR code](shots/014-settings-plenty-connect-scan-the-qr-code.png)  
+Settings > Plenty Connect > Scan the QR code
+
+- Settings > Plenty Connect > Scan the QR code: opened a dialog
+
+![Settings > Plenty Connect > About Scan the QR code](shots/015-settings-plenty-connect-about-scan-the-qr-code.png)  
+Settings > Plenty Connect > About Scan the QR code
+
+- Settings > Plenty Connect > About Scan the QR code: opened a dialog
+
+![Settings > Plenty Connect > Paste a join link](shots/016-settings-plenty-connect-paste-a-join-link.png)  
+Settings > Plenty Connect > Paste a join link
+
+- Settings > Plenty Connect > Paste a join link: opened a dialog
+
+![Settings > Other ways to sync](shots/017-settings-other-ways-to-sync.png)  
+Settings > Other ways to sync
+
+- Settings > Other ways to sync: opened a new screen
+
+![Settings > Other ways to sync > Sync with your other phone, Off](shots/018-settings-other-ways-to-sync-sync-with-your-other-phone-off.png)  
+Settings > Other ways to sync > Sync with your other phone, Off
+
+- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen
+
+![Settings > Other ways to sync > About Sync with your other phone](shots/019-settings-other-ways-to-sync-about-sync-with-your-other-phone.png)  
+Settings > Other ways to sync > About Sync with your other phone
+
+- Settings > Other ways to sync > About Sync with your other phone: opened a dialog
+
+![Settings > Your data](shots/020-settings-your-data.png)  
+Settings > Your data
+
+- Settings > Your data: opened a new screen
+
+![Settings > Your data > Choose what to export](shots/021-settings-your-data-choose-what-to-export.png)  
+Settings > Your data > Choose what to export
+
+- Settings > Your data > Choose what to export: opened a dialog
+
+![Settings > Your data > About Choose what to export](shots/022-settings-your-data-about-choose-what-to-export.png)  
+Settings > Your data > About Choose what to export
+
+- Settings > Your data > About Choose what to export: opened a dialog
+
+- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
+
+![Settings > Your data > About Choose what to import](shots/023-settings-your-data-about-choose-what-to-import.png)  
+Settings > Your data > About Choose what to import
+
+- Settings > Your data > About Choose what to import: opened a dialog
+
+![Settings > Your data > Move to a new phone](shots/024-settings-your-data-move-to-a-new-phone.png)  
+Settings > Your data > Move to a new phone
+
+- Settings > Your data > Move to a new phone: opened a new screen
+
+![Settings > Your data > About Move to a new phone](shots/025-settings-your-data-about-move-to-a-new-phone.png)  
+Settings > Your data > About Move to a new phone
+
+- Settings > Your data > About Move to a new phone: opened a dialog
+
+![Settings > Your data > What's stored](shots/026-settings-your-data-what-s-stored.png)  
+Settings > Your data > What's stored
+
+- Settings > Your data > What's stored: opened a dialog
+
+![Settings > Your data > About What's stored](shots/027-settings-your-data-about-what-s-stored.png)  
+Settings > Your data > About What's stored
+
+- Settings > Your data > About What's stored: opened a dialog
+
+![Settings > Music sources](shots/028-settings-music-sources.png)  
+Settings > Music sources
+
+- Settings > Music sources: opened a new screen
+
+![Settings > Music sources > On this phone, 0 songs](shots/029-settings-music-sources-on-this-phone-0-songs.png)  
+Settings > Music sources > On this phone, 0 songs
+
+- Settings > Music sources > On this phone, 0 songs: opened a dialog
+
+![Settings > Music sources > About On this phone](shots/030-settings-music-sources-about-on-this-phone.png)  
+Settings > Music sources > About On this phone
+
+- Settings > Music sources > About On this phone: opened a dialog
+
+![Settings > Music sources > Add a source](shots/031-settings-music-sources-add-a-source.png)  
+Settings > Music sources > Add a source
+
+- Settings > Music sources > Add a source: opened a new screen
+
+![Settings > Music sources > About Add a source](shots/032-settings-music-sources-about-add-a-source.png)  
+Settings > Music sources > About Add a source
+
+- Settings > Music sources > About Add a source: opened a dialog
+
+- Settings > Music sources > Merge duplicates: changed something on the page
+
+![Settings > Music sources > Merge duplicates (changed)](shots/033-settings-music-sources-merge-duplicates-changed.png)  
+Settings > Music sources > Merge duplicates (changed)
+
+![Settings > Music sources > About Merge duplicates](shots/034-settings-music-sources-about-merge-duplicates.png)  
+Settings > Music sources > About Merge duplicates
+
+- Settings > Music sources > About Merge duplicates: opened a dialog
+
+- Settings > Music sources > Refresh every source now: changed something on the page
+
+![Settings > Music sources > Refresh every source now (changed)](shots/035-settings-music-sources-refresh-every-source-now-changed.png)  
+Settings > Music sources > Refresh every source now (changed)
+
+![Settings > Home and Library](shots/036-settings-home-and-library.png)  
+Settings > Home and Library
+
+- Settings > Home and Library: opened a new screen
+
+![Settings > Home and Library > Opens on, Home](shots/037-settings-home-and-library-opens-on-home.png)  
+Settings > Home and Library > Opens on, Home
+
+- Settings > Home and Library > Opens on, Home: opened a dialog
+
+![Settings > Home and Library > About Opens on](shots/038-settings-home-and-library-about-opens-on.png)  
+Settings > Home and Library > About Opens on
+
+- Settings > Home and Library > About Opens on: opened a dialog
+
+- Settings > Home and Library > Move Pinned down: changed something on the page
+
+![Settings > Home and Library > Move Pinned down (changed)](shots/039-settings-home-and-library-move-pinned-down-changed.png)  
+Settings > Home and Library > Move Pinned down (changed)
+
+- Settings > Home and Library > Show Pinned on Home: changed something on the page
+
+![Settings > Home and Library > Show Pinned on Home (changed)](shots/040-settings-home-and-library-show-pinned-on-home-changed.png)  
+Settings > Home and Library > Show Pinned on Home (changed)
+
+- Settings > Home and Library > Move Jump back in down: changed something on the page
+
+![Settings > Home and Library > Move Jump back in down (changed)](shots/041-settings-home-and-library-move-jump-back-in-down-changed.png)  
+Settings > Home and Library > Move Jump back in down (changed)
+
+- Settings > Home and Library > Show Jump back in on Home: changed something on the page
+
+![Settings > Home and Library > Show Jump back in on Home (changed)](shots/042-settings-home-and-library-show-jump-back-in-on-home-changed.png)  
+Settings > Home and Library > Show Jump back in on Home (changed)
+
+- Settings > Home and Library > Move Mixes for you down: changed something on the page
+
+![Settings > Home and Library > Move Mixes for you down (changed)](shots/043-settings-home-and-library-move-mixes-for-you-down-changed.png)  
+Settings > Home and Library > Move Mixes for you down (changed)
+
+- Settings > Home and Library > Show Mixes for you on Home: changed something on the page
+
+![Settings > Home and Library > Show Mixes for you on Home (changed)](shots/044-settings-home-and-library-show-mixes-for-you-on-home-changed.png)  
+Settings > Home and Library > Show Mixes for you on Home (changed)
+
+- Settings > Home and Library > Move Recently added up: changed something on the page
+
+![Settings > Home and Library > Move Recently added up (changed)](shots/045-settings-home-and-library-move-recently-added-up-changed.png)  
+Settings > Home and Library > Move Recently added up (changed)
+
+- Settings > Home and Library > Move Recently added down: changed something on the page
+
+![Settings > Home and Library > Move Recently added down (changed)](shots/046-settings-home-and-library-move-recently-added-down-changed.png)  
+Settings > Home and Library > Move Recently added down (changed)
+
+- Settings > Home and Library > Show Recently added on Home: changed something on the page
+
+![Settings > Home and Library > Show Recently added on Home (changed)](shots/047-settings-home-and-library-show-recently-added-on-home-change.png)  
+Settings > Home and Library > Show Recently added on Home (changed)
+
+- Settings > Home and Library > Move Recently played up: changed something on the page
+
+![Settings > Home and Library > Move Recently played up (changed)](shots/048-settings-home-and-library-move-recently-played-up-changed.png)  
+Settings > Home and Library > Move Recently played up (changed)
+
+- Settings > Home and Library > Move Recently played down: changed something on the page
+
+![Settings > Home and Library > Move Recently played down (changed)](shots/049-settings-home-and-library-move-recently-played-down-changed.png)  
+Settings > Home and Library > Move Recently played down (changed)
+
+- Settings > Home and Library > Show Recently played on Home: changed something on the page
+
+![Settings > Home and Library > Show Recently played on Home (changed)](shots/050-settings-home-and-library-show-recently-played-on-home-chang.png)  
+Settings > Home and Library > Show Recently played on Home (changed)
+
+- Settings > Home and Library > Move Carry on up: changed something on the page
+
+![Settings > Home and Library > Move Carry on up (changed)](shots/051-settings-home-and-library-move-carry-on-up-changed.png)  
+Settings > Home and Library > Move Carry on up (changed)
+
+- Settings > Home and Library > Show Carry on on Home: changed something on the page
+
+![Settings > Home and Library > Show Carry on on Home (changed)](shots/052-settings-home-and-library-show-carry-on-on-home-changed.png)  
+Settings > Home and Library > Show Carry on on Home (changed)
+
+- Settings > Home and Library > Pinned and recently played at the top: changed something on the page
+
+![Settings > Home and Library > Pinned and recently played at the top (changed)](shots/053-settings-home-and-library-pinned-and-recently-played-at-the-.png)  
+Settings > Home and Library > Pinned and recently played at the top (changed)
+
+- Settings > Home and Library > Carry on between your devices: changed something on the page
+
+![Settings > Home and Library > Carry on between your devices (changed)](shots/054-settings-home-and-library-carry-on-between-your-devices-chan.png)  
+Settings > Home and Library > Carry on between your devices (changed)
+
+![Settings > Home and Library > About Carry on between your devices](shots/055-settings-home-and-library-about-carry-on-between-your-device.png)  
+Settings > Home and Library > About Carry on between your devices
+
+- Settings > Home and Library > About Carry on between your devices: opened a dialog
+
+- Settings > Home and Library > Put Home back the way it was: opened another app (com.android.chrome)
+
+- Settings > Home and Library > Move Carry on down: changed something on the page
+
+![Settings > Home and Library > Move Carry on down (changed)](shots/056-settings-home-and-library-move-carry-on-down-changed.png)  
+Settings > Home and Library > Move Carry on down (changed)
+
+![Settings > Sound](shots/057-settings-sound.png)  
+Settings > Sound
+
+- Settings > Sound: opened a new screen
+
+- Settings > Sound > Equaliser: changed something on the page
+
+![Settings > Sound > Equaliser (changed)](shots/058-settings-sound-equaliser-changed.png)  
+Settings > Sound > Equaliser (changed)
+
+![Settings > Sound > About Equaliser](shots/059-settings-sound-about-equaliser.png)  
+Settings > Sound > About Equaliser
+
+- Settings > Sound > About Equaliser: opened a dialog
+
+![Settings > Sound > This phone, Flat](shots/060-settings-sound-this-phone-flat.png)  
+Settings > Sound > This phone, Flat
+
+- Settings > Sound > This phone, Flat: opened a dialog
+
+![Settings > Sound > About This phone](shots/061-settings-sound-about-this-phone.png)  
+Settings > Sound > About This phone
+
+- Settings > Sound > About This phone: opened a dialog
+
+![Settings > Sound > Volume levelling, By album](shots/062-settings-sound-volume-levelling-by-album.png)  
+Settings > Sound > Volume levelling, By album
+
+- Settings > Sound > Volume levelling, By album: opened a dialog
+
+![Settings > Sound > About Volume levelling](shots/063-settings-sound-about-volume-levelling.png)  
+Settings > Sound > About Volume levelling
+
+- Settings > Sound > About Volume levelling: opened a dialog
+
+- Settings > Sound > Keep the screen on with lyrics: changed something on the page
+
+![Settings > Sound > Keep the screen on with lyrics (changed)](shots/064-settings-sound-keep-the-screen-on-with-lyrics-changed.png)  
+Settings > Sound > Keep the screen on with lyrics (changed)
+
+![Settings > Streaming and downloads](shots/065-settings-streaming-and-downloads.png)  
+Settings > Streaming and downloads
+
+- Settings > Streaming and downloads: opened a new screen
+
+- Settings > Streaming and downloads > Offline mode: changed something on the page
+
+![Settings > Streaming and downloads > Offline mode (changed)](shots/066-settings-streaming-and-downloads-offline-mode-changed.png)  
+Settings > Streaming and downloads > Offline mode (changed)
+
+![Settings > Streaming and downloads > About Offline mode](shots/067-settings-streaming-and-downloads-about-offline-mode.png)  
+Settings > Streaming and downloads > About Offline mode
+
+- Settings > Streaming and downloads > About Offline mode: opened a dialog
+
+![Settings > Streaming and downloads > On Wi-Fi, Original](shots/068-settings-streaming-and-downloads-on-wi-fi-original.png)  
+Settings > Streaming and downloads > On Wi-Fi, Original
+
+- Settings > Streaming and downloads > On Wi-Fi, Original: opened a dialog
+
+![Settings > Streaming and downloads > About On Wi-Fi](shots/069-settings-streaming-and-downloads-about-on-wi-fi.png)  
+Settings > Streaming and downloads > About On Wi-Fi
+
+- Settings > Streaming and downloads > About On Wi-Fi: opened a dialog
+
+![Settings > Streaming and downloads > On mobile data, 192 kbps](shots/070-settings-streaming-and-downloads-on-mobile-data-192-kbps.png)  
+Settings > Streaming and downloads > On mobile data, 192 kbps
+
+- Settings > Streaming and downloads > On mobile data, 192 kbps: opened a dialog
+
+![Settings > Streaming and downloads > Downloads, Original](shots/071-settings-streaming-and-downloads-downloads-original.png)  
+Settings > Streaming and downloads > Downloads, Original
+
+- Settings > Streaming and downloads > Downloads, Original: opened a dialog
+
+![Settings > Streaming and downloads > About Downloads](shots/072-settings-streaming-and-downloads-about-downloads.png)  
+Settings > Streaming and downloads > About Downloads
+
+- Settings > Streaming and downloads > About Downloads: opened a dialog
+
+- Settings > Streaming and downloads > Download only on Wi-Fi: changed something on the page
+
+![Settings > Streaming and downloads > Download only on Wi-Fi (changed)](shots/073-settings-streaming-and-downloads-download-only-on-wi-fi-chan.png)  
+Settings > Streaming and downloads > Download only on Wi-Fi (changed)
+
+- Settings > Streaming and downloads > Smart downloads: changed something on the page
+
+![Settings > Streaming and downloads > Smart downloads (changed)](shots/074-settings-streaming-and-downloads-smart-downloads-changed.png)  
+Settings > Streaming and downloads > Smart downloads (changed)
+
+![Settings > Streaming and downloads > About Smart downloads](shots/075-settings-streaming-and-downloads-about-smart-downloads.png)  
+Settings > Streaming and downloads > About Smart downloads
+
+- Settings > Streaming and downloads > About Smart downloads: opened a dialog
+
+- Settings > Streaming and downloads > Space used, 0 B · 0 songs: **nothing happened**
+
+![Settings > Listen](shots/076-settings-listen.png)  
+Settings > Listen
+
+- Settings > Listen: opened a new screen
+
+- Settings > Listen > Apple Music: changed something on the page
+
+![Settings > Listen > Apple Music (changed)](shots/077-settings-listen-apple-music-changed.png)  
+Settings > Listen > Apple Music (changed)
+
+- Settings > Listen > Spotify: changed something on the page
+
+![Settings > Listen > Spotify (changed)](shots/078-settings-listen-spotify-changed.png)  
+Settings > Listen > Spotify (changed)
+
+- Settings > Listen > YouTube Music: changed something on the page
+
+![Settings > Listen > YouTube Music (changed)](shots/079-settings-listen-youtube-music-changed.png)  
+Settings > Listen > YouTube Music (changed)
+
+- Settings > Listen > Qobuz: changed something on the page
+
+![Settings > Listen > Qobuz (changed)](shots/080-settings-listen-qobuz-changed.png)  
+Settings > Listen > Qobuz (changed)
+
+- Settings > Listen > Tidal: changed something on the page
+
+![Settings > Listen > Tidal (changed)](shots/081-settings-listen-tidal-changed.png)  
+Settings > Listen > Tidal (changed)
+
+- Settings > Listen > Deezer: changed something on the page
+
+![Settings > Listen > Deezer (changed)](shots/082-settings-listen-deezer-changed.png)  
+Settings > Listen > Deezer (changed)
+
+- Settings > Listen > Amazon Music: changed something on the page
+
+![Settings > Listen > Amazon Music (changed)](shots/083-settings-listen-amazon-music-changed.png)  
+Settings > Listen > Amazon Music (changed)
+
+- Settings > Listen > SoundCloud: changed something on the page
+
+![Settings > Listen > SoundCloud (changed)](shots/084-settings-listen-soundcloud-changed.png)  
+Settings > Listen > SoundCloud (changed)
+
+- Settings > Listen > Bandcamp: changed something on the page
+
+![Settings > Listen > Bandcamp (changed)](shots/085-settings-listen-bandcamp-changed.png)  
+Settings > Listen > Bandcamp (changed)
+
+![Settings > Listen > Song finder, Shazam](shots/086-settings-listen-song-finder-shazam.png)  
+Settings > Listen > Song finder, Shazam
+
+- Settings > Listen > Song finder, Shazam: opened a dialog
+
+![Settings > Listen > About Song finder](shots/087-settings-listen-about-song-finder.png)  
+Settings > Listen > About Song finder
+
+- Settings > Listen > About Song finder: opened a dialog
+
+![Settings > Listen > Odesli key, Not set](shots/088-settings-listen-odesli-key-not-set.png)  
+Settings > Listen > Odesli key, Not set
+
+- Settings > Listen > Odesli key, Not set: opened a dialog
+
+![Settings > Listen > About Odesli key](shots/089-settings-listen-about-odesli-key.png)  
+Settings > Listen > About Odesli key
+
+- Settings > Listen > About Odesli key: opened a dialog
+
+- Settings > Listen > Keep a list of finds: changed something on the page
+
+![Settings > Listen > Keep a list of finds (changed)](shots/090-settings-listen-keep-a-list-of-finds-changed.png)  
+Settings > Listen > Keep a list of finds (changed)
+
+- Settings > Listen > Save with no internet: changed something on the page
+
+![Settings > Listen > Save with no internet (changed)](shots/091-settings-listen-save-with-no-internet-changed.png)  
+Settings > Listen > Save with no internet (changed)
+
+![Settings > Listen > About Save with no internet](shots/092-settings-listen-about-save-with-no-internet.png)  
+Settings > Listen > About Save with no internet
+
+- Settings > Listen > About Save with no internet: opened a dialog
+
+![Settings > Requests](shots/093-settings-requests.png)  
+Settings > Requests
+
+- Settings > Requests: opened a new screen
+
+- Settings > Requests > Offer requests: changed something on the page
+
+![Settings > Requests > Offer requests (changed)](shots/094-settings-requests-offer-requests-changed.png)  
+Settings > Requests > Offer requests (changed)
+
+![Settings > Requests > About Offer requests](shots/095-settings-requests-about-offer-requests.png)  
+Settings > Requests > About Offer requests
+
+- Settings > Requests > About Offer requests: opened a dialog
+
+![Settings > Speakers and Music Assistant](shots/096-settings-speakers-and-music-assistant.png)  
+Settings > Speakers and Music Assistant
+
+- Settings > Speakers and Music Assistant: opened a new screen
+
+![Settings > Speakers and Music Assistant > Play on a speaker](shots/097-settings-speakers-and-music-assistant-play-on-a-speaker.png)  
+Settings > Speakers and Music Assistant > Play on a speaker
+
+- Settings > Speakers and Music Assistant > Play on a speaker: opened a new screen
+
+- Settings > Speakers and Music Assistant > Use your household's: changed something on the page
+
+![Settings > Speakers and Music Assistant > Use your household's (changed)](shots/098-settings-speakers-and-music-assistant-use-your-household-s-c.png)  
+Settings > Speakers and Music Assistant > Use your household's (changed)
+
+![Settings > Speakers and Music Assistant > About Use your household's](shots/099-settings-speakers-and-music-assistant-about-use-your-househo.png)  
+Settings > Speakers and Music Assistant > About Use your household's
+
+- Settings > Speakers and Music Assistant > About Use your household's: opened a dialog
+
+![Settings > Speakers and Music Assistant > Address, Not set](shots/100-settings-speakers-and-music-assistant-address-not-set.png)  
+Settings > Speakers and Music Assistant > Address, Not set
+
+- Settings > Speakers and Music Assistant > Address, Not set: opened a dialog
+
+![Settings > Speakers and Music Assistant > About Address](shots/101-settings-speakers-and-music-assistant-about-address.png)  
+Settings > Speakers and Music Assistant > About Address
+
+- Settings > Speakers and Music Assistant > About Address: opened a dialog
+
+![Settings > Speakers and Music Assistant > Token, Not set](shots/102-settings-speakers-and-music-assistant-token-not-set.png)  
+Settings > Speakers and Music Assistant > Token, Not set
+
+- Settings > Speakers and Music Assistant > Token, Not set: opened a dialog
+
+![Settings > Speakers and Music Assistant > About Token](shots/103-settings-speakers-and-music-assistant-about-token.png)  
+Settings > Speakers and Music Assistant > About Token
+
+- Settings > Speakers and Music Assistant > About Token: opened a dialog
+
+![Settings > In the car](shots/104-settings-in-the-car.png)  
+Settings > In the car
+
+- Settings > In the car: opened a new screen
+
+- Settings > In the car > Open by itself in the car: changed something on the page
+
+![Settings > In the car > Open by itself in the car (changed)](shots/105-settings-in-the-car-open-by-itself-in-the-car-changed.png)  
+Settings > In the car > Open by itself in the car (changed)
+
+![Settings > In the car > About Open by itself in the car](shots/106-settings-in-the-car-about-open-by-itself-in-the-car.png)  
+Settings > In the car > About Open by itself in the car
+
+- Settings > In the car > About Open by itself in the car: opened a dialog
+
+![Settings > In the car > Open car mode now](shots/107-settings-in-the-car-open-car-mode-now.png)  
+Settings > In the car > Open car mode now
+
+- Settings > In the car > Open car mode now: opened a new screen
+
+![Settings > Notifications](shots/108-settings-notifications.png)  
+Settings > Notifications
+
+- Settings > Notifications: opened a new screen
+
+- Settings > Notifications > Notification settings: opened another app (com.android.settings)
+
+![Settings > Notifications > About Notification settings](shots/109-settings-notifications-about-notification-settings.png)  
+Settings > Notifications > About Notification settings
+
+- Settings > Notifications > About Notification settings: opened a dialog
+
+![Settings > Permissions](shots/110-settings-permissions.png)  
+Settings > Permissions
+
+- Settings > Permissions: opened a new screen
+
+- Settings > Permissions > Notifications, Allowed: opened another app (com.android.settings)
+
+![Settings > Permissions > About Notifications](shots/111-settings-permissions-about-notifications.png)  
+Settings > Permissions > About Notifications
+
+- Settings > Permissions > About Notifications: opened a dialog
+
+- Settings > Permissions > Microphone, Allowed: opened another app (com.android.settings)
+
+![Settings > Permissions > About Microphone](shots/112-settings-permissions-about-microphone.png)  
+Settings > Permissions > About Microphone
+
+- Settings > Permissions > About Microphone: opened a dialog
+
+- Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
+
+![Settings > Permissions > About Camera](shots/113-settings-permissions-about-camera.png)  
+Settings > Permissions > About Camera
+
+- Settings > Permissions > About Camera: opened a dialog
+
+- Settings > Permissions > Music and audio, Allowed: opened another app (com.android.settings)
+
+![Settings > Permissions > About Music and audio](shots/114-settings-permissions-about-music-and-audio.png)  
+Settings > Permissions > About Music and audio
+
+- Settings > Permissions > About Music and audio: opened a dialog
+
+- Settings > Permissions > Nearby devices, Allowed: opened another app (com.android.settings)
+
+![Settings > Permissions > About Nearby devices](shots/115-settings-permissions-about-nearby-devices.png)  
+Settings > Permissions > About Nearby devices
+
+- Settings > Permissions > About Nearby devices: opened a dialog
+
+- Settings > Permissions > App permissions: opened another app (com.android.settings)
+
+![Settings > Permissions > About App permissions](shots/116-settings-permissions-about-app-permissions.png)  
+Settings > Permissions > About App permissions
+
+- Settings > Permissions > About App permissions: opened a dialog
+
+![Settings > Make it yours](shots/117-settings-make-it-yours.png)  
+Settings > Make it yours
+
+- Settings > Make it yours: opened a new screen
+
+![Settings > Make it yours > Light or dark, Follow phone](shots/118-settings-make-it-yours-light-or-dark-follow-phone.png)  
+Settings > Make it yours > Light or dark, Follow phone
+
+- Settings > Make it yours > Light or dark, Follow phone: opened a dialog
+
+![Settings > Make it yours > About Light or dark](shots/119-settings-make-it-yours-about-light-or-dark.png)  
+Settings > Make it yours > About Light or dark
+
+- Settings > Make it yours > About Light or dark: opened a dialog
+
+![Settings > Make it yours > Style, Plenty](shots/120-settings-make-it-yours-style-plenty.png)  
+Settings > Make it yours > Style, Plenty
+
+- Settings > Make it yours > Style, Plenty: opened a dialog
+
+![Settings > Make it yours > About Style](shots/121-settings-make-it-yours-about-style.png)  
+Settings > Make it yours > About Style
+
+- Settings > Make it yours > About Style: opened a dialog
+
+- Settings > Make it yours > True black in dark mode: changed something on the page
+
+![Settings > Make it yours > True black in dark mode (changed)](shots/122-settings-make-it-yours-true-black-in-dark-mode-changed.png)  
+Settings > Make it yours > True black in dark mode (changed)
+
+![Settings > Make it yours > About True black in dark mode](shots/123-settings-make-it-yours-about-true-black-in-dark-mode.png)  
+Settings > Make it yours > About True black in dark mode
+
+- Settings > Make it yours > About True black in dark mode: opened a dialog
+
+- Settings > Make it yours > Use the Plenty Apps colours: changed something on the page
+
+![Settings > Make it yours > Use the Plenty Apps colours (changed)](shots/124-settings-make-it-yours-use-the-plenty-apps-colours-changed.png)  
+Settings > Make it yours > Use the Plenty Apps colours (changed)
+
+![Settings > Make it yours > About Use the Plenty Apps colours](shots/125-settings-make-it-yours-about-use-the-plenty-apps-colours.png)  
+Settings > Make it yours > About Use the Plenty Apps colours
+
+- Settings > Make it yours > About Use the Plenty Apps colours: opened a dialog
+
+![Settings > Make it yours > Accent colour, Yellow #FACC15](shots/126-settings-make-it-yours-accent-colour-yellow-facc15.png)  
+Settings > Make it yours > Accent colour, Yellow #FACC15
+
+- Settings > Make it yours > Accent colour, Yellow #FACC15: opened a dialog
+
+![Settings > Make it yours > About Accent colour](shots/127-settings-make-it-yours-about-accent-colour.png)  
+Settings > Make it yours > About Accent colour
+
+- Settings > Make it yours > About Accent colour: opened a dialog
+
+![Settings > Make it yours > Theme colour, Blue #1D4ED8](shots/128-settings-make-it-yours-theme-colour-blue-1d4ed8.png)  
+Settings > Make it yours > Theme colour, Blue #1D4ED8
+
+- Settings > Make it yours > Theme colour, Blue #1D4ED8: opened a dialog
+
+![Settings > Make it yours > About Theme colour](shots/129-settings-make-it-yours-about-theme-colour.png)  
+Settings > Make it yours > About Theme colour
+
+- Settings > Make it yours > About Theme colour: opened a dialog
+
+![Settings > Make it yours > Corners, Round](shots/130-settings-make-it-yours-corners-round.png)  
+Settings > Make it yours > Corners, Round
+
+- Settings > Make it yours > Corners, Round: opened a dialog
+
+![Settings > Make it yours > About Corners](shots/131-settings-make-it-yours-about-corners.png)  
+Settings > Make it yours > About Corners
+
+- Settings > Make it yours > About Corners: opened a dialog
+
+- Settings > Make it yours > Spacing, Normal: opened another app (com.android.chrome)
+
+- Settings > Make it yours > About Spacing: **nothing happened**
+
+- Settings > Make it yours > Names under the tabs, Always: **nothing happened**
+
+![Settings > Make it yours > About Names under the tabs](shots/132-settings-make-it-yours-about-names-under-the-tabs.png)  
+Settings > Make it yours > About Names under the tabs
+
+- Settings > Make it yours > About Names under the tabs: opened a dialog
+
+- Settings > Accessibility: opened another app (com.android.chrome)
+
+![Settings > Language and region](shots/133-settings-language-and-region.png)  
+Settings > Language and region
+
+- Settings > Language and region: opened a new screen
+
+![Settings > Language and region > Language, English](shots/134-settings-language-and-region-language-english.png)  
+Settings > Language and region > Language, English
+
+- Settings > Language and region > Language, English: opened a dialog
+
+![Settings > Language and region > About Language](shots/135-settings-language-and-region-about-language.png)  
+Settings > Language and region > About Language
+
+- Settings > Language and region > About Language: opened a dialog
+
+![Settings > Language and region > Region, As the phone: United States](shots/136-settings-language-and-region-region-as-the-phone-united-stat.png)  
+Settings > Language and region > Region, As the phone: United States
+
+- Settings > Language and region > Region, As the phone: United States: opened a dialog
+
+![Settings > Language and region > About Region](shots/137-settings-language-and-region-about-region.png)  
+Settings > Language and region > About Region
+
+- Settings > Language and region > About Region: opened a dialog
+
+![Settings > Language and region > Format](shots/138-settings-language-and-region-format.png)  
+Settings > Language and region > Format
+
+- Settings > Language and region > Format: opened a new screen
+
+![Settings > Format](shots/139-settings-format.png)  
+Settings > Format
+
+- Settings > Format: opened a new screen
+
+![Settings > Format > Units, Region default: Imperial](shots/140-settings-format-units-region-default-imperial.png)  
+Settings > Format > Units, Region default: Imperial
+
+- Settings > Format > Units, Region default: Imperial: opened a dialog
+
+![Settings > Format > About Units](shots/141-settings-format-about-units.png)  
+Settings > Format > About Units
+
+- Settings > Format > About Units: opened a dialog
+
+![Settings > Format > Temperature, Region default: Fahrenheit (°F)](shots/142-settings-format-temperature-region-default-fahrenheit-f.png)  
+Settings > Format > Temperature, Region default: Fahrenheit (°F)
+
+- Settings > Format > Temperature, Region default: Fahrenheit (°F): opened a dialog
+
+![Settings > Format > About Temperature](shots/143-settings-format-about-temperature.png)  
+Settings > Format > About Temperature
+
+- Settings > Format > About Temperature: opened a dialog
+
+![Settings > Format > Currency, Region default: US Dollar (USD)](shots/144-settings-format-currency-region-default-us-dollar-usd.png)  
+Settings > Format > Currency, Region default: US Dollar (USD)
+
+- Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
+
+![Settings > Format > About Currency](shots/145-settings-format-about-currency.png)  
+Settings > Format > About Currency
+
+- Settings > Format > About Currency: opened a dialog
+
+![Settings > Format > Date format, Region default: 12/08/2026](shots/146-settings-format-date-format-region-default-12-08-2026.png)  
+Settings > Format > Date format, Region default: 12/08/2026
+
+- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
+
+![Settings > Format > About Date format](shots/147-settings-format-about-date-format.png)  
+Settings > Format > About Date format
+
+- Settings > Format > About Date format: opened a dialog
+
+![Settings > Format > Time format, Region default: 12-hour](shots/148-settings-format-time-format-region-default-12-hour.png)  
+Settings > Format > Time format, Region default: 12-hour
+
+- Settings > Format > Time format, Region default: 12-hour: opened a dialog
+
+![Settings > Format > About Time format](shots/149-settings-format-about-time-format.png)  
+Settings > Format > About Time format
+
+- Settings > Format > About Time format: opened a dialog
+
+![Settings > Format > First day of the week, Region default: Sunday](shots/150-settings-format-first-day-of-the-week-region-default-sunday.png)  
+Settings > Format > First day of the week, Region default: Sunday
+
+- Settings > Format > First day of the week, Region default: Sunday: opened a dialog
+
+![Settings > Format > About First day of the week](shots/151-settings-format-about-first-day-of-the-week.png)  
+Settings > Format > About First day of the week
+
+- Settings > Format > About First day of the week: opened a dialog
+
+![Settings > Privacy and security](shots/152-settings-privacy-and-security.png)  
+Settings > Privacy and security
+
+- Settings > Privacy and security: opened a new screen
+
+![Settings > Privacy and security > App lock, Off](shots/153-settings-privacy-and-security-app-lock-off.png)  
+Settings > Privacy and security > App lock, Off
+
+- Settings > Privacy and security > App lock, Off: opened a dialog
+
+![Settings > Privacy and security > About App lock](shots/154-settings-privacy-and-security-about-app-lock.png)  
+Settings > Privacy and security > About App lock
+
+- Settings > Privacy and security > About App lock: opened a dialog
+
+- Settings > Privacy and security > Hide from screenshots: changed something on the page
+
+![Settings > Privacy and security > Hide from screenshots (changed)](shots/155-settings-privacy-and-security-hide-from-screenshots-changed.png)  
+Settings > Privacy and security > Hide from screenshots (changed)
+
+![Settings > Privacy and security > About Hide from screenshots](shots/156-settings-privacy-and-security-about-hide-from-screenshots.png)  
+Settings > Privacy and security > About Hide from screenshots
+
+- Settings > Privacy and security > About Hide from screenshots: opened a dialog
+
+![Settings > What Plenty Music sends](shots/157-settings-what-plenty-music-sends.png)  
+Settings > What Plenty Music sends
+
+- Settings > What Plenty Music sends: opened a new screen
+
+- Settings > What Plenty Music sends > Report plays to your server: changed something on the page
+
+![Settings > What Plenty Music sends > Report plays to your server (changed)](shots/158-settings-what-plenty-music-sends-report-plays-to-your-server.png)  
+Settings > What Plenty Music sends > Report plays to your server (changed)
+
+![Settings > What Plenty Music sends > About Report plays to your server](shots/159-settings-what-plenty-music-sends-about-report-plays-to-your-.png)  
+Settings > What Plenty Music sends > About Report plays to your server
+
+- Settings > What Plenty Music sends > About Report plays to your server: opened a dialog
+
+- Settings > What Plenty Music sends > Carry on between your devices: changed something on the page
+
+![Settings > What Plenty Music sends > Carry on between your devices (changed)](shots/160-settings-what-plenty-music-sends-carry-on-between-your-devic.png)  
+Settings > What Plenty Music sends > Carry on between your devices (changed)
+
+- Settings > What Plenty Music sends > Keep a list of finds: changed something on the page
+
+![Settings > What Plenty Music sends > Keep a list of finds (changed)](shots/161-settings-what-plenty-music-sends-keep-a-list-of-finds-change.png)  
+Settings > What Plenty Music sends > Keep a list of finds (changed)
+
+- Settings > Help: opened another app (com.android.chrome)
+
+![Settings > About](shots/162-settings-about.png)  
+Settings > About
+
+- Settings > About: opened a new screen
+
+- Settings > About > Version, 0.20.3 (8): changed something on the page
+
+![Settings > About > Version, 0.20.3 (8) (changed)](shots/163-settings-about-version-0-20-3-8-changed.png)  
+Settings > About > Version, 0.20.3 (8) (changed)
+
+![Settings > About > About Version](shots/164-settings-about-about-version.png)  
+Settings > About > About Version
+
+- Settings > About > About Version: opened a dialog
+
+- Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
+
+- Settings > About > What's new: opened another app (com.android.chrome)
+
+- Settings > About > Fossify: opened another app (com.android.chrome)
+
+![Settings > About > About Fossify](shots/165-settings-about-about-fossify.png)  
+Settings > About > About Fossify
+
+- Settings > About > About Fossify: opened a dialog
+
+- Settings > About > Finamp: opened another app (com.android.chrome)
+
+- Settings > About > Audile: opened another app (com.android.chrome)
+
+- Settings > About > SongRec: opened another app (com.android.chrome)
+
+- Settings > About > Jellyfin's FFmpeg decoder: opened another app (com.android.chrome)
+
+
+## dark (true black)
+
+
+![dark (true black): first open 1](shots/166-dark-true-black-first-open-1.png)  
+dark (true black): first open 1
+
+![dark (true black): first open 2](shots/167-dark-true-black-first-open-2.png)  
+dark (true black): first open 2
+
+![dark (true black): first open 3](shots/168-dark-true-black-first-open-3.png)  
+dark (true black): first open 3
+
+![dark (true black): first open 4](shots/169-dark-true-black-first-open-4.png)  
+dark (true black): first open 4
+
+![dark (true black): main screen](shots/170-dark-true-black-main-screen.png)  
+dark (true black): main screen
+
+![dark (true black): tab Home, tab 1 of 4](shots/171-dark-true-black-tab-home-tab-1-of-4.png)  
+dark (true black): tab Home, tab 1 of 4
+
+![dark (true black): tab Search, tab 2 of 4](shots/172-dark-true-black-tab-search-tab-2-of-4.png)  
+dark (true black): tab Search, tab 2 of 4
+
+![dark (true black): tab Library, tab 3 of 4](shots/173-dark-true-black-tab-library-tab-3-of-4.png)  
+dark (true black): tab Library, tab 3 of 4
+
+![dark (true black): tab Discover, tab 4 of 4](shots/174-dark-true-black-tab-discover-tab-4-of-4.png)  
+dark (true black): tab Discover, tab 4 of 4
+
+![dark (true black): top bar Your listening story](shots/175-dark-true-black-top-bar-your-listening-story.png)  
+dark (true black): top bar Your listening story
+
+![dark (true black): top bar Listen: find out what's playing](shots/176-dark-true-black-top-bar-listen-find-out-what-s-playing.png)  
+dark (true black): top bar Listen: find out what's playing
+
+![dark (true black): settings](shots/177-dark-true-black-settings.png)  
+dark (true black): settings
+
+![Settings > Plenty Connect](shots/178-settings-plenty-connect.png)  
+Settings > Plenty Connect
+
+- Settings > Plenty Connect: opened a new screen
+
+![Settings > Other ways to sync](shots/179-settings-other-ways-to-sync.png)  
+Settings > Other ways to sync
+
+- Settings > Other ways to sync: opened a new screen
+
+![Settings > Your data](shots/180-settings-your-data.png)  
+Settings > Your data
+
+- Settings > Your data: opened a new screen
+
+![Settings > Music sources](shots/181-settings-music-sources.png)  
+Settings > Music sources
+
+- Settings > Music sources: opened a new screen
+
+![Settings > Home and Library](shots/182-settings-home-and-library.png)  
+Settings > Home and Library
+
+- Settings > Home and Library: opened a new screen
+
+![Settings > Sound](shots/183-settings-sound.png)  
+Settings > Sound
+
+- Settings > Sound: opened a new screen
+
+![Settings > Streaming and downloads](shots/184-settings-streaming-and-downloads.png)  
+Settings > Streaming and downloads
+
+- Settings > Streaming and downloads: opened a new screen
+
+![Settings > Listen](shots/185-settings-listen.png)  
+Settings > Listen
+
+- Settings > Listen: opened a new screen
+
+![Settings > Requests](shots/186-settings-requests.png)  
+Settings > Requests
+
+- Settings > Requests: opened a new screen
+
+![Settings > Speakers and Music Assistant](shots/187-settings-speakers-and-music-assistant.png)  
+Settings > Speakers and Music Assistant
+
+- Settings > Speakers and Music Assistant: opened a new screen
+
+![Settings > In the car](shots/188-settings-in-the-car.png)  
+Settings > In the car
+
+- Settings > In the car: opened a new screen
+
+![Settings > Notifications](shots/189-settings-notifications.png)  
+Settings > Notifications
+
+- Settings > Notifications: opened a new screen
+
+![Settings > Permissions](shots/190-settings-permissions.png)  
+Settings > Permissions
+
+- Settings > Permissions: opened a new screen
+
+![Settings > Make it yours](shots/191-settings-make-it-yours.png)  
+Settings > Make it yours
+
+- Settings > Make it yours: opened a new screen
+
+- Settings > Accessibility: opened another app (com.android.chrome)
+
+![Settings > Language and region](shots/192-settings-language-and-region.png)  
+Settings > Language and region
+
+- Settings > Language and region: opened a new screen
+
+![Settings > Format](shots/193-settings-format.png)  
+Settings > Format
+
+- Settings > Format: opened a new screen
+
+![Settings > Privacy and security](shots/194-settings-privacy-and-security.png)  
+Settings > Privacy and security
+
+- Settings > Privacy and security: opened a new screen
+
+![Settings > What Plenty Music sends](shots/195-settings-what-plenty-music-sends.png)  
+Settings > What Plenty Music sends
+
+- Settings > What Plenty Music sends: opened a new screen
+
+- Settings > Help: opened another app (com.android.chrome)
+
+![Settings > About](shots/196-settings-about.png)  
+Settings > About
+
+- Settings > About: opened a new screen
+
+
+## The icon on the home screen
+
+
+![app drawer](shots/197-app-drawer.png)  
+app drawer
