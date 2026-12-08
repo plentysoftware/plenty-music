@@ -2,7 +2,7 @@
 
 ## Problems
 
-- Nothing happened after tapping **Settings > Plenty Connect > Sync now, Synced**
+None found.
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 
@@ -84,7 +84,7 @@ Settings > Plenty Connect > About Encrypted link
 
 - Settings > Plenty Connect > About Encrypted link: opened a dialog
 
-- Settings > Plenty Connect > Sync now, Synced: **nothing happened**
+- Settings > Plenty Connect > Sync now, Synced: synced (the row may already read Synced)
 
 - Settings > Plenty Connect > Songs you found with Listen, and music requests: changed something on the page
 
@@ -338,7 +338,7 @@ Settings > Music sources > Add a source > About
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:UBPEbSQXjPSVokLvUhOZQf1cL_74EPiEiodbdgbSSzFHLWuMI2z1xpSwjMRgPLAo86YuexsT", "dev_MSC80GVi.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:Ek4AkqxHRTmVMJXj9y-dWow0TQFbKM5p6QWB5YuorALYqrb-WUSqdYddKelacPl-cDSCfUNd", "dev_h38mWfA6.", "on", null]], "records": {}}
 
 ![reinstalled: first open 1](shots/068-reinstalled-first-open-1.png)  
 reinstalled: first open 1
@@ -352,7 +352,7 @@ reinstalled: first open 3
 ![reinstalled: after Use Plenty Connect](shots/071-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:UBPEbSQXjPSVokLvUhOZQf1cL_74EPiEiodbdgbSSzFHLWuMI2z1xpSwjMRgPLAo86YuexsT", "dev_MSC80GVi.", "removed", "dev_T3hWEU_VD7Rv"], ["s1:UBPEbSQXjPSVokLvUhOZQf1cL_74EPiEiodbdgbSSzFHLWuMI2z1xpSwjMRgPLAo86YuexsT", "dev_T3hWEU_V.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:Ek4AkqxHRTmVMJXj9y-dWow0TQFbKM5p6QWB5YuorALYqrb-WUSqdYddKelacPl-cDSCfUNd", "dev_h38mWfA6.", "removed", "dev_LE4Wt0j4GWi0"], ["s1:Ek4AkqxHRTmVMJXj9y-dWow0TQFbKM5p6QWB5YuorALYqrb-WUSqdYddKelacPl-cDSCfUNd", "dev_LE4Wt0j4.", "on", null]], "records": {}}
 
 ![reinstalled: main screen](shots/072-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -366,7 +366,7 @@ left Plenty Connect
 ![join screen](shots/075-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:UBPEbSQXjPSVokLvUhOZQf1cL_74EPiEiodbdgbSSzFHLWuMI2z1xpSwjMRgPLAo86YuexsT", "dev_MSC80GVi.", "removed", "dev_T3hWEU_VD7Rv"], ["s1:UBPEbSQXjPSVokLvUhOZQf1cL_74EPiEiodbdgbSSzFHLWuMI2z1xpSwjMRgPLAo86YuexsT", "dev_T3hWEU_V.", "on", null]], "records": {}}
+- left and joined again: {"devices": [["s1:Ek4AkqxHRTmVMJXj9y-dWow0TQFbKM5p6QWB5YuorALYqrb-WUSqdYddKelacPl-cDSCfUNd", "dev_h38mWfA6.", "removed", "dev_LE4Wt0j4GWi0"], ["s1:Ek4AkqxHRTmVMJXj9y-dWow0TQFbKM5p6QWB5YuorALYqrb-WUSqdYddKelacPl-cDSCfUNd", "dev_LE4Wt0j4.", "on", null]], "records": {}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -384,5 +384,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.2 on port 8787, data in /tmp/household-zRsVbx
+Plenty Connect 0.20.3 on port 8787, data in /tmp/household-cPDLyg
 ```

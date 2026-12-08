@@ -1,9 +1,9 @@
 # household: success
 
-- commit: 1bf1a5b6e2490a223ff97711881c6b4239d87754
+- commit: 60b57409f35ee90830ab589a7f95ef15b66f0035
 - ref: main
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/47715053909
-- time: 2026-12-07T00:07:05Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/48148067017
+- time: 2026-12-08T20:49:56Z
 
 ## Errors
 ```
@@ -43,7 +43,7 @@ w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796600556670.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796761364637.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -53,7 +53,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 41s
+BUILD SUCCESSFUL in 2m 17s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -70,7 +70,7 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a dialog
 - Settings > Plenty Connect > About Sync in the background: opened a dialog
 - Settings > Plenty Connect > About Encrypted link: opened a dialog
-- Settings > Plenty Connect > Sync now, Synced: **nothing happened**
+- Settings > Plenty Connect > Sync now, Synced: synced (the row may already read Synced)
 - Settings > Plenty Connect > Songs you found with Listen, and music requests: changed something on the page
 - Settings > Plenty Connect > What's playing, so another phone or tablet of yours can carry on: changed something on the page
 - Settings > Plenty Connect > Your music sources, pins and Plenty Music settings (in this phone's backups on the server): changed something on the page
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:UBPEbSQXjPSVokLvUhOZQf1cL_74EPiEiodbdgbSSzFHLWuMI2z1xpSwjMRgPLAo86YuexsT", "dev_MSC80GVi.", "on", null]], "records": {}}
-- uninstalled and installed again: {"devices": [["s1:UBPEbSQXjPSVokLvUhOZQf1cL_74EPiEiodbdgbSSzFHLWuMI2z1xpSwjMRgPLAo86YuexsT", "dev_MSC80GVi.", "removed", "dev_T3hWEU_VD7Rv"], ["s1:UBPEbSQXjPSVokLvUhOZQf1cL_74EPiEiodbdgbSSzFHLWuMI2z1xpSwjMRgPLAo86YuexsT", "dev_T3hWEU_V.", "on", null]], "records": {}}
-- left and joined again: {"devices": [["s1:UBPEbSQXjPSVokLvUhOZQf1cL_74EPiEiodbdgbSSzFHLWuMI2z1xpSwjMRgPLAo86YuexsT", "dev_MSC80GVi.", "removed", "dev_T3hWEU_VD7Rv"], ["s1:UBPEbSQXjPSVokLvUhOZQf1cL_74EPiEiodbdgbSSzFHLWuMI2z1xpSwjMRgPLAo86YuexsT", "dev_T3hWEU_V.", "on", null]], "records": {}}
-1 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:Ek4AkqxHRTmVMJXj9y-dWow0TQFbKM5p6QWB5YuorALYqrb-WUSqdYddKelacPl-cDSCfUNd", "dev_h38mWfA6.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:Ek4AkqxHRTmVMJXj9y-dWow0TQFbKM5p6QWB5YuorALYqrb-WUSqdYddKelacPl-cDSCfUNd", "dev_h38mWfA6.", "removed", "dev_LE4Wt0j4GWi0"], ["s1:Ek4AkqxHRTmVMJXj9y-dWow0TQFbKM5p6QWB5YuorALYqrb-WUSqdYddKelacPl-cDSCfUNd", "dev_LE4Wt0j4.", "on", null]], "records": {}}
+- left and joined again: {"devices": [["s1:Ek4AkqxHRTmVMJXj9y-dWow0TQFbKM5p6QWB5YuorALYqrb-WUSqdYddKelacPl-cDSCfUNd", "dev_h38mWfA6.", "removed", "dev_LE4Wt0j4GWi0"], ["s1:Ek4AkqxHRTmVMJXj9y-dWow0TQFbKM5p6QWB5YuorALYqrb-WUSqdYddKelacPl-cDSCfUNd", "dev_LE4Wt0j4.", "on", null]], "records": {}}
+0 problems
 ```
