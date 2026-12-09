@@ -1,16 +1,15 @@
 # screens-sideways: success
 
-- commit: 60b57409f35ee90830ab589a7f95ef15b66f0035
+- commit: f72ccde40477463d9d9f476f50c4505c0bce7042
 - ref: main
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/48148067034
-- time: 2026-12-08T22:09:36Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/48297337130
+- time: 2026-12-09T13:38:35Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Speakers and Music Assistant > Use your household's: changed something on the page
 - Settings > Speakers and Music Assistant > About Use your household's: opened a dialog
 - Settings > Speakers and Music Assistant > Address, Not set: opened a dialog
 - Settings > Speakers and Music Assistant > About Address: opened a dialog
@@ -86,7 +85,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -109,6 +108,7 @@
 - Settings > Plenty Connect: opened a new screen
 - Settings > Other ways to sync: opened a new screen
 - Settings > Your data: opened a new screen
+- Settings > Backups: opened a new screen
 - Settings > Music sources: opened a new screen
 - Settings > Home and Library: opened a new screen
 - Settings > Sound: opened a new screen
