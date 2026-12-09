@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="org.plentysoftware.music.FftTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:06:23.467Z" hostname="runnervm5g69j" time="0.009">
+<testsuite name="org.plentysoftware.music.FftTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-09T12:21:36.545Z" hostname="runnervm5g69j" time="0.004">
   <properties/>
-  <testcase name="singleTone" classname="org.plentysoftware.music.FftTest" time="0.009"/>
+  <testcase name="singleTone" classname="org.plentysoftware.music.FftTest" time="0.004"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

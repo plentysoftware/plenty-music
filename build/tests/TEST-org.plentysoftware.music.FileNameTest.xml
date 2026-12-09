@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="org.plentysoftware.music.FileNameTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:06:23.481Z" hostname="runnervm5g69j" time="0.008">
+<testsuite name="org.plentysoftware.music.FileNameTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-09T12:21:36.551Z" hostname="runnervm5g69j" time="0.005">
   <properties/>
-  <testcase name="trackNumberSplitOff" classname="org.plentysoftware.music.FileNameTest" time="0.008"/>
+  <testcase name="trackNumberSplitOff" classname="org.plentysoftware.music.FileNameTest" time="0.005"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

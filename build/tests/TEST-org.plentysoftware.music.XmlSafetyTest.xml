@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="org.plentysoftware.music.XmlSafetyTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:06:23.721Z" hostname="runnervm5g69j" time="0.007">
+<testsuite name="org.plentysoftware.music.XmlSafetyTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-09T12:21:36.720Z" hostname="runnervm5g69j" time="0.007">
   <properties/>
-  <testcase name="entitiesAreRefused" classname="org.plentysoftware.music.XmlSafetyTest" time="0.0"/>
+  <testcase name="entitiesAreRefused" classname="org.plentysoftware.music.XmlSafetyTest" time="0.001"/>
   <testcase name="appleLibraryWithDoctypeStillReads" classname="org.plentysoftware.music.XmlSafetyTest" time="0.006"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
