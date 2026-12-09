@@ -1,26 +1,15 @@
 # household: success
 
-- commit: 60b57409f35ee90830ab589a7f95ef15b66f0035
+- commit: f72ccde40477463d9d9f476f50c4505c0bce7042
 - ref: main
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/48148067017
-- time: 2026-12-08T20:49:56Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/48297337098
+- time: 2026-12-09T12:49:58Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ConnectPage.kt:218:37 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:247:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
-w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:489:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:574:13 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyEverything.kt:590:26 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyTransferActivity.kt:333:52 Condition is always 'true'.
-w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/sync/SyncCore.kt:284:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Pair<String, FileRef>'.
-w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/theme/PlentyRegion.kt:84:45 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:436:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:155:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:156:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:344:20 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:366:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:426:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
@@ -43,7 +32,7 @@ w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796761364637.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796818942864.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -53,7 +42,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 17s
+BUILD SUCCESSFUL in 1m 46s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -93,11 +82,22 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 - Settings > Your data > Move to a new phone > About Send to a phone nearby: opened a dialog
 - Settings > Your data > Move to a new phone > From a file: opened another app (com.google.android.documentsui)
 - Settings > Your data > Move to a new phone > About From a file: opened a dialog
-- Settings > Your data > Move to a new phone > Scan another phone's code: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Your data > Move to a new phone > Scan another phone's code: opened a dialog
 - Settings > Your data > Move to a new phone > About Scan another phone's code: opened a dialog
 - Settings > Your data > About Move to a new phone: opened a dialog
 - Settings > Your data > What's stored: opened a dialog
 - Settings > Your data > About What's stored: opened a dialog
+- Settings > Backups: opened a new screen
+- Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
+- Settings > Backups > About Backup folder: opened a dialog
+- Settings > Backups > Back up, Off: opened a dialog
+- Settings > Backups > About Back up: opened a dialog
+- Settings > Backups > Password for backups: opened a dialog
+- Settings > Backups > About Password for backups: opened a dialog
+- Settings > Backups > Also keep a copy on Plenty Connect: changed something on the page
+- Settings > Backups > About Also keep a copy on Plenty Connect: opened a dialog
+- Settings > Backups > Back up now, Never: changed something on the page
+- Settings > Backups > About Back up now: opened a dialog
 - Settings > Music sources: opened a new screen
 - Settings > Music sources > On this phone, 0 songs: opened a dialog
 - Settings > Music sources > About On this phone: opened a dialog
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:Ek4AkqxHRTmVMJXj9y-dWow0TQFbKM5p6QWB5YuorALYqrb-WUSqdYddKelacPl-cDSCfUNd", "dev_h38mWfA6.", "on", null]], "records": {}}
-- uninstalled and installed again: {"devices": [["s1:Ek4AkqxHRTmVMJXj9y-dWow0TQFbKM5p6QWB5YuorALYqrb-WUSqdYddKelacPl-cDSCfUNd", "dev_h38mWfA6.", "removed", "dev_LE4Wt0j4GWi0"], ["s1:Ek4AkqxHRTmVMJXj9y-dWow0TQFbKM5p6QWB5YuorALYqrb-WUSqdYddKelacPl-cDSCfUNd", "dev_LE4Wt0j4.", "on", null]], "records": {}}
-- left and joined again: {"devices": [["s1:Ek4AkqxHRTmVMJXj9y-dWow0TQFbKM5p6QWB5YuorALYqrb-WUSqdYddKelacPl-cDSCfUNd", "dev_h38mWfA6.", "removed", "dev_LE4Wt0j4GWi0"], ["s1:Ek4AkqxHRTmVMJXj9y-dWow0TQFbKM5p6QWB5YuorALYqrb-WUSqdYddKelacPl-cDSCfUNd", "dev_LE4Wt0j4.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:CKDqGhTlbg_OckSBveIq0qunnJsvqsFbCD87iYDYHCu1XIGoMApU6ikFu9klJPTYfUCb6EB_", "dev_G1NaUdUt.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:CKDqGhTlbg_OckSBveIq0qunnJsvqsFbCD87iYDYHCu1XIGoMApU6ikFu9klJPTYfUCb6EB_", "dev_G1NaUdUt.", "removed", "dev_-awscPs8aItc"], ["s1:CKDqGhTlbg_OckSBveIq0qunnJsvqsFbCD87iYDYHCu1XIGoMApU6ikFu9klJPTYfUCb6EB_", "dev_-awscPs8.", "on", null]], "records": {}}
+- left and joined again: {"devices": [["s1:CKDqGhTlbg_OckSBveIq0qunnJsvqsFbCD87iYDYHCu1XIGoMApU6ikFu9klJPTYfUCb6EB_", "dev_G1NaUdUt.", "removed", "dev_-awscPs8aItc"], ["s1:CKDqGhTlbg_OckSBveIq0qunnJsvqsFbCD87iYDYHCu1XIGoMApU6ikFu9klJPTYfUCb6EB_", "dev_-awscPs8.", "on", null]], "records": {}}
 0 problems
 ```

@@ -190,146 +190,201 @@ Settings > Your data > Move to a new phone > About From a file
 
 - Settings > Your data > Move to a new phone > About From a file: opened a dialog
 
-- Settings > Your data > Move to a new phone > Scan another phone's code: opened another app (com.google.android.apps.nexuslauncher)
+![Settings > Your data > Move to a new phone > Scan another phone's code](shots/040-settings-your-data-move-to-a-new-phone-scan-another-phone-s-.png)  
+Settings > Your data > Move to a new phone > Scan another phone's code
 
-![Settings > Your data > Move to a new phone > About Scan another phone's code](shots/040-settings-your-data-move-to-a-new-phone-about-scan-another-ph.png)  
+- Settings > Your data > Move to a new phone > Scan another phone's code: opened a dialog
+
+![Settings > Your data > Move to a new phone > About Scan another phone's code](shots/041-settings-your-data-move-to-a-new-phone-about-scan-another-ph.png)  
 Settings > Your data > Move to a new phone > About Scan another phone's code
 
 - Settings > Your data > Move to a new phone > About Scan another phone's code: opened a dialog
 
-![Settings > Your data > About Move to a new phone](shots/041-settings-your-data-about-move-to-a-new-phone.png)  
+![Settings > Your data > About Move to a new phone](shots/042-settings-your-data-about-move-to-a-new-phone.png)  
 Settings > Your data > About Move to a new phone
 
 - Settings > Your data > About Move to a new phone: opened a dialog
 
-![Settings > Your data > What's stored](shots/042-settings-your-data-what-s-stored.png)  
+![Settings > Your data > What's stored](shots/043-settings-your-data-what-s-stored.png)  
 Settings > Your data > What's stored
 
 - Settings > Your data > What's stored: opened a dialog
 
-![Settings > Your data > About What's stored](shots/043-settings-your-data-about-what-s-stored.png)  
+![Settings > Your data > About What's stored](shots/044-settings-your-data-about-what-s-stored.png)  
 Settings > Your data > About What's stored
 
 - Settings > Your data > About What's stored: opened a dialog
 
-![Settings > Music sources](shots/044-settings-music-sources.png)  
+![Settings > Backups](shots/045-settings-backups.png)  
+Settings > Backups
+
+- Settings > Backups: opened a new screen
+
+- Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
+
+![Settings > Backups > About Backup folder](shots/046-settings-backups-about-backup-folder.png)  
+Settings > Backups > About Backup folder
+
+- Settings > Backups > About Backup folder: opened a dialog
+
+![Settings > Backups > Back up, Off](shots/047-settings-backups-back-up-off.png)  
+Settings > Backups > Back up, Off
+
+- Settings > Backups > Back up, Off: opened a dialog
+
+![Settings > Backups > About Back up](shots/048-settings-backups-about-back-up.png)  
+Settings > Backups > About Back up
+
+- Settings > Backups > About Back up: opened a dialog
+
+![Settings > Backups > Password for backups](shots/049-settings-backups-password-for-backups.png)  
+Settings > Backups > Password for backups
+
+- Settings > Backups > Password for backups: opened a dialog
+
+![Settings > Backups > About Password for backups](shots/050-settings-backups-about-password-for-backups.png)  
+Settings > Backups > About Password for backups
+
+- Settings > Backups > About Password for backups: opened a dialog
+
+- Settings > Backups > Also keep a copy on Plenty Connect: changed something on the page
+
+![Settings > Backups > Also keep a copy on Plenty Connect (changed)](shots/051-settings-backups-also-keep-a-copy-on-plenty-connect-changed.png)  
+Settings > Backups > Also keep a copy on Plenty Connect (changed)
+
+![Settings > Backups > About Also keep a copy on Plenty Connect](shots/052-settings-backups-about-also-keep-a-copy-on-plenty-connect.png)  
+Settings > Backups > About Also keep a copy on Plenty Connect
+
+- Settings > Backups > About Also keep a copy on Plenty Connect: opened a dialog
+
+- Settings > Backups > Back up now, Never: changed something on the page
+
+![Settings > Backups > Back up now, Never (changed)](shots/053-settings-backups-back-up-now-never-changed.png)  
+Settings > Backups > Back up now, Never (changed)
+
+![Settings > Backups > About Back up now](shots/054-settings-backups-about-back-up-now.png)  
+Settings > Backups > About Back up now
+
+- Settings > Backups > About Back up now: opened a dialog
+
+![Settings > Music sources](shots/055-settings-music-sources.png)  
 Settings > Music sources
 
 - Settings > Music sources: opened a new screen
 
-![Settings > Music sources > On this phone, 0 songs](shots/045-settings-music-sources-on-this-phone-0-songs.png)  
+![Settings > Music sources > On this phone, 0 songs](shots/056-settings-music-sources-on-this-phone-0-songs.png)  
 Settings > Music sources > On this phone, 0 songs
 
 - Settings > Music sources > On this phone, 0 songs: opened a dialog
 
-![Settings > Music sources > About On this phone](shots/046-settings-music-sources-about-on-this-phone.png)  
+![Settings > Music sources > About On this phone](shots/057-settings-music-sources-about-on-this-phone.png)  
 Settings > Music sources > About On this phone
 
 - Settings > Music sources > About On this phone: opened a dialog
 
-![Settings > Music sources > Add from Plenty Connect](shots/047-settings-music-sources-add-from-plenty-connect.png)  
+![Settings > Music sources > Add from Plenty Connect](shots/058-settings-music-sources-add-from-plenty-connect.png)  
 Settings > Music sources > Add from Plenty Connect
 
 - Settings > Music sources > Add from Plenty Connect: opened a dialog
 
-![Settings > Music sources > About Add from Plenty Connect](shots/048-settings-music-sources-about-add-from-plenty-connect.png)  
+![Settings > Music sources > About Add from Plenty Connect](shots/059-settings-music-sources-about-add-from-plenty-connect.png)  
 Settings > Music sources > About Add from Plenty Connect
 
 - Settings > Music sources > About Add from Plenty Connect: opened a dialog
 
-![Settings > Music sources > Add a source](shots/049-settings-music-sources-add-a-source.png)  
+![Settings > Music sources > Add a source](shots/060-settings-music-sources-add-a-source.png)  
 Settings > Music sources > Add a source
 
 - Settings > Music sources > Add a source: opened a new screen
 
-![Settings > Music sources > Add a source > Jellyfin. Your Jellyfin server. Sign in with your own Jellyfin account, or Quick Connect.](shots/050-settings-music-sources-add-a-source-jellyfin-your-jellyfin-s.png)  
+![Settings > Music sources > Add a source > Jellyfin. Your Jellyfin server. Sign in with your own Jellyfin account, or Quick Connect.](shots/061-settings-music-sources-add-a-source-jellyfin-your-jellyfin-s.png)  
 Settings > Music sources > Add a source > Jellyfin. Your Jellyfin server. Sign in with your own Jellyfin account, or Quick Connect.
 
 - Settings > Music sources > Add a source > Jellyfin. Your Jellyfin server. Sign in with your own Jellyfin account, or Quick Connect.: opened a new screen
 
-![Settings > Music sources > Add a source > Music sources](shots/051-settings-music-sources-add-a-source-music-sources.png)  
+![Settings > Music sources > Add a source > Music sources](shots/062-settings-music-sources-add-a-source-music-sources.png)  
 Settings > Music sources > Add a source > Music sources
 
 - Settings > Music sources > Add a source > Music sources: opened a new screen
 
-![Settings > Music sources > Add a source > Home and Library](shots/052-settings-music-sources-add-a-source-home-and-library.png)  
+![Settings > Music sources > Add a source > Home and Library](shots/063-settings-music-sources-add-a-source-home-and-library.png)  
 Settings > Music sources > Add a source > Home and Library
 
 - Settings > Music sources > Add a source > Home and Library: opened a new screen
 
-![Settings > Music sources > Add a source > Sound](shots/053-settings-music-sources-add-a-source-sound.png)  
+![Settings > Music sources > Add a source > Sound](shots/064-settings-music-sources-add-a-source-sound.png)  
 Settings > Music sources > Add a source > Sound
 
 - Settings > Music sources > Add a source > Sound: opened a new screen
 
-![Settings > Music sources > Add a source > Streaming and downloads](shots/054-settings-music-sources-add-a-source-streaming-and-downloads.png)  
+![Settings > Music sources > Add a source > Streaming and downloads](shots/065-settings-music-sources-add-a-source-streaming-and-downloads.png)  
 Settings > Music sources > Add a source > Streaming and downloads
 
 - Settings > Music sources > Add a source > Streaming and downloads: opened a new screen
 
-![Settings > Music sources > Add a source > Listen](shots/055-settings-music-sources-add-a-source-listen.png)  
+![Settings > Music sources > Add a source > Listen](shots/066-settings-music-sources-add-a-source-listen.png)  
 Settings > Music sources > Add a source > Listen
 
 - Settings > Music sources > Add a source > Listen: opened a new screen
 
-![Settings > Music sources > Add a source > Requests](shots/056-settings-music-sources-add-a-source-requests.png)  
+![Settings > Music sources > Add a source > Requests](shots/067-settings-music-sources-add-a-source-requests.png)  
 Settings > Music sources > Add a source > Requests
 
 - Settings > Music sources > Add a source > Requests: opened a new screen
 
-![Settings > Music sources > Add a source > Speakers and Music Assistant](shots/057-settings-music-sources-add-a-source-speakers-and-music-assis.png)  
+![Settings > Music sources > Add a source > Speakers and Music Assistant](shots/068-settings-music-sources-add-a-source-speakers-and-music-assis.png)  
 Settings > Music sources > Add a source > Speakers and Music Assistant
 
 - Settings > Music sources > Add a source > Speakers and Music Assistant: opened a new screen
 
-![Settings > Music sources > Add a source > In the car](shots/058-settings-music-sources-add-a-source-in-the-car.png)  
+![Settings > Music sources > Add a source > In the car](shots/069-settings-music-sources-add-a-source-in-the-car.png)  
 Settings > Music sources > Add a source > In the car
 
 - Settings > Music sources > Add a source > In the car: opened a new screen
 
-![Settings > Music sources > Add a source > Notifications](shots/059-settings-music-sources-add-a-source-notifications.png)  
+![Settings > Music sources > Add a source > Notifications](shots/070-settings-music-sources-add-a-source-notifications.png)  
 Settings > Music sources > Add a source > Notifications
 
 - Settings > Music sources > Add a source > Notifications: opened a new screen
 
-![Settings > Music sources > Add a source > Permissions](shots/060-settings-music-sources-add-a-source-permissions.png)  
+![Settings > Music sources > Add a source > Permissions](shots/071-settings-music-sources-add-a-source-permissions.png)  
 Settings > Music sources > Add a source > Permissions
 
 - Settings > Music sources > Add a source > Permissions: opened a new screen
 
-![Settings > Music sources > Add a source > Make it yours](shots/061-settings-music-sources-add-a-source-make-it-yours.png)  
+![Settings > Music sources > Add a source > Make it yours](shots/072-settings-music-sources-add-a-source-make-it-yours.png)  
 Settings > Music sources > Add a source > Make it yours
 
 - Settings > Music sources > Add a source > Make it yours: opened a new screen
 
-![Settings > Music sources > Add a source > Accessibility](shots/062-settings-music-sources-add-a-source-accessibility.png)  
+![Settings > Music sources > Add a source > Accessibility](shots/073-settings-music-sources-add-a-source-accessibility.png)  
 Settings > Music sources > Add a source > Accessibility
 
 - Settings > Music sources > Add a source > Accessibility: opened a new screen
 
-![Settings > Music sources > Add a source > Language and region](shots/063-settings-music-sources-add-a-source-language-and-region.png)  
+![Settings > Music sources > Add a source > Language and region](shots/074-settings-music-sources-add-a-source-language-and-region.png)  
 Settings > Music sources > Add a source > Language and region
 
 - Settings > Music sources > Add a source > Language and region: opened a new screen
 
-![Settings > Music sources > Add a source > Format](shots/064-settings-music-sources-add-a-source-format.png)  
+![Settings > Music sources > Add a source > Format](shots/075-settings-music-sources-add-a-source-format.png)  
 Settings > Music sources > Add a source > Format
 
 - Settings > Music sources > Add a source > Format: opened a new screen
 
-![Settings > Music sources > Add a source > Privacy and security](shots/065-settings-music-sources-add-a-source-privacy-and-security.png)  
+![Settings > Music sources > Add a source > Privacy and security](shots/076-settings-music-sources-add-a-source-privacy-and-security.png)  
 Settings > Music sources > Add a source > Privacy and security
 
 - Settings > Music sources > Add a source > Privacy and security: opened a new screen
 
-![Settings > Music sources > Add a source > What Plenty Music sends](shots/066-settings-music-sources-add-a-source-what-plenty-music-sends.png)  
+![Settings > Music sources > Add a source > What Plenty Music sends](shots/077-settings-music-sources-add-a-source-what-plenty-music-sends.png)  
 Settings > Music sources > Add a source > What Plenty Music sends
 
 - Settings > Music sources > Add a source > What Plenty Music sends: opened a new screen
 
 - Settings > Music sources > Add a source > Help: opened another app (com.android.chrome)
 
-![Settings > Music sources > Add a source > About](shots/067-settings-music-sources-add-a-source-about.png)  
+![Settings > Music sources > Add a source > About](shots/078-settings-music-sources-add-a-source-about.png)  
 Settings > Music sources > Add a source > About
 
 - Settings > Music sources > Add a source > About: opened a new screen
@@ -338,35 +393,35 @@ Settings > Music sources > Add a source > About
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:Ek4AkqxHRTmVMJXj9y-dWow0TQFbKM5p6QWB5YuorALYqrb-WUSqdYddKelacPl-cDSCfUNd", "dev_h38mWfA6.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:CKDqGhTlbg_OckSBveIq0qunnJsvqsFbCD87iYDYHCu1XIGoMApU6ikFu9klJPTYfUCb6EB_", "dev_G1NaUdUt.", "on", null]], "records": {}}
 
-![reinstalled: first open 1](shots/068-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/079-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/069-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/080-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/070-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/081-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/071-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/082-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:Ek4AkqxHRTmVMJXj9y-dWow0TQFbKM5p6QWB5YuorALYqrb-WUSqdYddKelacPl-cDSCfUNd", "dev_h38mWfA6.", "removed", "dev_LE4Wt0j4GWi0"], ["s1:Ek4AkqxHRTmVMJXj9y-dWow0TQFbKM5p6QWB5YuorALYqrb-WUSqdYddKelacPl-cDSCfUNd", "dev_LE4Wt0j4.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:CKDqGhTlbg_OckSBveIq0qunnJsvqsFbCD87iYDYHCu1XIGoMApU6ikFu9klJPTYfUCb6EB_", "dev_G1NaUdUt.", "removed", "dev_-awscPs8aItc"], ["s1:CKDqGhTlbg_OckSBveIq0qunnJsvqsFbCD87iYDYHCu1XIGoMApU6ikFu9klJPTYfUCb6EB_", "dev_-awscPs8.", "on", null]], "records": {}}
 
-![reinstalled: main screen](shots/072-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/083-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/073-plenty-connect-page.png)  
+![Plenty Connect page](shots/084-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/074-left-plenty-connect.png)  
+![left Plenty Connect](shots/085-left-plenty-connect.png)  
 left Plenty Connect
 
-![join screen](shots/075-join-screen.png)  
+![join screen](shots/086-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:Ek4AkqxHRTmVMJXj9y-dWow0TQFbKM5p6QWB5YuorALYqrb-WUSqdYddKelacPl-cDSCfUNd", "dev_h38mWfA6.", "removed", "dev_LE4Wt0j4GWi0"], ["s1:Ek4AkqxHRTmVMJXj9y-dWow0TQFbKM5p6QWB5YuorALYqrb-WUSqdYddKelacPl-cDSCfUNd", "dev_LE4Wt0j4.", "on", null]], "records": {}}
+- left and joined again: {"devices": [["s1:CKDqGhTlbg_OckSBveIq0qunnJsvqsFbCD87iYDYHCu1XIGoMApU6ikFu9klJPTYfUCb6EB_", "dev_G1NaUdUt.", "removed", "dev_-awscPs8aItc"], ["s1:CKDqGhTlbg_OckSBveIq0qunnJsvqsFbCD87iYDYHCu1XIGoMApU6ikFu9klJPTYfUCb6EB_", "dev_-awscPs8.", "on", null]], "records": {}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -384,5 +439,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.3 on port 8787, data in /tmp/household-cPDLyg
+Plenty Connect 0.21.3 on port 8787, data in /tmp/household-IOjGKZ
 ```
