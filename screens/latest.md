@@ -1,18 +1,15 @@
 # screens: success
 
-- commit: 60b57409f35ee90830ab589a7f95ef15b66f0035
+- commit: f72ccde40477463d9d9f476f50c4505c0bce7042
 - ref: main
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/48148067034
-- time: 2026-12-08T22:07:29Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/48297337130
+- time: 2026-12-09T13:40:51Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Permissions: opened a new screen
-- Settings > Permissions > Notifications, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Notifications: opened a dialog
 - Settings > Permissions > Microphone, Allowed: opened another app (com.android.settings)
 - Settings > Permissions > About Microphone: opened a dialog
 - Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
@@ -73,7 +70,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -91,13 +88,15 @@
 - Settings > What Plenty Music sends > Keep a list of finds: changed something on the page
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.20.3 (8): changed something on the page
+- Settings > About > Version, 0.20.4 (9): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
+- Settings > About > Privacy: opened another app (com.android.chrome)
+- Settings > About > About Privacy: opened a dialog
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
-- Settings > About > Finamp: opened another app (com.android.chrome)
+- Settings > About > Finamp: opened a web page in the browser
 - Settings > About > Audile: opened another app (com.android.chrome)
 - Settings > About > SongRec: opened another app (com.android.chrome)
 - Settings > About > Jellyfin's FFmpeg decoder: opened another app (com.android.chrome)
@@ -108,6 +107,7 @@
 - Settings > Plenty Connect: opened a new screen
 - Settings > Other ways to sync: opened a new screen
 - Settings > Your data: opened a new screen
+- Settings > Backups: opened a new screen
 - Settings > Music sources: opened a new screen
 - Settings > Home and Library: opened a new screen
 - Settings > Sound: opened a new screen
