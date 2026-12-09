@@ -16,6 +16,9 @@ class MusicApp : org.fossify.commons.FossifyApp() {
     override fun onCreate() {
         super.onCreate()
         org.plentysoftware.share.PlentyData.app = MusicData
+        org.plentysoftware.share.PlentyBackups.schedule(this)
+        // Music keeps its settings on Plenty Connect its own way (its connect/ sync)
+        org.plentysoftware.connect.ConnectSettingsCopy.enabled = false
         // Plenty Music's own settings file, with every setting's default, so Move your data, settings files and phone
         // sync give a new phone all of them. Keys and tokens never go in it (the shared rules leave them out).
         org.plentysoftware.settings.PlentySettingsFile.addFile(MusicPrefs.FILE, MusicPrefs.DEFAULTS)

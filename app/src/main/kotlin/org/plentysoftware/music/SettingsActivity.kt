@@ -96,6 +96,7 @@ class SettingsActivity : MusicBase() {
             context = this,
             icon = R.drawable.mu_ic_listen,
             description = "Your music from your servers and this phone, in one place.",
+            backupRows = org.plentysoftware.share.PlentyBackups.rows(this) { screen.draw() },
             appSections = listOf(
                 SettingsSection("Plenty Music", listOf(
                     SettingsRow.Page("Music sources", R.drawable.mu_ic_server, SOURCES),
@@ -122,7 +123,6 @@ class SettingsActivity : MusicBase() {
                     "Media3, smbj, OkHttp, ZXing, Glide" to null,
                     "MusicBrainz, Cover Art Archive, LRCLIB, Odesli" to null,
                 ),
-                extra = listOf(SettingsRow.Note("Plenty Music collects nothing. Your sign-ins stay on this phone (and in your own Plenty Connect server's backups, if you've joined one); songs come straight from your own servers.")),
             ),
         )
     }
