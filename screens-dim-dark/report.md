@@ -68,89 +68,94 @@ Settings > Your data
 
 - Settings > Your data: opened a new screen
 
-![Settings > Music sources](shots/018-settings-music-sources.png)  
+![Settings > Backups](shots/018-settings-backups.png)  
+Settings > Backups
+
+- Settings > Backups: opened a new screen
+
+![Settings > Music sources](shots/019-settings-music-sources.png)  
 Settings > Music sources
 
 - Settings > Music sources: opened a new screen
 
-![Settings > Home and Library](shots/019-settings-home-and-library.png)  
+![Settings > Home and Library](shots/020-settings-home-and-library.png)  
 Settings > Home and Library
 
 - Settings > Home and Library: opened a new screen
 
-![Settings > Sound](shots/020-settings-sound.png)  
+![Settings > Sound](shots/021-settings-sound.png)  
 Settings > Sound
 
 - Settings > Sound: opened a new screen
 
-![Settings > Streaming and downloads](shots/021-settings-streaming-and-downloads.png)  
+![Settings > Streaming and downloads](shots/022-settings-streaming-and-downloads.png)  
 Settings > Streaming and downloads
 
 - Settings > Streaming and downloads: opened a new screen
 
-![Settings > Listen](shots/022-settings-listen.png)  
+![Settings > Listen](shots/023-settings-listen.png)  
 Settings > Listen
 
 - Settings > Listen: opened a new screen
 
-![Settings > Requests](shots/023-settings-requests.png)  
+![Settings > Requests](shots/024-settings-requests.png)  
 Settings > Requests
 
 - Settings > Requests: opened a new screen
 
-![Settings > Speakers and Music Assistant](shots/024-settings-speakers-and-music-assistant.png)  
+![Settings > Speakers and Music Assistant](shots/025-settings-speakers-and-music-assistant.png)  
 Settings > Speakers and Music Assistant
 
 - Settings > Speakers and Music Assistant: opened a new screen
 
-![Settings > In the car](shots/025-settings-in-the-car.png)  
+![Settings > In the car](shots/026-settings-in-the-car.png)  
 Settings > In the car
 
 - Settings > In the car: opened a new screen
 
-![Settings > Notifications](shots/026-settings-notifications.png)  
+![Settings > Notifications](shots/027-settings-notifications.png)  
 Settings > Notifications
 
 - Settings > Notifications: opened a new screen
 
-![Settings > Permissions](shots/027-settings-permissions.png)  
+![Settings > Permissions](shots/028-settings-permissions.png)  
 Settings > Permissions
 
 - Settings > Permissions: opened a new screen
 
-![Settings > Make it yours](shots/028-settings-make-it-yours.png)  
+![Settings > Make it yours](shots/029-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen
 
-![Settings > Accessibility](shots/029-settings-accessibility.png)  
+![Settings > Accessibility](shots/030-settings-accessibility.png)  
 Settings > Accessibility
 
 - Settings > Accessibility: opened a new screen
 
-![Settings > Language and region](shots/030-settings-language-and-region.png)  
+![Settings > Language and region](shots/031-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen
 
-![Settings > Format](shots/031-settings-format.png)  
+![Settings > Format](shots/032-settings-format.png)  
 Settings > Format
 
 - Settings > Format: opened a new screen
 
-![Settings > Privacy and security](shots/032-settings-privacy-and-security.png)  
+![Settings > Privacy and security](shots/033-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen
 
-![Settings > What Plenty Music sends](shots/033-settings-what-plenty-music-sends.png)  
+![Settings > What Plenty Music sends](shots/034-settings-what-plenty-music-sends.png)  
 Settings > What Plenty Music sends
 
 - Settings > What Plenty Music sends: opened a new screen
 
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/034-settings-about.png)  
+![Settings > About](shots/035-settings-about.png)  
 Settings > About
 
 - Settings > About: opened a new screen
@@ -159,5 +164,5 @@ Settings > About
 ## The icon on the home screen
 
 
-![app drawer](shots/035-app-drawer.png)  
+![app drawer](shots/036-app-drawer.png)  
 app drawer
