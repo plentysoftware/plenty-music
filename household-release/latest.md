@@ -1,22 +1,22 @@
 # household-release: success
 
-- commit: f72ccde40477463d9d9f476f50c4505c0bce7042
+- commit: fd09b829b3df2f70f495edf10b0698c1f8444b50
 - ref: main
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/48297337098
-- time: 2026-12-09T12:48:01Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/49176139338
+- time: 2026-12-13T23:45:23Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-> Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
-> Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
-> Task :plenty-apps:commons:compressReleaseJavaRes
-> Task :plenty-apps:commons:bundleLibCompileToJarRelease
 > Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 
 > Task :app:compileFossReleaseKotlin
+w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:114:19 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
+w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:116:112 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
+w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:124:51 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
+w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:127:53 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
 w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/JoinQr.kt:167:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/SignInActivity.kt:35:50 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
 
@@ -32,7 +32,7 @@ w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796818771740.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797203695947.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -42,7 +42,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 13s
+BUILD SUCCESSFUL in 3m 50s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:L7CaytzpfWp9TUV1L5HmXtrY-iXHzZ31qtWbH0v_qyVzizPuKYt4ubXeSw3mrpLYmr_BWzSr", "dev_qoDvD59O.", "on", null]], "records": {}}
-- uninstalled and installed again: {"devices": [["s1:L7CaytzpfWp9TUV1L5HmXtrY-iXHzZ31qtWbH0v_qyVzizPuKYt4ubXeSw3mrpLYmr_BWzSr", "dev_qoDvD59O.", "removed", "dev_4TnYSMa9sRri"], ["s1:L7CaytzpfWp9TUV1L5HmXtrY-iXHzZ31qtWbH0v_qyVzizPuKYt4ubXeSw3mrpLYmr_BWzSr", "dev_4TnYSMa9.", "on", null]], "records": {}}
-- left and joined again: {"devices": [["s1:L7CaytzpfWp9TUV1L5HmXtrY-iXHzZ31qtWbH0v_qyVzizPuKYt4ubXeSw3mrpLYmr_BWzSr", "dev_qoDvD59O.", "removed", "dev_4TnYSMa9sRri"], ["s1:L7CaytzpfWp9TUV1L5HmXtrY-iXHzZ31qtWbH0v_qyVzizPuKYt4ubXeSw3mrpLYmr_BWzSr", "dev_4TnYSMa9.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:NDtmdb3hdxSybH8VWXHsr-4ZjFqnRhO9rxb72WsaOG8ccFvSyd_vmeh9DXeiYrYH3IyjzZ93", "dev_6d3cOW3E.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:NDtmdb3hdxSybH8VWXHsr-4ZjFqnRhO9rxb72WsaOG8ccFvSyd_vmeh9DXeiYrYH3IyjzZ93", "dev_6d3cOW3E.", "removed", "dev_eCj6h0711MO5"], ["s1:NDtmdb3hdxSybH8VWXHsr-4ZjFqnRhO9rxb72WsaOG8ccFvSyd_vmeh9DXeiYrYH3IyjzZ93", "dev_eCj6h071.", "on", null]], "records": {}}
+- left and joined again: {"devices": [["s1:NDtmdb3hdxSybH8VWXHsr-4ZjFqnRhO9rxb72WsaOG8ccFvSyd_vmeh9DXeiYrYH3IyjzZ93", "dev_6d3cOW3E.", "removed", "dev_eCj6h0711MO5"], ["s1:NDtmdb3hdxSybH8VWXHsr-4ZjFqnRhO9rxb72WsaOG8ccFvSyd_vmeh9DXeiYrYH3IyjzZ93", "dev_eCj6h071.", "on", null]], "records": {}}
 0 problems
 ```
