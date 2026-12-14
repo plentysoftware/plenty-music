@@ -1,15 +1,16 @@
 # screens-sideways: success
 
-- commit: f72ccde40477463d9d9f476f50c4505c0bce7042
+- commit: fd09b829b3df2f70f495edf10b0698c1f8444b50
 - ref: main
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/48297337130
-- time: 2026-12-09T13:38:35Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/49176139255
+- time: 2026-12-14T02:51:08Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+- Settings > Speakers and Music Assistant > Use your household's: changed something on the page
 - Settings > Speakers and Music Assistant > About Use your household's: opened a dialog
 - Settings > Speakers and Music Assistant > Address, Not set: opened a dialog
 - Settings > Speakers and Music Assistant > About Address: opened a dialog
@@ -85,7 +86,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -125,7 +126,6 @@
 - Settings > Format: opened a new screen
 - Settings > Privacy and security: opened a new screen
 - Settings > What Plenty Music sends: opened a new screen
-- Settings > Help: opened another app (com.android.chrome)
 
 ## The icon on the home screen
 

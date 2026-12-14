@@ -868,10 +868,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/09/2026](shots/170-settings-format-date-format-region-default-12-09-2026.png)  
-Settings > Format > Date format, Region default: 12/09/2026
+![Settings > Format > Date format, Region default: 12/14/2026](shots/170-settings-format-date-format-region-default-12-14-2026.png)  
+Settings > Format > Date format, Region default: 12/14/2026
 
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/171-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -1074,8 +1074,6 @@ Settings > Privacy and security
 Settings > What Plenty Music sends
 
 - Settings > What Plenty Music sends: opened a new screen
-
-- Settings > Help: opened another app (com.android.chrome)
 
 
 ## The icon on the home screen
