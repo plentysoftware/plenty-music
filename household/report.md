@@ -393,7 +393,7 @@ Settings > Music sources > Add a source > About
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:CKDqGhTlbg_OckSBveIq0qunnJsvqsFbCD87iYDYHCu1XIGoMApU6ikFu9klJPTYfUCb6EB_", "dev_G1NaUdUt.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:tbheQ5BwXb_Sx9HA4DU7SpffIGxiHl6v7f2X9CDK2cdcRQL_zMiBEL3t99bbwGjfhm9VwZN7", "dev_5tU3uqf-.", "on", null]], "records": {}}
 
 ![reinstalled: first open 1](shots/079-reinstalled-first-open-1.png)  
 reinstalled: first open 1
@@ -407,7 +407,7 @@ reinstalled: first open 3
 ![reinstalled: after Use Plenty Connect](shots/082-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:CKDqGhTlbg_OckSBveIq0qunnJsvqsFbCD87iYDYHCu1XIGoMApU6ikFu9klJPTYfUCb6EB_", "dev_G1NaUdUt.", "removed", "dev_-awscPs8aItc"], ["s1:CKDqGhTlbg_OckSBveIq0qunnJsvqsFbCD87iYDYHCu1XIGoMApU6ikFu9klJPTYfUCb6EB_", "dev_-awscPs8.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:tbheQ5BwXb_Sx9HA4DU7SpffIGxiHl6v7f2X9CDK2cdcRQL_zMiBEL3t99bbwGjfhm9VwZN7", "dev_5tU3uqf-.", "removed", "dev_4eMA-7ZGSyte"], ["s1:tbheQ5BwXb_Sx9HA4DU7SpffIGxiHl6v7f2X9CDK2cdcRQL_zMiBEL3t99bbwGjfhm9VwZN7", "dev_4eMA-7ZG.", "on", null]], "records": {}}
 
 ![reinstalled: main screen](shots/083-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -421,7 +421,7 @@ left Plenty Connect
 ![join screen](shots/086-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:CKDqGhTlbg_OckSBveIq0qunnJsvqsFbCD87iYDYHCu1XIGoMApU6ikFu9klJPTYfUCb6EB_", "dev_G1NaUdUt.", "removed", "dev_-awscPs8aItc"], ["s1:CKDqGhTlbg_OckSBveIq0qunnJsvqsFbCD87iYDYHCu1XIGoMApU6ikFu9klJPTYfUCb6EB_", "dev_-awscPs8.", "on", null]], "records": {}}
+- left and joined again: {"devices": [["s1:tbheQ5BwXb_Sx9HA4DU7SpffIGxiHl6v7f2X9CDK2cdcRQL_zMiBEL3t99bbwGjfhm9VwZN7", "dev_5tU3uqf-.", "removed", "dev_4eMA-7ZGSyte"], ["s1:tbheQ5BwXb_Sx9HA4DU7SpffIGxiHl6v7f2X9CDK2cdcRQL_zMiBEL3t99bbwGjfhm9VwZN7", "dev_4eMA-7ZG.", "on", null]], "records": {}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -439,5 +439,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.21.3 on port 8787, data in /tmp/household-IOjGKZ
+Plenty Connect 0.30.2 on port 8787, data in /tmp/household-iKBgTR
 ```

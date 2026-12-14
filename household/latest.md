@@ -1,25 +1,25 @@
 # household: success
 
-- commit: f72ccde40477463d9d9f476f50c4505c0bce7042
+- commit: fd09b829b3df2f70f495edf10b0698c1f8444b50
 - ref: main
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/48297337098
-- time: 2026-12-09T12:49:58Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/49176139338
+- time: 2026-12-14T03:06:35Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:344:20 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:366:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:426:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-
 > Task :plenty-apps:commons:compileDebugJavaWithJavac
 > Task :plenty-apps:commons:compressDebugJavaRes
 > Task :plenty-apps:commons:bundleLibCompileToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
 
 > Task :app:compileFossDebugKotlin
+w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:114:19 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
+w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:116:112 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
+w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:124:51 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
+w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:127:53 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
 w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/JoinQr.kt:167:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/SignInActivity.kt:35:50 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
 
@@ -32,7 +32,7 @@ w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796818942864.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797215873108.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -42,7 +42,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 46s
+BUILD SUCCESSFUL in 2m 28s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:CKDqGhTlbg_OckSBveIq0qunnJsvqsFbCD87iYDYHCu1XIGoMApU6ikFu9klJPTYfUCb6EB_", "dev_G1NaUdUt.", "on", null]], "records": {}}
-- uninstalled and installed again: {"devices": [["s1:CKDqGhTlbg_OckSBveIq0qunnJsvqsFbCD87iYDYHCu1XIGoMApU6ikFu9klJPTYfUCb6EB_", "dev_G1NaUdUt.", "removed", "dev_-awscPs8aItc"], ["s1:CKDqGhTlbg_OckSBveIq0qunnJsvqsFbCD87iYDYHCu1XIGoMApU6ikFu9klJPTYfUCb6EB_", "dev_-awscPs8.", "on", null]], "records": {}}
-- left and joined again: {"devices": [["s1:CKDqGhTlbg_OckSBveIq0qunnJsvqsFbCD87iYDYHCu1XIGoMApU6ikFu9klJPTYfUCb6EB_", "dev_G1NaUdUt.", "removed", "dev_-awscPs8aItc"], ["s1:CKDqGhTlbg_OckSBveIq0qunnJsvqsFbCD87iYDYHCu1XIGoMApU6ikFu9klJPTYfUCb6EB_", "dev_-awscPs8.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:tbheQ5BwXb_Sx9HA4DU7SpffIGxiHl6v7f2X9CDK2cdcRQL_zMiBEL3t99bbwGjfhm9VwZN7", "dev_5tU3uqf-.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:tbheQ5BwXb_Sx9HA4DU7SpffIGxiHl6v7f2X9CDK2cdcRQL_zMiBEL3t99bbwGjfhm9VwZN7", "dev_5tU3uqf-.", "removed", "dev_4eMA-7ZGSyte"], ["s1:tbheQ5BwXb_Sx9HA4DU7SpffIGxiHl6v7f2X9CDK2cdcRQL_zMiBEL3t99bbwGjfhm9VwZN7", "dev_4eMA-7ZG.", "on", null]], "records": {}}
+- left and joined again: {"devices": [["s1:tbheQ5BwXb_Sx9HA4DU7SpffIGxiHl6v7f2X9CDK2cdcRQL_zMiBEL3t99bbwGjfhm9VwZN7", "dev_5tU3uqf-.", "removed", "dev_4eMA-7ZGSyte"], ["s1:tbheQ5BwXb_Sx9HA4DU7SpffIGxiHl6v7f2X9CDK2cdcRQL_zMiBEL3t99bbwGjfhm9VwZN7", "dev_4eMA-7ZG.", "on", null]], "records": {}}
 0 problems
 ```
