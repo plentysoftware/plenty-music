@@ -580,8 +580,8 @@ export component MusicWindow inherits PlentyWindow {
                 alignment: center;
                 spacing: 8px;
                 Pill { label: root.np-output; icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/speaker.svg"); has-icon: true; clicked => { root.np-output-tapped(); } }
-                Pill { label: root.w-lyrics; on: root.np-panel == 1; icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/lyrics.svg"); has-icon: true; clicked => { root.np-panel = root.np-panel == 1 ? 0 : 1; root.tick(); } }
-                Pill { label: root.w-up-next; on: root.np-panel == 2; icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/queue.svg"); has-icon: true; clicked => { root.np-panel = root.np-panel == 2 ? 0 : 2; root.tick(); } }
+                Pill { label: root.w-lyrics; on: root.np-panel == 1; clicked => { root.np-panel = root.np-panel == 1 ? 0 : 1; root.tick(); } }
+                Pill { label: root.w-up-next; on: root.np-panel == 2; clicked => { root.np-panel = root.np-panel == 2 ? 0 : 2; root.tick(); } }
                 Pill { spoken: root.w-sleep; on: root.np-sleeping; icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/timer.svg"); has-icon: true; clicked => { root.np-sleep-tapped(); } }
             }
             if root.np-sleep-line != "": Text { text: root.np-sleep-line; color: PlentyTheme.text-accent; font-size: 0.929rem; horizontal-alignment: center; }
