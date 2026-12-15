@@ -14,10 +14,12 @@ and tests; **L** the app logic (`crates/logic`) with tests; **S** on screen or w
 
 ## Playing
 
-- [ ] The queue, shuffle, repeat, sleep timer, lock screen, notification, Bluetooth buttons — L S
+- [ ] The queue, shuffle, repeat, sleep timer (fading over its last 10 seconds), lock screen, notification, Bluetooth buttons — L S
+- [ ] With Music closed: the media service plays the widget's buttons, Plenty Clock's wake-up music, Bluetooth and Android Auto by itself — S
 - [ ] Android Auto's browsing with 0.20.4's ids, and voice search — L S
-- [ ] The sound (decoding, AAudio, gapless, crossfade, equaliser, levelling): **waits for Plenty Core 0.21.0** (Voice Recorder's plenty-audio)
-- [ ] Listen's microphone: waits for Plenty Core 0.21.0
+- [ ] The sound: plenty-audio decoding (MP3, AAC, ALAC, FLAC, Vorbis, WAV, AIFF, MP4, Ogg, Matroska/WebM), streamed songs played while they download, AAudio at 48 kHz, gapless (LAME, iTunSMPB, the MP4 edit list), crossfade never inside an album, equaliser per output, levelling — E S (Plenty Core's deck and source tests)
+- [ ] Plays counted after 10 seconds; reported to Jellyfin and Subsonic when Report plays is on — L S
+- [ ] Listen's microphone (the shell's recorder pieces, 16 kHz mono), asked at 4, 8 and 12 seconds; music pauses meanwhile; the find card with Play or Request, the services' links, Listen again — L S
 - [ ] Lyrics: the server's first (Jellyfin, OpenSubsonic), then LRCLIB — L S
 
 ## Library and playlists
@@ -29,7 +31,8 @@ and tests; **L** the app logic (`crates/logic`) with tests; **S** on screen or w
 - [ ] Share a Jellyfin playlist with people; make a Navidrome playlist public or private — L S
 - [ ] Export as M3U, CSV, JSPF or XSPF — E L S
 - [ ] Import a playlist (Library's ⋮, Share, opening an M3U or XSPF) with its check page — E L S
-- [ ] Request missing songs from the import page — not built (needs Plenty Connect's requests on that page)
+- [ ] Request missing songs from the import page (each, or Request all), and from Listen's find — S
+- [ ] The downloads notification: "Downloading 12 of 40", the song, a bar, Pause; afterwards "3 songs couldn't download" with Try again; Settings › Notifications › Downloads — S
 
 ## Speakers, car, Clock, widgets
 
@@ -47,6 +50,6 @@ and tests; **L** the app logic (`crates/logic`) with tests; **S** on screen or w
 - [ ] Transfer between devices: save, to a phone nearby, from a file, by the other phone's code; locked with a password if given — S
 - [ ] App lock (PIN, pattern, fingerprint), locking after its time — S
 - [ ] Make it yours (with the widgets' section) and Accessibility: Plenty Core's pages — S
-- [ ] Sync with another device: **not built yet** (Plenty Core's pairing as Plants does it; the engine's records are ready)
+- [ ] Sync with another device: pairing by QR code, sister apps' pairings, Sync now, Unpair, every hour in the background; the sources (with sign-ins) and pins in 0.20.4's records — L S (the settings record waits for Plenty Core's settings file)
 - [ ] SMB: held (family answer 81)
 - [ ] Android Auto's typed search: a noted gap
