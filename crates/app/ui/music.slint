@@ -1,7 +1,7 @@
 // Plenty Music in Rust: every screen (design handover 1.0.0 §5, §6, §7), on Plenty Core's plenty-ui pieces only.
 // The Rust in src/ fills the properties and answers the callbacks; nothing here decides anything.
 
-import { PlentyTheme, PlentyWindow, SettingsRowData, SettingsSectionData, ColourPicker, FirstOpen, TopBar, BottomBar, Tab, Card, Dialog, Choice, Message, SettingsPage, SettingsList, IconButton, PlentyMenu, MenuItem, RecycleBin, BinItem, ScreenshotBlocked, Row, Button, MainAction, EmptyScreen, TextBox, MiniPlayer, SeekBar, PlayerControls, Pill, TilePalette } from "@plenty/plenty.slint";
+import { PlentyTheme, PlentyWindow, SettingsRowData, SettingsSectionData, ColourPicker, FirstOpen, LockScreen, JoinScreen, QrCode, TopBar, BottomBar, Tab, Card, Dialog, Choice, Message, SettingsPage, SettingsList, IconButton, PlentyMenu, MenuItem, RecycleBin, BinItem, ScreenshotBlocked, Row, Button, MainAction, EmptyScreen, TextBox, MiniPlayer, SeekBar, PlayerControls, Pill, TilePalette } from "@plenty/plenty.slint";
 import { ScrollView } from "std-widgets.slint";
 export { PlentyTheme, SettingsSectionData, SettingsRowData, BinItem, MenuItem, Tab }
 
@@ -124,20 +124,23 @@ component SectionView inherits VerticalLayout {
 export component MusicWindow inherits PlentyWindow {
     title: "Plenty Music";
     // Back: the menu, a dialog, then the screen
-    depth: (root.menu != 0 ? 1 : 0) + (root.dialog != 0 ? 1 : 0) + (root.screen == 0 && root.tab != root.start-tab ? 1 : 0) + (root.screen != 0 && root.screen != 2 && root.screen != 9 ? 1 : 0);
+    depth: (root.menu != 0 ? 1 : 0) + (root.dialog != 0 ? 1 : 0) + (root.screen == 0 && root.tab != root.start-tab ? 1 : 0) + (root.screen != 0 && root.screen != 2 && root.screen != 8 && root.screen != 9 ? 1 : 0);
     go-back => {
         if (root.menu != 0) { root.menu = 0; }
         else if (root.dialog != 0) { root.dialog = 0; }
         else if (root.screen == 0) { root.tab = root.start-tab; root.tab-chosen(root.tab); }
         else if (root.screen == 1) { root.settings-back(); }
         else if (root.screen == 5) { root.screen = 1; }
+        else if (root.screen == 7) { root.join-back(); }
+        else if (root.screen == 15) { root.pg-back(); }
         else { root.screen-back(); }
     }
-    // 0 the tabs, 1 settings, 2 first open, 5 the bin, 9 blocked for privacy, 10 an album, artist or playlist,
-    // 11 Now playing, 12 Listen, 13 the listening story, 14 add a source
+    // 0 the tabs, 1 settings, 2 first open, 5 the bin, 7 join Plenty Connect, 8 use Plenty Connect?, 9 blocked for
+    // privacy, 10 an album, artist or playlist, 11 Now playing, 12 Listen, 13 the listening story, 14 add a source,
+    // 15 a page of rows (Play on, Jam, Import a playlist, Share a playlist, Downloads), 16 car mode
     in-out property <int> screen: 2;
     callback screen-back();
-    // 0 none, 1 a choice, 5 confirm, 6 colour, 22 words
+    // 0 none, 1 a choice, 5 confirm, 6 colour, 9 a code to scan, 14 a password, 22 words
     in-out property <int> dialog;
     in-out property <int> menu;
     in property <[MenuItem]> menu-items;
@@ -794,6 +797,206 @@ export component MusicWindow inherits PlentyWindow {
         }
     }
 
+
+    // ================================================================ a page of rows
+    in property <string> pg-title;
+    in property <bool> pg-has-more;
+    in property <string> pg-header;
+    in property <string> pg-line;
+    in property <string> pg-qr;
+    in property <string> pg-qr-label;
+    in property <[SettingsSectionData]> pg-sections;
+    in property <[string]> pg-buttons;
+    in property <string> pg-note;
+    callback pg-back();
+    callback pg-more();
+    callback pg-tapped(int, int);
+    callback pg-toggled(int, int, bool);
+    callback pg-button(int);
+    if root.screen == 15: Rectangle {
+        background: PlentyTheme.page;
+        VerticalLayout {
+            TopBar {
+                title: root.pg-title;
+                back: true;
+                go-back => { root.pg-back(); }
+                if root.pg-has-more: IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/more.svg"); label: root.w-more; clicked => { root.pg-more(); } }
+            }
+            ScrollView {
+                vertical-stretch: 1;
+                VerticalLayout {
+                    alignment: start;
+                    padding: PlentyTheme.gap;
+                    padding-bottom: PlentyTheme.gap + PlentyTheme.inset-bottom + 24px;
+                    spacing: PlentyTheme.gap;
+                    if root.pg-header != "" || root.pg-qr != "": Card {
+                        HorizontalLayout {
+                            padding: 16px;
+                            spacing: 14px;
+                            if root.pg-qr != "": QrCode { code: root.pg-qr; label: root.pg-qr-label; }
+                            VerticalLayout {
+                                horizontal-stretch: 1;
+                                alignment: center;
+                                spacing: 4px;
+                                Text { text: root.pg-header; color: PlentyTheme.text; font-size: 1.286rem; font-weight: 700; wrap: word-wrap; accessible-role: AccessibleRole.text; }
+                                if root.pg-line != "": Text { text: root.pg-line; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; accessible-role: AccessibleRole.text; }
+                            }
+                        }
+                    }
+                    SettingsList {
+                        sections: root.pg-sections;
+                        tapped(s, r) => { root.pg-tapped(s, r); }
+                        toggled(s, r, on) => { root.pg-toggled(s, r, on); }
+                    }
+                    for b[i] in root.pg-buttons: Button { label: b; main: i == 0; horizontal-stretch: 1; clicked => { root.pg-button(i); } }
+                    if root.pg-note != "": Text { text: root.pg-note; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; accessible-role: AccessibleRole.text; }
+                }
+            }
+        }
+        if root.message != "": Message {
+            text: root.message;
+            x: 12px;
+            width: parent.width - 24px;
+            y: parent.height - self.height - 24px - PlentyTheme.inset-bottom;
+            gone => { root.message = ""; root.message-gone(); }
+        }
+    }
+
+    // ================================================================ car mode (a driving screen: full screen, big buttons)
+    in property <string> car-title;
+    in property <string> car-exit;
+    in property <string> car-song;
+    in property <string> car-artist;
+    in property <image> car-picture;
+    in property <bool> car-has-picture;
+    in property <[MTile]> car-tiles;
+    callback car-exit-pressed();
+    callback car-tile(int);
+    if root.screen == 16: Rectangle {
+        background: PlentyTheme.page;
+        VerticalLayout {
+            padding: 18px;
+            padding-top: 18px + PlentyTheme.inset-top;
+            padding-bottom: 18px + PlentyTheme.inset-bottom;
+            spacing: 18px;
+            HorizontalLayout {
+                spacing: 12px;
+                Button { label: root.car-exit; clicked => { root.car-exit-pressed(); } }
+                Text { text: root.car-title; color: PlentyTheme.text-accent; font-size: 1.286rem; font-weight: 700; vertical-alignment: center; horizontal-stretch: 1; horizontal-alignment: right; }
+            }
+            HorizontalLayout {
+                spacing: 16px;
+                Rectangle {
+                    width: 110px;
+                    height: 110px;
+                    border-radius: 18px * PlentyTheme.corner;
+                    background: PlentyTheme.card;
+                    clip: true;
+                    if root.car-has-picture: Image { source: root.car-picture; width: parent.width; height: parent.height; image-fit: ImageFit.cover; accessible-role: none; }
+                }
+                VerticalLayout {
+                    alignment: center;
+                    horizontal-stretch: 1;
+                    Text { text: root.car-song; color: PlentyTheme.text; font-size: 1.714rem; font-weight: 700; wrap: word-wrap; }
+                    Text { text: root.car-artist; color: PlentyTheme.quiet; font-size: 1.214rem; overflow: elide; }
+                }
+            }
+            HorizontalLayout {
+                alignment: center;
+                spacing: 24px;
+                PlayerControls {
+                    playing: root.playing;
+                    play-label: root.w-play;
+                    pause-label: root.w-pause;
+                    next-label: root.w-next;
+                    previous-label: root.w-previous;
+                    toggled => { root.toggle-play(); }
+                    next => { root.next(); }
+                    previous => { root.previous(); }
+                }
+            }
+            Rectangle { vertical-stretch: 1; }
+            for r[ri] in [0, 1, 2]: HorizontalLayout {
+                spacing: 12px;
+                for t[i] in root.car-tiles: Rectangle {
+                    visible: i >= ri * 2 && i < ri * 2 + 2;
+                    width: self.visible ? (parent.width - 12px) / 2 : 0px;
+                    height: self.visible ? 96px : 0px;
+                    border-radius: 20px * PlentyTheme.corner;
+                    background: t.colour >= 0 ? TilePalette.colours[t.colour] : PlentyTheme.card;
+                    accessible-role: button;
+                    accessible-label: t.title;
+                    accessible-action-default => { root.car-tile(i); }
+                    Text { text: t.title; color: t.colour >= 0 ? #FFFFFF : PlentyTheme.text; font-size: 1.143rem; font-weight: 700; x: 16px; y: parent.height - self.height - 14px; width: parent.width - 32px; wrap: word-wrap; accessible-role: none; }
+                    TouchArea { clicked => { root.car-tile(i); } }
+                }
+            }
+        }
+    }
+
+    // ================================================================ Plenty Connect: join, and "Use Plenty Connect?"
+    in property <string> j-bar;
+    in property <string> j-title;
+    in property <string> j-house;
+    in property <string> j-text;
+    in property <string> j-home-label;
+    in property <string> j-home;
+    in property <string> j-away-label;
+    in property <string> j-away;
+    in property <string> j-checked;
+    in property <string> j-hint;
+    in property <string> j-note;
+    in property <bool> j-locked;
+    in property <bool> j-show-name;
+    in-out property <string> j-name;
+    in property <string> j-button;
+    in property <bool> j-enabled;
+    in property <bool> j-busy;
+    in property <string> j-status;
+    callback join-back();
+    callback join-pressed();
+    if root.screen == 7: JoinScreen {
+        bar-title: root.j-bar;
+        title: root.j-title;
+        house: root.j-house;
+        text: root.j-text;
+        home-label: root.j-home-label;
+        home: root.j-home;
+        away-label: root.j-away-label;
+        away: root.j-away;
+        checked-line: root.j-checked;
+        name-hint: root.j-hint;
+        name-note: root.j-note;
+        name-locked: root.j-locked;
+        show-name: root.j-show-name;
+        name <=> root.j-name;
+        button: root.j-button;
+        enabled: root.j-enabled;
+        busy: root.j-busy;
+        status: root.j-status;
+        go-back => { root.join-back(); }
+        pressed => { root.join-pressed(); }
+    }
+    in property <string> fo-tagline;
+    in property <string> fo-card-title;
+    in property <[string]> fo-card-lines;
+    callback uc-yes();
+    callback uc-no();
+    if root.screen == 8: FirstOpen {
+        icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/plenty-connect.svg");
+        show-icon: true;
+        title: root.fo-title;
+        body: root.fo-body;
+        tagline: root.fo-tagline;
+        main: root.fo-main;
+        second: root.fo-second;
+        card-title: root.fo-card-title;
+        card-lines: root.fo-card-lines;
+        steps: 1;
+        main-pressed => { root.uc-yes(); }
+        second-pressed => { root.uc-no(); }
+    }
+
     // ================================================================ first open, settings, the bin
     in property <string> fo-title;
     in property <string> fo-body;
@@ -928,6 +1131,39 @@ export component MusicWindow inherits PlentyWindow {
         main => { root.dialog = 0; root.confirmed(); }
         cancel => { root.dialog = 0; }
     }
+
+    in property <string> qr-title;
+    in property <string> qr;
+    in property <string> qr-label;
+    in property <string> qr-hint;
+    in property <string> qr-done;
+    callback qr-closed();
+    if root.dialog == 9: Dialog {
+        title: root.qr-title;
+        main-label: root.qr-done;
+        cancel-label: "";
+        HorizontalLayout { alignment: center; QrCode { code: root.qr; label: root.qr-label; } }
+        Text { text: root.qr-hint; color: PlentyTheme.text; font-size: 1.0rem; wrap: word-wrap; }
+        main => { root.dialog = 0; root.qr-closed(); }
+    }
+    in property <string> pw-title;
+    in property <string> pw-body;
+    in property <string> pw-label;
+    in property <string> pw-main;
+    in property <string> pw-cancel;
+    in property <string> pw-problem;
+    in-out property <string> pw-text;
+    callback pw-done(string);
+    callback pw-cancelled();
+    if root.dialog == 14: Dialog {
+        title: root.pw-title;
+        main-label: root.pw-main;
+        cancel-label: root.pw-cancel;
+        if root.pw-body != "": Text { text: root.pw-body; color: PlentyTheme.text; font-size: 1.143rem; wrap: word-wrap; }
+        TextBox { label: root.pw-label; input-type: InputType.password; text <=> root.pw-text; problem: root.pw-problem; }
+        main => { root.pw-done(root.pw-text); }
+        cancel => { root.pw-text = ""; root.dialog = 0; root.pw-cancelled(); }
+    }
     in property <string> colour-title;
     in property <[color]> colour-palette;
     in property <color> colour-chosen;
@@ -965,5 +1201,50 @@ export component MusicWindow inherits PlentyWindow {
         cancel => { root.dialog = 0; }
     }
     // the progress clock and work done away from the screen's thread
-    Timer { interval: 500ms; running: root.playing; triggered => { root.tick(); } }
+    Timer { interval: 500ms; running: root.playing || root.screen == 15; triggered => { root.tick(); } }
+
+    // App lock: over everything, last
+    in property <bool> lock-shown;
+    in property <string> lock-title;
+    in property <string> lock-wrong;
+    in property <int> lock-kind;
+    in property <bool> lock-can-switch;
+    in property <bool> lock-can-cancel;
+    in property <bool> lock-pin-shown;
+    in property <string> lock-dots;
+    in property <string> lock-path;
+    in property <string> lock-pattern-label;
+    in property <string> lock-pin-label;
+    in property <string> lock-fingerprint-label;
+    in property <string> lock-cancel-label;
+    in property <string> lock-delete-label;
+    in property <string> lock-ok-label;
+    callback lock-key(string);
+    callback lock-switch(int);
+    callback lock-dot-touch(length, length, length, bool);
+    callback lock-fingerprint();
+    callback lock-cancel();
+    if root.lock-shown: LockScreen {
+        width: parent.width;
+        height: parent.height;
+        title: root.lock-title;
+        wrong: root.lock-wrong;
+        kind: root.lock-kind;
+        can-switch: root.lock-can-switch;
+        can-cancel: root.lock-can-cancel;
+        pin-shown: root.lock-pin-shown;
+        dots: root.lock-dots;
+        path: root.lock-path;
+        pattern-label: root.lock-pattern-label;
+        pin-label: root.lock-pin-label;
+        fingerprint-label: root.lock-fingerprint-label;
+        cancel-label: root.lock-cancel-label;
+        delete-label: root.lock-delete-label;
+        ok-label: root.lock-ok-label;
+        key(k) => { root.lock-key(k); }
+        switch(k) => { root.lock-switch(k); }
+        dot-touch(x, y, s, up) => { root.lock-dot-touch(x, y, s, up); }
+        fingerprint => { root.lock-fingerprint(); }
+        cancel => { root.lock-cancel(); }
+    }
 }
