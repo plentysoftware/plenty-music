@@ -35,7 +35,10 @@ impl Saved {
                 .v(
                     "keys",
                     serde_json::Value::Array(
-                        self.keys.iter().map(|k| serde_json::Value::String(k.clone())).collect(),
+                        self.keys
+                            .iter()
+                            .map(|k| serde_json::Value::String(k.clone()))
+                            .collect(),
                     ),
                 )
                 .i("index", self.index)
@@ -108,9 +111,20 @@ impl Queue {
     pub fn new(keys: Vec<String>, start: usize, from: &str, shuffle: bool, seed: u64) -> Queue {
         let n = keys.len();
         let start = start.min(n.saturating_sub(1));
-        let order = if shuffle { shuffled(n, start, seed) } else { (0..n).collect() };
+        let order = if shuffle {
+            shuffled(n, start, seed)
+        } else {
+            (0..n).collect()
+        };
         let at = order.iter().position(|i| *i == start).unwrap_or(0);
-        Queue { keys, order, at, shuffle, repeat: Repeat::Off, from: from.to_string() }
+        Queue {
+            keys,
+            order,
+            at,
+            shuffle,
+            repeat: Repeat::Off,
+            from: from.to_string(),
+        }
     }
 
     /// From what was kept.
@@ -145,7 +159,9 @@ impl Queue {
 
     /// The song playing now.
     pub fn current(&self) -> Option<&str> {
-        self.current_index().and_then(|i| self.keys.get(i)).map(String::as_str)
+        self.current_index()
+            .and_then(|i| self.keys.get(i))
+            .map(String::as_str)
     }
 
     /// The song after this one (repeat counted), without moving.
@@ -156,7 +172,10 @@ impl Queue {
             Repeat::All if !self.order.is_empty() => Some(0),
             _ => None,
         }?;
-        self.order.get(i).and_then(|k| self.keys.get(*k)).map(String::as_str)
+        self.order
+            .get(i)
+            .and_then(|k| self.keys.get(*k))
+            .map(String::as_str)
     }
 
     /// Moves on to the next song (`auto`: the song ended by itself, so repeat-one plays it again). False at the end.
@@ -244,7 +263,11 @@ impl Queue {
     pub fn set_shuffle(&mut self, on: bool, seed: u64) {
         let cur = self.current_index().unwrap_or(0);
         self.shuffle = on;
-        self.order = if on { shuffled(self.keys.len(), cur, seed) } else { (0..self.keys.len()).collect() };
+        self.order = if on {
+            shuffled(self.keys.len(), cur, seed)
+        } else {
+            (0..self.keys.len()).collect()
+        };
         self.at = self.order.iter().position(|i| *i == cur).unwrap_or(0);
     }
 
@@ -276,7 +299,12 @@ mod tests {
 
     #[test]
     fn restore_skips_missing_songs() {
-        let s = Saved { keys: keys(4), index: 2, position_ms: 0, from: String::new() };
+        let s = Saved {
+            keys: keys(4),
+            index: 2,
+            position_ms: 0,
+            from: String::new(),
+        };
         let q = Queue::restore(&s, |k| k != "a|0");
         assert_eq!(q.current(), Some("a|2"));
         assert_eq!(q.keys.len(), 3);

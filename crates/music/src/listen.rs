@@ -110,7 +110,9 @@ impl Found {
 
     /// The same find twice (the same song within ten minutes).
     pub fn same(&self, other: &Found) -> bool {
-        self.title == other.title && self.artist == other.artist && (self.at - other.at).abs() < 600_000
+        self.title == other.title
+            && self.artist == other.artist
+            && (self.at - other.at).abs() < 600_000
     }
 }
 
@@ -122,7 +124,7 @@ pub fn read(text: &str) -> Vec<Found> {
 /// `listen_history.json` as 0.20.4 writes it: newest first, at most 500.
 pub fn write(list: &[Found]) -> String {
     let mut v = list.to_vec();
-    v.sort_by(|a, b| b.at.cmp(&a.at));
+    v.sort_by_key(|f| std::cmp::Reverse(f.at));
     v.truncate(KEEP);
     json::list_text(v.iter().map(Found::to_json))
 }
@@ -205,8 +207,15 @@ pub fn wav_samples(bytes: &[u8]) -> Vec<i16> {
     bytes
         .get(44..)
         .unwrap_or(&[])
-        .chunks_exact(2)
-        .map(|c| i16::from_le_bytes([c.first().copied().unwrap_or(0), c.get(1).copied().unwrap_or(0)]))
+        .as_chunks::<2>()
+        .0
+        .iter()
+        .map(|c| {
+            i16::from_le_bytes([
+                c.first().copied().unwrap_or(0),
+                c.get(1).copied().unwrap_or(0),
+            ])
+        })
         .collect()
 }
 
@@ -266,7 +275,9 @@ pub fn shazam_answer(v: &Value) -> Option<Found> {
     };
     if let Some(hub) = json::o(track, "hub") {
         for opt in json::objs(hub, "options") {
-            if let Some(a) = json::objs(opt, "actions").find(|a| json::s(a, "uri").starts_with("http")) {
+            if let Some(a) =
+                json::objs(opt, "actions").find(|a| json::s(a, "uri").starts_with("http"))
+            {
                 put("appleMusic", json::s(a, "uri"));
             }
         }
@@ -311,8 +322,14 @@ pub fn shazam_answer(v: &Value) -> Option<Found> {
 pub fn audd_answer(v: &Value) -> Result<Option<Found>, String> {
     let r = v.as_object().ok_or("AudD said no")?;
     if json::s(r, "status") != "success" {
-        let m = json::o(r, "error").map(|e| json::s(e, "error_message")).unwrap_or_default();
-        return Err(if m.is_empty() { "AudD said no".into() } else { m });
+        let m = json::o(r, "error")
+            .map(|e| json::s(e, "error_message"))
+            .unwrap_or_default();
+        return Err(if m.is_empty() {
+            "AudD said no".into()
+        } else {
+            m
+        });
     }
     let Some(res) = json::o(r, "result") else {
         return Ok(None);
@@ -380,11 +397,18 @@ pub fn acr_answer(v: &Value) -> Result<Option<Found>, String> {
     }
     if code != 0 {
         let m = status.map(|s| json::s(s, "msg")).unwrap_or_default();
-        return Err(if m.is_empty() { "ACRCloud said no".into() } else { m });
+        return Err(if m.is_empty() {
+            "ACRCloud said no".into()
+        } else {
+            m
+        });
     }
     let meta = json::o(r, "metadata");
-    let m = meta
-        .and_then(|m| json::objs(m, "music").next().or_else(|| json::objs(m, "humming").next()));
+    let m = meta.and_then(|m| {
+        json::objs(m, "music")
+            .next()
+            .or_else(|| json::objs(m, "humming").next())
+    });
     let Some(m) = m else {
         return Ok(None);
     };
@@ -395,14 +419,24 @@ pub fn acr_answer(v: &Value) -> Result<Option<Found>, String> {
         .map(|t| json::s(t, "id"))
         .filter(|i| !i.is_empty())
     {
-        links.push(("spotify".to_string(), format!("https://open.spotify.com/track/{id}")));
+        links.push((
+            "spotify".to_string(),
+            format!("https://open.spotify.com/track/{id}"),
+        ));
     }
     Ok(Some(Found {
         title: json::s(m, "title"),
-        artist: json::objs(m, "artists").map(|a| json::s(a, "name")).collect::<Vec<_>>().join(", "),
-        album: json::o(m, "album").map(|a| json::s(a, "name")).unwrap_or_default(),
+        artist: json::objs(m, "artists")
+            .map(|a| json::s(a, "name"))
+            .collect::<Vec<_>>()
+            .join(", "),
+        album: json::o(m, "album")
+            .map(|a| json::s(a, "name"))
+            .unwrap_or_default(),
         year: json::s(m, "release_date").chars().take(4).collect(),
-        isrc: json::o(m, "external_ids").map(|e| json::s(e, "isrc")).unwrap_or_default(),
+        isrc: json::o(m, "external_ids")
+            .map(|e| json::s(e, "isrc"))
+            .unwrap_or_default(),
         cover: None,
         links,
         by: "ACRCloud".into(),
@@ -412,10 +446,20 @@ pub fn acr_answer(v: &Value) -> Result<Option<Found>, String> {
 }
 
 /// A multipart form body (fields, then one file).
-pub fn multipart(boundary: &str, fields: &[(&str, &str)], file_field: &str, file_name: &str, mime: &str, bytes: &[u8]) -> Vec<u8> {
+pub fn multipart(
+    boundary: &str,
+    fields: &[(&str, &str)],
+    file_field: &str,
+    file_name: &str,
+    mime: &str,
+    bytes: &[u8],
+) -> Vec<u8> {
     let mut b = Vec::new();
     for (k, v) in fields {
-        b.extend_from_slice(format!("--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n").as_bytes());
+        b.extend_from_slice(
+            format!("--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n")
+                .as_bytes(),
+        );
     }
     b.extend_from_slice(
         format!("--{boundary}\r\nContent-Disposition: form-data; name=\"{file_field}\"; filename=\"{file_name}\"\r\nContent-Type: {mime}\r\n\r\n").as_bytes(),
@@ -429,14 +473,30 @@ pub fn multipart(boundary: &str, fields: &[(&str, &str)], file_field: &str, file
 
 /// The services Listen can link to: id, name, search address prefix (the query goes on the end, encoded).
 pub const SERVICES: [(&str, &str, &str); 9] = [
-    ("appleMusic", "Apple Music", "https://music.apple.com/search?term="),
+    (
+        "appleMusic",
+        "Apple Music",
+        "https://music.apple.com/search?term=",
+    ),
     ("spotify", "Spotify", "https://open.spotify.com/search/"),
-    ("youtubeMusic", "YouTube Music", "https://music.youtube.com/search?q="),
+    (
+        "youtubeMusic",
+        "YouTube Music",
+        "https://music.youtube.com/search?q=",
+    ),
     ("qobuz", "Qobuz", "https://www.qobuz.com/search?q="),
     ("tidal", "Tidal", "https://listen.tidal.com/search?q="),
     ("deezer", "Deezer", "https://www.deezer.com/search/"),
-    ("amazonMusic", "Amazon Music", "https://music.amazon.com/search/"),
-    ("soundcloud", "SoundCloud", "https://soundcloud.com/search?q="),
+    (
+        "amazonMusic",
+        "Amazon Music",
+        "https://music.amazon.com/search/",
+    ),
+    (
+        "soundcloud",
+        "SoundCloud",
+        "https://soundcloud.com/search?q=",
+    ),
     ("bandcamp", "Bandcamp", "https://bandcamp.com/search?q="),
 ];
 
@@ -463,7 +523,11 @@ pub fn query(params: &[(&str, Option<String>)]) -> String {
 }
 
 /// For each service turned on (in the services' order): the exact link if known, else a search.
-pub fn links_for(f: &Found, on: &[String], exact: &[(String, String)]) -> Vec<(String, String, String)> {
+pub fn links_for(
+    f: &Found,
+    on: &[String],
+    exact: &[(String, String)],
+) -> Vec<(String, String, String)> {
     let q = format!("{} {}", f.title, f.artist);
     SERVICES
         .iter()
@@ -487,7 +551,10 @@ pub fn odesli_url(f: &Found, key: &str) -> Option<String> {
         .iter()
         .find(|(k, _)| k == "appleMusic")
         .or_else(|| f.links.iter().find(|(k, _)| k == "spotify"))?;
-    let mut u = format!("https://api.song.link/v1-alpha.1/links?url={}&userCountry=AU", enc(&seed.1));
+    let mut u = format!(
+        "https://api.song.link/v1-alpha.1/links?url={}&userCountry=AU",
+        enc(&seed.1)
+    );
     if !key.is_empty() {
         u.push_str(&format!("&key={}", enc(key)));
     }
@@ -517,14 +584,21 @@ mod tests {
 
     #[test]
     fn find_round_trip_and_location_dropped() {
-        let with_place = FIND.replace(r#""by":"Shazam","#, r#""by":"Shazam","latitude":1.5,"longitude":2.5,"#);
+        let with_place = FIND.replace(
+            r#""by":"Shazam","#,
+            r#""by":"Shazam","latitude":1.5,"longitude":2.5,"#,
+        );
         let list = read(&format!("[{with_place}]"));
         assert_eq!(write(&list), format!("[{FIND}]"));
     }
 
     #[test]
     fn key_is_when_and_title() {
-        let f = Found { title: "Song\nTwo".into(), at: 1234, ..Found::default() };
+        let f = Found {
+            title: "Song\nTwo".into(),
+            at: 1234,
+            ..Found::default()
+        };
         assert_eq!(f.key(), "1234|Song Two");
     }
 
@@ -535,7 +609,11 @@ mod tests {
         other.at += 700_000;
         let mut gone = other.clone();
         gone.title = "Gone".into();
-        let add = to_merge(&have, &[have[0].clone(), other.clone(), gone.clone()], &[gone.key()]);
+        let add = to_merge(
+            &have,
+            &[have[0].clone(), other.clone(), gone.clone()],
+            &[gone.key()],
+        );
         assert_eq!(add, vec![other]);
     }
 
@@ -551,31 +629,63 @@ mod tests {
     fn shazam_reads_its_answer() {
         let v: Value = serde_json::from_str(r#"{"matches":[{}],"track":{"title":"T","subtitle":"A","isrc":"I","images":{"coverart":"c"},"sections":[{"metadata":[{"title":"Album","text":"Al"},{"title":"Released","text":"2020"}]}],"hub":{"options":[{"actions":[{"uri":"intent:x"},{"uri":"https://apple/x"}]}],"providers":[{"type":"SPOTIFY","actions":[{"uri":"spotify:x"}]}]}}}"#).unwrap();
         let f = shazam_answer(&v).unwrap();
-        assert_eq!((f.title.as_str(), f.album.as_str(), f.year.as_str()), ("T", "Al", "2020"));
+        assert_eq!(
+            (f.title.as_str(), f.album.as_str(), f.year.as_str()),
+            ("T", "Al", "2020")
+        );
         assert_eq!(f.cover.as_deref(), Some("c"));
-        assert_eq!(f.links, vec![("appleMusic".to_string(), "https://apple/x".to_string()), ("spotify".to_string(), "spotify:x".to_string())]);
+        assert_eq!(
+            f.links,
+            vec![
+                ("appleMusic".to_string(), "https://apple/x".to_string()),
+                ("spotify".to_string(), "spotify:x".to_string())
+            ]
+        );
         assert!(shazam_answer(&serde_json::json!({"matches":[]})).is_none());
     }
 
     #[test]
     fn acr_and_audd() {
-        assert_eq!(acr_answer(&serde_json::json!({"status":{"code":1001}})), Ok(None));
+        assert_eq!(
+            acr_answer(&serde_json::json!({"status":{"code":1001}})),
+            Ok(None)
+        );
         assert!(acr_answer(&serde_json::json!({"status":{"code":3001,"msg":"bad key"}})).is_err());
         let f = acr_answer(&serde_json::json!({"status":{"code":0},"metadata":{"humming":[{"title":"H","artists":[{"name":"A"},{"name":"B"}]}]}})).unwrap().unwrap();
         assert_eq!(f.artist, "A, B");
-        assert_eq!(acr_url("https://identify-eu-west-1.acrcloud.com/"), "https://identify-eu-west-1.acrcloud.com/v1/identify");
+        assert_eq!(
+            acr_url("https://identify-eu-west-1.acrcloud.com/"),
+            "https://identify-eu-west-1.acrcloud.com/v1/identify"
+        );
         assert_eq!(acr_signature("k", "s", 1).len(), 28);
-        assert!(audd_answer(&serde_json::json!({"status":"error","error":{"error_message":"no"}})).is_err());
-        assert_eq!(audd_answer(&serde_json::json!({"status":"success","result":null})), Ok(None));
+        assert!(
+            audd_answer(&serde_json::json!({"status":"error","error":{"error_message":"no"}}))
+                .is_err()
+        );
+        assert_eq!(
+            audd_answer(&serde_json::json!({"status":"success","result":null})),
+            Ok(None)
+        );
     }
 
     #[test]
     fn links() {
-        let f = Found { title: "Golden Hour".into(), artist: "Mira".into(), links: vec![("spotify".into(), "https://s/1".into())], ..Found::default() };
+        let f = Found {
+            title: "Golden Hour".into(),
+            artist: "Mira".into(),
+            links: vec![("spotify".into(), "https://s/1".into())],
+            ..Found::default()
+        };
         let l = links_for(&f, &["spotify".into(), "appleMusic".into()], &[]);
-        assert_eq!(l[0].2, "https://music.apple.com/search?term=Golden%20Hour%20Mira");
+        assert_eq!(
+            l[0].2,
+            "https://music.apple.com/search?term=Golden%20Hour%20Mira"
+        );
         assert_eq!(l[1].2, "https://s/1");
-        assert_eq!(odesli_url(&f, "").unwrap(), "https://api.song.link/v1-alpha.1/links?url=https%3A%2F%2Fs%2F1&userCountry=AU");
+        assert_eq!(
+            odesli_url(&f, "").unwrap(),
+            "https://api.song.link/v1-alpha.1/links?url=https%3A%2F%2Fs%2F1&userCountry=AU"
+        );
         let r = remove_body(&["12|A b".into()]);
         assert_eq!(r.to_string(), r#"{"finds":[{"at":12,"title":"A b"}]}"#);
     }

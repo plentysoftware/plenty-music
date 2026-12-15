@@ -33,7 +33,10 @@ pub fn typed(v: &Val) -> String {
         Val::Long(i) => format!("Long:{i}"),
         Val::Float(f) => format!("Float:{}", json::float_number(*f)),
         Val::Text(t) => format!("String:{t}"),
-        Val::Set(s) => format!("set:{}", s.iter().cloned().collect::<Vec<_>>().join("\u{1f}")),
+        Val::Set(s) => format!(
+            "set:{}",
+            s.iter().cloned().collect::<Vec<_>>().join("\u{1f}")
+        ),
     }
 }
 
@@ -41,7 +44,12 @@ pub fn typed(v: &Val) -> String {
 pub fn untyped(raw: &str) -> Val {
     let (kind, v) = raw.split_once(':').unwrap_or((raw, ""));
     match kind {
-        "set" => Val::Set(v.split('\u{1f}').filter(|x| !x.is_empty()).map(str::to_string).collect()),
+        "set" => Val::Set(
+            v.split('\u{1f}')
+                .filter(|x| !x.is_empty())
+                .map(str::to_string)
+                .collect(),
+        ),
         "Boolean" => Val::Bool(v == "true"),
         "Int" => v.parse().map(Val::Int).unwrap_or(Val::Text(v.into())),
         "Long" => v.parse().map(Val::Long).unwrap_or(Val::Text(v.into())),
@@ -70,9 +78,20 @@ impl Bundle {
             &Out::new()
                 .s("app", "music")
                 .i("version", 1)
-                .v("accounts", arr(self.accounts.iter().filter(|a| a.kind != "local").map(Account::to_json).collect()))
+                .v(
+                    "accounts",
+                    arr(self
+                        .accounts
+                        .iter()
+                        .filter(|a| a.kind != "local")
+                        .map(Account::to_json)
+                        .collect()),
+                )
                 .v("settings", Value::Object(settings))
-                .v("finds", arr(self.finds.iter().map(Found::to_json).collect()))
+                .v(
+                    "finds",
+                    arr(self.finds.iter().map(Found::to_json).collect()),
+                )
                 .v("plays", arr(self.plays.iter().map(Play::to_json).collect()))
                 .value(),
         )
@@ -80,7 +99,9 @@ impl Bundle {
 
     /// Reads a file: Err with the words to show when it isn't a Plenty Music file.
     pub fn from_bytes(bytes: &[u8]) -> Result<Bundle, String> {
-        let not = || "That isn't a Plenty Music file. To bring in a playlist, use Import a playlist in Library.".to_string();
+        let not = || {
+            "That isn't a Plenty Music file. To bring in a playlist, use Import a playlist in Library.".to_string()
+        };
         let text = std::str::from_utf8(bytes).map_err(|_| not())?;
         let v = json::parse(text).ok_or_else(not)?;
         let o = v.as_object().ok_or_else(not)?;
@@ -89,7 +110,11 @@ impl Bundle {
             return Err(not());
         }
         let settings = json::o(o, "settings")
-            .map(|s| s.iter().filter_map(|(k, v)| v.as_str().map(|x| (k.clone(), x.to_string()))).collect())
+            .map(|s| {
+                s.iter()
+                    .filter_map(|(k, v)| v.as_str().map(|x| (k.clone(), x.to_string())))
+                    .collect()
+            })
             .unwrap_or_default();
         Ok(Bundle {
             accounts: json::objs(o, "accounts").map(Account::from_json).collect(),
@@ -121,11 +146,15 @@ pub fn plan(b: &Bundle, have: &[Account], mut new_id: impl FnMut() -> String) ->
         if !model::KINDS.contains(&a.kind.as_str()) || a.kind == "local" {
             continue;
         }
-        let dup = have.iter().chain(accounts.iter()).any(|h| h.url == a.url && h.user == a.user && h.kind == a.kind);
+        let dup = have
+            .iter()
+            .chain(accounts.iter())
+            .any(|h| h.url == a.url && h.user == a.user && h.kind == a.kind);
         if dup {
             continue;
         }
-        let taken = a.id.trim().is_empty() || have.iter().chain(accounts.iter()).any(|h| h.id == a.id);
+        let taken =
+            a.id.trim().is_empty() || have.iter().chain(accounts.iter()).any(|h| h.id == a.id);
         let mut a = a.clone();
         if taken {
             a.id = new_id();
@@ -146,10 +175,21 @@ mod tests {
 
     #[test]
     fn typed_both_ways() {
-        for v in [Val::Bool(true), Val::Int(3), Val::Long(5), Val::Text("a:b".into()), Val::Set(["x".to_string(), "y".to_string()].into_iter().collect())] {
+        for v in [
+            Val::Bool(true),
+            Val::Int(3),
+            Val::Long(5),
+            Val::Text("a:b".into()),
+            Val::Set(["x".to_string(), "y".to_string()].into_iter().collect()),
+        ] {
             assert_eq!(untyped(&typed(&v)), v);
         }
-        assert_eq!(typed(&Val::Set(["b".to_string(), "a".to_string()].into_iter().collect())), "set:a\u{1f}b");
+        assert_eq!(
+            typed(&Val::Set(
+                ["b".to_string(), "a".to_string()].into_iter().collect()
+            )),
+            "set:a\u{1f}b"
+        );
     }
 
     #[test]
@@ -157,28 +197,58 @@ mod tests {
         let text = r#"{"app":"music","version":1,"accounts":[{"id":"x","kind":"jellyfin","name":"Home","url":"http://h","user":"d","token":"t","userId":"u","password":"","awayUrl":"","path":"","enabled":true,"serverName":""}],"settings":{"carry_on":"Boolean:true","crossfade":"Int:4","wifi_quality":"String:320"},"finds":[],"plays":[]}"#;
         let b = Bundle::from_bytes(text.as_bytes()).unwrap();
         assert_eq!(b.to_text(), text);
-        assert!(Bundle::from_bytes(b"#EXTM3U").unwrap_err().contains("Import a playlist"));
+        assert!(Bundle::from_bytes(b"#EXTM3U")
+            .unwrap_err()
+            .contains("Import a playlist"));
     }
 
     #[test]
     fn import_rules() {
         let mut b = Bundle::default();
-        b.accounts.push(Account { id: "x".into(), kind: "jellyfin".into(), url: "http://h".into(), user: "d".into(), ..Account::default() });
-        b.accounts.push(Account { id: "y".into(), kind: "ftp".into(), ..Account::default() });
-        b.accounts.push(Account { id: "x".into(), kind: "subsonic".into(), url: "http://n".into(), ..Account::default() });
+        b.accounts.push(Account {
+            id: "x".into(),
+            kind: "jellyfin".into(),
+            url: "http://h".into(),
+            user: "d".into(),
+            ..Account::default()
+        });
+        b.accounts.push(Account {
+            id: "y".into(),
+            kind: "ftp".into(),
+            ..Account::default()
+        });
+        b.accounts.push(Account {
+            id: "x".into(),
+            kind: "subsonic".into(),
+            url: "http://n".into(),
+            ..Account::default()
+        });
         b.settings.insert("carry_on".into(), "Boolean:true".into());
-        b.settings.insert("report_plays".into(), "Boolean:false".into());
-        b.settings.insert("downloaded_only".into(), "Boolean:true".into());
+        b.settings
+            .insert("report_plays".into(), "Boolean:false".into());
+        b.settings
+            .insert("downloaded_only".into(), "Boolean:true".into());
         b.settings.insert("refresh_x".into(), "Long:5".into());
-        b.settings.insert("audd_token".into(), "String:secret".into());
-        let have = vec![Account { id: "x".into(), kind: "webdav".into(), ..Account::default() }];
+        b.settings
+            .insert("audd_token".into(), "String:secret".into());
+        let have = vec![Account {
+            id: "x".into(),
+            kind: "webdav".into(),
+            ..Account::default()
+        }];
         let mut n = 0;
-        let p = plan(&b, &have, || { n += 1; format!("new{n}") });
+        let p = plan(&b, &have, || {
+            n += 1;
+            format!("new{n}")
+        });
         assert_eq!(p.accounts.len(), 2);
         assert_eq!(p.accounts[0].id, "new1");
         assert_eq!(p.accounts[1].id, "new2");
         let keys: Vec<&str> = p.settings.iter().map(|(k, _)| k.as_str()).collect();
         assert_eq!(keys, vec!["audd_token", "report_plays"]);
-        assert_eq!(file_name(2026, 12, 16, 9, 5), "plenty-music-2026-12-16-0905.json");
+        assert_eq!(
+            file_name(2026, 12, 16, 9, 5),
+            "plenty-music-2026-12-16-0905.json"
+        );
     }
 }

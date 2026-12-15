@@ -63,7 +63,10 @@ fn strip_feat(s: &str) -> String {
                 if end <= lower.len() && lower.get(i..end) == Some(wc.as_slice()) {
                     let after_ok = lower.get(end).map(|c| !is_word_char(*c)).unwrap_or(true);
                     if after_ok {
-                        return lower.get(..i).map(|x| x.iter().collect()).unwrap_or_default();
+                        return lower
+                            .get(..i)
+                            .map(|x| x.iter().collect())
+                            .unwrap_or_default();
                     }
                 }
             }
@@ -110,7 +113,9 @@ fn strip_extra(s: &str) -> String {
 
 /// The title without "(Remastered 2011)", "- Radio Edit" or "feat. X".
 pub fn core_title(s: &str) -> String {
-    norm(&strip_feat(&strip_extra(&strip_brackets(&s.to_lowercase()))))
+    norm(&strip_feat(&strip_extra(&strip_brackets(
+        &s.to_lowercase(),
+    ))))
 }
 
 /// The main artist: "A feat. B", "A & B", "A, B" → "a".
@@ -195,9 +200,14 @@ pub fn score(w: &Wanted, t: &Track) -> f64 {
     let title_same = core_title(&w.title) == core_title(&t.title);
     let title_exact = norm(&w.title) == norm(&t.title);
     let aw = main_artist(&w.artist);
-    let at = main_artist(if t.artist.is_empty() { &t.album_artist } else { &t.artist });
-    let artist_same = !aw.is_empty() && (aw == at || norm(&t.artist).contains(&aw) || at.contains(&aw));
-    let mut s = 0.0;
+    let at = main_artist(if t.artist.is_empty() {
+        &t.album_artist
+    } else {
+        &t.artist
+    });
+    let artist_same =
+        !aw.is_empty() && (aw == at || norm(&t.artist).contains(&aw) || at.contains(&aw));
+    let mut s: f64 = 0.0;
     s += if title_exact {
         0.45
     } else if title_same {
@@ -264,7 +274,11 @@ fn explain(w: &Wanted, t: &Track) -> String {
         parts.push(format!("by {}", t.artist));
     }
     if w.duration_ms > 0 && t.duration_ms > 0 && (w.duration_ms - t.duration_ms).abs() > 3_000 {
-        parts.push(format!("{} vs {}", mmss(t.duration_ms), mmss(w.duration_ms)));
+        parts.push(format!(
+            "{} vs {}",
+            mmss(t.duration_ms),
+            mmss(w.duration_ms)
+        ));
     }
     if parts.is_empty() {
         "Same title, artist and length".into()
@@ -313,12 +327,22 @@ impl<'a> Index<'a> {
     pub fn find(&self, w: &Wanted) -> Found {
         if !w.isrc.is_empty() {
             if let Some(i) = self.by_isrc.get(&w.isrc.to_uppercase()) {
-                return Found { track: Some(*i), level: Level::Exact, score: 1.0, why: "Same ISRC".into() };
+                return Found {
+                    track: Some(*i),
+                    level: Level::Exact,
+                    score: 1.0,
+                    why: "Same ISRC".into(),
+                };
             }
         }
         if !w.mbid.is_empty() {
             if let Some(i) = self.by_mbid.get(&w.mbid.to_lowercase()) {
-                return Found { track: Some(*i), level: Level::Exact, score: 1.0, why: "Same MusicBrainz ID".into() };
+                return Found {
+                    track: Some(*i),
+                    level: Level::Exact,
+                    score: 1.0,
+                    why: "Same MusicBrainz ID".into(),
+                };
             }
         }
         let title = core_title(&w.title);
@@ -328,7 +352,10 @@ impl<'a> Index<'a> {
             keys.sort();
             for t in keys {
                 let len_ok = (t.chars().count() as i64 - title.chars().count() as i64).abs() <= 12;
-                if !t.is_empty() && (t.starts_with(&title) || title.starts_with(t.as_str())) && len_ok {
+                if !t.is_empty()
+                    && (t.starts_with(&title) || title.starts_with(t.as_str()))
+                    && len_ok
+                {
                     if let Some(v) = self.by_title.get(t) {
                         candidates.extend(v);
                     }
@@ -339,12 +366,22 @@ impl<'a> Index<'a> {
             }
             candidates.truncate(50);
         }
-        let mut best = Found { track: None, level: Level::None, score: 0.0, why: "Not found".into() };
+        let mut best = Found {
+            track: None,
+            level: Level::None,
+            score: 0.0,
+            why: "Not found".into(),
+        };
         for c in candidates {
             if let Some(t) = self.tracks.get(c) {
                 let s = score(w, t);
                 if s > best.score {
-                    best = Found { track: Some(c), level: level_for(s), score: s, why: explain(w, t) };
+                    best = Found {
+                        track: Some(c),
+                        level: level_for(s),
+                        score: s,
+                        why: explain(w, t),
+                    };
                 }
             }
         }
@@ -371,10 +408,38 @@ mod tests {
 
     fn lib() -> Vec<Track> {
         vec![
-            t("1", "Bohemian Rhapsody", "Queen", "A Night at the Opera", 354_000, ""),
-            t("2", "Bohemian Rhapsody (Live Aid)", "Queen", "Live", 300_000, ""),
-            t("3", "Hey Jude - Remastered 2015", "The Beatles", "1", 431_000, "GBAYE0601690"),
-            t("4", "Señorita", "Shawn Mendes & Camila Cabello", "", 191_000, ""),
+            t(
+                "1",
+                "Bohemian Rhapsody",
+                "Queen",
+                "A Night at the Opera",
+                354_000,
+                "",
+            ),
+            t(
+                "2",
+                "Bohemian Rhapsody (Live Aid)",
+                "Queen",
+                "Live",
+                300_000,
+                "",
+            ),
+            t(
+                "3",
+                "Hey Jude - Remastered 2015",
+                "The Beatles",
+                "1",
+                431_000,
+                "GBAYE0601690",
+            ),
+            t(
+                "4",
+                "Señorita",
+                "Shawn Mendes & Camila Cabello",
+                "",
+                191_000,
+                "",
+            ),
         ]
     }
 
@@ -382,7 +447,10 @@ mod tests {
     #[test]
     fn isrc_wins() {
         let l = lib();
-        let r = Index::new(&l).find(&Wanted { isrc: "gbaye0601690".into(), ..Wanted::new("Something else", "Nobody") });
+        let r = Index::new(&l).find(&Wanted {
+            isrc: "gbaye0601690".into(),
+            ..Wanted::new("Something else", "Nobody")
+        });
         assert_eq!(r.track, Some(2));
         assert_eq!(r.level, Level::Exact);
     }
@@ -390,7 +458,11 @@ mod tests {
     #[test]
     fn exact_title_artist_length() {
         let l = lib();
-        let r = Index::new(&l).find(&Wanted { album: "A Night at the Opera".into(), duration_ms: 355_000, ..Wanted::new("Bohemian Rhapsody", "Queen") });
+        let r = Index::new(&l).find(&Wanted {
+            album: "A Night at the Opera".into(),
+            duration_ms: 355_000,
+            ..Wanted::new("Bohemian Rhapsody", "Queen")
+        });
         assert_eq!(r.track, Some(0));
         assert_eq!(r.level, Level::Exact);
     }
@@ -398,7 +470,10 @@ mod tests {
     #[test]
     fn remaster_is_the_same_song() {
         let l = lib();
-        let r = Index::new(&l).find(&Wanted { duration_ms: 431_000, ..Wanted::new("Hey Jude", "The Beatles") });
+        let r = Index::new(&l).find(&Wanted {
+            duration_ms: 431_000,
+            ..Wanted::new("Hey Jude", "The Beatles")
+        });
         assert_eq!(r.track, Some(2));
         assert!(matches!(r.level, Level::Exact | Level::Close));
     }
@@ -406,7 +481,10 @@ mod tests {
     #[test]
     fn accents_and_featuring() {
         let l = lib();
-        let r = Index::new(&l).find(&Wanted { duration_ms: 191_000, ..Wanted::new("Senorita", "Shawn Mendes feat. Camila Cabello") });
+        let r = Index::new(&l).find(&Wanted {
+            duration_ms: 191_000,
+            ..Wanted::new("Senorita", "Shawn Mendes feat. Camila Cabello")
+        });
         assert_eq!(r.track, Some(3));
     }
 
@@ -421,7 +499,10 @@ mod tests {
     #[test]
     fn wrong_artist_is_not_exact() {
         let l = lib();
-        let r = Index::new(&l).find(&Wanted { duration_ms: 220_000, ..Wanted::new("Bohemian Rhapsody", "Panic! at the Disco") });
+        let r = Index::new(&l).find(&Wanted {
+            duration_ms: 220_000,
+            ..Wanted::new("Bohemian Rhapsody", "Panic! at the Disco")
+        });
         assert_ne!(r.level, Level::Exact);
     }
 

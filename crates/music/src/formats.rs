@@ -5,13 +5,13 @@ use std::collections::BTreeMap;
 
 /// What the phone plays (symphonia, or the phone's own decoders).
 pub const PHONE: [&str; 21] = [
-    "mp3", "mp2", "m4a", "m4b", "mp4", "aac", "adts", "flac", "ogg", "oga", "opus", "wav", "mka", "webm",
-    "weba", "amr", "3gp", "ac3", "eac3", "ec3", "ts",
+    "mp3", "mp2", "m4a", "m4b", "mp4", "aac", "adts", "flac", "ogg", "oga", "opus", "wav", "mka",
+    "webm", "weba", "amr", "3gp", "ac3", "eac3", "ec3", "ts",
 ];
 /// What only Jellyfin, Emby and Navidrome play (they convert it).
 pub const SERVER_ONLY: [&str; 18] = [
-    "wma", "asf", "ape", "wv", "aiff", "aif", "aifc", "dsf", "dff", "tta", "mpc", "caf", "alac", "dts", "tak",
-    "shn", "mid", "midi",
+    "wma", "asf", "ape", "wv", "aiff", "aif", "aifc", "dsf", "dff", "tta", "mpc", "caf", "alac",
+    "dts", "tak", "shn", "mid", "midi",
 ];
 
 /// Shown in Settings › Music sources and Help.
@@ -94,14 +94,28 @@ mod tests {
 
     #[test]
     fn phone_plays_common_formats() {
-        for f in ["song.mp3", "a/b/Song.FLAC", "x.m4a", "x.ogg", "x.opus", "x.wav", "x.mka", "x.ac3", "flac", "m4a", "mp3,mp2"] {
+        for f in [
+            "song.mp3",
+            "a/b/Song.FLAC",
+            "x.m4a",
+            "x.ogg",
+            "x.opus",
+            "x.wav",
+            "x.mka",
+            "x.ac3",
+            "flac",
+            "m4a",
+            "mp3,mp2",
+        ] {
             assert!(phone_plays(f), "{f}");
         }
     }
 
     #[test]
     fn server_only_formats() {
-        for f in ["x.wma", "x.ape", "x.wv", "x.aiff", "x.dsf", "x.dff", "x.tta", "ape", "asf", "dsf"] {
+        for f in [
+            "x.wma", "x.ape", "x.wv", "x.aiff", "x.dsf", "x.dff", "x.tta", "ape", "asf", "dsf",
+        ] {
             assert!(!phone_plays(f), "{f}");
         }
         assert!(phone_plays("") && phone_plays("mystery"));

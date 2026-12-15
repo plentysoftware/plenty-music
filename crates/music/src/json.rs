@@ -114,11 +114,13 @@ pub fn float_number(x: f64) -> Number {
     let x32 = x as f32;
     // Kotlin prints a Float with the fewest digits that read back as the same Float
     let text = format!("{x32:?}");
-    let text = if text.contains('.') || text.contains('e') || text.contains("inf") || text.contains("NaN") {
-        text
-    } else {
-        format!("{text}.0")
-    };
+    let text =
+        if text.contains('.') || text.contains('e') || text.contains("inf") || text.contains("NaN")
+        {
+            text
+        } else {
+            format!("{text}.0")
+        };
     text.parse::<Number>().unwrap_or_else(|_| Number::from(0))
 }
 
@@ -182,7 +184,9 @@ pub fn text(v: &Value) -> String {
 
 /// A list of objects as compact JSON text.
 pub fn list_text(items: impl IntoIterator<Item = Obj>) -> String {
-    text(&Value::Array(items.into_iter().map(Value::Object).collect()))
+    text(&Value::Array(
+        items.into_iter().map(Value::Object).collect(),
+    ))
 }
 
 /// The top-level list in a file's text (empty when it isn't a list).

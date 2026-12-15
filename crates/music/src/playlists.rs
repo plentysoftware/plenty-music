@@ -52,9 +52,17 @@ pub fn parse(bytes: &[u8], file_name: Option<&str>) -> Result<Vec<Parsed>, Refus
             return Err(Refused::Entities);
         }
         from_xml(trimmed, &name)
-    } else if trimmed.starts_with("#EXTM3U") || lower_name.ends_with(".m3u") || lower_name.ends_with(".m3u8") {
+    } else if trimmed.starts_with("#EXTM3U")
+        || lower_name.ends_with(".m3u")
+        || lower_name.ends_with(".m3u8")
+    {
         vec![m3u(trimmed, &name)]
-    } else if trimmed.lines().next().map(|l| l.contains('\t')).unwrap_or(false) {
+    } else if trimmed
+        .lines()
+        .next()
+        .map(|l| l.contains('\t'))
+        .unwrap_or(false)
+    {
         vec![apple_text(trimmed, &name)]
     } else {
         vec![csv(trimmed, &name)]
@@ -67,10 +75,19 @@ fn decode(b: &[u8]) -> String {
         let units: Vec<u16> = b
             .get(2..)
             .unwrap_or(&[])
-            .chunks_exact(2)
+            .as_chunks::<2>()
+            .0
+            .iter()
             .map(|c| {
-                let (x, y) = (c.first().copied().unwrap_or(0), c.get(1).copied().unwrap_or(0));
-                if le { u16::from_le_bytes([x, y]) } else { u16::from_be_bytes([x, y]) }
+                let (x, y) = (
+                    c.first().copied().unwrap_or(0),
+                    c.get(1).copied().unwrap_or(0),
+                );
+                if le {
+                    u16::from_le_bytes([x, y])
+                } else {
+                    u16::from_be_bytes([x, y])
+                }
             })
             .collect();
         String::from_utf16_lossy(&units)
@@ -125,7 +142,11 @@ fn col(header: &[String], names: &[&str]) -> Option<usize> {
     names
         .iter()
         .find_map(|n| h.iter().position(|x| x == n))
-        .or_else(|| names.iter().find_map(|n| h.iter().position(|x| x.contains(n))))
+        .or_else(|| {
+            names
+                .iter()
+                .find_map(|n| h.iter().position(|x| x.contains(n)))
+        })
 }
 
 fn clock_ms(s: &str) -> i64 {
@@ -138,26 +159,55 @@ fn clock_ms(s: &str) -> i64 {
 }
 
 fn cell(r: &[String], i: Option<usize>) -> String {
-    i.and_then(|i| r.get(i)).map(|x| x.trim().to_string()).unwrap_or_default()
+    i.and_then(|i| r.get(i))
+        .map(|x| x.trim().to_string())
+        .unwrap_or_default()
 }
 
 /// CSV (Exportify, TuneMyMusic, Soundiiz, anything with title and artist columns).
 pub fn csv(text: &str, name: &str) -> Parsed {
     let first = text.lines().next().unwrap_or("");
-    let sep = if first.matches(';').count() > first.matches(',').count() { ';' } else { ',' };
+    let sep = if first.matches(';').count() > first.matches(',').count() {
+        ';'
+    } else {
+        ','
+    };
     let rows = csv_rows(text, sep);
     let Some(head) = rows.first() else {
-        return Parsed { name: name.into(), songs: vec![] };
+        return Parsed {
+            name: name.into(),
+            songs: vec![],
+        };
     };
     let t = col(head, &["track name", "title", "track", "song", "name"]);
-    let a = col(head, &["artist name(s)", "artist name", "artists", "artist", "creator"]);
+    let a = col(
+        head,
+        &[
+            "artist name(s)",
+            "artist name",
+            "artists",
+            "artist",
+            "creator",
+        ],
+    );
     let al = col(head, &["album name", "album"]);
-    let d = col(head, &["duration (ms)", "duration_ms", "duration", "length"]);
+    let d = col(
+        head,
+        &["duration (ms)", "duration_ms", "duration", "length"],
+    );
     let isrc = col(head, &["isrc"]);
     let pl = col(head, &["playlist name", "playlist"]);
     let has_header = t.is_some();
-    let (ti, ai) = if has_header { (t, a) } else { (Some(0), Some(1)) };
-    let body = if has_header { rows.get(1..).unwrap_or(&[]) } else { &rows[..] };
+    let (ti, ai) = if has_header {
+        (t, a)
+    } else {
+        (Some(0), Some(1))
+    };
+    let body = if has_header {
+        rows.get(1..).unwrap_or(&[])
+    } else {
+        &rows[..]
+    };
     let songs = body
         .iter()
         .filter_map(|r| {
@@ -180,16 +230,27 @@ pub fn csv(text: &str, name: &str) -> Parsed {
         .and_then(|_| rows.get(1).map(|r| cell(r, pl)))
         .filter(|n| !n.is_empty())
         .unwrap_or_else(|| name.to_string());
-    Parsed { name: list_name, songs }
+    Parsed {
+        name: list_name,
+        songs,
+    }
 }
 
 /// Apple Music's "Export playlist" text (tab separated).
 pub fn apple_text(text: &str, name: &str) -> Parsed {
     let rows = csv_rows(text, '\t');
     let Some(head) = rows.first() else {
-        return Parsed { name: name.into(), songs: vec![] };
+        return Parsed {
+            name: name.into(),
+            songs: vec![],
+        };
     };
-    let (t, a, al, d) = (col(head, &["name"]), col(head, &["artist"]), col(head, &["album"]), col(head, &["time"]));
+    let (t, a, al, d) = (
+        col(head, &["name"]),
+        col(head, &["artist"]),
+        col(head, &["album"]),
+        col(head, &["time"]),
+    );
     let songs = rows
         .get(1..)
         .unwrap_or(&[])
@@ -205,7 +266,10 @@ pub fn apple_text(text: &str, name: &str) -> Parsed {
             })
         })
         .collect();
-    Parsed { name: name.into(), songs }
+    Parsed {
+        name: name.into(),
+        songs,
+    }
 }
 
 /// M3U (with or without `#EXTINF`).
@@ -218,8 +282,21 @@ pub fn m3u(text: &str, name: &str) -> Parsed {
         if let Some(n) = line.strip_prefix("#PLAYLIST:") {
             list_name = n.trim().to_string();
         } else if let Some(body) = line.strip_prefix("#EXTINF:") {
-            let secs = body.split(',').next().unwrap_or("").split(' ').next().unwrap_or("").parse().unwrap_or(0);
-            pending = Some((secs, body.split_once(',').map(|(_, i)| i.to_string()).unwrap_or_default()));
+            let secs = body
+                .split(',')
+                .next()
+                .unwrap_or("")
+                .split(' ')
+                .next()
+                .unwrap_or("")
+                .parse()
+                .unwrap_or(0);
+            pending = Some((
+                secs,
+                body.split_once(',')
+                    .map(|(_, i)| i.to_string())
+                    .unwrap_or_default(),
+            ));
         } else if line.is_empty() || line.starts_with('#') {
         } else {
             let (secs, info) = pending.take().unwrap_or((0, String::new()));
@@ -230,14 +307,26 @@ pub fn m3u(text: &str, name: &str) -> Parsed {
                     let parts: Vec<&str> = path.split('/').collect();
                     let file = parts.last().copied().unwrap_or("");
                     let stem = file.rsplit_once('.').map(|(s, _)| s).unwrap_or(file);
-                    let artist = if parts.len() >= 3 { parts.get(parts.len() - 3).copied().unwrap_or("") } else { "" };
+                    let artist = if parts.len() >= 3 {
+                        parts.get(parts.len() - 3).copied().unwrap_or("")
+                    } else {
+                        ""
+                    };
                     (artist.to_string(), split_name(stem).1)
                 }
             };
-            songs.push(Wanted { title: title.trim().into(), artist: artist.trim().into(), duration_ms: secs * 1000, ..Wanted::default() });
+            songs.push(Wanted {
+                title: title.trim().into(),
+                artist: artist.trim().into(),
+                duration_ms: secs * 1000,
+                ..Wanted::default()
+            });
         }
     }
-    Parsed { name: list_name, songs }
+    Parsed {
+        name: list_name,
+        songs,
+    }
 }
 
 /// A small tree of XML, enough for XSPF and Apple's plist.
@@ -263,7 +352,9 @@ impl Node {
     fn deep_text(&self, name: &str) -> String {
         let mut v = Vec::new();
         self.all(name, &mut v);
-        v.first().map(|n| n.text.trim().to_string()).unwrap_or_default()
+        v.first()
+            .map(|n| n.text.trim().to_string())
+            .unwrap_or_default()
     }
 }
 
@@ -272,9 +363,15 @@ fn tree(xml: &str) -> Option<Node> {
     let mut stack: Vec<Node> = vec![Node::default()];
     loop {
         match r.read_event() {
-            Ok(Event::Start(e)) => stack.push(Node { name: String::from_utf8_lossy(e.local_name().as_ref()).into_owned(), ..Node::default() }),
+            Ok(Event::Start(e)) => stack.push(Node {
+                name: String::from_utf8_lossy(e.local_name().as_ref()).into_owned(),
+                ..Node::default()
+            }),
             Ok(Event::Empty(e)) => {
-                let n = Node { name: String::from_utf8_lossy(e.local_name().as_ref()).into_owned(), ..Node::default() };
+                let n = Node {
+                    name: String::from_utf8_lossy(e.local_name().as_ref()).into_owned(),
+                    ..Node::default()
+                };
                 stack.last_mut()?.kids.push(n);
             }
             Ok(Event::Text(t)) => {
@@ -305,7 +402,11 @@ fn from_xml(text: &str, name: &str) -> Vec<Parsed> {
         return vec![];
     };
     if root.name == "playlist" {
-        let title = root.kid("title").map(|t| t.text.trim().to_string()).filter(|t| !t.is_empty()).unwrap_or_else(|| name.into());
+        let title = root
+            .kid("title")
+            .map(|t| t.text.trim().to_string())
+            .filter(|t| !t.is_empty())
+            .unwrap_or_else(|| name.into());
         let mut tracks = Vec::new();
         root.all("track", &mut tracks);
         let songs = tracks
@@ -354,26 +455,42 @@ fn apple_plist(root: &Node) -> Vec<Parsed> {
         return vec![];
     };
     let tracks = dict(tracks);
-    let lists = get(&top, "Playlists").map(|p| p.kids.clone()).unwrap_or_default();
+    let lists = get(&top, "Playlists")
+        .map(|p| p.kids.clone())
+        .unwrap_or_default();
     lists
         .iter()
         .filter_map(|pl| {
             let m = dict(pl);
             let pl_name = get(&m, "Name")?.text.clone();
-            if get(&m, "Master").is_some() || get(&m, "Distinguished Kind").is_some() || get(&m, "Folder").is_some() {
+            if get(&m, "Master").is_some()
+                || get(&m, "Distinguished Kind").is_some()
+                || get(&m, "Folder").is_some()
+            {
                 return None;
             }
-            let items = get(&m, "Playlist Items").map(|i| i.kids.clone()).unwrap_or_default();
+            let items = get(&m, "Playlist Items")
+                .map(|i| i.kids.clone())
+                .unwrap_or_default();
             let songs = items
                 .iter()
                 .filter_map(|item| {
                     let id = get(&dict(item), "Track ID")?.text.clone();
                     let t = dict(get(&tracks, &id)?);
                     let s = |k: &str| get(&t, k).map(|n| n.text.clone()).unwrap_or_default();
-                    Some(Wanted { title: s("Name"), artist: s("Artist"), album: s("Album"), duration_ms: s("Total Time").parse().unwrap_or(0), ..Wanted::default() })
+                    Some(Wanted {
+                        title: s("Name"),
+                        artist: s("Artist"),
+                        album: s("Album"),
+                        duration_ms: s("Total Time").parse().unwrap_or(0),
+                        ..Wanted::default()
+                    })
                 })
                 .collect();
-            Some(Parsed { name: pl_name, songs })
+            Some(Parsed {
+                name: pl_name,
+                songs,
+            })
         })
         .collect()
 }
@@ -388,7 +505,10 @@ fn from_json(text: &str, name: &str) -> Vec<Parsed> {
             let songs = json::objs(p, "track")
                 .map(|t| {
                     let ids: Vec<String> = match t.get("identifier") {
-                        Some(Value::Array(a)) => a.iter().filter_map(|x| x.as_str().map(str::to_string)).collect(),
+                        Some(Value::Array(a)) => a
+                            .iter()
+                            .filter_map(|x| x.as_str().map(str::to_string))
+                            .collect(),
                         Some(Value::String(s)) => vec![s.clone()],
                         _ => vec![],
                     };
@@ -398,10 +518,20 @@ fn from_json(text: &str, name: &str) -> Vec<Parsed> {
                         .and_then(|i| i.rsplit('/').next())
                         .unwrap_or("")
                         .to_string();
-                    Wanted { title: json::s(t, "title"), artist: json::s(t, "creator"), album: json::s(t, "album"), duration_ms: json::i(t, "duration"), isrc: String::new(), mbid }
+                    Wanted {
+                        title: json::s(t, "title"),
+                        artist: json::s(t, "creator"),
+                        album: json::s(t, "album"),
+                        duration_ms: json::i(t, "duration"),
+                        isrc: String::new(),
+                        mbid,
+                    }
                 })
                 .collect();
-            return vec![Parsed { name: if title.is_empty() { name.into() } else { title }, songs }];
+            return vec![Parsed {
+                name: if title.is_empty() { name.into() } else { title },
+                songs,
+            }];
         }
         if o.contains_key("playlists") {
             return json::objs(o, "playlists")
@@ -411,7 +541,12 @@ fn from_json(text: &str, name: &str) -> Vec<Parsed> {
                         name: if n.is_empty() { name.into() } else { n },
                         songs: json::objs(p, "items")
                             .filter_map(|i| json::o(i, "track"))
-                            .map(|t| Wanted { title: json::s(t, "trackName"), artist: json::s(t, "artistName"), album: json::s(t, "albumName"), ..Wanted::default() })
+                            .map(|t| Wanted {
+                                title: json::s(t, "trackName"),
+                                artist: json::s(t, "artistName"),
+                                album: json::s(t, "albumName"),
+                                ..Wanted::default()
+                            })
                             .collect(),
                     }
                 })
@@ -419,13 +554,26 @@ fn from_json(text: &str, name: &str) -> Vec<Parsed> {
         }
     }
     if let Some(arr) = root.as_array() {
-        let pick = |t: &json::Obj, ks: &[&str]| ks.iter().map(|k| json::s(t, k)).find(|v| !v.is_empty()).unwrap_or_default();
+        let pick = |t: &json::Obj, ks: &[&str]| {
+            ks.iter()
+                .map(|k| json::s(t, k))
+                .find(|v| !v.is_empty())
+                .unwrap_or_default()
+        };
         let songs = arr
             .iter()
             .filter_map(|v| v.as_object())
-            .map(|t| Wanted { title: pick(t, &["title", "name", "trackName"]), artist: pick(t, &["artist", "artistName"]), album: json::s(t, "album"), ..Wanted::default() })
+            .map(|t| Wanted {
+                title: pick(t, &["title", "name", "trackName"]),
+                artist: pick(t, &["artist", "artistName"]),
+                album: json::s(t, "album"),
+                ..Wanted::default()
+            })
             .collect();
-        return vec![Parsed { name: name.into(), songs }];
+        return vec![Parsed {
+            name: name.into(),
+            songs,
+        }];
     }
     vec![]
 }
@@ -436,11 +584,30 @@ fn from_json(text: &str, name: &str) -> Vec<Parsed> {
 pub fn to_m3u(name: &str, tracks: &[Track]) -> String {
     let mut s = format!("#EXTM3U\n#PLAYLIST:{name}\n");
     for t in tracks {
-        s.push_str(&format!("#EXTINF:{},{} - {}\n", t.duration_ms / 1000, t.artist, t.title));
-        let num = if t.track_no > 0 { format!("{:02} ", t.track_no) } else { String::new() };
-        let aa = if t.album_artist.is_empty() { &t.artist } else { &t.album_artist };
+        s.push_str(&format!(
+            "#EXTINF:{},{} - {}\n",
+            t.duration_ms / 1000,
+            t.artist,
+            t.title
+        ));
+        let num = if t.track_no > 0 {
+            format!("{:02} ", t.track_no)
+        } else {
+            String::new()
+        };
+        let aa = if t.album_artist.is_empty() {
+            &t.artist
+        } else {
+            &t.album_artist
+        };
         let parts = [aa.clone(), t.album.clone(), format!("{num}{}", t.title)];
-        s.push_str(&parts.iter().map(|p| p.replace('/', "-")).collect::<Vec<_>>().join("/"));
+        s.push_str(
+            &parts
+                .iter()
+                .map(|p| p.replace('/', "-"))
+                .collect::<Vec<_>>()
+                .join("/"),
+        );
         s.push('\n');
     }
     s
@@ -451,7 +618,14 @@ pub fn to_csv(tracks: &[Track]) -> String {
     let q = |s: &str| format!("\"{}\"", s.replace('"', "\"\""));
     let mut s = String::from("Title,Artist,Album,Duration (ms),ISRC\n");
     for t in tracks {
-        s.push_str(&format!("{},{},{},{},{}\n", q(&t.title), q(&t.artist), q(&t.album), t.duration_ms, q(&t.isrc)));
+        s.push_str(&format!(
+            "{},{},{},{},{}\n",
+            q(&t.title),
+            q(&t.artist),
+            q(&t.album),
+            t.duration_ms,
+            q(&t.isrc)
+        ));
     }
     s
 }
@@ -474,13 +648,19 @@ pub fn to_jspf(name: &str, tracks: &[Track]) -> String {
 }
 
 fn xml_escape(s: &str) -> String {
-    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
+    s.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
 }
 
 /// XSPF (new in the rewrite, so export goes every way import does).
 pub fn to_xspf(name: &str, tracks: &[Track]) -> String {
     let mut s = String::from("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<playlist version=\"1\" xmlns=\"http://xspf.org/ns/0/\">\n");
-    s.push_str(&format!("  <title>{}</title>\n  <creator>Plenty Music</creator>\n  <trackList>\n", xml_escape(name)));
+    s.push_str(&format!(
+        "  <title>{}</title>\n  <creator>Plenty Music</creator>\n  <trackList>\n",
+        xml_escape(name)
+    ));
     for t in tracks {
         s.push_str(&format!(
             "    <track><title>{}</title><creator>{}</creator><album>{}</album><duration>{}</duration></track>\n",
@@ -515,17 +695,33 @@ mod tests {
         let t = "#EXTM3U\n#PLAYLIST:Night\n#EXTINF:215,Mira Vale - Golden Hour\n/music/Mira Vale/Night/01 Golden Hour.flac\nArtist/Album/03 Plain Name.mp3\n";
         let p = parse(t.as_bytes(), Some("x.m3u8")).unwrap();
         assert_eq!(p[0].name, "Night");
-        assert_eq!((p[0].songs[0].title.as_str(), p[0].songs[0].artist.as_str(), p[0].songs[0].duration_ms), ("Golden Hour", "Mira Vale", 215_000));
-        assert_eq!((p[0].songs[1].title.as_str(), p[0].songs[1].artist.as_str()), ("Plain Name", "Artist"));
+        assert_eq!(
+            (
+                p[0].songs[0].title.as_str(),
+                p[0].songs[0].artist.as_str(),
+                p[0].songs[0].duration_ms
+            ),
+            ("Golden Hour", "Mira Vale", 215_000)
+        );
+        assert_eq!(
+            (p[0].songs[1].title.as_str(), p[0].songs[1].artist.as_str()),
+            ("Plain Name", "Artist")
+        );
     }
 
     #[test]
     fn xspf_and_jspf_and_spotify() {
         let x = r#"<?xml version="1.0"?><playlist version="1" xmlns="http://xspf.org/ns/0/"><title>Mix</title><trackList><track><title>A</title><creator>B</creator><duration>1000</duration></track></trackList></playlist>"#;
         let p = parse(x.as_bytes(), Some("m.xspf")).unwrap();
-        assert_eq!((p[0].name.as_str(), p[0].songs[0].title.as_str()), ("Mix", "A"));
+        assert_eq!(
+            (p[0].name.as_str(), p[0].songs[0].title.as_str()),
+            ("Mix", "A")
+        );
         let j = r#"{"playlist":{"title":"LB","track":[{"title":"T","creator":"C","identifier":["https://musicbrainz.org/recording/abc"]}]}}"#;
-        assert_eq!(parse(j.as_bytes(), Some("l.jspf")).unwrap()[0].songs[0].mbid, "abc");
+        assert_eq!(
+            parse(j.as_bytes(), Some("l.jspf")).unwrap()[0].songs[0].mbid,
+            "abc"
+        );
         let s = r#"{"playlists":[{"name":"Gym","items":[{"track":{"trackName":"T1","artistName":"A1","albumName":"B1"}}]},{"name":"Empty","items":[]}]}"#;
         let p = parse(s.as_bytes(), Some("Playlist1.json")).unwrap();
         assert_eq!(p.len(), 1);
@@ -534,19 +730,38 @@ mod tests {
 
     #[test]
     fn round_trips() {
-        let tracks = vec![Track { title: "Quote \"me\"".into(), artist: "Art".into(), album: "Alb".into(), duration_ms: 1000, mbid: "m1".into(), ..Track::default() }];
-        assert_eq!(parse(to_csv(&tracks).as_bytes(), Some("x.csv")).unwrap()[0].songs[0].title, "Quote \"me\"");
+        let tracks = vec![Track {
+            title: "Quote \"me\"".into(),
+            artist: "Art".into(),
+            album: "Alb".into(),
+            duration_ms: 1000,
+            mbid: "m1".into(),
+            ..Track::default()
+        }];
+        assert_eq!(
+            parse(to_csv(&tracks).as_bytes(), Some("x.csv")).unwrap()[0].songs[0].title,
+            "Quote \"me\""
+        );
         let x = parse(to_xspf("Mine & yours", &tracks).as_bytes(), Some("x.xspf")).unwrap();
         assert_eq!(x[0].name, "Mine & yours");
         assert_eq!(x[0].songs[0].title, "Quote \"me\"");
-        assert_eq!(parse(to_jspf("J", &tracks).as_bytes(), None).unwrap()[0].songs[0].mbid, "m1");
-        assert_eq!(to_m3u("N", &tracks), "#EXTM3U\n#PLAYLIST:N\n#EXTINF:1,Art - Quote \"me\"\nArt/Alb/Quote \"me\"\n");
+        assert_eq!(
+            parse(to_jspf("J", &tracks).as_bytes(), None).unwrap()[0].songs[0].mbid,
+            "m1"
+        );
+        assert_eq!(
+            to_m3u("N", &tracks),
+            "#EXTM3U\n#PLAYLIST:N\n#EXTINF:1,Art - Quote \"me\"\nArt/Alb/Quote \"me\"\n"
+        );
     }
 
     #[test]
     fn entities_refused_and_apple_library_reads() {
         let bomb = r#"<?xml version="1.0"?><!DOCTYPE lolz [<!ENTITY lol "lol">]><playlist><trackList><track><title>&lol;</title></track></trackList></playlist>"#;
-        assert_eq!(parse(bomb.as_bytes(), Some("b.xspf")), Err(Refused::Entities));
+        assert_eq!(
+            parse(bomb.as_bytes(), Some("b.xspf")),
+            Err(Refused::Entities)
+        );
         let plist = r#"<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
@@ -555,7 +770,10 @@ mod tests {
 </dict></plist>"#;
         let p = parse(plist.as_bytes(), Some("Library.xml")).unwrap();
         assert_eq!(p.len(), 1);
-        assert_eq!((p[0].name.as_str(), p[0].songs[0].title.as_str()), ("Mine", "Song"));
+        assert_eq!(
+            (p[0].name.as_str(), p[0].songs[0].title.as_str()),
+            ("Mine", "Song")
+        );
     }
 
     #[test]

@@ -26,10 +26,21 @@ pub struct Req {
 impl Req {
     /// A GET.
     pub fn get(path: String, headers: Vec<(String, String)>) -> Req {
-        Req { method: "GET".into(), path, headers, body: None, content_type: String::new() }
+        Req {
+            method: "GET".into(),
+            path,
+            headers,
+            body: None,
+            content_type: String::new(),
+        }
     }
     /// With a JSON body.
-    pub fn json(method: &str, path: String, headers: Vec<(String, String)>, body: &serde_json::Value) -> Req {
+    pub fn json(
+        method: &str,
+        path: String,
+        headers: Vec<(String, String)>,
+        body: &serde_json::Value,
+    ) -> Req {
         Req {
             method: method.into(),
             path,
@@ -67,9 +78,34 @@ pub enum Cap {
 pub fn caps(kind: &str) -> Vec<Cap> {
     use Cap::*;
     match kind {
-        "jellyfin" => vec![Like, Playlists, EditPlaylists, InstantMix, PlayReporting, Transcode, SharePlaylists, Lyrics],
-        "emby" => vec![Like, Playlists, EditPlaylists, InstantMix, PlayReporting, Transcode],
-        "subsonic" => vec![Like, Playlists, EditPlaylists, PublicPlaylists, InstantMix, Lyrics, PlayReporting, Transcode],
+        "jellyfin" => vec![
+            Like,
+            Playlists,
+            EditPlaylists,
+            InstantMix,
+            PlayReporting,
+            Transcode,
+            SharePlaylists,
+            Lyrics,
+        ],
+        "emby" => vec![
+            Like,
+            Playlists,
+            EditPlaylists,
+            InstantMix,
+            PlayReporting,
+            Transcode,
+        ],
+        "subsonic" => vec![
+            Like,
+            Playlists,
+            EditPlaylists,
+            PublicPlaylists,
+            InstantMix,
+            Lyrics,
+            PlayReporting,
+            Transcode,
+        ],
         _ => vec![],
     }
 }
@@ -100,12 +136,24 @@ pub fn iso_to_ms(s: &str) -> i64 {
     // no zone: UTC, as 0.20.4 (more than 9 decimals cut)
     let cut = match t.find('.') {
         Some(dot) => {
-            let digits: String = t.get(dot + 1..).unwrap_or("").chars().take_while(|c| c.is_ascii_digit()).collect();
-            format!("{}.{}", t.get(..dot).unwrap_or(""), digits.chars().take(3).collect::<String>())
+            let digits: String = t
+                .get(dot + 1..)
+                .unwrap_or("")
+                .chars()
+                .take_while(|c| c.is_ascii_digit())
+                .collect();
+            format!(
+                "{}.{}",
+                t.get(..dot).unwrap_or(""),
+                digits.chars().take(3).collect::<String>()
+            )
         }
         None => t.to_string(),
     };
-    format!("{cut}Z").parse::<jiff::Timestamp>().map(|x| x.as_millisecond()).unwrap_or(0)
+    format!("{cut}Z")
+        .parse::<jiff::Timestamp>()
+        .map(|x| x.as_millisecond())
+        .unwrap_or(0)
 }
 
 /// A server's problem in plain words, from its status (0.20.4's `Library.friendly` for HTTP answers).
@@ -133,7 +181,8 @@ mod tests {
 
     #[test]
     fn whys() {
-        assert!(why_not("webdav", Cap::Playlists).starts_with("Playlists are saved on the server, and WebDAV folder"));
+        assert!(why_not("webdav", Cap::Playlists)
+            .starts_with("Playlists are saved on the server, and WebDAV folder"));
         assert!(caps("emby").iter().all(|c| *c != Cap::Lyrics));
     }
 }

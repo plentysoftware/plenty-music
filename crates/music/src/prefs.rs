@@ -110,7 +110,10 @@ pub fn defaults() -> Vec<(&'static str, Val)> {
         ("listen_history", Bool(true)),
         ("listen_offline", Bool(true)),
         ("offer_requests", Bool(true)),
-        ("link_services", set(&["appleMusic", "spotify", "youtubeMusic"])),
+        (
+            "link_services",
+            set(&["appleMusic", "spotify", "youtubeMusic"]),
+        ),
         ("ma_connect", Bool(true)),
         ("car_auto", Bool(true)),
         ("car_devices", set(&[])),
@@ -129,16 +132,28 @@ pub fn defaults() -> Vec<(&'static str, Val)> {
 
 /// A setting's default, if it's one of Music's.
 pub fn default_of(key: &str) -> Option<Val> {
-    defaults().into_iter().find(|(k, _)| *k == key).map(|(_, v)| v)
+    defaults()
+        .into_iter()
+        .find(|(k, _)| *k == key)
+        .map(|(_, v)| v)
 }
 
 /// The settings that are keys or tokens: locked on the phone, never in a settings file.
-pub const SECRETS: [&str; 5] = ["audd_token", "acr_key", "acr_secret", "odesli_key", "ma_token"];
+pub const SECRETS: [&str; 5] = [
+    "audd_token",
+    "acr_key",
+    "acr_secret",
+    "odesli_key",
+    "ma_token",
+];
 /// This phone's own: never sent anywhere, never taken from a file.
 pub const PHONE_ONLY: [&str; 3] = ["outputs", "downloaded_only", "recent_searches"];
 /// Privacy switches a file can only turn off: (key, its safe value).
-pub const PROTECTED: [(&str, bool); 3] =
-    [("carry_on", false), ("report_plays", false), ("listen_history", false)];
+pub const PROTECTED: [(&str, bool); 3] = [
+    ("carry_on", false),
+    ("report_plays", false),
+    ("listen_history", false),
+];
 /// Settings each speaker or car keeps (any name after the prefix).
 pub const PER_OUTPUT: [&str; 2] = ["eq_preset_", "eq_custom_"];
 /// Keys read on takeover, then dropped (handover §4 #32): nothing uses them.
@@ -169,7 +184,8 @@ const QUALITY: [&str; 5] = ["original", "320", "192", "128", "96"];
 
 /// The rules for Music's own text settings (`MusicPrefs.TEXT_RULES`); None: no rule of its own.
 pub fn text_rule(key: &str, v: &str) -> Option<bool> {
-    let word = |v: &str| v.chars().count() <= 40 && v.chars().all(|c| c.is_alphanumeric() || c == '_');
+    let word =
+        |v: &str| v.chars().count() <= 40 && v.chars().all(|c| c.is_alphanumeric() || c == '_');
     Some(match key {
         "wifi_quality" | "mobile_quality" | "download_quality" => QUALITY.contains(&v),
         "levelling" => ["album", "track", "off"].contains(&v),
@@ -199,12 +215,24 @@ pub fn int_ok(key: &str, v: i64) -> bool {
 /// The equaliser's presets (0.20.4's `Eq.PRESETS`), in order.
 pub const PRESETS: [(&str, [f32; 10]); 8] = [
     ("Flat", [0.0; 10]),
-    ("Bass boost", [6.0, 5.0, 4.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]),
-    ("Vocal", [-2.0, -1.0, 0.0, 2.0, 4.0, 4.0, 3.0, 1.0, 0.0, -1.0]),
+    (
+        "Bass boost",
+        [6.0, 5.0, 4.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    ),
+    (
+        "Vocal",
+        [-2.0, -1.0, 0.0, 2.0, 4.0, 4.0, 3.0, 1.0, 0.0, -1.0],
+    ),
     ("Car", [4.0, 3.0, 1.0, 0.0, -1.0, 0.0, 1.0, 2.0, 3.0, 3.0]),
     ("Treble", [0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 2.0, 4.0, 5.0, 6.0]),
-    ("Loudness", [5.0, 4.0, 2.0, 0.0, -1.0, 0.0, 0.0, 1.0, 3.0, 4.0]),
-    ("Podcast", [-4.0, -3.0, -1.0, 1.0, 3.0, 4.0, 3.0, 1.0, -1.0, -3.0]),
+    (
+        "Loudness",
+        [5.0, 4.0, 2.0, 0.0, -1.0, 0.0, 0.0, 1.0, 3.0, 4.0],
+    ),
+    (
+        "Podcast",
+        [-4.0, -3.0, -1.0, 1.0, 3.0, 4.0, 3.0, 1.0, -1.0, -3.0],
+    ),
     ("Custom", [0.0; 10]),
 ];
 
@@ -224,7 +252,10 @@ pub fn preset(name: &str) -> [f32; 10] {
 
 /// A speaker's custom levels from `eq_custom_<output>` ("1,2,…" ten of them; else all 0, as 0.20.4).
 pub fn custom_levels(text: &str) -> [f32; 10] {
-    let v: Vec<f32> = text.split(',').filter_map(|p| p.trim().parse().ok()).collect();
+    let v: Vec<f32> = text
+        .split(',')
+        .filter_map(|p| p.trim().parse().ok())
+        .collect();
     let mut out = [0.0; 10];
     if v.len() == 10 {
         for (o, x) in out.iter_mut().zip(v) {
@@ -274,7 +305,10 @@ pub fn setting_allowed(key: &str) -> bool {
 
 /// Whether a text value may come in from a file for `key`.
 pub fn text_allowed(key: &str, v: &str) -> bool {
-    if v.chars().count() > 20_000 || v.chars().any(|c| (c as u32) < 0x20 && c != '\n' && c != '\t') {
+    if v.chars().count() > 20_000
+        || v.chars()
+            .any(|c| (c as u32) < 0x20 && c != '\n' && c != '\t')
+    {
         return false;
     }
     if let Some(ok) = text_rule(key, v) {
@@ -341,7 +375,9 @@ impl Prefs {
     }
     /// A set (empty when none).
     pub fn set(&self, key: &str) -> BTreeSet<String> {
-        self.get(key).and_then(|v| v.as_set().cloned()).unwrap_or_default()
+        self.get(key)
+            .and_then(|v| v.as_set().cloned())
+            .unwrap_or_default()
     }
     /// Sets a value.
     pub fn put(&mut self, key: &str, v: Val) {
@@ -371,12 +407,28 @@ impl Prefs {
 
 /// Home's sections (`HomeLayout.SECTIONS`): id, name, its short line, in the starting order.
 pub const SECTIONS: [(&str, &str, &str); 6] = [
-    ("pinned", "Pinned", "Albums, artists and playlists you pinned"),
-    ("jump", "Jump back in", "Liked songs and albums you played lately"),
-    ("mixes", "Mixes for you", "Shuffled mixes made from your own library"),
+    (
+        "pinned",
+        "Pinned",
+        "Albums, artists and playlists you pinned",
+    ),
+    (
+        "jump",
+        "Jump back in",
+        "Liked songs and albums you played lately",
+    ),
+    (
+        "mixes",
+        "Mixes for you",
+        "Shuffled mixes made from your own library",
+    ),
     ("added", "Recently added", "New albums in your library"),
     ("played", "Recently played", "The songs you played last"),
-    ("carry", "Carry on", "Pick up where you left off on another phone or tablet"),
+    (
+        "carry",
+        "Carry on",
+        "Pick up where you left off on another phone or tablet",
+    ),
 ];
 
 /// Home's sections in the person's order, each with whether it shows; new ones join at the end, on.
@@ -554,7 +606,10 @@ mod tests {
     #[test]
     fn protected_only_turned_off() {
         assert!(check_incoming("carry_on", &Val::Bool(true)).is_none());
-        assert_eq!(check_incoming("carry_on", &Val::Bool(false)), Some(Val::Bool(false)));
+        assert_eq!(
+            check_incoming("carry_on", &Val::Bool(false)),
+            Some(Val::Bool(false))
+        );
         assert!(check_incoming("merge", &Val::Bool(false)).is_some());
     }
 
@@ -565,7 +620,10 @@ mod tests {
         assert!(speaker_value_ok("eq_custom_x", "1,2,3,4,5,6,7,8,9,-12"));
         assert!(!speaker_value_ok("eq_custom_x", "1,2,3"));
         assert!(!speaker_value_ok("eq_custom_x", "13,2,3,4,5,6,7,8,9,0"));
-        assert_eq!(custom_text(&custom_levels("3,0,0,0,0,0,0,0,0,-1.5")), "3.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-1.5");
+        assert_eq!(
+            custom_text(&custom_levels("3,0,0,0,0,0,0,0,0,-1.5")),
+            "3.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-1.5"
+        );
     }
 
     #[test]
@@ -581,9 +639,27 @@ mod tests {
     fn pins_twelve_at_most() {
         let mut list = Vec::new();
         for i in 0..12 {
-            assert!(toggle_pin(&mut list, Pin { kind: "album".into(), source_id: "a".into(), id: i.to_string(), name: "x".into(), cover: None }));
+            assert!(toggle_pin(
+                &mut list,
+                Pin {
+                    kind: "album".into(),
+                    source_id: "a".into(),
+                    id: i.to_string(),
+                    name: "x".into(),
+                    cover: None
+                }
+            ));
         }
-        assert!(!toggle_pin(&mut list, Pin { kind: "album".into(), source_id: "a".into(), id: "99".into(), name: "x".into(), cover: None }));
+        assert!(!toggle_pin(
+            &mut list,
+            Pin {
+                kind: "album".into(),
+                source_id: "a".into(),
+                id: "99".into(),
+                name: "x".into(),
+                cover: None
+            }
+        ));
         let text = pins_text(&list);
         assert_eq!(pins_from(&text), list);
         assert!(text.starts_with(r#"[{"kind":"album","sourceId":"a","id":"11","name":"x"}"#));
@@ -597,6 +673,9 @@ mod tests {
         }
         assert_eq!(v.len(), 8);
         assert_eq!(v[0], "i");
-        assert!(!v.contains(&"a".to_string()) || v.iter().filter(|x| x.eq_ignore_ascii_case("a")).count() == 1);
+        assert!(
+            !v.contains(&"a".to_string())
+                || v.iter().filter(|x| x.eq_ignore_ascii_case("a")).count() == 1
+        );
     }
 }

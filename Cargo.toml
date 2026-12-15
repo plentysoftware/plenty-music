@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/music", "crates/logic"]
+members = ["crates/music"]
 # the app builds for Android with the Slint fork: its own workspace, as Plenty Core's sample and the other apps
 exclude = ["crates/app", "plenty-core", "plenty-apps"]
 

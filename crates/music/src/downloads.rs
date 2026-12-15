@@ -86,7 +86,13 @@ pub fn pending_text(list: &[(String, bool)]) -> String {
 pub fn safe_name(key: &str) -> String {
     let s: String = key
         .chars()
-        .map(|c| if c.is_ascii_alphanumeric() || "._-".contains(c) { c } else { '_' })
+        .map(|c| {
+            if c.is_ascii_alphanumeric() || "._-".contains(c) {
+                c
+            } else {
+                '_'
+            }
+        })
         .collect();
     let n = s.chars().count();
     s.chars().skip(n.saturating_sub(120)).collect()
@@ -101,12 +107,21 @@ pub fn estimate_bytes(t: &Track, quality: &str, known: Option<i64>) -> i64 {
         .parse::<i64>()
         .ok()
         .unwrap_or(if t.bitrate > 0 { t.bitrate } else { 900 });
-    let secs = if t.duration_ms > 0 { t.duration_ms / 1000 } else { 240 };
+    let secs = if t.duration_ms > 0 {
+        t.duration_ms / 1000
+    } else {
+        240
+    };
     kbps * 1000 / 8 * secs
 }
 
 /// Which wanted songs fit the limit ("25" songs, or "2g"), counting songs downloaded by hand against a size limit.
-pub fn choose(wanted: &[(String, i64)], limit: &str, manual_bytes: i64, known: &HashMap<String, i64>) -> Vec<String> {
+pub fn choose(
+    wanted: &[(String, i64)],
+    limit: &str,
+    manual_bytes: i64,
+    known: &HashMap<String, i64>,
+) -> Vec<String> {
     let song_limit: Option<usize> = limit.parse().ok();
     let byte_limit = match limit.strip_suffix('g') {
         Some(g) => g.parse::<i64>().unwrap_or(2) * 1_000_000_000 - manual_bytes,
@@ -157,7 +172,7 @@ pub fn smart_wanted(
     let mut wanted: Vec<Track> = playlist_songs;
     if rules.liked {
         let mut v: Vec<&Track> = all.iter().copied().filter(|t| t.liked).collect();
-        v.sort_by(|a, b| b.added.cmp(&a.added));
+        v.sort_by_key(|t| std::cmp::Reverse(t.added));
         wanted.extend(v.into_iter().cloned());
     }
     if rules.most {
@@ -168,7 +183,7 @@ pub fn smart_wanted(
             }
         }
         let mut v: Vec<&Track> = all.iter().copied().filter(|t| t.play_count > 0).collect();
-        v.sort_by(|a, b| b.play_count.cmp(&a.play_count));
+        v.sort_by_key(|t| std::cmp::Reverse(t.play_count));
         wanted.extend(v.into_iter().take(200).cloned());
     }
     if rules.new {
@@ -177,7 +192,7 @@ pub fn smart_wanted(
             .copied()
             .filter(|t| t.added > now - 14 * 86_400_000)
             .collect();
-        v.sort_by(|a, b| b.added.cmp(&a.added));
+        v.sort_by_key(|t| std::cmp::Reverse(t.added));
         wanted.extend(v.into_iter().cloned());
     }
     wanted
@@ -200,20 +215,33 @@ mod tests {
     #[test]
     fn song_limit() {
         let wanted: Vec<(String, i64)> = (1..=10).map(|i| (format!("k{i}"), 5_000_000)).collect();
-        assert_eq!(choose(&wanted, "3", 0, &HashMap::new()), vec!["k1", "k2", "k3"]);
+        assert_eq!(
+            choose(&wanted, "3", 0, &HashMap::new()),
+            vec!["k1", "k2", "k3"]
+        );
     }
 
     #[test]
     fn byte_limit_counts_manual_downloads() {
         let wanted: Vec<(String, i64)> = (1..=10).map(|i| (format!("k{i}"), 300_000_000)).collect();
-        assert_eq!(choose(&wanted, "1g", 500_000_000, &HashMap::new()), vec!["k1"]);
+        assert_eq!(
+            choose(&wanted, "1g", 500_000_000, &HashMap::new()),
+            vec!["k1"]
+        );
     }
 
     #[test]
     fn no_repeats_and_skips_too_big() {
-        let w = vec![("a".to_string(), 1), ("a".to_string(), 1), ("b".to_string(), 1)];
+        let w = vec![
+            ("a".to_string(), 1),
+            ("a".to_string(), 1),
+            ("b".to_string(), 1),
+        ];
         assert_eq!(choose(&w, "25", 0, &HashMap::new()), vec!["a", "b"]);
-        let w = vec![("big".to_string(), 2_000_000_000), ("small".to_string(), 10)];
+        let w = vec![
+            ("big".to_string(), 2_000_000_000),
+            ("small".to_string(), 10),
+        ];
         assert_eq!(choose(&w, "1g", 0, &HashMap::new()), vec!["small"]);
     }
 
@@ -224,14 +252,21 @@ mod tests {
         assert_eq!(write(&list), text);
         assert!(read(text, |_| false).is_empty());
         let p = pending_from("m a|1\ns b|2\n\n");
-        assert_eq!(p, vec![("a|1".to_string(), true), ("b|2".to_string(), false)]);
+        assert_eq!(
+            p,
+            vec![("a|1".to_string(), true), ("b|2".to_string(), false)]
+        );
         assert_eq!(pending_text(&p), "m a|1\ns b|2");
         assert_eq!(safe_name("a|1 x/y"), "a_1_x_y");
     }
 
     #[test]
     fn estimates() {
-        let t = Track { duration_ms: 200_000, bitrate: 320, ..Track::default() };
+        let t = Track {
+            duration_ms: 200_000,
+            bitrate: 320,
+            ..Track::default()
+        };
         assert_eq!(estimate_bytes(&t, "original", None), 320 * 1000 / 8 * 200);
         assert_eq!(estimate_bytes(&t, "128", None), 128 * 1000 / 8 * 200);
         assert_eq!(size_words(1_200_000_000), "1.2 GB");

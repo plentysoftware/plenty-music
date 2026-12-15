@@ -85,7 +85,9 @@ pub fn requests(v: &Value) -> Vec<Request> {
                     artist: json::s(r, "artist"),
                     kind: json::s(r, "kind"),
                     status: json::s(r, "status"),
-                    at: json::s(r, "at").parse().unwrap_or_else(|_| json::i(r, "at")),
+                    at: json::s(r, "at")
+                        .parse()
+                        .unwrap_or_else(|_| json::i(r, "at")),
                     ready_at: json::i(r, "readyAt"),
                 })
                 .collect()
@@ -95,12 +97,20 @@ pub fn requests(v: &Value) -> Vec<Request> {
 
 /// Requests that arrived since `since` (for "It's here").
 pub fn arrived_since(list: &[Request], since: i64) -> Vec<&Request> {
-    list.iter().filter(|r| r.status == "ready" && r.ready_at > since).collect()
+    list.iter()
+        .filter(|r| r.status == "ready" && r.ready_at > since)
+        .collect()
 }
 
 /// A links lookup's body.
 pub fn links_body(f: &Found) -> Value {
-    let link = |k: &str| f.links.iter().find(|(x, _)| x == k).map(|(_, v)| v.clone()).unwrap_or_default();
+    let link = |k: &str| {
+        f.links
+            .iter()
+            .find(|(x, _)| x == k)
+            .map(|(_, v)| v.clone())
+            .unwrap_or_default()
+    };
     json!({"title": f.title, "artist": f.artist, "isrc": f.isrc, "appleMusic": link("appleMusic"), "spotify": link("spotify")})
 }
 
@@ -108,18 +118,31 @@ pub fn links_body(f: &Found) -> Value {
 pub fn links_answer(v: &Value) -> Vec<(String, String)> {
     v.as_object()
         .and_then(|o| json::o(o, "links"))
-        .map(|l| l.iter().filter_map(|(k, v)| v.as_str().filter(|s| !s.is_empty()).map(|s| (k.clone(), s.to_string()))).collect())
+        .map(|l| {
+            l.iter()
+                .filter_map(|(k, v)| {
+                    v.as_str()
+                        .filter(|s| !s.is_empty())
+                        .map(|s| (k.clone(), s.to_string()))
+                })
+                .collect()
+        })
         .unwrap_or_default()
 }
 
 /// The finds in `GET /api/v1/music/finds`.
 pub fn finds(v: &Value) -> Vec<Found> {
-    v.as_object().map(|o| json::objs(o, "finds").map(Found::from_server).collect()).unwrap_or_default()
+    v.as_object()
+        .map(|o| json::objs(o, "finds").map(Found::from_server).collect())
+        .unwrap_or_default()
 }
 
 /// The features in the server's hello.
 pub fn features(hello: &Value) -> Vec<String> {
-    hello.as_object().map(|o| json::strings(o, "features")).unwrap_or_default()
+    hello
+        .as_object()
+        .map(|o| json::strings(o, "features"))
+        .unwrap_or_default()
 }
 
 /// A sign-in refusal through Plenty Connect, in words, and whether typing a password is the way on (0.20.4's
@@ -143,15 +166,22 @@ mod tests {
 
     #[test]
     fn the_config() {
-        let c = config(&json!({"requests":true,"approval":true,"musicAssistant":{"url":"http://ma:8095","token":"t"},"links":true}));
+        let c = config(
+            &json!({"requests":true,"approval":true,"musicAssistant":{"url":"http://ma:8095","token":"t"},"links":true}),
+        );
         assert!(c.requests && c.approval && c.links && !c.whole_artist);
-        assert_eq!(c.music_assistant, Some(("http://ma:8095".into(), "t".into())));
+        assert_eq!(
+            c.music_assistant,
+            Some(("http://ma:8095".into(), "t".into()))
+        );
         assert_eq!(config(&json!(null)), Config::default());
     }
 
     #[test]
     fn requests_and_ready() {
-        let r = requests(&json!({"requests":[{"title":"A","artist":"B","kind":"album","status":"ready","at":"5","readyAt":10},{"title":"C","status":"pending","at":7}]}));
+        let r = requests(
+            &json!({"requests":[{"title":"A","artist":"B","kind":"album","status":"ready","at":"5","readyAt":10},{"title":"C","status":"pending","at":7}]}),
+        );
         assert_eq!(r[0].at, 5);
         assert_eq!(r[1].at, 7);
         assert_eq!(arrived_since(&r, 9).len(), 1);
@@ -161,7 +191,12 @@ mod tests {
     #[test]
     fn sign_in_words() {
         assert!(refusal("no-quick-connect", 409, None).unwrap().1);
-        assert_eq!(refusal("quick-connect-failed", 409, Some("Jellyfin said no")).unwrap().0, "Jellyfin said no");
+        assert_eq!(
+            refusal("quick-connect-failed", 409, Some("Jellyfin said no"))
+                .unwrap()
+                .0,
+            "Jellyfin said no"
+        );
         assert!(!refusal("not-linked", 403, None).unwrap().1);
         assert!(!refusal("taken", 403, None).unwrap().1);
         assert!(refusal("quick-connect-off", 403, None).unwrap().1);

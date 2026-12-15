@@ -63,7 +63,10 @@ impl Account {
             password: json::s(o, "password"),
             away_url: json::s(o, "awayUrl"),
             path: json::s(o, "path"),
-            enabled: o.get("enabled").map(|v| v != &Value::Bool(false)).unwrap_or(true),
+            enabled: o
+                .get("enabled")
+                .map(|v| v != &Value::Bool(false))
+                .unwrap_or(true),
             server_name: json::s(o, "serverName"),
         }
     }
@@ -423,7 +426,10 @@ impl Playlist {
             name: json::s(o, "name"),
             track_count: json::i(o, "trackCount"),
             cover: json::opt_s(o, "cover"),
-            can_edit: o.get("canEdit").map(|v| v != &Value::Bool(false)).unwrap_or(true),
+            can_edit: o
+                .get("canEdit")
+                .map(|v| v != &Value::Bool(false))
+                .unwrap_or(true),
             owner: json::s(o, "owner"),
             duration_ms: json::i(o, "durationMs"),
         }
@@ -480,7 +486,9 @@ impl Snapshot {
             at: json::i(o, "at"),
             albums: json::objs(o, "albums").map(Album::from_json).collect(),
             artists: json::objs(o, "artists").map(Artist::from_json).collect(),
-            playlists: json::objs(o, "playlists").map(Playlist::from_json).collect(),
+            playlists: json::objs(o, "playlists")
+                .map(Playlist::from_json)
+                .collect(),
             tracks: json::objs(o, "tracks").map(Track::from_json).collect(),
         }
     }
@@ -492,13 +500,22 @@ impl Snapshot {
             &Out::new()
                 .s("sourceId", &self.source_id)
                 .i("at", self.at)
-                .v("albums", list(self.albums.iter().map(Album::to_json).collect()))
-                .v("artists", list(self.artists.iter().map(Artist::to_json).collect()))
+                .v(
+                    "albums",
+                    list(self.albums.iter().map(Album::to_json).collect()),
+                )
+                .v(
+                    "artists",
+                    list(self.artists.iter().map(Artist::to_json).collect()),
+                )
                 .v(
                     "playlists",
                     list(self.playlists.iter().map(Playlist::to_json).collect()),
                 )
-                .v("tracks", list(self.tracks.iter().map(Track::to_json).collect()))
+                .v(
+                    "tracks",
+                    list(self.tracks.iter().map(Track::to_json).collect()),
+                )
                 .value(),
         )
     }

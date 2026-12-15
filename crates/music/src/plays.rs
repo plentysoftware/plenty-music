@@ -71,14 +71,17 @@ impl Play {
     }
     /// One line of `plays.jsonl` (with its newline).
     pub fn line(&self) -> String {
-        format!("{}\n", json::text(&serde_json::Value::Object(self.to_json())))
+        format!(
+            "{}\n",
+            json::text(&serde_json::Value::Object(self.to_json()))
+        )
     }
 }
 
 /// Reads `plays.jsonl` (lines that aren't plays are left out, as 0.20.4).
 pub fn read(text: &str) -> Vec<Play> {
     text.lines()
-        .filter_map(|l| json::parse(l))
+        .filter_map(json::parse)
         .filter_map(|v| v.as_object().map(Play::from_json))
         .collect()
 }
@@ -101,8 +104,12 @@ pub fn top(plays: &[Play], since: i64, limit: usize) -> Vec<(Play, usize)> {
         }
     }
     // stable, as Kotlin's sortedByDescending
-    groups.sort_by(|a, b| b.2.cmp(&a.2));
-    groups.into_iter().take(limit).map(|(_, p, n)| (p, n)).collect()
+    groups.sort_by_key(|g| std::cmp::Reverse(g.2));
+    groups
+        .into_iter()
+        .take(limit)
+        .map(|(_, p, n)| (p, n))
+        .collect()
 }
 
 /// Your listening story for a period.
@@ -143,13 +150,22 @@ pub fn story(plays: &[Play], since: i64, hour_of: impl Fn(i64) -> usize) -> Stor
             None => artists.push((k, vec![p])),
         }
     }
-    let best = artists.iter().fold(None::<&(String, Vec<&Play>)>, |b, x| match b {
-        Some(y) if y.1.len() >= x.1.len() => Some(y),
-        _ => Some(x),
-    });
+    let best = artists
+        .iter()
+        .fold(None::<&(String, Vec<&Play>)>, |b, x| match b {
+            Some(y) if y.1.len() >= x.1.len() => Some(y),
+            _ => Some(x),
+        });
     let top_artist = best
         .and_then(|(_, v)| v.first())
-        .map(|p| p.artist.split([',', '&']).next().unwrap_or("").trim().to_string())
+        .map(|p| {
+            p.artist
+                .split([',', '&'])
+                .next()
+                .unwrap_or("")
+                .trim()
+                .to_string()
+        })
         .unwrap_or_default();
     let mut songs: Vec<&str> = list.iter().map(|p| p.key.as_str()).collect();
     songs.sort_unstable();
@@ -157,7 +173,10 @@ pub fn story(plays: &[Play], since: i64, hour_of: impl Fn(i64) -> usize) -> Stor
     let busiest = hourly
         .iter()
         .enumerate()
-        .fold((0usize, 0usize), |(bi, bv), (i, v)| if *v > bv { (i, *v) } else { (bi, bv) })
+        .fold(
+            (0usize, 0usize),
+            |(bi, bv), (i, v)| if *v > bv { (i, *v) } else { (bi, bv) },
+        )
         .0;
     Story {
         hours: list.iter().map(|p| p.ms).sum::<i64>() as f64 / 3_600_000.0,
@@ -200,7 +219,11 @@ mod tests {
 
     #[test]
     fn skips_dont_count() {
-        let t = Track { source_id: "a".into(), id: "1".into(), ..Track::default() };
+        let t = Track {
+            source_id: "a".into(),
+            id: "1".into(),
+            ..Track::default()
+        };
         assert!(Play::of(&t, 9_999, 0).is_none());
         let p = Play::of(&t, 10_000, 5).unwrap();
         assert_eq!(p.to_json().get("cover"), None);
