@@ -16,6 +16,48 @@ use plenty_sync::phone::keep::Sealer;
 
 use crate::MusicWindow;
 
+/// Plenty Connect's client, made once.
+static CLIENT: OnceLock<Option<Arc<plenty_sync::Client>>> = OnceLock::new();
+
+/// The client: its details in a plenty-store in the app's own folder (`connect`), signing with the Keystore key
+/// 0.20.4 made, the same install and phone group as 0.20.4, so a joined phone stays joined (Plenty Core's takeover
+/// reads 0.20.4's join details once).
+fn client(p: &ShellPhone) -> Option<Arc<plenty_sync::Client>> {
+    CLIENT
+        .get_or_init(|| {
+            let files = p.files()?;
+            let store = Arc::new(plenty_store::Store::open(&files.join("connect")).ok()?);
+            if let Some(dir) = files.parent() {
+                let left = plenty_store::takeover::read_left(dir, &["plenty_connect"]);
+                if let Some(old) = left.prefs.get("plenty_connect") {
+                    let old: std::collections::BTreeMap<String, serde_json::Value> =
+                        old.iter().map(|(k, v)| (k.clone(), v.plain())).collect();
+                    let n = plenty_sync::client::take_over(store.as_ref(), &old).unwrap_or(0);
+                    p.log(&format!("connect: took over {n} details"));
+                }
+            }
+            let key = plenty_shell::android::KeystoreKey::for_phone(
+                p,
+                &plenty_shell::key_alias(music_logic::APP),
+            )
+            .ok()?;
+            let info = plenty_sync::AppInfo {
+                app: music_logic::APP.into(),
+                version: music_logic::VERSION.into(),
+                group: plenty_shell::phone::group(p),
+                install: plenty_shell::phone::install(p),
+            };
+            Some(Arc::new(plenty_sync::Client::new(
+                info,
+                Arc::new(plenty_sync::http::UreqHttp::new()),
+                Arc::new(key),
+                store,
+                Arc::new(plenty_sync::SystemClock),
+            )))
+        })
+        .clone()
+}
+
 /// The network, made once.
 static HTTP: OnceLock<Arc<dyn Http>> = OnceLock::new();
 
@@ -147,6 +189,51 @@ impl crate::AppPhone for Android<'static> {
             music_logic::widgets::NOW_PLAYING
         };
         plenty_shell::widget::can_pin(self.0) && plenty_shell::widget::request_pin(self.0, receiver)
+    }
+    fn ask_fingerprint(&self, then: Box<dyn FnOnce(i32) + Send>) {
+        let title = plenty_ui::words::word("plenty_core_lock_fingerprint").to_string();
+        let cancel = plenty_ui::words::word("cancel").to_string();
+        let _ = plenty_shell::biometric::ask(self.0, &title, &cancel, move |a| {
+            then(match a {
+                plenty_shell::biometric::Answer::Yes => 1,
+                plenty_shell::biometric::Answer::No => 0,
+                plenty_shell::biometric::Answer::NotHere => -1,
+            });
+        });
+    }
+    fn nearby(&self) -> Option<(String, String)> {
+        let host = plenty_shell::net::local_address(self.0)?.to_string();
+        Some((host, plenty_shell::phone::package(self.0)?))
+    }
+    fn scan_code(&self, prompt: &str, then: Box<dyn FnOnce(Option<String>) + Send>) {
+        let _ = plenty_shell::files::pick(
+            self.0,
+            &plenty_shell::files::Pick::Code(prompt.into()),
+            then,
+        );
+    }
+    fn client(&self) -> Option<Arc<plenty_sync::Client>> {
+        client(self.0)
+    }
+    fn device_name(&self) -> String {
+        plenty_shell::phone::device_name(self.0)
+    }
+    fn joined_here(&self) -> Option<(String, plenty_sync::family::Status)> {
+        plenty_shell::family::joined_here(self.0)
+    }
+    fn code_from(&self, package: &str) -> Result<plenty_sync::link::JoinLink, String> {
+        let answer = plenty_shell::family::ask(self.0, package, "code", None, None);
+        plenty_sync::family::code_from(answer.as_ref())
+    }
+    fn every(&self, job: &str, minutes: i64) {
+        if minutes > 0 {
+            let _ = plenty_shell::background::schedule(
+                self.0,
+                &format!("{job}_every"),
+                plenty_shell::background::When::Every(minutes.max(15)),
+                true,
+            );
+        }
     }
     fn schedule_smart(&self, on: bool) {
         schedule_smart(self.0, on);
@@ -287,6 +374,12 @@ fn background_hook(job: &str, p: &ShellPhone) -> bool {
         http: &h,
         check: &check,
     };
+    if job.starts_with(crate::connect::JOB) {
+        if let Some(c) = client(p) {
+            let _ = crate::connect::round(&mut k, &c, crate::now_ms());
+        }
+        return true;
+    }
     if job.starts_with(music_logic::downloads::SMART_JOB) {
         let songs: Vec<music::model::Track> = music_logic::downloads::smart_playlists(&k)
             .iter()
@@ -356,11 +449,15 @@ fn widget_hook(
 
 /// Where the app was asked to open (the widgets, the tile, Android's app-settings button), or None.
 fn opened_place(phone: &ShellPhone) -> Option<String> {
-    plenty_shell::widget::opened_at(phone, &[]).or_else(|| {
-        (plenty_shell::widget::opened_action(phone).as_deref()
-            == Some(plenty_shell::widget::SETTINGS_ACTION))
-        .then(|| "settings".to_string())
-    })
+    plenty_shell::widget::opened_at(phone, &[])
+        .or_else(|| {
+            plenty_shell::widget::opened_link(phone, "plentyconnect").map(|l| format!("join:{l}"))
+        })
+        .or_else(|| {
+            (plenty_shell::widget::opened_action(phone).as_deref()
+                == Some(plenty_shell::widget::SETTINGS_ACTION))
+            .then(|| "settings".to_string())
+        })
 }
 
 /// A playlist shared in as text, or an M3U or XSPF file opened with Music.
@@ -390,8 +487,100 @@ fn hand_opened(phone: &'static ShellPhone) {
 
 fn notification_hook(_action: &str, _note: i32, _p: &ShellPhone) {}
 
-fn door_hook(_p: &ShellPhone) -> Option<Box<dyn plenty_sync::family::Door + '_>> {
-    None
+/// Music's family door: other Plenty apps here ask whether it's joined, ask it to sync, for a join code, to join
+/// and to leave. Music has no phone-to-phone pairings of its own yet (Sync with another device), so none are listed.
+struct MusicDoor<'a>(&'a ShellPhone);
+
+impl plenty_sync::family::Door for MusicDoor<'_> {
+    fn status(&self) -> plenty_sync::family::Status {
+        let c = client(self.0);
+        let phone = Android(self.0);
+        let k = phone.app_dir().map(|d| Kept::load(&d, &phone));
+        plenty_sync::family::Status {
+            joined: c.as_ref().is_some_and(|c| c.is_joined()),
+            server: c.as_ref().and_then(|c| c.server_id()),
+            house: c.as_ref().and_then(|c| c.server_name()),
+            person: c.as_ref().and_then(|c| c.person_name()),
+            device: c.as_ref().and_then(|c| c.device_name()),
+            last_sync: k
+                .as_ref()
+                .and_then(|k| k.state.get("connect_last_sync").and_then(|v| v.as_int()))
+                .unwrap_or(0),
+            problem: k
+                .as_ref()
+                .map(|k| k.state_text("connect_problem"))
+                .filter(|p| !p.is_empty()),
+            can: Vec::new(),
+            group: plenty_shell::phone::group(self.0),
+        }
+    }
+    fn can_sync_now(&self) -> bool {
+        true
+    }
+    fn sync(&self, _resync: bool) {
+        Android(self.0).run_job(crate::connect::JOB, true);
+    }
+    fn code(&self, app: &str) -> Result<Option<String>, String> {
+        let c = client(self.0).ok_or_else(|| "not joined".to_string())?;
+        let codes = c.join_codes(&[app]).map_err(|e| e.message)?;
+        Ok(codes.into_iter().find(|(a, _)| a == app).map(|(_, l)| l))
+    }
+    fn join(
+        &self,
+        link: &plenty_sync::link::JoinLink,
+        device: &str,
+        interval: Option<i32>,
+    ) -> Result<(), String> {
+        let c = client(self.0).ok_or_else(|| "no client".to_string())?;
+        let name = if device.is_empty() {
+            plenty_shell::phone::device_name(self.0)
+        } else {
+            device.to_string()
+        };
+        c.join(link, &name, None).map_err(|e| e.message)?;
+        if let Some(m) = interval {
+            self.interval(m);
+        }
+        Android(self.0).run_job(crate::connect::JOB, true);
+        Ok(())
+    }
+    fn leave(&self) {
+        if let Some(c) = client(self.0) {
+            let _ = c.leave(false);
+        }
+        let phone = Android(self.0);
+        if let Some(d) = phone.app_dir() {
+            let mut k = Kept::load(&d, &phone);
+            music_logic::connect::left(&mut k);
+        }
+    }
+    fn pairings(&self) -> Vec<plenty_sync::family::Pairing> {
+        Vec::new()
+    }
+    fn unpair(&self, _id: &str) -> bool {
+        false
+    }
+    fn interval(&self, minutes: i32) {
+        let phone = Android(self.0);
+        if let Some(d) = phone.app_dir() {
+            let mut k = Kept::load(&d, &phone);
+            k.state.insert(
+                "connect_every".into(),
+                music::prefs::Val::Long(i64::from(minutes)),
+            );
+            let _ = k.save_state();
+        }
+        let _ = plenty_shell::background::schedule(
+            self.0,
+            &format!("{}_every", crate::connect::JOB),
+            plenty_shell::background::When::Every(i64::from(minutes).max(15)),
+            true,
+        );
+    }
+}
+
+fn door_hook(p: &ShellPhone) -> Option<Box<dyn plenty_sync::family::Door + '_>> {
+    Some(Box::new(MusicDoor(p)))
 }
 
 // The name android-activity's NativeActivity looks for (reviewed: it only starts the app).
@@ -399,7 +588,17 @@ fn door_hook(_p: &ShellPhone) -> Option<Box<dyn plenty_sync::family::Door + '_>>
 #[no_mangle]
 fn android_main(app: slint::android::AndroidApp) {
     let app2 = app.clone();
-    if slint::android::init(app).is_err() {
+    let listened = slint::android::init_with_event_listener(app, |e| {
+        use slint::android::android_activity::{MainEvent, PollEvent};
+        match e {
+            PollEvent::Main(MainEvent::Stop) => crate::lifecycle(false),
+            PollEvent::Main(MainEvent::Start) | PollEvent::Main(MainEvent::Resume { .. }) => {
+                crate::lifecycle(true)
+            }
+            _ => {}
+        }
+    });
+    if listened.is_err() {
         return;
     }
     let Ok(phone) = ShellPhone::kept(&app2) else {

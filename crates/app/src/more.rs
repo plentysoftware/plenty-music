@@ -155,6 +155,9 @@ fn toggle_row(title: &str, on: bool, act: &str) -> (Row, String) {
 
 // ------------------------------------------------------------------ pages of rows (screen 15)
 
+/// A section's rows, each with what tapping it does.
+type Rows = Vec<(Row, String)>;
+
 /// What a page shows.
 #[derive(Default)]
 struct View {
@@ -162,7 +165,7 @@ struct View {
     header: String,
     line: String,
     qr: Option<String>,
-    sections: Vec<(Option<String>, Vec<(Row, String)>)>,
+    sections: Vec<(Option<String>, Rows)>,
     buttons: Vec<(String, String)>,
     note: String,
     more: bool,
@@ -1768,6 +1771,8 @@ pub fn open_at(win: &MusicWindow, st: &mut Ui, place: &str) {
         if widgets::may_listen(&st.k, place) {
             crate::start_listening(win, st);
         }
+    } else if let Some(link) = place.strip_prefix("join:") {
+        crate::connect::start_join(win, st, link);
     } else if place == "car" {
         open_car(win, st);
     } else if place == "settings" {

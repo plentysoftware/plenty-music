@@ -40,9 +40,12 @@ pub use ui::*;
 
 plenty_ui::slint_glue!(MusicWindow, app_icon);
 plenty_ui::colour_glue!(MusicWindow, 6);
+plenty_ui::lock_glue!(MusicWindow);
 
 #[cfg(target_os = "android")]
 mod android;
+mod connect;
+mod glue;
 pub mod more;
 pub mod work;
 
@@ -122,6 +125,36 @@ pub trait AppPhone: Phone {
     fn widgets_changed(&self) {}
     /// Smart downloads come round every 6 hours (on) or stop (off).
     fn schedule_smart(&self, _on: bool) {}
+    /// Android's fingerprint prompt for App lock: 1 recognised, 0 cancelled, -1 none set up.
+    fn ask_fingerprint(&self, then: Box<dyn FnOnce(i32) + Send>) {
+        then(-1);
+    }
+    /// This phone's Wi-Fi address and the app's package, for Transfer to a phone nearby.
+    fn nearby(&self) -> Option<(String, String)> {
+        None
+    }
+    /// Scans a QR code with the camera (Transfer's code from the other phone).
+    fn scan_code(&self, _prompt: &str, then: Box<dyn FnOnce(Option<String>) + Send>) {
+        then(None);
+    }
+    /// Plenty Connect's client (None on a computer).
+    fn client(&self) -> Option<Arc<plenty_sync::Client>> {
+        None
+    }
+    /// This phone's name for Plenty Connect.
+    fn device_name(&self) -> String {
+        self.model()
+    }
+    /// Another Plenty app on this phone that has joined, and how it's joined.
+    fn joined_here(&self) -> Option<(String, plenty_sync::family::Status)> {
+        None
+    }
+    /// A join code from the Plenty app that has joined.
+    fn code_from(&self, _package: &str) -> Result<plenty_sync::link::JoinLink, String> {
+        Err("That app couldn't be asked".into())
+    }
+    /// Runs a background job every so many minutes.
+    fn every(&self, _job: &str, _minutes: i64) {}
     /// Opens a file the person picks.
     fn pick_file(&self, _mime: &str, then: Box<dyn FnOnce(Option<Vec<u8>>) + Send>) {
         then(None);
@@ -213,12 +246,18 @@ impl Ui {
             credits: pages::credits(),
             internet: true,
             your_data: Vec::new(),
-            lock: (false, 0),
+            lock: {
+                let l = lock_of(&self.k);
+                (l.on, l.after_ms)
+            },
             online: Vec::new(),
         }
     }
 
     fn own_page(&self, id: &str) -> Option<Page> {
+        if id == plenty_ui::settings::ids::CONNECT {
+            return connect::page(self);
+        }
         pages::page(&self.k, self.phone.as_ref(), id, false)
     }
 
@@ -239,6 +278,42 @@ impl Ui {
     fn current_key(&self) -> Option<String> {
         self.player.queue.current().map(str::to_string)
     }
+}
+
+/// App lock as kept (0.20.4's `plenty_lock_…`, taken over).
+fn lock_of(k: &Kept) -> plenty_ui::lock::Lock {
+    k.state
+        .get("lock")
+        .and_then(|v| v.as_text().map(str::to_string))
+        .and_then(|t| serde_json::from_str::<serde_json::Map<String, serde_json::Value>>(&t).ok())
+        .map(|m| plenty_ui::lock::Lock::from_prefs(&m))
+        .unwrap_or_default()
+}
+
+/// Keeps App lock.
+fn keep_lock(k: &mut Kept, l: &plenty_ui::lock::Lock) {
+    k.state.insert(
+        "lock".into(),
+        Val::Text(serde_json::Value::Object(l.to_prefs()).to_string()),
+    );
+    let _ = k.save_state();
+}
+
+thread_local! {
+    /// What Android's Stop and Start do (set once the window is wired).
+    static LIFE: RefCell<Option<Box<dyn Fn(bool)>>> = const { RefCell::new(None) };
+}
+
+/// Android's Stop (false) and Start (true): App lock locks when the app comes back after its time.
+#[cfg_attr(not(target_os = "android"), allow(dead_code))]
+pub(crate) fn lifecycle(back: bool) {
+    LIFE.with(|l| {
+        if let Ok(l) = l.try_borrow() {
+            if let Some(f) = l.as_ref() {
+                f(back);
+            }
+        }
+    });
 }
 
 fn today() -> (i32, u32, u32) {
@@ -1008,6 +1083,9 @@ fn set_setting(win: &MusicWindow, st: &mut Ui, key: &str, v: &Value) {
 }
 
 fn settings_action(win: &MusicWindow, st: &mut Ui, id: &str) {
+    if glue::action(win, st, id) || connect::action(win, st, id) {
+        return;
+    }
     if let Some(d) = plenty_ui::actions::action(id, &pages::app(), &st.phone.android()) {
         match d {
             plenty_ui::actions::Do::Open(u) => st.phone.open_link(&u),
@@ -1122,6 +1200,15 @@ fn settings_action(win: &MusicWindow, st: &mut Ui, id: &str) {
             }
         }
         "car_now" => more::open_car(win, st),
+        "app_lock" => {
+            let lock = lock_of(&st.k);
+            let purpose = if lock.on {
+                plenty_ui::lock::Purpose::TurnOff
+            } else {
+                plenty_ui::lock::Purpose::TurnOn
+            };
+            open_lock(win, purpose, &lock);
+        }
         "add_tile" => say(
             win,
             st,
@@ -1436,10 +1523,13 @@ pub fn run(win: &MusicWindow, phone: Rc<dyn AppPhone>) {
         if opened_before {
             win.set_screen(0);
             show_tabs(win, &mut u);
+        } else if connect::look_for_welcome(&u) {
+            connect::show_welcome(win);
         } else {
             first_open_words(win);
             win.set_screen(2);
         }
+        connect::schedule(&u);
         for id in music_logic::sources::old(&u.k, now_ms()) {
             work::refresh_source(&mut u, &id);
         }
@@ -1451,6 +1541,69 @@ pub fn run(win: &MusicWindow, phone: Rc<dyn AppPhone>) {
         more::start_downloads(win, &mut u);
     }
     wire(win, &st);
+    wire_app_lock(win, &st);
+    if let Ok(u) = st.try_borrow() {
+        let lock = lock_of(&u.k);
+        if lock.on {
+            open_lock(win, plenty_ui::lock::Purpose::Open, &lock);
+        }
+    }
+}
+
+/// App lock: the lock screen's answers kept, and locking when the app comes back after its time.
+fn wire_app_lock(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
+    let (st_get, st_put, st_life) = (st.clone(), st.clone(), st.clone());
+    let w2 = win.as_weak();
+    let phone = st.try_borrow().map(|u| u.phone.clone()).ok();
+    wire_lock(
+        win,
+        move || {
+            st_get
+                .try_borrow()
+                .map(|u| lock_of(&u.k))
+                .unwrap_or_default()
+        },
+        move |lock, outcome| {
+            let Ok(mut u) = st_put.try_borrow_mut() else {
+                return;
+            };
+            keep_lock(&mut u.k, &lock);
+            if let Some(w) = w2.upgrade() {
+                if let Some(plenty_ui::lock::Outcome::On(said)) = outcome {
+                    w.set_message(said.as_str().into());
+                }
+                if w.get_screen() == 1 {
+                    show_settings(&w, &mut u);
+                }
+            }
+        },
+        move |then| {
+            if let Some(p) = phone.as_ref() {
+                p.ask_fingerprint(Box::new(move |a| then(a == 1)));
+            }
+        },
+    );
+    let w3 = win.as_weak();
+    LIFE.with(|l| {
+        *l.borrow_mut() = Some(Box::new(move |back| {
+            let Some(w) = w3.upgrade() else {
+                return;
+            };
+            let Ok(mut u) = st_life.try_borrow_mut() else {
+                return;
+            };
+            let now = now_ms();
+            let mut lock = lock_of(&u.k);
+            if back {
+                if !w.get_lock_shown() && lock.locks(now) {
+                    open_lock(&w, plenty_ui::lock::Purpose::Open, &lock);
+                }
+            } else if !w.get_lock_shown() {
+                lock.left(now);
+                keep_lock(&mut u.k, &lock);
+            }
+        }));
+    });
 }
 
 fn first_open_words(win: &MusicWindow) {
@@ -1793,6 +1946,7 @@ fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
                 }
                 show_settings(&w, u);
             }
+            Asking::Own(what) if what == "join_paste" => connect::start_join(&w, u, &t),
             Asking::Own(what) => more::typed(&w, u, &what, &t),
             _ => {}
         }
@@ -1817,6 +1971,8 @@ fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
                     let _ = u.k.save_accounts(phone.as_ref());
                     show_settings(&w, u);
                 }
+                "connect:leave" => connect::leave(&w, u, false),
+                "connect:leave_all" => connect::leave(&w, u, true),
                 id if id.starts_with("more:") => {
                     more::confirmed(&w, u, id.strip_prefix("more:").unwrap_or(""))
                 }
@@ -2056,14 +2212,33 @@ fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
         let _ = u.k.save_state();
         w.set_screen(0);
         show_tabs(&w, u);
-        say(&w, u, &w_("mu_part_b"), false);
+        glue::action(&w, u, "move_from_file");
+    }));
+    win.on_pw_done(on!(win, st, |w, u, t: SharedString| {
+        glue::password(&w, u, Some(t.to_string()));
+    }));
+    win.on_pw_cancelled(on!(win, st, |w, u| {
+        glue::password(&w, u, None);
     }));
     win.on_fo_join(on!(win, st, |w, u| {
-        u.k.opened = true;
-        let _ = u.k.save_state();
-        w.set_screen(0);
-        show_tabs(&w, u);
-        say(&w, u, &w_("mu_part_b"), false);
+        if connect::look_for_welcome(u) {
+            connect::show_welcome(&w);
+        } else {
+            connect::action(&w, u, "scan");
+        }
+    }));
+    win.on_uc_yes(on!(win, st, |w, u| {
+        connect::welcome_yes(&w, u);
+    }));
+    win.on_uc_no(on!(win, st, |w, _u| {
+        first_open_words(&w);
+        w.set_screen(2);
+    }));
+    win.on_join_back(on!(win, st, |w, u| {
+        connect::join_back(&w, u);
+    }));
+    win.on_join_pressed(on!(win, st, |w, u| {
+        connect::join_pressed(&w, u);
     }));
     win.on_fo_link_pressed(on!(win, st, |_w, u| {
         u.phone.open_link(plenty_ui::actions::PRIVACY);

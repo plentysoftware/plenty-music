@@ -23,6 +23,31 @@ pub struct Report {
     pub problems: usize,
 }
 
+/// 0.20.4's shared look and App lock (`plenty_theme_mode`, `plenty_accent_color`, `plenty_lock_…`), kept as Music keeps
+/// them (`shared` and `lock` in this phone's state).
+pub fn shared_from_old(k: &mut Kept, dir: &std::path::Path) {
+    let left = plenty_store::takeover::read_left(dir, &[plenty_store::takeover::MAIN_PREFS]);
+    let Some(main) = left
+        .prefs
+        .get(plenty_store::takeover::MAIN_PREFS)
+        .filter(|m| !m.is_empty())
+    else {
+        return;
+    };
+    let plain: serde_json::Map<String, serde_json::Value> =
+        main.iter().map(|(k, v)| (k.clone(), v.plain())).collect();
+    let shared = plenty_ui::shared::Shared::from_prefs(&plain);
+    let lock = plenty_ui::lock::Lock::from_prefs(&plain);
+    k.state.insert(
+        "shared".into(),
+        Val::Text(serde_json::Value::Object(shared.to_prefs()).to_string()),
+    );
+    k.state.insert(
+        "lock".into(),
+        Val::Text(serde_json::Value::Object(lock.to_prefs()).to_string()),
+    );
+}
+
 /// Runs the takeover once (nothing when it already ran, or there's no old app's folder).
 pub fn run(k: &mut Kept, phone: &dyn Phone) -> Result<Option<Report>, Problem> {
     if k.taken_over {
@@ -49,6 +74,9 @@ pub fn run(k: &mut Kept, phone: &dyn Phone) -> Result<Option<Report>, Problem> {
     }
     // a person who had chosen crossfade before it had a screen keeps it; gapless is always on
     k.prefs.0.remove("gapless");
+    // the shared settings (look, Make it yours, region, screenshots, the bin) and App lock, as Plenty Core reads them
+    // for every app, from 0.20.4's main preferences
+    shared_from_old(k, &dir);
     k.taken_over = true;
     k.save_state()?;
     let report = Report {
@@ -68,6 +96,31 @@ pub fn run(k: &mut Kept, phone: &dyn Phone) -> Result<Option<Report>, Problem> {
 /// Whether a value was one 0.20.4 could have written for a key (for the log).
 pub fn is_kept_kind(v: &Val) -> bool {
     !matches!(v, Val::Float(_))
+}
+
+#[cfg(test)]
+mod shared_tests {
+    use super::*;
+    use crate::fake::FakePhone;
+
+    #[test]
+    fn the_shared_look_and_app_lock_come_across() {
+        let dir = tempfile::tempdir().unwrap();
+        let prefs = dir.path().join("shared_prefs");
+        std::fs::create_dir_all(&prefs).unwrap();
+        std::fs::write(
+            prefs.join(format!("{}.xml", plenty_store::takeover::MAIN_PREFS)),
+            "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n    <int name=\"plenty_theme_mode\" value=\"2\" />\n    <boolean name=\"plenty_bold\" value=\"true\" />\n</map>\n",
+        )
+        .unwrap();
+        let phone = FakePhone::new(dir.path());
+        let mut k = Kept::load(dir.path(), &phone);
+        shared_from_old(&mut k, dir.path());
+        let s = crate::widgets::shared(&k);
+        assert_eq!(s.choices.theme_mode, 2);
+        assert!(s.choices.bold);
+        assert!(k.state.contains_key("lock"));
+    }
 }
 
 #[cfg(test)]
