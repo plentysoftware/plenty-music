@@ -146,7 +146,7 @@ pub trait AppPhone: Phone {
     }
     /// Starts the microphone for Listen (16 kHz mono, each piece to `each` on the microphone's thread), or stops it
     /// (`each` None). An error in words when it won't open.
-    fn mic(&self, _each: Option<Box<dyn FnMut(&[i16]) + Send>>) -> Result<(), String> {
+    fn mic(&self, _each: Option<crate::MicSink>) -> Result<(), String> {
         Err("no microphone here".into())
     }
     /// Whether Listen may use the microphone.
@@ -248,6 +248,8 @@ pub trait AppPhone: Phone {
 }
 
 /// Whether music is playing now (the Now playing widget is drawn away from the screen's thread).
+/// Where Listen's microphone sends each piece of sound.
+pub type MicSink = Box<dyn FnMut(&[i16]) + Send>;
 /// What pairing with another device ends with: the other phone's name, or why not.
 pub type PairDone = Box<dyn FnOnce(Result<String, plenty_sync::phone::runner::PairProblem>) + Send>;
 pub static PLAYING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
