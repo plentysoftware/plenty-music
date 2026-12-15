@@ -27,6 +27,7 @@
 pub mod connect;
 pub mod data;
 pub mod downloads;
+pub mod jam;
 pub mod keep;
 pub mod listen;
 pub mod net;
@@ -34,6 +35,7 @@ pub mod pages;
 pub mod phone;
 pub mod player;
 pub mod playlists;
+pub mod playon;
 pub mod sources;
 pub mod takeover;
 pub mod views;

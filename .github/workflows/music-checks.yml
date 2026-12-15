@@ -1,5 +1,5 @@
 name: Music checks
-# Plenty Music's own emulator checks: every audio format plays, Listen while music plays, offline mode, pins,
+# Plenty Music's own emulator checks, on the Rust app (android/'s :app:checkDebug builds its library first): every audio format plays, Listen while music plays, offline mode, pins,
 # widgets and Android Auto (see .github/scripts/music_checks.py). Results go to the ci-results branch,
 # folder "music-checks" (or "music-checks-<branch>" from a work branch, p3-...).
 on:
@@ -24,11 +24,11 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
-      - name: Build the app
+      - name: Build the Rust app for the emulator (tools/build-rust.sh, then one APK)
         run: |
           set -o pipefail
-          ./gradlew --no-daemon :app:assembleFossDebug 2>&1 | tee build.log
-          cp "$(ls app/build/outputs/apk/foss/debug/*.apk | head -1)" music.apk
+          cd android && ./gradlew --no-daemon :app:checkDebug 2>&1 | tee ../build.log
+          cd .. && cp "$(ls android/app/build/outputs/apk/debug/*.apk | head -1)" music.apk
       - name: Get ffmpeg (to make test songs)
         run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
       - name: Let the emulator use KVM

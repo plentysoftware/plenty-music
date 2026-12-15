@@ -35,7 +35,7 @@ pub fn set(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
 }
 
 /// Runs `f` on the screen's thread with the window and state (skipped if the state is in use: the next answer draws).
-fn back(f: impl FnOnce(&MusicWindow, &mut Ui) + Send + 'static) {
+pub(crate) fn back(f: impl FnOnce(&MusicWindow, &mut Ui) + Send + 'static) {
     let _ = slint::invoke_from_event_loop(move || {
         HERE.with(|h| {
             let Some((weak, st)) = h.borrow().clone() else {
@@ -59,7 +59,8 @@ pub struct Outside {
 }
 
 impl Outside {
-    fn of(p: &dyn Phone) -> Outside {
+    /// The phone as seen from another thread.
+    pub(crate) fn of(p: &dyn Phone) -> Outside {
         Outside {
             dir: p.app_dir(),
             device_id: p.device_id(),
@@ -89,7 +90,7 @@ impl Phone for Outside {
     }
 }
 
-fn net_of(http: &Arc<dyn Http>) -> (Arc<dyn Http>, Check) {
+pub(crate) fn net_of(http: &Arc<dyn Http>) -> (Arc<dyn Http>, Check) {
     (http.clone(), music_logic::net::allowed)
 }
 
@@ -319,12 +320,22 @@ pub fn fetch_lyrics(st: &mut Ui, t: &Track) {
     if st.k.offline() {
         return;
     }
+    let k = st.k.clone();
+    let outside = Outside::of(st.phone.as_ref());
     let (http, check) = net_of(&st.http);
     let url = music::carry::lrclib_url(&t.title, &t.artist, &t.album, t.duration_ms);
+    let t = t.clone();
     std::thread::spawn(move || {
-        let lines = music_logic::net::get_json(&http, &url, &check)
-            .map(|v| music::carry::lrclib_answer(&v))
-            .unwrap_or_default();
+        let n = Net {
+            http: &http,
+            check: &check,
+        };
+        let mut lines = music_logic::playlists::server_lyrics(&k, &outside, &n, &t);
+        if lines.is_empty() {
+            lines = music_logic::net::get_json(&http, &url, &check)
+                .map(|v| music::carry::lrclib_answer(&v))
+                .unwrap_or_default();
+        }
         back(move |w, u| {
             u.lyrics = lines;
             if w.get_screen() == 11 {
@@ -471,6 +482,14 @@ pub fn media_event(ev: &plenty_shell::media::Event) {
                 return;
             }
             Event::Shuffle(on) => u.player.queue.set_shuffle(on != 0, crate::now_ms() as u64),
+            Event::Bluetooth {
+                name,
+                connected,
+                car,
+            } => {
+                crate::more::bluetooth(&w, u, &name, connected, car);
+                return;
+            }
             Event::Repeat(n) => {
                 u.player.queue.repeat = match n {
                     1 => music::queue::Repeat::One,

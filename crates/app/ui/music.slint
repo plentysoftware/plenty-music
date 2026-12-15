@@ -146,7 +146,7 @@ export component MusicWindow inherits PlentyWindow {
     in property <[MenuItem]> menu-items;
     in property <bool> menu-at-action;
     callback menu-picked(int);
-    in property <string> message;
+    in-out property <string> message;
     in property <bool> can-undo;
     callback undo();
     callback message-gone();
@@ -803,7 +803,8 @@ export component MusicWindow inherits PlentyWindow {
     in property <bool> pg-has-more;
     in property <string> pg-header;
     in property <string> pg-line;
-    in property <string> pg-qr;
+    in property <image> pg-qr;
+    in property <bool> pg-has-qr;
     in property <string> pg-qr-label;
     in property <[SettingsSectionData]> pg-sections;
     in property <[string]> pg-buttons;
@@ -829,11 +830,11 @@ export component MusicWindow inherits PlentyWindow {
                     padding: PlentyTheme.gap;
                     padding-bottom: PlentyTheme.gap + PlentyTheme.inset-bottom + 24px;
                     spacing: PlentyTheme.gap;
-                    if root.pg-header != "" || root.pg-qr != "": Card {
+                    if root.pg-header != "" || root.pg-has-qr: Card {
                         HorizontalLayout {
                             padding: 16px;
                             spacing: 14px;
-                            if root.pg-qr != "": QrCode { code: root.pg-qr; label: root.pg-qr-label; }
+                            if root.pg-has-qr: QrCode { code: root.pg-qr; label: root.pg-qr-label; }
                             VerticalLayout {
                                 horizontal-stretch: 1;
                                 alignment: center;
@@ -1133,7 +1134,7 @@ export component MusicWindow inherits PlentyWindow {
     }
 
     in property <string> qr-title;
-    in property <string> qr;
+    in property <image> qr;
     in property <string> qr-label;
     in property <string> qr-hint;
     in property <string> qr-done;
@@ -1206,12 +1207,12 @@ export component MusicWindow inherits PlentyWindow {
     // App lock: over everything, last
     in property <bool> lock-shown;
     in property <string> lock-title;
-    in property <string> lock-wrong;
+    in property <bool> lock-wrong;
     in property <int> lock-kind;
     in property <bool> lock-can-switch;
     in property <bool> lock-can-cancel;
-    in property <bool> lock-pin-shown;
-    in property <string> lock-dots;
+    in property <string> lock-pin-shown;
+    in property <[bool]> lock-dots;
     in property <string> lock-path;
     in property <string> lock-pattern-label;
     in property <string> lock-pin-label;

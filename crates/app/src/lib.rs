@@ -43,6 +43,7 @@ plenty_ui::colour_glue!(MusicWindow, 6);
 
 #[cfg(target_os = "android")]
 mod android;
+pub mod more;
 pub mod work;
 
 /// Music's own icons (`ui/icons`), for its Settings rows.
@@ -113,11 +114,22 @@ pub trait AppPhone: Phone {
     ) {
         then(false);
     }
+    /// This phone's address on the Wi-Fi (Jam), or None when it isn't on Wi-Fi.
+    fn wifi_address(&self) -> Option<std::net::IpAddr> {
+        None
+    }
+    /// The widgets should draw again.
+    fn widgets_changed(&self) {}
+    /// Smart downloads come round every 6 hours (on) or stop (off).
+    fn schedule_smart(&self, _on: bool) {}
     /// Opens a file the person picks.
     fn pick_file(&self, _mime: &str, then: Box<dyn FnOnce(Option<Vec<u8>>) + Send>) {
         then(None);
     }
 }
+
+/// Whether music is playing now (the Now playing widget is drawn away from the screen's thread).
+pub static PLAYING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 /// Now, ms since 1970.
 pub fn now_ms() -> i64 {
@@ -139,6 +151,7 @@ enum MenuFor {
     NowPlaying,
     Listen,
     Source(String),
+    Page,
 }
 
 /// What a dialog is for.
@@ -147,10 +160,10 @@ enum Asking {
     None,
     Setting,
     Sleep,
-    NewPlaylist,
     Secret(&'static str),
     Text(&'static str),
     Confirm(String),
+    Own(String),
 }
 
 /// What's on screen and the state behind it.
@@ -184,6 +197,7 @@ pub struct Ui {
     lyrics: Vec<music::model::LyricLine>,
     told_no_player: bool,
     playlist_songs: HashMap<String, Vec<Track>>,
+    more: more::More,
 }
 
 impl Ui {
@@ -783,6 +797,7 @@ fn started(win: &MusicWindow, st: &mut Ui) {
     }
     let now = st.player.now_playing(&st.k);
     st.phone.media(&now, None);
+    more::after_started(st);
     refresh(win, st);
 }
 
@@ -792,6 +807,8 @@ fn refresh(win: &MusicWindow, st: &mut Ui) {
         10 => show_opened(win, st),
         11 => show_now_playing(win, st),
         12 => show_listen(win, st),
+        15 => more::show_page(win, st),
+        16 => more::show_car(win, st),
         _ => show_mini(win, st),
     }
     work::fetch_covers(st);
@@ -1104,6 +1121,7 @@ fn settings_action(win: &MusicWindow, st: &mut Ui, id: &str) {
                 );
             }
         }
+        "car_now" => more::open_car(win, st),
         "add_tile" => say(
             win,
             st,
@@ -1112,6 +1130,12 @@ fn settings_action(win: &MusicWindow, st: &mut Ui, id: &str) {
         ),
         _ => say(win, st, &w("mu_part_b"), false),
     }
+}
+
+/// Listen starts listening (the microphone and the song finder come with Plenty Core 0.21.0's sound pieces).
+fn start_listening(win: &MusicWindow, st: &mut Ui) {
+    st.phone.ask("microphone");
+    say(win, st, &w("mu_listen_soon"), false);
 }
 
 fn r_title(key: &str) -> String {
@@ -1391,6 +1415,7 @@ pub fn run(win: &MusicWindow, phone: Rc<dyn AppPhone>) {
         lyrics: Vec::new(),
         told_no_player: false,
         playlist_songs: HashMap::new(),
+        more: more::More::default(),
     }));
     work::set(win, &st);
     words(win);
@@ -1422,6 +1447,8 @@ pub fn run(win: &MusicWindow, phone: Rc<dyn AppPhone>) {
         if !now.id.is_empty() {
             u.phone.media(&now, None);
         }
+        more::smart(&mut u);
+        more::start_downloads(win, &mut u);
     }
     wire(win, &st);
 }
@@ -1609,19 +1636,12 @@ fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
             vec![
                 (w_("mu_import_playlist"), false, "import".into()),
                 (w_("mu_offline_mode"), off, "offline".into()),
+                (w_("mu_start_jam"), false, "jam".into()),
             ],
         );
     }));
     win.on_add_tapped(on!(win, st, |w, u| {
-        ask_text(
-            &w,
-            u,
-            Asking::NewPlaylist,
-            &w_("mu_new_playlist"),
-            "",
-            "",
-            false,
-        );
+        more::new_playlist(&w, u);
     }));
     win.on_tile_tapped(on!(win, st, |w, u, id: SharedString, i: i32| {
         let open = u
@@ -1701,11 +1721,13 @@ fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
                 ),
                 (w_("mu_song_radio"), false, "radio".into()),
                 (
-                    w_(if downloaded {
-                        "mu_remove_download"
-                    } else {
-                        "mu_download"
-                    }),
+                    w_(
+                        if downloaded || u.k.pending.iter().any(|(p, _)| *p == key) {
+                            "mu_remove_download"
+                        } else {
+                            "mu_download"
+                        },
+                    ),
                     downloaded,
                     "download".into(),
                 ),
@@ -1713,6 +1735,11 @@ fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
                 (w_("mu_go_artist"), false, "artist".into()),
                 (w_("mu_share"), false, "share".into()),
             ];
+            let mut items = items;
+            let extra = more::song_items(u, &key);
+            for (i, x) in extra.into_iter().enumerate() {
+                items.insert(3 + i, x);
+            }
             open_menu(&w, u, MenuFor::Song(key), items, true);
         }
     }));
@@ -1734,6 +1761,7 @@ fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
                     set_setting(&w, u, &key, &v);
                 }
             }
+            Asking::Own(what) => more::chose(&w, u, &what, i),
             Asking::Sleep if i >= 0 => {
                 let mins = SLEEP_CHOICES.get(i as usize).map(|(m, _)| *m);
                 u.player.set_sleep(
@@ -1765,7 +1793,7 @@ fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
                 }
                 show_settings(&w, u);
             }
-            Asking::NewPlaylist => say(&w, u, &w_("mu_part_b"), false),
+            Asking::Own(what) => more::typed(&w, u, &what, &t),
             _ => {}
         }
     }));
@@ -1789,6 +1817,9 @@ fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
                     let _ = u.k.save_accounts(phone.as_ref());
                     show_settings(&w, u);
                 }
+                id if id.starts_with("more:") => {
+                    more::confirmed(&w, u, id.strip_prefix("more:").unwrap_or(""))
+                }
                 other => settings_action(&w, u, other),
             }
         }
@@ -1797,6 +1828,8 @@ fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
         if let Some(b) = u.k.bin.get(i.max(0) as usize).cloned() {
             if b.kind == "music_find" {
                 let _ = music_logic::listen::restore(&mut u.k, &b.id);
+            } else {
+                more::restore(&w, u, &b);
             }
             show_bin(&w, u);
         }
@@ -1815,6 +1848,8 @@ fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
             for b in items {
                 if b.kind == "music_find" {
                     let _ = music_logic::listen::restore(&mut u.k, &b.id);
+                } else {
+                    more::restore(&w, u, &b);
                 }
             }
         }
@@ -1892,6 +1927,9 @@ fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
             (w_("mu_sound_eq"), false, "sound".into()),
             (w_("mu_song_radio"), false, "radio".into()),
             (w_("mu_go_album"), false, "album".into()),
+            (w_("mu_play_on"), false, "play_on".into()),
+            (w_("mu_start_jam"), false, "jam".into()),
+            (w_("mu_car_mode"), false, "car".into()),
         ];
         open_menu(&w, u, MenuFor::NowPlaying, items, true);
     }));
@@ -1917,7 +1955,7 @@ fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
         }
     }));
     win.on_np_output_tapped(on!(win, st, |w, u| {
-        say(&w, u, &w_("mu_part_b"), false);
+        more::open_play_on(&w, u);
     }));
     // an opened album, artist, playlist
     win.on_o_play(on!(win, st, |w, u| {
@@ -1938,20 +1976,15 @@ fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
         }
     }));
     win.on_o_download(on!(win, st, |w, u| {
-        say(&w, u, &w_("mu_part_b"), false);
+        more::download_opened(&w, u);
     }));
     win.on_o_more(on!(win, st, |w, u| {
-        let items = vec![
-            (w_("mu_play_next"), false, "play_next".to_string()),
-            (w_("mu_add_queue"), false, "add_queue".into()),
-            (w_("mu_share"), false, "share".into()),
-        ];
+        let items = more::opened_items(u);
         open_menu(&w, u, MenuFor::Opened, items, true);
     }));
     // Listen
     win.on_l_tapped(on!(win, st, |w, u| {
-        u.phone.ask("microphone");
-        say(&w, u, &w_("mu_part_b"), false);
+        start_listening(&w, u);
     }));
     win.on_l_more(on!(win, st, |w, u| {
         open_menu(
@@ -2037,6 +2070,28 @@ fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
     }));
     win.on_tick(on!(win, st, |w, u| {
         work::tick(&w, u);
+        more::tick(&w, u);
+    }));
+    win.on_pg_back(on!(win, st, |w, u| {
+        more::page_back(&w, u);
+    }));
+    win.on_pg_more(on!(win, st, |w, u| {
+        more::page_more(&w, u);
+    }));
+    win.on_pg_tapped(on!(win, st, |w, u, sec: i32, row: i32| {
+        more::page_tapped(&w, u, sec.max(0) as usize, row.max(0) as usize);
+    }));
+    win.on_pg_toggled(on!(win, st, |w, u, sec: i32, row: i32, _on: bool| {
+        more::page_tapped(&w, u, sec.max(0) as usize, row.max(0) as usize);
+    }));
+    win.on_pg_button(on!(win, st, |w, u, i: i32| {
+        more::page_button(&w, u, i.max(0) as usize);
+    }));
+    win.on_car_exit_pressed(on!(win, st, |w, u| {
+        screen_back(&w, u);
+    }));
+    win.on_car_tile(on!(win, st, |w, u, i: i32| {
+        more::car_tile(&w, u, i.max(0) as usize);
     }));
     wire_colour(win, {
         let weak = win.as_weak();
@@ -2182,8 +2237,10 @@ fn menu_picked(win: &MusicWindow, st: &mut Ui, what: MenuFor, id: &str) {
                 );
                 show_tabs(win, st);
             }
-            _ => say(win, st, &w("mu_part_b"), false),
+            "jam" => more::open_jam(win, st),
+            _ => more::pick_import(st),
         },
+        MenuFor::Song(key) if more::song_picked(win, st, &key, id) => {}
         MenuFor::Song(key) => match id {
             "play_next" => {
                 st.player.queue.play_next(vec![key]);
@@ -2241,9 +2298,13 @@ fn menu_picked(win: &MusicWindow, st: &mut Ui, what: MenuFor, id: &str) {
                 st.player.queue.add(keys);
                 started(win, st);
             }
-            _ => say(win, st, &w("mu_part_b"), false),
+            other => more::opened_picked(win, st, other),
         },
+        MenuFor::Page => more::page_menu(win, st, id),
         MenuFor::NowPlaying => match id {
+            "play_on" => more::open_play_on(win, st),
+            "jam" => more::open_jam(win, st),
+            "car" => more::open_car(win, st),
             "sleep" => sleep_choices(win, st),
             "sound" => {
                 st.nav = Nav::default();

@@ -73,6 +73,7 @@ pub fn send(
             "Depth" => "Depth",
             "Content-Language" => "Content-Language",
             "Accept" => "Accept",
+            "SOAPACTION" => "SOAPACTION",
             _ => continue,
         };
         h.push((name, v.clone()));

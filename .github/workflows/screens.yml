@@ -4,6 +4,8 @@ name: Screens
 # true black. The shared workflow sets each screen itself (PLENTY_SCREEN_VARIANT) and checks it took. Screenshots and
 # reports go to the ci-results branch ("screens", "screens-<variant>"; on a work branch "screens-<branch>..."). Runs on
 # every push to main and to the round's work branches (p2-..., p3-...), or by hand.
+# From 0.21.0 the app is the Rust one: android/'s :app:checkDebug (and :app:checkRelease) builds the Rust library for
+# the emulator first (tools/build-rust.sh), so the shared check's one Gradle task builds the Rust app.
 on:
   workflow_dispatch:
   push:
@@ -17,8 +19,10 @@ jobs:
   screens:
     uses: plentysoftware/plenty-apps/.github/workflows/screens.yml@main
     with:
-      build: ':app:assembleFossDebug'
-      apk: 'app/build/outputs/apk/foss/debug'
-      dir: '.'
+      build: ':app:checkDebug'
+      apk: 'android/app/build/outputs/apk/debug'
+      dir: 'android'
+      release-build: ':app:checkRelease'
+      release-apk: 'android/app/build/outputs/apk/release'
       variants: '["normal", "large-text", "small-phone", "tablet", "sideways", "dim-dark"]'
       name: ${{ github.ref_name == 'main' && 'screens' || format('screens-{0}', github.ref_name) }}

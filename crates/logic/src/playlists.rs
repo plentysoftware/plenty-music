@@ -340,6 +340,100 @@ pub fn server_lyrics(
     }
 }
 
+/// Who a Jellyfin playlist is shared with: each other person on the server as (id, name, 0 can't see, 1 can listen,
+/// 2 can change).
+pub fn sharing(
+    k: &Kept,
+    phone: &dyn Phone,
+    n: &Net<'_>,
+    p: &Playlist,
+) -> Result<Vec<(String, String, i64)>, String> {
+    let a = k
+        .account(&p.source_id)
+        .ok_or_else(|| "That source was removed".to_string())?;
+    if !matches!(a.kind.as_str(), "jellyfin" | "emby") {
+        return Err(music::sources::why_not(
+            &a.kind,
+            music::sources::Cap::SharePlaylists,
+        ));
+    }
+    let j = jf(a, phone);
+    let people = send(n, a, &j.users(false)).or_else(|_| send(n, a, &j.users(true)))?;
+    let shares = send(n, a, &j.shares(&p.id)).unwrap_or(Value::Null);
+    let level = |id: &str| -> i64 {
+        shares
+            .as_array()
+            .and_then(|l| {
+                l.iter()
+                    .find(|x| x.get("UserId").and_then(Value::as_str) == Some(id))
+            })
+            .map(|x| {
+                if x.get("CanEdit").and_then(Value::as_bool).unwrap_or(false) {
+                    2
+                } else {
+                    1
+                }
+            })
+            .unwrap_or(0)
+    };
+    Ok(people
+        .as_array()
+        .map(|l| l.as_slice())
+        .unwrap_or(&[])
+        .iter()
+        .filter_map(|u| {
+            let id = u.get("Id").and_then(Value::as_str)?.to_string();
+            let name = u
+                .get("Name")
+                .and_then(Value::as_str)
+                .unwrap_or("")
+                .to_string();
+            (id != a.user_id).then(|| {
+                let l = level(&id);
+                (id, name, l)
+            })
+        })
+        .collect())
+}
+
+/// Saves who a Jellyfin playlist is shared with (only the people whose level changed).
+pub fn save_sharing(
+    k: &Kept,
+    phone: &dyn Phone,
+    n: &Net<'_>,
+    p: &Playlist,
+    changes: &[(String, i64)],
+) -> Result<(), String> {
+    let a = k
+        .account(&p.source_id)
+        .ok_or_else(|| "That source was removed".to_string())?;
+    let j = jf(a, phone);
+    for (id, level) in changes {
+        let edit = match level {
+            0 => None,
+            1 => Some(false),
+            _ => Some(true),
+        };
+        send(n, a, &j.set_share(&p.id, id, edit))?;
+    }
+    Ok(())
+}
+
+/// Makes a Navidrome playlist public or private.
+pub fn set_public(
+    k: &Kept,
+    phone: &dyn Phone,
+    n: &Net<'_>,
+    p: &Playlist,
+    public: bool,
+) -> Result<(), String> {
+    let a = k
+        .account(&p.source_id)
+        .ok_or_else(|| "That source was removed".to_string())?;
+    let v = send(n, a, &sub(a, phone).set_public(&p.id, public))?;
+    subsonic_call(&v).map(|_| ())
+}
+
 /// One song of an imported playlist, matched against the library.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Matched {

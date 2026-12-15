@@ -3,6 +3,8 @@ name: Household
 # (the shared workflow and its test household are in plentysoftware/plenty-apps), as a debug and a release build. Runs on
 # every push to main and to work branches (p2-..., p3-...), or by hand. Screenshots and a report go to the ci-results
 # branch (folder "household", or "household-<branch>"; "-release" after it for the release build).
+# From 0.21.0 the app is the Rust one: android/'s :app:checkDebug (and :app:checkRelease) builds the Rust library for
+# the emulator first (tools/build-rust.sh), so the shared check's one Gradle task builds the Rust app.
 on:
   workflow_dispatch:
   push:
@@ -16,9 +18,11 @@ jobs:
   household:
     uses: plentysoftware/plenty-apps/.github/workflows/household.yml@main
     with:
-      build: ':app:assembleFossDebug'
-      apk: 'app/build/outputs/apk/foss/debug'
-      dir: '.'
+      build: ':app:checkDebug'
+      apk: 'android/app/build/outputs/apk/debug'
+      dir: 'android'
+      release-build: ':app:checkRelease'
+      release-apk: 'android/app/build/outputs/apk/release'
       shared: 'plenty-apps'
       variants: '["debug", "release"]'
       # a work branch's results in their own folder (household-p3-..., and -release after it)
