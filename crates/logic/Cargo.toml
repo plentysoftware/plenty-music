@@ -1,0 +1,22 @@
+[package]
+name = "music-logic"
+description = "Plenty Music's app logic without screens: what's kept (0.20.4's files where they are, the settings beside them), the takeover, sources refreshed over the network, the library, the player's queue and state, Listen, Plenty Connect's round, Your data, the Settings pages and the media session's answers, all testable on a computer through the Phone and Server traits"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+music = { path = "../music" }
+serde_json = { version = "1", features = ["preserve_order", "arbitrary_precision"] }
+sha2 = "0.10"
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+plenty-ui = { path = "../../plenty-core/crates/plenty-ui" }
+plenty-sync = { path = "../../plenty-core/crates/plenty-sync", default-features = false }
+plenty-player = { path = "../../plenty-core/crates/plenty-player" }
+plenty-shell = { path = "../../plenty-core/crates/plenty-shell" }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true
