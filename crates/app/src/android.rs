@@ -183,7 +183,7 @@ impl crate::AppPhone for Android<'static> {
         show: Box<dyn Fn(String) + Send + Sync>,
         check: Box<dyn Fn(String, String) -> bool + Send + Sync>,
         stop: Arc<std::sync::atomic::AtomicBool>,
-        then: Box<dyn FnOnce(Result<String, plenty_sync::phone::runner::PairProblem>) + Send>,
+        then: crate::PairDone,
     ) {
         use plenty_sync::phone::runner::{pair_scan, pair_show, PairProblem};
         let p = self.0;
