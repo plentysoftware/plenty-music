@@ -784,6 +784,7 @@ dependencies = [
  "music",
  "plenty-player",
  "plenty-shell",
+ "plenty-store",
  "plenty-sync",
  "plenty-ui",
  "serde_json",
