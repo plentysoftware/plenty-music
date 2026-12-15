@@ -281,6 +281,29 @@ pub fn kinds() -> Vec<String> {
     ]
 }
 
+/// One round with Plenty Connect: the server's features, then the finds both ways. Keeps when it ran and its
+/// problem in words (`connect_last_sync`, `connect_problem`); gives the problem, if any.
+pub fn round(k: &mut Kept, server: &dyn Server, now: i64) -> Option<String> {
+    features(k, server, now);
+    let problem = if k.prefs.on("listen_history") || !k.finds.is_empty() {
+        sync_finds(k, server)
+    } else {
+        None
+    };
+    k.state.insert("connect_last_sync".into(), Val::Long(now));
+    match &problem {
+        Some(p) => {
+            k.state
+                .insert("connect_problem".into(), Val::Text(p.clone()));
+        }
+        None => {
+            k.state.remove("connect_problem");
+        }
+    }
+    let _ = k.save_state();
+    problem
+}
+
 /// A made-up body for checks.
 pub fn ping() -> Value {
     json!({})
