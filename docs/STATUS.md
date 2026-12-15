@@ -22,6 +22,12 @@ One library from Jellyfin, Emby, Navidrome, Subsonic, SMB, WebDAV and the phone;
 - Sound: waits for Plenty Core 0.21.0 (Voice Recorder's decoding, speaker and microphone). Until then the queue, screens, lock screen and Android Auto work, and play says so once.
 - Not in part A (for part B or later): Plenty Connect join and round wiring, Backups, Transfer, Sync with another device, App lock, widgets and the Listen tile, Clock's wake hooks, downloads, import/export of playlists and files, Play on, Jam, SMB, new releases, opening places from the tile or a link.
 
+## Second pass of part A: paused 16 Dec (laptop warm), where it's at
+
+- Done and pushed: music-core e92b2b6 (Clock's wake hooks `PlentyMedia.Wake/WakePick/WakePause`, `phone::android_id`); `rust` fd8aa89: engine `playon` (Music Assistant, DLNA), `jam`; logic `downloads` (by hand, smart), `playlists` (make, edit, delete to the bin with Undo per answer 36, restore, import matching, export, server lyrics), `widgets` (Now playing, Listen, tile, widget key). Tests pass.
+- WIP commit after it: `crates/app/ui/music.slint` gains screen 15 (a page of rows), 16 (car mode), 7/8 (join, Use Plenty Connect?), dialogs 9 (QR) and 14 (password), the lock screen. Not yet wired in Rust; not compiled.
+- Next: wire the app (pages for Play on, Jam, Import, Share; car mode; downloads; playlist menus; lyrics; android.rs widgets, tile, wake hooks, open at a place, device id `plenty-music-<ANDROID_ID>`; manifest stubs under 0.20.4's names), then the shared pieces from Plants (join, round, Backups, Transfer, Sync with another device, App lock, Make it yours, look takeover), then the workflows (a gradlew in android/ and a `:app:checkDebug` task building the Rust library for screens/household/music-checks), then STATUS/REWRITE/release note/README. Sound waits for Core 0.21.0 (not on plenty-core main yet).
+
 ## Held (waiting for Declan's go)
 
 - Nothing.
