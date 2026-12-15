@@ -127,7 +127,11 @@ export component MusicWindow inherits PlentyWindow {
     depth: (root.menu != 0 ? 1 : 0) + (root.dialog != 0 ? 1 : 0) + (root.screen == 0 && root.tab != root.start-tab ? 1 : 0) + (root.screen != 0 && root.screen != 2 && root.screen != 8 && root.screen != 9 ? 1 : 0);
     go-back => {
         if (root.menu != 0) { root.menu = 0; }
-        else if (root.dialog != 0) { root.dialog = 0; }
+        else if (root.dialog != 0) {
+            if (root.dialog == 9) { root.qr-closed(); }
+            if (root.dialog == 5) { root.confirm-cancelled(); }
+            root.dialog = 0;
+        }
         else if (root.screen == 0) { root.tab = root.start-tab; root.tab-chosen(root.tab); }
         else if (root.screen == 1) { root.settings-back(); }
         else if (root.screen == 5) { root.screen = 1; }
@@ -1130,7 +1134,7 @@ export component MusicWindow inherits PlentyWindow {
         main-danger: root.confirm-danger;
         Text { text: root.confirm-body; color: PlentyTheme.text; font-size: 1.143rem; wrap: word-wrap; }
         main => { root.dialog = 0; root.confirmed(); }
-        cancel => { root.dialog = 0; }
+        cancel => { root.dialog = 0; root.confirm-cancelled(); }
     }
 
     in property <string> qr-title;
@@ -1139,6 +1143,7 @@ export component MusicWindow inherits PlentyWindow {
     in property <string> qr-hint;
     in property <string> qr-done;
     callback qr-closed();
+    callback confirm-cancelled();
     if root.dialog == 9: Dialog {
         title: root.qr-title;
         main-label: root.qr-done;

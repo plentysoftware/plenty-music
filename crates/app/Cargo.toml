@@ -18,7 +18,8 @@ music-logic = { path = "../logic" }
 plenty-ui = { path = "../../plenty-core/crates/plenty-ui" }
 plenty-shell = { path = "../../plenty-core/crates/plenty-shell" }
 plenty-sync = { path = "../../plenty-core/crates/plenty-sync", features = ["http"] }
-plenty-player = { path = "../../plenty-core/crates/plenty-player" }
+plenty-player = { path = "../../plenty-core/crates/plenty-player", features = ["decode"] }
+plenty-audio = { path = "../../plenty-core/crates/plenty-audio", features = ["music"] }
 plenty-backup = { path = "../../plenty-core/crates/plenty-backup" }
 plenty-crypto = { path = "../../plenty-core/crates/plenty-crypto" }
 plenty-store = { path = "../../plenty-core/crates/plenty-store" }

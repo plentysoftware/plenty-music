@@ -347,6 +347,37 @@ fn act_on(win: &MusicWindow, st: &mut Ui, act: &str) {
             choose(win, st, "import_server", &w("mu_which_server"), servers, at);
         }
         "import_make" => import_make(win, st),
+        "import_request_all" => {
+            let all: Vec<Wish> = st
+                .more
+                .import
+                .as_ref()
+                .map(|i| {
+                    i.songs
+                        .iter()
+                        .filter(|m| m.level == Level::None)
+                        .map(wish_of)
+                        .collect()
+                })
+                .unwrap_or_default();
+            request_songs(win, st, all);
+        }
+        a if a.starts_with("request:") => {
+            let i: usize = a
+                .strip_prefix("request:")
+                .unwrap_or("")
+                .parse()
+                .unwrap_or(0);
+            let one: Vec<Wish> = st
+                .more
+                .import
+                .as_ref()
+                .and_then(|x| x.songs.get(i))
+                .map(wish_of)
+                .into_iter()
+                .collect();
+            request_songs(win, st, one);
+        }
         "share_save" => share_save(win, st),
         a if a.starts_with("speaker:") => {
             let id = a.strip_prefix("speaker:").unwrap_or("");
@@ -1078,6 +1109,7 @@ fn import_view(st: &Ui) -> View {
             None => (m.wanted.title.clone(), m.wanted.artist.clone()),
         }
     };
+    let can_request = can_request(st);
     let mut near = Vec::new();
     let mut sure = Vec::new();
     let mut missing = Vec::new();
@@ -1089,6 +1121,12 @@ fn import_view(st: &Ui) -> View {
                 !m.left_out,
                 &format!("near:{i}"),
             )),
+            Level::None if can_request => missing.push(line_row(
+                &m.wanted.title,
+                &m.wanted.artist,
+                Some(&w("mu_request")),
+                &format!("request:{i}"),
+            )),
             Level::None => missing.push(line_row(&m.wanted.title, &m.wanted.artist, None, "")),
             _ => sure.push(toggle_row(
                 &format!("{title} · {}", m.wanted.artist),
@@ -1099,7 +1137,14 @@ fn import_view(st: &Ui) -> View {
     }
     v.sections.push((Some(w("mu_near_matches")), near));
     v.sections.push((Some(w("mu_matched")), sure));
+    let n_missing = missing.len();
     v.sections.push((Some(w("mu_not_in_library")), missing));
+    if can_request && n_missing > 1 {
+        v.buttons.push((
+            fill("mu_request_all", &[&n_missing.to_string()]),
+            "import_request_all".into(),
+        ));
+    }
     v.buttons.push((
         fill(
             "mu_create_playlist_n",
@@ -1108,6 +1153,59 @@ fn import_view(st: &Ui) -> View {
         "import_make".into(),
     ));
     v
+}
+
+/// A song to ask for: title, artist, album, ISRC.
+pub type Wish = (String, String, String, String);
+
+fn wish_of(m: &Matched) -> Wish {
+    (
+        m.wanted.title.clone(),
+        m.wanted.artist.clone(),
+        m.wanted.album.clone(),
+        m.wanted.isrc.clone(),
+    )
+}
+
+/// Whether Request shows: joined to Plenty Connect, and Offer requests on.
+pub fn can_request(st: &Ui) -> bool {
+    st.k.prefs.on("offer_requests") && st.phone.client().is_some_and(|c| c.is_joined())
+}
+
+/// Asks the household's server (Lidarr through Plenty Connect) for songs, away from the screen; the server's words
+/// come back as a message.
+pub fn request_songs(win: &MusicWindow, st: &mut Ui, wishes: Vec<Wish>) {
+    let client = st.phone.client().filter(|c| c.is_joined());
+    let Some(client) = client else {
+        crate::say(win, st, &w("mu_needs_connect"), false);
+        return;
+    };
+    if wishes.is_empty() {
+        return;
+    }
+    std::thread::spawn(move || {
+        let server = crate::connect::ClientServer(client.as_ref());
+        let mut said = String::new();
+        let mut asked = 0usize;
+        for (title, artist, album, isrc) in &wishes {
+            match music_logic::connect::request(&server, "song", title, artist, album, isrc) {
+                Ok(words) => {
+                    asked += 1;
+                    said = words;
+                }
+                Err(e) => {
+                    said = e;
+                    break;
+                }
+            }
+        }
+        let text = if asked > 1 {
+            fill("mu_requested_n", &[&asked.to_string()])
+        } else {
+            said
+        };
+        work::back_sure(move |w, u| crate::say(w, u, &text, false));
+    });
 }
 
 fn import_make(win: &MusicWindow, st: &mut Ui) {
@@ -1169,6 +1267,9 @@ pub fn download_folder(k: &Kept) -> std::path::PathBuf {
 }
 
 /// Downloads what's waiting, one song at a time, away from the screen's thread.
+/// The downloads notification's Pause: the downloads stop after the song in hand.
+pub static DL_PAUSE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
 pub fn start_downloads(win: &MusicWindow, st: &mut Ui) {
     if st.more.downloading || st.k.pending.is_empty() || st.k.offline() {
         return;
@@ -1188,6 +1289,9 @@ pub fn start_downloads(win: &MusicWindow, st: &mut Ui) {
     st.more.downloading = true;
     st.more.dl_done = 0;
     st.more.dl_total = list.len();
+    DL_PAUSE.store(false, std::sync::atomic::Ordering::SeqCst);
+    let note = st.k.prefs.on("notif_downloads");
+    let total = list.len();
     let dir = download_folder(&st.k);
     let k = st.k.clone();
     let outside = Outside::of(st.phone.as_ref());
@@ -1197,11 +1301,22 @@ pub fn start_downloads(win: &MusicWindow, st: &mut Ui) {
             http: &http,
             check: &check,
         };
-        for (t, manual) in list {
+        let mut failed = 0usize;
+        for (i, (t, manual)) in list.into_iter().enumerate() {
+            if DL_PAUSE.load(std::sync::atomic::Ordering::SeqCst) {
+                break;
+            }
+            if note {
+                let title = t.title.clone();
+                work::back_sure(move |_, u| u.phone.downloads_note(Some((i, total, title)), 0));
+            }
             let got = downloads::fetch(&k, &outside, &n, &t, &dir, None, manual);
             let key = t.key();
             let stop = matches!(got, Err(downloads::Stopped::Wait(_)));
-            work::back(move |w, u| {
+            if got.is_err() {
+                failed += 1;
+            }
+            work::back_sure(move |w, u| {
                 u.more.dl_done += 1;
                 match got {
                     Ok(e) => downloads::done(&mut u.k, e),
@@ -1216,8 +1331,11 @@ pub fn start_downloads(win: &MusicWindow, st: &mut Ui) {
                 break;
             }
         }
-        work::back(|w, u| {
+        work::back_sure(move |w, u| {
             u.more.downloading = false;
+            if note {
+                u.phone.downloads_note(None, failed);
+            }
             crate::refresh(w, u);
         });
     });
