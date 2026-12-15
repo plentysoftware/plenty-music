@@ -1244,6 +1244,18 @@ fn settings_action(win: &MusicWindow, st: &mut Ui, id: &str) {
         return;
     }
     match id {
+        // Permissions: ask, or open Android's page for it once it's allowed
+        "microphone" | "audio" | "nearby" | "notifications" => {
+            if st.phone.permission_allowed(id) {
+                st.phone.open_system(if id == "notifications" {
+                    "notifications"
+                } else {
+                    "app"
+                });
+            } else {
+                st.phone.ask(id);
+            }
+        }
         "bin" => show_bin(win, st),
         "add_source" => open_add_source(win, st),
         "refresh_all" => {

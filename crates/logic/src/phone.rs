@@ -47,6 +47,10 @@ pub trait Phone {
     fn run_job(&self, _job: &str, _network: bool) {}
     /// A line in the phone's log: ids and counts only.
     fn log(&self, _line: &str) {}
+    /// Whether the person has allowed a permission now (`audio`, `notifications`, `microphone`, `nearby`).
+    fn permission_allowed(&self, _permission: &str) -> bool {
+        false
+    }
 }
 
 /// The phone's time zone, as jiff knows it.
