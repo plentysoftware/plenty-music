@@ -31,7 +31,6 @@
 - 16 Dec: the downloads notification's bar is Plenty Core's new `notify::show_progress`; Settings › Notifications has Downloads (on). "Your requests are here" shows that the server needs an update (no server has `music.requests.ready`).
 - 16 Dec: Listen with the microphone not yet allowed asks for it and says why; the next tap listens.
 - 16 Dec (Pixel): Privacy › Going online lists what Music reaches (your servers, MusicBrainz, Cover Art Archive, LRCLIB, Odesli, Shazam while Listen runs, Plenty Connect once joined).
-- 16 Dec (Pixel): the media session keeps a media-button receiver (Plenty Core), so a button press restarts the media service after Android closed the app; the first press waits two seconds for the queue.
 - 16 Dec: audio "duck" (a short sound) doesn't lower Music to 20% yet: Android's own ducking applies. A call or another app pauses and carries on after.
 
 ## Held (waiting for Declan's go)
@@ -53,7 +52,6 @@ Debug build from GitHub's Build, a throwaway Navidrome on the laptop (10 made-up
 - Tiles in a row took their width from their words (a playlist's tile filled the row): equal widths.
 - Now playing's "This phone", "Lyrics" and "Up next" were cut off on a 411 dp phone: Lyrics and Up next lose their icons.
 - "1 songs couldn't download" is "1 song couldn't download".
-- Headphones' or the car's button after Android closed the app did nothing (no media-button receiver): the media session keeps one now (Plenty Core 694ea04 and later: the first press waits two seconds for the queue to come back and goes to Rust as the session's callbacks would).
 
 **Not checked on the Pixel (and why):**
 - The downloads notification's Pause and Try again buttons: they are not exported, so adb can't press them; pressing them means the notification shade. The code path is small and read, not run.
@@ -62,6 +60,8 @@ Debug build from GitHub's Build, a throwaway Navidrome on the laptop (10 made-up
 - Crossfade, the equaliser, levelling, the sleep timer, lyrics, Request, Play on, Jam, Smart downloads, Sync with another device (needs two phones), Transfer, Plenty Connect joining, CSV/JSPF/XSPF, a real Jellyfin, a result card from Listen (silence in the room, so Shazam had nothing to name).
 - The takeover can't be tried beside Declan's real Music (a different ID and key): the Keystore-locked sign-ins (`ks1:`) can't be opened by a debug build, so a server that was signed in that way shows a problem here. The real update is the place for that check.
 - The Help row opened Declan's GitHub app, which took the help page link; nothing was tapped there.
+
+**Found and not fixed:** after Android has closed Music's process (killed it here with `kill -9`), a media-button press (headphones, the car) does nothing: the media session has no media-button receiver to start the service again, and the first press after a restart needs the queue back first. I tried a receiver in Plenty Core's `PlentyMedia` (a PendingIntent that starts the service) and backed it out: a service started that way with nothing to play never calls `startForeground`, and Android crashed the app ten seconds later (`ForegroundServiceDidNotStartInTimeException`). To do in Core: start it as a foreground service with the paused queue's notification, then play. With Music open or in Recents (service alive), the buttons work.
 
 **Looked at and left:** the Going online note's first line is Plenty Core's "Switch off any you don't want", but there are no switches on Music's list (a Core wording for the family). A playlist's tile shows its count before the first refresh ("0 songs" until reopened). Playlist tiles show a second line in capitals, cut off ("NAVIDROME / SUBSO…").
 
