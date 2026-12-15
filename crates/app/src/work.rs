@@ -45,9 +45,14 @@ pub(crate) fn back_sure(f: impl FnOnce(&MusicWindow, &mut Ui) + Send + 'static) 
             let Some(w) = weak.upgrade() else {
                 return;
             };
-            match st.try_borrow_mut() {
-                Ok(mut u) => f(&w, &mut u),
-                Err(_) => back_sure(f),
+            let mut f = Some(f);
+            if let Ok(mut u) = st.try_borrow_mut() {
+                if let Some(f) = f.take() {
+                    f(&w, &mut u);
+                }
+            }
+            if let Some(f) = f {
+                back_sure(f);
             }
         });
     });

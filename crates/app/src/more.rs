@@ -26,7 +26,7 @@ pub struct More {
     page: Option<PageOpen>,
     jam: Option<Running>,
     jam_started: i64,
-    speaker: Option<Speaker>,
+    pub(crate) speaker: Option<Speaker>,
     sent: Option<(String, bool)>,
     remote_was_playing: bool,
     remote_checked: i64,
