@@ -8,7 +8,7 @@ export { PlentyTheme, SettingsSectionData, SettingsRowData, BinItem, MenuItem, T
 // A tile: an album, artist, playlist, mix or pin. colour: a TilePalette colour, or -1 for the cover.
 export struct MTile { title: string, line: string, picture: image, has-picture: bool, round: bool, colour: int, heart: bool, spoken: string }
 // A row of tiles (two across on a phone, more on a tablet), knowing where it starts in its list.
-export struct MTileRow { tiles: [MTile], start: int }
+export struct MTileRow { tiles: [MTile], start: int, across: int }
 // A song row.
 export struct MRow { title: string, line: string, number: string, picture: image, has-picture: bool, downloaded: bool, current: bool, spoken: string }
 // One of Home's sections, or a group on Search, Library and Discover.
@@ -98,8 +98,6 @@ component SectionView inherits VerticalLayout {
     callback song-more(string, int);
     callback see-all(string);
     spacing: 8px;
-    // as many tiles across as `per_row` in lib.rs says, each the same width (a tile's own width follows its words otherwise)
-    property <int> across: root.width > 900px ? 5 : (root.width > 600px ? 4 : 2);
     if root.section.title != "": HorizontalLayout {
         padding-left: 16px;
         padding-right: 16px;
@@ -118,8 +116,9 @@ component SectionView inherits VerticalLayout {
         padding-left: 16px;
         padding-right: 16px;
         spacing: 12px;
-        alignment: start;
-        for t[i] in r.tiles: TileView { width: (root.width - 32px - 12px * (root.across - 1)) / root.across; tile: t; tapped => { root.tile-tapped(root.section.id, r.start + i); } held => { root.tile-held(root.section.id, r.start + i); } }
+        // every tile the same width, whatever its words (a short last row is filled up with empty places)
+        for t[i] in r.tiles: TileView { horizontal-stretch: 1; min-width: 0px; preferred-width: 1px; tile: t; tapped => { root.tile-tapped(root.section.id, r.start + i); } held => { root.tile-held(root.section.id, r.start + i); } }
+        for pad in (r.across > r.tiles.length ? r.across - r.tiles.length : 0): Rectangle { horizontal-stretch: 1; min-width: 0px; preferred-width: 1px; }
     }
     for s[i] in root.section.songs: SongRow { song: s; more-label: root.more-label; tapped => { root.song-tapped(root.section.id, i); } more => { root.song-more(root.section.id, i); } }
 }

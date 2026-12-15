@@ -565,6 +565,7 @@ fn section(
         .map(|(i, c)| MTileRow {
             tiles: model(c.to_vec()),
             start: (i * across.max(1)) as i32,
+            across: across.max(1) as i32,
         })
         .collect();
     let songs: Vec<MSong> = rows.iter().map(|r| song(st, r)).collect();
