@@ -31,7 +31,8 @@ pub struct Net<'a> {
     pub check: &'a dyn Fn(&str) -> bool,
 }
 
-pub(crate) fn jf<'a>(a: &'a Account, phone: &dyn Phone) -> Jellyfin<'a> {
+/// Jellyfin or Emby's requests for a source.
+pub fn jf<'a>(a: &'a Account, phone: &dyn Phone) -> Jellyfin<'a> {
     Jellyfin {
         account: a,
         device_id: phone.device_id(),
@@ -40,18 +41,21 @@ pub(crate) fn jf<'a>(a: &'a Account, phone: &dyn Phone) -> Jellyfin<'a> {
     }
 }
 
-pub(crate) fn sub<'a>(a: &'a Account, phone: &dyn Phone) -> Subsonic<'a> {
+/// Navidrome or Subsonic's requests for a source.
+pub fn sub<'a>(a: &'a Account, phone: &dyn Phone) -> Subsonic<'a> {
     Subsonic {
         account: a,
         salt: phone::salt(phone),
     }
 }
 
-pub(crate) fn get(n: &Net<'_>, a: &Account, r: &Req) -> Result<Value, NetProblem> {
+/// A source's request, its answer as JSON.
+pub fn get(n: &Net<'_>, a: &Account, r: &Req) -> Result<Value, NetProblem> {
     net::json_from_source(n.http, a, r, n.check).map(|(_, v)| v)
 }
 
-pub(crate) fn subsonic_call(v: &Value) -> Result<&music::json::Obj, String> {
+/// Subsonic's answer, or its reason in words.
+pub fn subsonic_call(v: &Value) -> Result<&music::json::Obj, String> {
     Subsonic::answer(v).map_err(|(_, m)| m)
 }
 

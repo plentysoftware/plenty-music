@@ -62,7 +62,23 @@ impl Phone for Android<'_> {
             .ok()
     }
     fn device_id(&self) -> String {
-        format!("plenty-music-{}", plenty_shell::phone::install(self.0))
+        // 0.20.4's Jellyfin device id, `plenty-music-<ANDROID_ID>`: Android gives the same ID to an app with the same
+        // signing key, so the server sees the same device after the update
+        format!(
+            "plenty-music-{}",
+            plenty_shell::phone::android_id(self.0).unwrap_or_else(|| "phone".into())
+        )
+    }
+    fn on_mobile_data(&self) -> bool {
+        plenty_shell::net::local_address(self.0).is_none()
+    }
+    fn run_job(&self, job: &str, network: bool) {
+        let _ = plenty_shell::background::schedule(
+            self.0,
+            job,
+            plenty_shell::background::When::Once(0),
+            network,
+        );
     }
     fn model(&self) -> String {
         plenty_shell::phone::device_name(self.0)
@@ -98,6 +114,14 @@ impl crate::AppPhone for Android<'static> {
         let p = match permission {
             "notifications" => plenty_shell::permission::NOTIFICATIONS,
             "camera" => plenty_shell::permission::CAMERA,
+            "microphone" => "android.permission.RECORD_AUDIO",
+            "audio" if plenty_shell::phone::sdk(self.0) >= 33 => {
+                "android.permission.READ_MEDIA_AUDIO"
+            }
+            "audio" => "android.permission.READ_EXTERNAL_STORAGE",
+            "nearby" if plenty_shell::phone::sdk(self.0) >= 31 => {
+                "android.permission.BLUETOOTH_CONNECT"
+            }
             _ => return,
         };
         let _ = plenty_shell::permission::ask(self.0, &[p]);
@@ -115,6 +139,55 @@ impl crate::AppPhone for Android<'static> {
     }
     fn android(&self) -> String {
         format!("API {}", plenty_shell::phone::sdk(self.0))
+    }
+    fn add_widget(&self, which: &str) -> bool {
+        let receiver = if which == "add_listen_widget" {
+            music_logic::widgets::LISTEN
+        } else {
+            music_logic::widgets::NOW_PLAYING
+        };
+        plenty_shell::widget::can_pin(self.0) && plenty_shell::widget::request_pin(self.0, receiver)
+    }
+    fn schedule_smart(&self, on: bool) {
+        schedule_smart(self.0, on);
+    }
+    fn wifi_address(&self) -> Option<std::net::IpAddr> {
+        plenty_shell::net::local_address(self.0)
+    }
+    fn widgets_changed(&self) {
+        let _ = plenty_shell::widget::refresh_all(self.0);
+    }
+    fn country(&self) -> String {
+        plenty_shell::phone::country(self.0).unwrap_or_else(|| "AU".into())
+    }
+    fn save_file(
+        &self,
+        name: &str,
+        mime: &str,
+        bytes: Vec<u8>,
+        then: Box<dyn FnOnce(bool) + Send>,
+    ) {
+        let p = self.0;
+        let pick = plenty_shell::files::Pick::Create(mime.into(), name.into());
+        let _ = plenty_shell::files::pick(p, &pick, move |got| {
+            then(
+                got.is_some_and(|address| plenty_shell::files::write(p, &address, &bytes).is_ok()),
+            );
+        });
+    }
+    fn pick_file(&self, mime: &str, then: Box<dyn FnOnce(Option<Vec<u8>>) + Send>) {
+        let p = self.0;
+        let _ = plenty_shell::files::pick(
+            p,
+            &plenty_shell::files::Pick::Open(mime.into()),
+            move |got| {
+                then(got.and_then(|address| {
+                    plenty_shell::files::read(p, &address)
+                        .ok()
+                        .filter(|b| b.len() <= music::playlists::MAX_BYTES)
+                }));
+            },
+        );
     }
 }
 
@@ -159,6 +232,40 @@ fn media_hook(event: &Event, p: &ShellPhone) -> Option<String> {
                 .collect();
             Some(plenty_shell::media::items_json(&items))
         }
+        Event::WakeChoices => {
+            let k = Kept::load(&phone.app_dir()?, &phone);
+            Some(crate::more::wake_choices(&k))
+        }
+        Event::WakePause => {
+            let _ = slint::invoke_from_event_loop(|| crate::work::back(crate::more::wake_pause));
+            Some("ok".into())
+        }
+        Event::Wake { what, .. } => {
+            if what == "stop" || what == "pause" {
+                let _ =
+                    slint::invoke_from_event_loop(|| crate::work::back(crate::more::wake_pause));
+                return Some("ok".into());
+            }
+            let k = Kept::load(&phone.app_dir()?, &phone);
+            let keys = crate::more::wake_keys(&k, &phone, &http(), what);
+            if keys.is_empty() {
+                return None;
+            }
+            // kept as the queue too, so opening Music shows it
+            let mut player = music_logic::player::Player::restore(&k);
+            player.play(
+                keys.clone(),
+                0,
+                &music_logic::w("mu_wake_music"),
+                true,
+                crate::now_ms() as u64,
+            );
+            let _ = k.save_queue(&player.save());
+            let _ = slint::invoke_from_event_loop(move || {
+                crate::work::back(move |w, u| crate::more::wake_play(w, u, keys))
+            });
+            Some("ok".into())
+        }
         other => {
             let ev = other.clone();
             let _ = slint::invoke_from_event_loop(move || crate::work::media_event(&ev));
@@ -167,8 +274,118 @@ fn media_hook(event: &Event, p: &ShellPhone) -> Option<String> {
     }
 }
 
-fn background_hook(_job: &str, _p: &ShellPhone) -> bool {
+/// Background jobs: downloads waiting, and smart downloads worked out again (every 6 hours while it's on).
+fn background_hook(job: &str, p: &ShellPhone) -> bool {
+    let phone = Android(p);
+    let Some(dir) = phone.app_dir() else {
+        return true;
+    };
+    let mut k = Kept::load(&dir, &phone);
+    let check: fn(&str) -> bool = music_logic::net::allowed;
+    let h = http();
+    let n = music_logic::sources::Net {
+        http: &h,
+        check: &check,
+    };
+    if job.starts_with(music_logic::downloads::SMART_JOB) {
+        let songs: Vec<music::model::Track> = music_logic::downloads::smart_playlists(&k)
+            .iter()
+            .filter_map(|pl| music_logic::sources::playlist_tracks(&k, &phone, &n, pl).ok())
+            .flatten()
+            .collect();
+        music_logic::downloads::plan_smart(&mut k, songs, crate::now_ms());
+    }
+    if job.starts_with(music_logic::downloads::JOB)
+        || job.starts_with(music_logic::downloads::SMART_JOB)
+    {
+        let folder = crate::more::download_folder(&k);
+        while let Some((t, manual)) = music_logic::downloads::next(&mut k) {
+            match music_logic::downloads::fetch(&k, &phone, &n, &t, &folder, None, manual) {
+                Ok(e) => music_logic::downloads::done(&mut k, e),
+                Err(music_logic::downloads::Stopped::Skip(_)) => {
+                    music_logic::downloads::skip(&mut k, &t.key())
+                }
+                Err(music_logic::downloads::Stopped::Wait(_)) => break,
+            }
+        }
+    }
     true
+}
+
+/// Smart downloads come round every 6 hours while they're on.
+pub fn schedule_smart(p: &ShellPhone, on: bool) {
+    let job = format!("{}_every", music_logic::downloads::SMART_JOB);
+    if on {
+        let _ = plenty_shell::background::schedule(
+            p,
+            &job,
+            plenty_shell::background::When::Every(360),
+            true,
+        );
+    } else {
+        let _ = plenty_shell::background::cancel(p, &job);
+    }
+}
+
+/// The widgets: Now playing (a tap on its buttons goes to the player) and Listen.
+fn widget_hook(
+    widget: i32,
+    tap: Option<&str>,
+    p: &ShellPhone,
+) -> Option<plenty_shell::widget::WidgetView> {
+    let phone = Android(p);
+    let mut k = Kept::load(&phone.app_dir()?, &phone);
+    let provider = plenty_shell::widget::provider_of(p, widget).unwrap_or_default();
+    if provider.ends_with("ListenWidget") {
+        return Some(music_logic::widgets::listen(&mut k, &phone));
+    }
+    if let Some(t) = tap {
+        let ev = match t {
+            "play" => Some(Event::Play),
+            "next" => Some(Event::Next),
+            "previous" => Some(Event::Previous),
+            _ => None,
+        };
+        if let Some(ev) = ev {
+            let _ = slint::invoke_from_event_loop(move || crate::work::media_event(&ev));
+        }
+    }
+    let playing = crate::PLAYING.load(std::sync::atomic::Ordering::Relaxed);
+    Some(music_logic::widgets::now_playing(&k, playing))
+}
+
+/// Where the app was asked to open (the widgets, the tile, Android's app-settings button), or None.
+fn opened_place(phone: &ShellPhone) -> Option<String> {
+    plenty_shell::widget::opened_at(phone, &[]).or_else(|| {
+        (plenty_shell::widget::opened_action(phone).as_deref()
+            == Some(plenty_shell::widget::SETTINGS_ACTION))
+        .then(|| "settings".to_string())
+    })
+}
+
+/// A playlist shared in as text, or an M3U or XSPF file opened with Music.
+fn opened_file(phone: &ShellPhone) -> Option<(Vec<u8>, Option<String>)> {
+    if let Some(f) = plenty_shell::inbound::handed(phone).into_iter().next() {
+        let bytes =
+            plenty_shell::inbound::read_handed(phone, &f, music::playlists::MAX_BYTES as u64)
+                .ok()?;
+        return Some((bytes, Some(f.name)));
+    }
+    plenty_shell::widget::opened_text(phone).map(|t| (t.into_bytes(), None))
+}
+
+/// Hands where the app was opened to the screens (once the window runs).
+fn hand_opened(phone: &'static ShellPhone) {
+    if let Some(place) = opened_place(phone) {
+        let _ = slint::invoke_from_event_loop(move || {
+            crate::work::back(move |w, u| crate::more::open_at(w, u, &place))
+        });
+    }
+    if let Some((bytes, name)) = opened_file(phone) {
+        let _ = slint::invoke_from_event_loop(move || {
+            crate::work::back(move |w, u| crate::more::import_bytes(w, u, &bytes, name.as_deref()))
+        });
+    }
 }
 
 fn notification_hook(_action: &str, _note: i32, _p: &ShellPhone) {}
@@ -191,6 +408,7 @@ fn android_main(app: slint::android::AndroidApp) {
     let _ = plenty_shell::notify::channel(phone, "music_downloads", "Downloads", false);
     if let Ok(w) = MusicWindow::new() {
         crate::run(&w, Rc::new(Android(phone)));
+        hand_opened(phone);
         let _ = slint::ComponentHandle::run(&w);
     }
 }
@@ -199,5 +417,6 @@ plenty_shell::app_hooks! {
     background: background_hook,
     door: door_hook,
     notification: notification_hook,
+    widget: widget_hook,
     media: media_hook,
 }

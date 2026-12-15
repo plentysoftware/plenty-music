@@ -4,7 +4,7 @@ Plenty Music's own checks on an Android emulator, for things the family's screen
 
   - every kind of audio file the phone should play (made fresh with ffmpeg) is found and plays
   - Listen, opened and started while music plays (this closed the app in 0.3.0)
-  - nothing touches the player from the wrong thread (Media3 logs it)
+  - no Rust panics in the log (the Rust app, from 0.21.0)
   - offline mode, pinning to Home, and the Home and Library settings page
   - the widgets and Android Auto's library are registered with Android
 
@@ -319,7 +319,7 @@ def main():
     c = crashed()
     if c:
         problem(f"Listen closed the app.\n```\n{c}\n```")
-    elif "ListenActivity" not in top():
+    elif not any(a in top() for a in ("ListenActivity", "PlentyActivity")):
         problem(f"Listen didn't stay open (on {top()} now).")
     else:
         note(f"- Listen started with music playing (player was {before}) and the app stayed open.")
@@ -386,13 +386,13 @@ def main():
         note("- Home sections move up and down.")
     back()
 
-    # wrong-thread use of the player (Media3 warns in the log)
+    # the Rust app's player is plenty-player (no Media3): a Rust panic shows in the log as "panicked at"
     log = adb("logcat", "-d")
-    wrong = [l for l in log.splitlines() if "wrong thread" in l.lower() and "ExoPlayer" in l]
-    if wrong:
-        problem("The player was used from the wrong thread:\n```\n" + "\n".join(wrong[:5]) + "\n```")
+    panics = [l for l in log.splitlines() if "panicked at" in l]
+    if panics:
+        problem("The app's Rust stopped with a panic:\n```\n" + "\n".join(panics[:5]) + "\n```")
     else:
-        note("\n- No wrong-thread player use in the log.")
+        note("\n- No Rust panics in the log.")
     c = crashed()
     if c:
         problem(f"The app closed during the checks.\n```\n{c}\n```")

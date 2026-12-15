@@ -95,6 +95,58 @@
                 <action android:name="android.bluetooth.device.action.ACL_DISCONNECTED" />
             </intent-filter>
         </receiver>
+        <!-- the widgets (0.20.4's names, so placed widgets stay); plenty-shell's PlentyWidget draws them from Rust -->
+        <receiver android:name="org.plentysoftware.music.NowPlayingWidget" android:exported="true"
+            android:label="@string/music_widget_now_playing">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_now_playing_info" />
+        </receiver>
+        <receiver android:name="org.plentysoftware.music.ListenWidget" android:exported="true"
+            android:label="@string/music_widget_listen">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_listen_info" />
+        </receiver>
+        <activity android:name="org.plentysoftware.shell.PlentyWidgetTap" android:exported="false"
+            android:excludeFromRecents="true" android:noHistory="true" android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <!-- the Quick Settings tile "Listen" (0.20.4's name): opens Listen and starts it -->
+        <service android:name="org.plentysoftware.music.ListenTile" android:exported="true"
+            android:icon="@drawable/mu_ic_listen" android:label="@string/music_listen_tile"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+            <meta-data android:name="org.plentysoftware.tile_open" android:value="listen_tile" />
+        </service>
+        <!-- Plenty Clock's hooks (0.20.4's names and actions; only family apps, by the signature permission) -->
+        <receiver android:name="org.plentysoftware.music.WakeReceiver" android:exported="true"
+            android:permission="org.plentysoftware.permission.FAMILY">
+            <intent-filter><action android:name="org.plentysoftware.music.action.WAKE_PAUSE" /></intent-filter>
+        </receiver>
+        <activity android:name="org.plentysoftware.music.WakePickActivity" android:exported="true"
+            android:permission="org.plentysoftware.permission.FAMILY" android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.DeviceDefault.Dialog.NoActionBar">
+            <intent-filter>
+                <action android:name="org.plentysoftware.music.action.PICK_WAKE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity android:name="org.plentysoftware.music.WakeActivity" android:exported="true"
+            android:permission="org.plentysoftware.permission.FAMILY" android:excludeFromRecents="true"
+            android:noHistory="true" android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="org.plentysoftware.music.action.WAKE_PLAY" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <!-- Plenty Connect: the server's QR code holds a plentyconnect://join link, which opens Music at joining -->
+        <activity android:name="org.plentysoftware.connect.ConnectJoinActivity" android:exported="true"
+            android:theme="@android:style/Theme.NoDisplay" android:excludeFromRecents="true" android:noHistory="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="plentyconnect" android:host="join" />
+            </intent-filter>
+        </activity>
         <meta-data android:name="com.google.android.gms.car.application" android:resource="@xml/automotive_app_desc" />
         <meta-data android:name="com.google.android.gms.car.notification.SmallIcon" android:resource="@drawable/plenty_notification" />
     </application>
