@@ -20,8 +20,13 @@ use slint::ComponentHandle;
 
 use crate::{MusicWindow, Ui};
 
+/// The window and the state, for answers from other threads.
+type Here = Option<(slint::Weak<MusicWindow>, Rc<RefCell<Ui>>)>;
+/// Whether an address may be used.
+type Check = fn(&str) -> bool;
+
 thread_local! {
-    static HERE: RefCell<Option<(slint::Weak<MusicWindow>, Rc<RefCell<Ui>>)>> = const { RefCell::new(None) };
+    static HERE: RefCell<Here> = const { RefCell::new(None) };
 }
 
 /// Remembers the window and state, so answers from other threads find them.
@@ -84,7 +89,7 @@ impl Phone for Outside {
     }
 }
 
-fn net_of(http: &Arc<dyn Http>) -> (Arc<dyn Http>, fn(&str) -> bool) {
+fn net_of(http: &Arc<dyn Http>) -> (Arc<dyn Http>, Check) {
     (http.clone(), music_logic::net::allowed)
 }
 
@@ -282,7 +287,7 @@ pub fn fetch_covers(st: &mut Ui) {
             }
         }
         if any {
-            back(|w, u| crate::refresh(w, u));
+            back(crate::refresh);
         }
     });
 }

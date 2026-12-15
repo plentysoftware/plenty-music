@@ -969,7 +969,7 @@ fn settings_tapped(win: &MusicWindow, st: &mut Ui, sec: usize, row: usize) {
                 ..
             } = r.base()
             {
-                open_colour(win, title, *key, palette, *chosen);
+                open_colour(win, title, key, palette, *chosen);
             }
         }
         Tapped::Nothing => {}
@@ -1734,19 +1734,17 @@ fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
                     set_setting(&w, u, &key, &v);
                 }
             }
-            Asking::Sleep => {
-                if i >= 0 {
-                    let mins = SLEEP_CHOICES.get(i as usize).map(|(m, _)| *m);
-                    u.player.set_sleep(
-                        if (i as usize) >= SLEEP_CHOICES.len() {
-                            None
-                        } else {
-                            mins
-                        },
-                        now_ms(),
-                    );
-                    show_now_playing(&w, u);
-                }
+            Asking::Sleep if i >= 0 => {
+                let mins = SLEEP_CHOICES.get(i as usize).map(|(m, _)| *m);
+                u.player.set_sleep(
+                    if (i as usize) >= SLEEP_CHOICES.len() {
+                        None
+                    } else {
+                        mins
+                    },
+                    now_ms(),
+                );
+                show_now_playing(&w, u);
             }
             _ => {}
         }
@@ -1842,11 +1840,11 @@ fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
         }
     }));
     win.on_previous(on!(win, st, |w, u| {
-        if u.player.position_ms > 3_000 || !u.player.queue.previous() {
-            u.player.position_ms = 0;
-        } else {
-            u.player.position_ms = 0;
+        // past the first 3 seconds, Previous starts the song again; else it goes back a song
+        if u.player.position_ms <= 3_000 {
+            u.player.queue.previous();
         }
+        u.player.position_ms = 0;
         started(&w, u);
     }));
     win.on_open_now_playing(on!(win, st, |w, u| {
