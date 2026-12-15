@@ -34,6 +34,25 @@ pub fn set(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
     HERE.with(|h| *h.borrow_mut() = Some((win.as_weak(), st.clone())));
 }
 
+/// Runs `f` on the screen's thread with the window and state, waiting its turn if the state is in use (what the deck
+/// hears must never be dropped: the queue would fall behind the sound).
+pub(crate) fn back_sure(f: impl FnOnce(&MusicWindow, &mut Ui) + Send + 'static) {
+    let _ = slint::invoke_from_event_loop(move || {
+        HERE.with(|h| {
+            let Some((weak, st)) = h.borrow().clone() else {
+                return;
+            };
+            let Some(w) = weak.upgrade() else {
+                return;
+            };
+            match st.try_borrow_mut() {
+                Ok(mut u) => f(&w, &mut u),
+                Err(_) => back_sure(f),
+            }
+        });
+    });
+}
+
 /// Runs `f` on the screen's thread with the window and state (skipped if the state is in use: the next answer draws).
 pub(crate) fn back(f: impl FnOnce(&MusicWindow, &mut Ui) + Send + 'static) {
     let _ = slint::invoke_from_event_loop(move || {
@@ -420,12 +439,28 @@ pub fn song_radio(st: &mut Ui, t: Track) {
 /// Every half second while playing: the sleep timer, the media session.
 pub fn tick(win: &MusicWindow, st: &mut Ui) {
     let now = crate::now_ms();
+    // where the deck is in the song
+    if let Some(d) = crate::sound::status() {
+        if d.current.is_some() && d.current.as_deref() == st.player.queue.current() {
+            st.player.position_ms = d.position_ms as i64;
+        }
+    }
     if st.player.sleep_fade_due(now) {
+        if st.more.speaker.is_none() && crate::sound::playing() {
+            // the deck fades over the last 10 seconds, then says so (FadedOut pauses the player)
+            if !st.sleep_fading {
+                st.sleep_fading = true;
+                crate::sound::fade_out(music_logic::player::SLEEP_FADE_MS);
+            }
+            return;
+        }
+        st.sleep_fading = false;
         st.player.playing = false;
         st.player.sleep = None;
         crate::started(win, st);
         return;
     }
+    st.sleep_fading = false;
     if win.get_screen() == 11 {
         crate::show_now_playing(win, st);
     }
@@ -446,7 +481,17 @@ pub fn media_event(ev: &plenty_shell::media::Event) {
         match ev {
             Event::Play => u.player.playing = !u.player.queue.keys.is_empty(),
             Event::Pause | Event::Stop | Event::Noisy => u.player.playing = false,
-            Event::Focus(f) if f == "loss" || f == "pause" => u.player.playing = false,
+            Event::Focus(f) if f == "loss" => u.player.playing = false,
+            Event::Focus(f) if f == "pause" => {
+                crate::sound::paused_by_focus(u.player.playing);
+                u.player.playing = false;
+            }
+            Event::Focus(f) if f == "gain" => {
+                if !crate::sound::back_from_focus() {
+                    return;
+                }
+                u.player.playing = !u.player.queue.keys.is_empty();
+            }
             Event::Next => {
                 if u.player.queue.next(false) {
                     u.player.position_ms = 0;

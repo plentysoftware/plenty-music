@@ -26,6 +26,7 @@
 
 pub mod connect;
 pub mod data;
+pub mod devices;
 pub mod downloads;
 pub mod jam;
 pub mod keep;

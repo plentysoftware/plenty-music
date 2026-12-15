@@ -752,6 +752,26 @@ pub fn page(k: &Kept, phone: &dyn Phone, id: &str, joined: bool) -> Option<Page>
                 ),
             ],
         ),
+        plenty_ui::settings::ids::NOTIFICATIONS => plenty_ui::settings::notifications(
+            vec![make::section(
+                None,
+                vec![
+                    make::toggle(
+                        &w("mu_notif_downloads"),
+                        None,
+                        "notif_downloads",
+                        k.prefs.on("notif_downloads"),
+                        None,
+                    ),
+                    make::note(&format!(
+                        "{}: {}",
+                        w("mu_notif_requests"),
+                        w("mu_server_update")
+                    )),
+                ],
+            )],
+            true,
+        ),
         plenty_ui::settings::ids::PERMISSIONS => plenty_ui::settings::permissions_grouped(
             &[NeedGroup {
                 label: "Music".into(),

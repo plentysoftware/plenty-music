@@ -46,7 +46,10 @@ plenty_ui::lock_glue!(MusicWindow);
 mod android;
 mod connect;
 mod glue;
+mod listen;
 pub mod more;
+mod othersync;
+pub mod sound;
 pub mod work;
 
 /// Music's own icons (`ui/icons`), for its Settings rows.
@@ -141,6 +144,62 @@ pub trait AppPhone: Phone {
     fn client(&self) -> Option<Arc<plenty_sync::Client>> {
         None
     }
+    /// Starts the microphone for Listen (16 kHz mono, each piece to `each` on the microphone's thread), or stops it
+    /// (`each` None). An error in words when it won't open.
+    fn mic(&self, _each: Option<Box<dyn FnMut(&[i16]) + Send>>) -> Result<(), String> {
+        Err("no microphone here".into())
+    }
+    /// Whether Listen may use the microphone.
+    fn can_record(&self) -> bool {
+        false
+    }
+    /// The downloads notification: Some((done, total, the song's name)) while downloading; None takes it away;
+    /// `failed` songs afterwards show "couldn't download" with Try again.
+    fn downloads_note(&self, _now: Option<(usize, usize, String)>, _failed: usize) {}
+    /// Runs a background job after `secs`.
+    fn run_later(&self, _job: &str, _secs: i64) {}
+    /// Other ways to sync's place on the phone.
+    fn sync_keep(&self) -> Option<Arc<plenty_sync::phone::keep::Keep>> {
+        None
+    }
+    /// One sync with your other devices, away from the screen.
+    fn other_sync(
+        &self,
+        _listen_ms: i64,
+        _manual: bool,
+        then: Box<dyn FnOnce(plenty_sync::phone::runner::Ran) + Send>,
+    ) {
+        then(plenty_sync::phone::runner::Ran::default());
+    }
+    /// Pairs with another device (shows a code, or uses one scanned).
+    fn pair(
+        &self,
+        _scanned: Option<String>,
+        _show: Box<dyn Fn(String) + Send + Sync>,
+        _check: Box<dyn Fn(String, String) -> bool + Send + Sync>,
+        _stop: Arc<std::sync::atomic::AtomicBool>,
+        then: Box<dyn FnOnce(Result<String, plenty_sync::phone::runner::PairProblem>) + Send>,
+    ) {
+        then(Err(plenty_sync::phone::runner::PairProblem::NoWifi));
+    }
+    /// Pairings in Music's sister apps on this phone that this one hasn't got.
+    fn pair_offers(
+        &self,
+        _mine: Vec<String>,
+        then: Box<dyn FnOnce(Vec<plenty_sync::family::PairOffer>) + Send>,
+    ) {
+        then(Vec::new());
+    }
+    /// The other Plenty apps here that use the pairing `id`.
+    fn pair_used_by(&self, _id: String, then: Box<dyn FnOnce(Vec<String>) + Send>) {
+        then(Vec::new());
+    }
+    /// Unpairs `id` in every Plenty app here.
+    fn unpair_everywhere(&self, _id: String) {}
+    /// Another app's name on the screen, from its package.
+    fn app_label(&self, _package: &str) -> Option<String> {
+        None
+    }
     /// This phone's name for Plenty Connect.
     fn device_name(&self) -> String {
         self.model()
@@ -190,6 +249,10 @@ pub trait AppPhone: Phone {
 
 /// Whether music is playing now (the Now playing widget is drawn away from the screen's thread).
 pub static PLAYING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+/// Whether the screens are open (the media service handles the buttons by itself while they aren't).
+pub static UI_ALIVE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+/// Changes each time the screens open or close, so the media service reads the queue again.
+pub static UI_EPOCH: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 
 /// Now, ms since 1970.
 pub fn now_ms() -> i64 {
@@ -255,7 +318,12 @@ pub struct Ui {
     wanted_covers: Vec<(String, String)>,
     story: Period,
     lyrics: Vec<music::model::LyricLine>,
-    told_no_player: bool,
+    /// The sleep timer's fade has started.
+    sleep_fading: bool,
+    /// Listen's microphone, while it's on.
+    listening: Option<listen::Listening>,
+    /// What Listen shows: a find, or how it ended.
+    shown: listen::Shown,
     playlist_songs: HashMap<String, Vec<Track>>,
     more: more::More,
 }
@@ -287,6 +355,9 @@ impl Ui {
         }
         if id == plenty_ui::settings::ids::BACKUPS {
             return Some(glue::backups_page(self));
+        }
+        if let Some(p) = othersync::page(self, id) {
+            return Some(p);
         }
         pages::page(&self.k, self.phone.as_ref(), id, false)
     }
@@ -896,13 +967,14 @@ fn started(win: &MusicWindow, st: &mut Ui) {
                 say(win, st, &w("mu_cant_play"), false);
             }
         }
-        // the sound itself comes with Plenty Core 0.21.0 (Voice Recorder's decoding and speaker): until then the
-        // queue, the screens and the lock screen work, and the person is told once
-        if !st.told_no_player && st.player.playing {
-            st.told_no_player = true;
-            say(win, st, &w("mu_no_player"), false);
-        }
     }
+    sound::follow(
+        &st.k,
+        &st.player,
+        st.phone.as_ref(),
+        &st.http,
+        st.more.speaker.is_some(),
+    );
     let now = st.player.now_playing(&st.k);
     st.phone.media(&now, None);
     more::after_started(st);
@@ -1006,9 +1078,6 @@ fn show_now_playing(win: &MusicWindow, st: &mut Ui) {
 // ------------------------------------------------------------------ Listen
 
 fn show_listen(win: &MusicWindow, st: &mut Ui) {
-    win.set_l_title(s(&w("mu_listen")));
-    win.set_l_big(s(&w("mu_tap_listen")));
-    win.set_l_line(s(&w("mu_tap_listen_line")));
     win.set_l_note(s(&music_logic::listen::note(&st.k)));
     let waiting = music_logic::listen::waiting(&st.k).len();
     win.set_l_waiting(s(&if waiting > 0 {
@@ -1029,6 +1098,7 @@ fn show_listen(win: &MusicWindow, st: &mut Ui) {
             .collect();
     let rows: Vec<MRow> = finds.iter().map(|r| song(st, r)).collect();
     win.set_l_finds(model(rows));
+    listen::show(win, st);
 }
 
 // ------------------------------------------------------------------ Settings
@@ -1084,7 +1154,11 @@ fn settings_tapped(win: &MusicWindow, st: &mut Ui, sec: usize, row: usize) {
             win.set_dialog(1);
         }
         Tapped::Set(key, v) => set_setting(win, st, &key, &v),
-        Tapped::Action(id) => settings_action(win, st, &id),
+        Tapped::Action(id) => {
+            if !othersync::row_action(win, st, &id, row) {
+                settings_action(win, st, &id)
+            }
+        }
         Tapped::Colour => {
             if let plenty_ui::settings::Row::Colour {
                 title,
@@ -1120,7 +1194,7 @@ fn set_setting(win: &MusicWindow, st: &mut Ui, key: &str, v: &Value) {
 }
 
 fn settings_action(win: &MusicWindow, st: &mut Ui, id: &str) {
-    if glue::action(win, st, id) || connect::action(win, st, id) {
+    if glue::action(win, st, id) || connect::action(win, st, id) || othersync::action(win, st, id) {
         return;
     }
     if let Some(d) = plenty_ui::actions::action(id, &pages::app(), &st.phone.android()) {
@@ -1256,10 +1330,25 @@ fn settings_action(win: &MusicWindow, st: &mut Ui, id: &str) {
     }
 }
 
-/// Listen starts listening (the microphone and the song finder come with Plenty Core 0.21.0's sound pieces).
+/// What the deck heard, on the screen's thread: the queue moves on, a play is counted, the list ended.
+pub fn heard(win: &MusicWindow, st: &mut Ui, h: &sound::Heard) {
+    let http = st.http.clone();
+    let phone = st.phone.clone();
+    match sound::react(&mut st.k, &mut st.player, phone.as_ref(), &http, h) {
+        sound::After::Nothing => {}
+        sound::After::Changed => started(win, st),
+        sound::After::CantPlay => {
+            say(win, st, &w("mu_cant_play"), false);
+            started(win, st);
+        }
+    }
+}
+
+/// Listen starts listening (the tile and Music's own widget).
 fn start_listening(win: &MusicWindow, st: &mut Ui) {
-    st.phone.ask("microphone");
-    say(win, st, &w("mu_listen_soon"), false);
+    if st.listening.is_none() {
+        listen::start(win, st);
+    }
 }
 
 fn r_title(key: &str) -> String {
@@ -1445,6 +1534,10 @@ fn screen_back(win: &MusicWindow, st: &mut Ui) {
     if win.get_screen() == 10 {
         st.opened.pop();
     }
+    if win.get_screen() == 12 {
+        listen::stop(win, st);
+        st.shown = listen::Shown::default();
+    }
     let to = st.screen_stack.pop().unwrap_or(0);
     win.set_screen(to);
     // the bottom bar follows Back to the right tab
@@ -1501,7 +1594,15 @@ pub fn run(win: &MusicWindow, phone: Rc<dyn AppPhone>) {
         .and_then(|t| serde_json::from_str::<serde_json::Map<String, serde_json::Value>>(&t).ok())
         .map(|m| Shared::from_prefs(&m))
         .unwrap_or_default();
-    let player = Player::restore(&k);
+    let mut player = Player::restore(&k);
+    // the media service may be playing already (a widget, Plenty Clock): the screens take it as it is
+    if let Some(d) = sound::status() {
+        if d.current.is_some() && d.current.as_deref() == player.queue.current() {
+            player.playing = d.playing;
+            player.position_ms = d.position_ms as i64;
+        }
+    }
+    UI_EPOCH.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
     let start = ["home", "search", "library", "discover"]
         .iter()
         .position(|t| *t == k.prefs.text("start_tab"))
@@ -1537,11 +1638,14 @@ pub fn run(win: &MusicWindow, phone: Rc<dyn AppPhone>) {
         wanted_covers: Vec::new(),
         story: Period::Year,
         lyrics: Vec::new(),
-        told_no_player: false,
+        sleep_fading: false,
+        listening: None,
+        shown: listen::Shown::default(),
         playlist_songs: HashMap::new(),
         more: more::More::default(),
     }));
     work::set(win, &st);
+    UI_ALIVE.store(true, std::sync::atomic::Ordering::SeqCst);
     words(win);
     let tabs: Vec<Tab> = TAB_KEYS
         .iter()
@@ -1567,6 +1671,7 @@ pub fn run(win: &MusicWindow, phone: Rc<dyn AppPhone>) {
             win.set_screen(2);
         }
         connect::schedule(&u);
+        othersync::schedule(&u);
         for id in music_logic::sources::old(&u.k, now_ms()) {
             work::refresh_source(&mut u, &id);
         }
@@ -1986,6 +2091,15 @@ fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
             _ => {}
         }
     }));
+    win.on_confirm_cancelled(on!(win, st, |_w, u| {
+        let asking = std::mem::replace(&mut u.asking, Asking::None);
+        if let Asking::Confirm(then) = asking {
+            if let Some(what) = then.strip_prefix("sync:") {
+                othersync::cancelled(what);
+            }
+        }
+    }));
+    win.on_qr_closed(othersync::code_closed);
     win.on_confirmed(on!(win, st, |w, u| {
         let asking = std::mem::replace(&mut u.asking, Asking::None);
         if let Asking::Confirm(then) = asking {
@@ -2005,6 +2119,9 @@ fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
                     let phone = u.phone.clone();
                     let _ = u.k.save_accounts(phone.as_ref());
                     show_settings(&w, u);
+                }
+                id if id.starts_with("sync:") => {
+                    othersync::confirmed(&w, u, id.strip_prefix("sync:").unwrap_or(""))
                 }
                 "connect:leave" => connect::leave(&w, u, false),
                 "connect:leave_all" => connect::leave(&w, u, true),
@@ -2087,7 +2204,7 @@ fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
         if let Some(t) = u.player.current(&u.k) {
             u.player.position_ms = (f64::from(v) * t.duration_ms as f64) as i64;
         }
-        show_now_playing(&w, u);
+        started(&w, u);
     }));
     win.on_np_shuffled(on!(win, st, |w, u| {
         let on = !u.player.queue.shuffle;
@@ -2175,7 +2292,23 @@ fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
     }));
     // Listen
     win.on_l_tapped(on!(win, st, |w, u| {
-        start_listening(&w, u);
+        listen::tap(&w, u);
+    }));
+    win.on_l_play(on!(win, st, |w, u| {
+        listen::play(&w, u);
+    }));
+    win.on_l_request(on!(win, st, |w, u| {
+        listen::request(&w, u);
+    }));
+    win.on_l_again(on!(win, st, |w, u| {
+        listen::stop(&w, u);
+        listen::start(&w, u);
+    }));
+    win.on_l_link(on!(win, st, |w, u, i: i32| {
+        listen::link(&w, u, i.max(0) as usize);
+    }));
+    win.on_l_find_tapped(on!(win, st, |w, u, i: i32| {
+        listen::show_find(&w, u, i.max(0) as usize);
     }));
     win.on_l_more(on!(win, st, |w, u| {
         open_menu(

@@ -127,6 +127,8 @@ pub fn defaults() -> Vec<(&'static str, Val)> {
         ("home_sections", Text(String::new())),
         ("start_tab", Text("home".into())),
         ("library_top", Bool(true)),
+        // the rewrite's: the downloads notification (handover §6.5)
+        ("notif_downloads", Bool(true)),
     ]
 }
 

@@ -134,6 +134,110 @@ impl Phone for Android<'_> {
 }
 
 impl crate::AppPhone for Android<'static> {
+    fn mic(&self, each: Option<Box<dyn FnMut(&[i16]) + Send>>) -> Result<(), String> {
+        match each {
+            Some(mut f) => plenty_shell::audio::start_mic(
+                self.0,
+                plenty_shell::audio::MicSpec {
+                    rate: music::listen::RATE,
+                    channels: 1,
+                    device: 0,
+                    call: false,
+                    noise: false,
+                    agc: false,
+                },
+                move |p| f(p),
+            ),
+            None => plenty_shell::audio::stop_mic(self.0),
+        }
+    }
+    fn can_record(&self) -> bool {
+        plenty_shell::permission::has(self.0, "android.permission.RECORD_AUDIO")
+    }
+    fn downloads_note(&self, now: Option<(usize, usize, String)>, failed: usize) {
+        downloads_note(self.0, now, failed);
+    }
+    fn run_later(&self, job: &str, secs: i64) {
+        let _ = plenty_shell::background::schedule(
+            self.0,
+            job,
+            plenty_shell::background::When::Once(secs.max(0)),
+            true,
+        );
+    }
+    fn sync_keep(&self) -> Option<Arc<plenty_sync::phone::keep::Keep>> {
+        sync_keep(self.0)
+    }
+    fn other_sync(
+        &self,
+        listen_ms: i64,
+        manual: bool,
+        then: Box<dyn FnOnce(plenty_sync::phone::runner::Ran) + Send>,
+    ) {
+        let p = self.0;
+        std::thread::spawn(move || then(other_sync_here(p, listen_ms, manual)));
+    }
+    fn pair(
+        &self,
+        scanned: Option<String>,
+        show: Box<dyn Fn(String) + Send + Sync>,
+        check: Box<dyn Fn(String, String) -> bool + Send + Sync>,
+        stop: Arc<std::sync::atomic::AtomicBool>,
+        then: Box<dyn FnOnce(Result<String, plenty_sync::phone::runner::PairProblem>) + Send>,
+    ) {
+        use plenty_sync::phone::runner::{pair_scan, pair_show, PairProblem};
+        let p = self.0;
+        std::thread::spawn(move || {
+            let (Some(keep), Ok(wifi)) = (sync_keep(p), plenty_shell::nearby::Wifi::new(p)) else {
+                then(Err(PairProblem::NoWifi));
+                return;
+            };
+            let name = plenty_shell::phone::device_name(p);
+            let ask = |n: &str, c: &str| check(n.to_string(), c.to_string());
+            let now = crate::now_ms;
+            let r = match scanned {
+                Some(text) => pair_scan(
+                    &keep,
+                    music_logic::devices::APP,
+                    &name,
+                    &wifi,
+                    &text,
+                    &ask,
+                    &now,
+                ),
+                None => pair_show(
+                    &keep,
+                    music_logic::devices::APP,
+                    &name,
+                    &wifi,
+                    &|l| show(l.to_string()),
+                    &ask,
+                    &stop,
+                    &now,
+                ),
+            };
+            then(r);
+        });
+    }
+    fn pair_offers(
+        &self,
+        mine: Vec<String>,
+        then: Box<dyn FnOnce(Vec<plenty_sync::family::PairOffer>) + Send>,
+    ) {
+        let p = self.0;
+        std::thread::spawn(move || then(plenty_shell::family::pair_offers(p, &mine)));
+    }
+    fn pair_used_by(&self, id: String, then: Box<dyn FnOnce(Vec<String>) + Send>) {
+        let p = self.0;
+        std::thread::spawn(move || then(plenty_shell::family::pair_used_by(p, &id)));
+    }
+    fn unpair_everywhere(&self, id: String) {
+        let p = self.0;
+        std::thread::spawn(move || plenty_shell::family::unpair_everywhere(p, &id));
+    }
+    fn app_label(&self, package: &str) -> Option<String> {
+        plenty_shell::family::app_label(self.0, package)
+    }
     fn http(&self) -> Arc<dyn Http> {
         http()
     }
@@ -316,6 +420,8 @@ fn kept_for_auto(p: &Android<'_>) -> Option<Kept> {
 
 /// The media session's buttons, Android Auto's browsing and voice, focus, unplugging and Bluetooth devices.
 fn media_hook(event: &Event, p: &ShellPhone) -> Option<String> {
+    start_sound(p);
+    let ui = crate::UI_ALIVE.load(std::sync::atomic::Ordering::SeqCst);
     let phone = Android(p);
     match event {
         Event::Browse(id) => {
@@ -346,13 +452,20 @@ fn media_hook(event: &Event, p: &ShellPhone) -> Option<String> {
             Some(crate::more::wake_choices(&k))
         }
         Event::WakePause => {
-            let _ = slint::invoke_from_event_loop(|| crate::work::back(crate::more::wake_pause));
+            if ui {
+                crate::work::back_sure(crate::more::wake_pause);
+            } else {
+                head_send(HeadJob::Media(Event::Pause));
+            }
             Some("ok".into())
         }
-        Event::Wake { what, .. } => {
+        Event::Wake { what, fade } => {
             if what == "stop" || what == "pause" {
-                let _ =
-                    slint::invoke_from_event_loop(|| crate::work::back(crate::more::wake_pause));
+                if ui {
+                    crate::work::back_sure(crate::more::wake_pause);
+                } else {
+                    head_send(HeadJob::Media(Event::Pause));
+                }
                 return Some("ok".into());
             }
             let k = Kept::load(&phone.app_dir()?, &phone);
@@ -360,24 +473,22 @@ fn media_hook(event: &Event, p: &ShellPhone) -> Option<String> {
             if keys.is_empty() {
                 return None;
             }
-            // kept as the queue too, so opening Music shows it
-            let mut player = music_logic::player::Player::restore(&k);
-            player.play(
-                keys.clone(),
-                0,
-                &music_logic::w("mu_wake_music"),
-                true,
-                crate::now_ms() as u64,
-            );
-            let _ = k.save_queue(&player.save());
-            let _ = slint::invoke_from_event_loop(move || {
-                crate::work::back(move |w, u| crate::more::wake_play(w, u, keys))
-            });
+            // the open screens play it, or the media service by itself while Music is closed
+            if ui {
+                crate::sound::fade_in_next(*fade);
+                crate::work::back_sure(move |w, u| crate::more::wake_play(w, u, keys));
+            } else {
+                head_send(HeadJob::Wake(keys, *fade));
+            }
             Some("ok".into())
         }
         other => {
             let ev = other.clone();
-            let _ = slint::invoke_from_event_loop(move || crate::work::media_event(&ev));
+            if ui {
+                let _ = slint::invoke_from_event_loop(move || crate::work::media_event(&ev));
+            } else {
+                head_send(HeadJob::Media(ev));
+            }
             None
         }
     }
@@ -396,6 +507,30 @@ fn background_hook(job: &str, p: &ShellPhone) -> bool {
         http: &h,
         check: &check,
     };
+    if job.starts_with(music_logic::devices::JOB) {
+        let ran = other_sync_here(p, plenty_sync::phone::runner::BACKGROUND_MS, false);
+        if ran.changed > 0 && crate::UI_ALIVE.load(std::sync::atomic::Ordering::SeqCst) {
+            crate::work::back_sure(|_, u| crate::othersync::reload(u));
+        }
+        // the next meeting with the paired phones, on the clock's whole interval
+        if let Some(keep) = sync_keep(p) {
+            let minutes = k
+                .state
+                .get("other_sync_every")
+                .and_then(|v| v.as_int())
+                .filter(|m| *m >= 15)
+                .unwrap_or(60);
+            if let Some(ms) = music_logic::devices::delay_ms(&phone, &keep, minutes) {
+                let _ = plenty_shell::background::schedule(
+                    p,
+                    music_logic::devices::JOB,
+                    plenty_shell::background::When::Once(ms / 1000),
+                    false,
+                );
+            }
+        }
+        return true;
+    }
     if job.starts_with(crate::connect::JOB) || job.starts_with(crate::glue::BACKUP_JOB) {
         let c = client(p);
         if job.starts_with(crate::connect::JOB) {
@@ -489,6 +624,7 @@ fn widget_hook(
     tap: Option<&str>,
     p: &ShellPhone,
 ) -> Option<plenty_shell::widget::WidgetView> {
+    start_sound(p);
     let phone = Android(p);
     let mut k = Kept::load(&phone.app_dir()?, &phone);
     let provider = plenty_shell::widget::provider_of(p, widget).unwrap_or_default();
@@ -503,7 +639,11 @@ fn widget_hook(
             _ => None,
         };
         if let Some(ev) = ev {
-            let _ = slint::invoke_from_event_loop(move || crate::work::media_event(&ev));
+            if crate::UI_ALIVE.load(std::sync::atomic::Ordering::SeqCst) {
+                let _ = slint::invoke_from_event_loop(move || crate::work::media_event(&ev));
+            } else {
+                head_send(HeadJob::Media(ev));
+            }
         }
     }
     let playing = crate::PLAYING.load(std::sync::atomic::Ordering::Relaxed);
@@ -548,10 +688,123 @@ fn hand_opened(phone: &'static ShellPhone) {
     }
 }
 
-fn notification_hook(_action: &str, _note: i32, _p: &ShellPhone) {}
+/// The downloads notification's number.
+const DOWNLOADS_NOTE: i32 = 4_101;
+
+/// The downloads notification (handover §6.5): "Downloading 12 of 40", the song, a bar and Pause; afterwards, if
+/// some failed, "3 songs couldn't download" with Try again; otherwise it goes.
+fn downloads_note(p: &ShellPhone, now: Option<(usize, usize, String)>, failed: usize) {
+    use plenty_shell::notify;
+    let w = music_logic::w;
+    let fill = |key: &str, a: &[&str]| music::words::fill(key, a);
+    match now {
+        Some((done, total, song)) => {
+            let note = notify::Notice {
+                id: DOWNLOADS_NOTE,
+                channel: "music_downloads".into(),
+                title: fill(
+                    "mu_downloading_n",
+                    &[&(done + 1).min(total).to_string(), &total.to_string()],
+                ),
+                text: song,
+                actions: vec![("dl_pause".into(), w("mu_pause"))],
+                ongoing: true,
+                silent: true,
+                ..notify::Notice::default()
+            };
+            let _ = notify::show_progress(p, &note, done as i32, total as i32);
+        }
+        None if failed > 0 => {
+            let note = notify::Notice {
+                id: DOWNLOADS_NOTE,
+                channel: "music_downloads".into(),
+                title: fill("mu_couldnt_download", &[&failed.to_string()]),
+                text: w("mu_check_connection"),
+                actions: vec![("dl_retry".into(), w("mu_try_again"))],
+                silent: true,
+                ..notify::Notice::default()
+            };
+            let _ = notify::show_notice(p, &note);
+        }
+        None => {
+            let _ = notify::cancel(p, DOWNLOADS_NOTE);
+        }
+    }
+}
+
+/// The downloads notification's buttons: Pause stops after the song in hand; Try again starts the waiting ones.
+fn notification_hook(action: &str, _note: i32, p: &ShellPhone) {
+    match action {
+        "dl_pause" => {
+            crate::more::DL_PAUSE.store(true, std::sync::atomic::Ordering::SeqCst);
+            downloads_note(p, None, 0);
+        }
+        "dl_retry" => {
+            downloads_note(p, None, 0);
+            if crate::UI_ALIVE.load(std::sync::atomic::Ordering::SeqCst) {
+                crate::work::back_sure(crate::more::start_downloads);
+            } else {
+                Android(p).run_job(music_logic::downloads::JOB, true);
+            }
+        }
+        _ => {}
+    }
+}
+
+/// Other ways to sync's place (0.20.4's `<no-backup>/plenty_sync`), made once, 0.20.4's status taken over.
+fn sync_keep(p: &ShellPhone) -> Option<Arc<plenty_sync::phone::keep::Keep>> {
+    static KEEP: OnceLock<Arc<plenty_sync::phone::keep::Keep>> = OnceLock::new();
+    if let Some(k) = KEEP.get() {
+        return Some(k.clone());
+    }
+    let dir = p.no_backup()?.join("plenty_sync");
+    let sealer = plenty_shell::secret::KeystoreSealer::sync(p).ok()?;
+    let keep = plenty_sync::phone::keep::Keep::new(dir, Box::new(sealer));
+    if !keep.has_status() {
+        let xml = p
+            .files()
+            .and_then(|f| {
+                f.parent()
+                    .map(|d| d.join("shared_prefs/plenty_connect_othersync.xml"))
+            })
+            .and_then(|f| std::fs::read_to_string(f).ok());
+        let prefs: serde_json::Map<String, serde_json::Value> = xml
+            .and_then(|x| plenty_store::takeover::read_prefs(&x).ok())
+            .map(|m| m.iter().map(|(k, v)| (k.clone(), v.plain())).collect())
+            .unwrap_or_default();
+        keep.take_over(&prefs);
+    }
+    Some(KEEP.get_or_init(|| Arc::new(keep)).clone())
+}
+
+/// One sync with your other devices, here and now (the sources and pins read from the phone, written back).
+fn other_sync_here(
+    p: &ShellPhone,
+    listen_ms: i64,
+    manual: bool,
+) -> plenty_sync::phone::runner::Ran {
+    let (Some(keep), Ok(wifi)) = (sync_keep(p), plenty_shell::nearby::Wifi::new(p)) else {
+        return plenty_sync::phone::runner::Ran::default();
+    };
+    let phone = Android(p);
+    let Some(dir) = phone.app_dir() else {
+        return plenty_sync::phone::runner::Ran::default();
+    };
+    let k = Mutex::new(Kept::load(&dir, &phone));
+    let open = |_tree: &str| -> Option<Box<dyn plenty_sync::phone::folder::Folder + '_>> { None };
+    let password = || plenty_shell::secret::backup_password(p);
+    let name = plenty_shell::phone::device_name(p);
+    let ran = music_logic::devices::run(
+        &phone, &k, &keep, &wifi, &open, &password, &name, listen_ms, manual,
+    );
+    if ran.changed > 0 {
+        let _ = plenty_shell::widget::refresh_all(p);
+    }
+    ran
+}
 
 /// Music's family door: other Plenty apps here ask whether it's joined, ask it to sync, for a join code, to join
-/// and to leave. Music has no phone-to-phone pairings of its own yet (Sync with another device), so none are listed.
+/// and to leave, and for this app's phone-to-phone pairings (Sync with another device).
 struct MusicDoor<'a>(&'a ShellPhone);
 
 impl plenty_sync::family::Door for MusicDoor<'_> {
@@ -618,10 +871,14 @@ impl plenty_sync::family::Door for MusicDoor<'_> {
         }
     }
     fn pairings(&self) -> Vec<plenty_sync::family::Pairing> {
-        Vec::new()
+        sync_keep(self.0)
+            .map(|k| plenty_sync::phone::runner::pairings(&k, crate::now_ms()))
+            .unwrap_or_default()
     }
-    fn unpair(&self, _id: &str) -> bool {
-        false
+    fn unpair(&self, id: &str) -> bool {
+        sync_keep(self.0)
+            .and_then(|k| k.remove_pair(id, true, crate::now_ms()))
+            .is_some()
     }
     fn interval(&self, minutes: i32) {
         let phone = Android(self.0);
@@ -668,11 +925,15 @@ fn android_main(app: slint::android::AndroidApp) {
         return;
     };
     let _ = plenty_shell::notify::channel(phone, "music_downloads", "Downloads", false);
+    start_sound(phone);
     if let Ok(w) = MusicWindow::new() {
         crate::run(&w, Rc::new(Android(phone)));
         hand_opened(phone);
         let _ = slint::ComponentHandle::run(&w);
     }
+    // the screens are gone: the media service carries on with what's playing
+    crate::UI_ALIVE.store(false, std::sync::atomic::Ordering::SeqCst);
+    crate::UI_EPOCH.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
 }
 
 plenty_shell::app_hooks! {
@@ -681,4 +942,249 @@ plenty_shell::app_hooks! {
     notification: notification_hook,
     widget: widget_hook,
     media: media_hook,
+}
+
+// ------------------------------------------------------------------ the sound, with or without the screens
+
+/// The phone kept for the sound (no screen: the media service, the deck's threads).
+static BG: OnceLock<ShellPhone> = OnceLock::new();
+
+/// The shell's AAudio as Plenty Core's deck wants it: 16-bit, two channels.
+struct Speaker {
+    out: plenty_shell::audio::Output,
+    pcm: Vec<i16>,
+}
+
+impl plenty_player::deck::Speaker for Speaker {
+    fn rate(&self) -> u32 {
+        self.out.rate()
+    }
+    fn start(&mut self) -> Result<(), String> {
+        // audio focus and unplugging are the media service's (PlentyMedia), asked for when it shows playing
+        self.out.start()
+    }
+    fn pause(&mut self) -> Result<(), String> {
+        let r = self.out.pause();
+        let _ = self.out.flush();
+        r
+    }
+    fn write(&mut self, stereo: &[f32]) -> Result<(), String> {
+        self.pcm.clear();
+        self.pcm.extend(
+            stereo
+                .iter()
+                .map(|x| (x.clamp(-1.0, 1.0) * 32_767.0) as i16),
+        );
+        let mut at = 0usize;
+        // waits for room (the speaker keeps the deck's time); gives up after a second without any
+        let mut tries = 0;
+        while at < self.pcm.len() && tries < 10 {
+            let n = self.out.write(
+                self.pcm.get(at..).unwrap_or(&[]),
+                std::time::Duration::from_millis(100),
+            )?;
+            if n == 0 {
+                tries += 1;
+            }
+            at += n;
+        }
+        Ok(())
+    }
+}
+
+/// Starts the deck once, with a phone of its own (made from whichever phone comes first).
+fn start_sound(p: &ShellPhone) {
+    if BG.get().is_none() {
+        if let Ok(bg) = p.without_screen() {
+            let _ = BG.set(bg);
+        }
+    }
+    let Some(bg) = BG.get() else {
+        return;
+    };
+    crate::sound::start(
+        Box::new(|| {
+            let out = plenty_shell::audio::Output::open(plenty_player::deck::RATE, 2)?;
+            Ok(Box::new(Speaker {
+                out,
+                pcm: Vec::new(),
+            }) as Box<dyn plenty_player::deck::Speaker>)
+        }),
+        Arc::new(route),
+        Box::new(move |uri| plenty_shell::files::open_read(bg, uri).ok()),
+    );
+}
+
+/// What the deck heard: to the screens when they're open, else to the media service's own player.
+fn route(h: crate::sound::Heard) {
+    if crate::UI_ALIVE.load(std::sync::atomic::Ordering::SeqCst) {
+        crate::work::back_sure(move |w, u| crate::heard(w, u, &h));
+    } else {
+        head_send(HeadJob::Heard(h));
+    }
+}
+
+/// Work for the player while the screens are closed, one at a time in order.
+enum HeadJob {
+    Heard(crate::sound::Heard),
+    Media(Event),
+    Wake(Vec<String>, i64),
+}
+
+static HEAD_TX: OnceLock<Mutex<std::sync::mpsc::Sender<HeadJob>>> = OnceLock::new();
+
+fn head_send(job: HeadJob) {
+    let tx = HEAD_TX.get_or_init(|| {
+        let (tx, rx) = std::sync::mpsc::channel::<HeadJob>();
+        let _ = std::thread::Builder::new()
+            .name("music-head".into())
+            .spawn(move || {
+                for job in rx {
+                    head_run(job);
+                }
+            });
+        Mutex::new(tx)
+    });
+    if let Ok(tx) = tx.lock() {
+        let _ = tx.send(job);
+    }
+}
+
+/// The queue and settings as kept on the phone, read again whenever the screens opened or closed since.
+struct Head {
+    epoch: u64,
+    k: Kept,
+    player: music_logic::player::Player,
+}
+
+static HEAD: Mutex<Option<Head>> = Mutex::new(None);
+
+fn head_run(job: HeadJob) {
+    let Some(bg) = BG.get() else {
+        return;
+    };
+    let phone = Android(bg);
+    let Some(dir) = phone.app_dir() else {
+        return;
+    };
+    let epoch = crate::UI_EPOCH.load(std::sync::atomic::Ordering::SeqCst);
+    let mut g = HEAD.lock().unwrap_or_else(|e| e.into_inner());
+    if g.as_ref().is_none_or(|h| h.epoch != epoch) {
+        let k = Kept::load(&dir, &phone);
+        let mut player = music_logic::player::Player::restore(&k);
+        if let Some(d) = crate::sound::status() {
+            if d.current.is_some() && d.current.as_deref() == player.queue.current() {
+                player.playing = d.playing;
+                player.position_ms = d.position_ms as i64;
+            }
+        }
+        *g = Some(Head { epoch, k, player });
+    }
+    let Some(h) = g.as_mut() else {
+        return;
+    };
+    let h_http = http();
+    // where the deck is now, so a button doesn't jump back to where the queue was kept
+    if let Some(d) = crate::sound::status() {
+        if d.current.is_some() && d.current.as_deref() == h.player.queue.current() {
+            h.player.position_ms = d.position_ms as i64;
+        }
+    }
+    let changed = match job {
+        HeadJob::Heard(heard) => !matches!(
+            crate::sound::react(&mut h.k, &mut h.player, &phone, &h_http, &heard),
+            crate::sound::After::Nothing
+        ),
+        HeadJob::Wake(keys, fade) => {
+            h.player.play(
+                keys,
+                0,
+                &music_logic::w("mu_wake_music"),
+                true,
+                crate::now_ms() as u64,
+            );
+            h.player.playing = true;
+            crate::sound::fade_in_next(fade);
+            true
+        }
+        HeadJob::Media(ev) => head_media(h, &phone, ev),
+    };
+    if changed {
+        let _ = h.k.save_queue(&h.player.save());
+        crate::sound::follow(&h.k, &h.player, &phone, &h_http, false);
+        let now = h.player.now_playing(&h.k);
+        let _ = plenty_shell::media::update(bg, &now, None);
+        crate::PLAYING.store(h.player.playing, std::sync::atomic::Ordering::Relaxed);
+        let _ = plenty_shell::widget::refresh_all(bg);
+    }
+}
+
+/// The media session's buttons with the screens closed (the same rules as the screens' `work::media_event`).
+fn head_media(h: &mut Head, phone: &Android<'_>, ev: Event) -> bool {
+    let p = &mut h.player;
+    match ev {
+        Event::Play => p.playing = !p.queue.keys.is_empty(),
+        Event::Pause | Event::Stop | Event::Noisy => p.playing = false,
+        Event::Focus(f) if f == "loss" => p.playing = false,
+        Event::Focus(f) if f == "pause" => {
+            crate::sound::paused_by_focus(p.playing);
+            p.playing = false;
+        }
+        Event::Focus(f) if f == "gain" => {
+            if !crate::sound::back_from_focus() {
+                return false;
+            }
+            p.playing = !p.queue.keys.is_empty();
+        }
+        Event::Next => {
+            if p.queue.next(false) {
+                p.position_ms = 0;
+            }
+        }
+        Event::Previous => {
+            let at = crate::sound::status()
+                .map(|d| d.position_ms as i64)
+                .unwrap_or(p.position_ms);
+            if at <= 3_000 {
+                p.queue.previous();
+            }
+            p.position_ms = 0;
+        }
+        Event::Seek(ms) => p.position_ms = ms.max(0),
+        Event::SkipTo(at) => {
+            p.queue.jump(at.max(0) as usize);
+            p.position_ms = 0;
+        }
+        Event::PlayId(id) => {
+            let now = crate::now_ms();
+            let keys = music_logic::player::auto_tracks(&h.k, &id, now, now as u64);
+            if keys.is_empty() {
+                return false;
+            }
+            let from = music::devices::AutoId::parse(&id)
+                .map(|a| a.from_label().to_string())
+                .unwrap_or_default();
+            p.play(keys, 0, &from, false, now as u64);
+            p.playing = true;
+        }
+        Event::Search(said) => {
+            let (keys, from) = music_logic::player::voice(&h.k, &said, crate::now_ms() as u64);
+            if keys.is_empty() {
+                return false;
+            }
+            p.play(keys, 0, &from, false, crate::now_ms() as u64);
+            p.playing = true;
+        }
+        Event::Shuffle(on) => p.queue.set_shuffle(on != 0, crate::now_ms() as u64),
+        Event::Repeat(n) => {
+            p.queue.repeat = match n {
+                1 => music::queue::Repeat::One,
+                2 => music::queue::Repeat::All,
+                _ => music::queue::Repeat::Off,
+            }
+        }
+        _ => return false,
+    }
+    let _ = phone;
+    true
 }
