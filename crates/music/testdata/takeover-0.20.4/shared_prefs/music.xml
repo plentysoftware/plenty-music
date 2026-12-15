@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="merge" value="true" />
+    <int name="crossfade" value="4" />
+    <boolean name="carry_on" value="true" />
+    <boolean name="report_plays" value="true" />
+    <string name="eq_preset_Pixel Buds">Custom</string>
+    <string name="eq_custom_Pixel Buds">3.0,2.0,0.0,0.0,0.0,0.0,0.0,1.0,2.0,3.0</string>
+    <boolean name="album_colours" value="true" />
+    <boolean name="listen_location" value="false" />
+    <string name="wifi_quality">999</string>
+    <string name="audd_token">ks1:QUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVo=</string>
+    <boolean name="downloaded_only" value="true" />
+    <set name="outputs">
+        <string>This phone</string>
+        <string>Pixel Buds</string>
+    </set>
+    <set name="link_services">
+        <string>spotify</string>
+        <string>tidal</string>
+    </set>
+    <string name="home_sections">played:1,pinned:1,jump:0,mixes:1,added:1,carry:1</string>
+    <string name="pins">[{&quot;kind&quot;:&quot;liked&quot;,&quot;sourceId&quot;:&quot;&quot;,&quot;id&quot;:&quot;&quot;,&quot;name&quot;:&quot;Liked songs&quot;},{&quot;kind&quot;:&quot;album&quot;,&quot;sourceId&quot;:&quot;jf1&quot;,&quot;id&quot;:&quot;al1&quot;,&quot;name&quot;:&quot;Low Tide Lights&quot;,&quot;cover&quot;:&quot;al1&quot;}]</string>
+</map>

@@ -57,10 +57,16 @@ pub fn fft(re: &mut [f64], im: &mut [f64]) {
             let (mut cr, mut ci) = (1.0f64, 0.0f64);
             for k in 0..half {
                 let (a, b) = (start + k, start + k + half);
-                let (br, bi) = (re.get(b).copied().unwrap_or(0.0), im.get(b).copied().unwrap_or(0.0));
+                let (br, bi) = (
+                    re.get(b).copied().unwrap_or(0.0),
+                    im.get(b).copied().unwrap_or(0.0),
+                );
                 let vr = br * cr - bi * ci;
                 let vi = br * ci + bi * cr;
-                let (ar, ai) = (re.get(a).copied().unwrap_or(0.0), im.get(a).copied().unwrap_or(0.0));
+                let (ar, ai) = (
+                    re.get(a).copied().unwrap_or(0.0),
+                    im.get(a).copied().unwrap_or(0.0),
+                );
                 if let (Some(x), Some(y)) = (re.get_mut(a), Some(ar + vr)) {
                     *x = y;
                 }
@@ -96,13 +102,18 @@ fn spectrogram(pcm: &[i16]) -> Vec<Vec<f32>> {
         // the last N samples up to `end` (zeros before the start)
         for (k, (r, w)) in re.iter_mut().zip(window.iter()).enumerate() {
             let at = end as i64 - N as i64 + k as i64;
-            let s = if at >= 0 { pcm.get(at as usize).copied().unwrap_or(0) } else { 0 };
+            let s = if at >= 0 {
+                pcm.get(at as usize).copied().unwrap_or(0)
+            } else {
+                0
+            };
             *r = f64::from(s) * w;
         }
         fft(&mut re, &mut im);
         let row: Vec<f32> = (0..BINS)
             .map(|k| {
-                let p = (re.get(k).copied().unwrap_or(0.0).powi(2) + im.get(k).copied().unwrap_or(0.0).powi(2))
+                let p = (re.get(k).copied().unwrap_or(0.0).powi(2)
+                    + im.get(k).copied().unwrap_or(0.0).powi(2))
                     / f64::from(1u32 << 17);
                 (p as f32).max(1e-10)
             })
@@ -130,7 +141,11 @@ fn band_of(hz: f32) -> Option<usize> {
 /// Makes the fingerprint of 16 kHz mono sound.
 pub fn generate(pcm: &[i16]) -> Signature {
     let spec = spectrogram(pcm);
-    let mut sig = Signature { rate: 16_000, samples: pcm.len() as u32, bands: Default::default() };
+    let mut sig = Signature {
+        rate: 16_000,
+        samples: pcm.len() as u32,
+        bands: Default::default(),
+    };
     let at = |t: usize, b: usize| spec.get(t).and_then(|r| r.get(b)).copied().unwrap_or(0.0);
     // a point is a peak when it's the loudest around it: across nearby frequencies in its own window, and the same
     // frequency a few windows either side (the published method's "local maximum in a region")
@@ -145,8 +160,9 @@ pub fn generate(pcm: &[i16]) -> Signature {
                 continue;
             }
             let louder_around = (1..=6).any(|d| {
+                // the first window of a steady note counts, the ones after it don't
                 (t >= d && (at(t - d, b) >= v || at(t - d, b - 1) >= v || at(t - d, b + 1) >= v))
-                    || (at(t + d, b) >= v || at(t + d, b - 1) >= v || at(t + d, b + 1) >= v)
+                    || (at(t + d, b) > v || at(t + d, b - 1) > v || at(t + d, b + 1) > v)
             });
             if louder_around {
                 continue;
@@ -162,7 +178,11 @@ pub fn generate(pcm: &[i16]) -> Signature {
             let hz = f32::from(corrected) * (16_000.0 / 2.0 / 1024.0 / 64.0);
             if let Some(band) = band_of(hz) {
                 if let Some(list) = sig.bands.get_mut(band) {
-                    list.push(Peak { pass: t as u32, magnitude: peak as u32 as u16, bin: corrected });
+                    list.push(Peak {
+                        pass: t as u32,
+                        magnitude: peak as u32 as u16,
+                        bin: corrected,
+                    });
                 }
             }
         }
@@ -250,17 +270,27 @@ mod tests {
     #[test]
     fn single_tone() {
         let n = 2048;
-        let mut re: Vec<f64> = (0..n).map(|i| (2.0 * std::f64::consts::PI * 64.0 * i as f64 / n as f64).cos()).collect();
+        let mut re: Vec<f64> = (0..n)
+            .map(|i| (2.0 * std::f64::consts::PI * 64.0 * i as f64 / n as f64).cos())
+            .collect();
         let mut im = vec![0.0; n];
         fft(&mut re, &mut im);
-        let peak = (0..n / 2).max_by(|a, b| (re[*a].powi(2) + im[*a].powi(2)).total_cmp(&(re[*b].powi(2) + im[*b].powi(2)))).unwrap();
+        let peak = (0..n / 2)
+            .max_by(|a, b| {
+                (re[*a].powi(2) + im[*a].powi(2)).total_cmp(&(re[*b].powi(2) + im[*b].powi(2)))
+            })
+            .unwrap();
         assert_eq!(peak, 64);
     }
 
     #[test]
     fn a_tone_lands_in_its_band() {
         // a 1 kHz tone, two seconds: its peaks are in the 520–1450 Hz band, at about 1 kHz
-        let pcm: Vec<i16> = (0..32_000).map(|i| ((2.0 * std::f64::consts::PI * 1000.0 * i as f64 / 16_000.0).sin() * 8000.0) as i16).collect();
+        let pcm: Vec<i16> = (0..32_000)
+            .map(|i| {
+                ((2.0 * std::f64::consts::PI * 1000.0 * i as f64 / 16_000.0).sin() * 8000.0) as i16
+            })
+            .collect();
         let sig = generate(&pcm);
         assert!(sig.bands[0].is_empty() && sig.bands[2].is_empty());
         assert!(!sig.bands[1].is_empty());
@@ -270,13 +300,18 @@ mod tests {
 
     #[test]
     fn the_format() {
-        let pcm: Vec<i16> = (0..32_000).map(|i| ((i * 7919) % 20000) as i16 - 10000).collect();
+        let pcm: Vec<i16> = (0..32_000)
+            .map(|i| ((i * 7919) % 20000) as i16 - 10000)
+            .collect();
         let b = encode(&generate(&pcm));
         assert_eq!(&b[0..4], &0xcafe_2580u32.to_le_bytes());
         assert_eq!(b.len() % 4, 0);
         let size = u32::from_le_bytes([b[8], b[9], b[10], b[11]]) as usize;
         assert_eq!(size, b.len() - 48);
-        assert_eq!(u32::from_le_bytes([b[4], b[5], b[6], b[7]]), crc32fast::hash(&b[8..]));
-        assert!(uri(&pcm).starts_with("data:audio/vnd.shazam.sig;base64,yiX+"));
+        assert_eq!(
+            u32::from_le_bytes([b[4], b[5], b[6], b[7]]),
+            crc32fast::hash(&b[8..])
+        );
+        assert!(uri(&pcm).starts_with("data:audio/vnd.shazam.sig;base64,gCX+"));
     }
 }

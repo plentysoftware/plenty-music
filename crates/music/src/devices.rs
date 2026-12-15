@@ -43,12 +43,19 @@ pub fn same_source(a: &Account, b: &Account) -> bool {
     let t = |s: &str| s.trim_end_matches('/').to_lowercase();
     a.kind == b.kind
         && a.user.to_lowercase() == b.user.to_lowercase()
-        && (t(&a.url) == t(&b.url) || (!a.away_url.trim().is_empty() && t(&a.away_url) == t(&b.away_url)))
+        && (t(&a.url) == t(&b.url)
+            || (!a.away_url.trim().is_empty() && t(&a.away_url) == t(&b.away_url)))
 }
 
 /// Merges a source that came in with this phone's own copy: a sign-in that didn't come keeps this phone's.
 pub fn merge_source(incoming: Account, here: Option<&Account>, id: String) -> Account {
-    let keep = |new: String, old: Option<&String>| if new.is_empty() { old.cloned().unwrap_or_default() } else { new };
+    let keep = |new: String, old: Option<&String>| {
+        if new.is_empty() {
+            old.cloned().unwrap_or_default()
+        } else {
+            new
+        }
+    };
     Account {
         id,
         token: keep(incoming.token.clone(), here.map(|h| &h.token)),
@@ -61,7 +68,10 @@ pub fn merge_source(incoming: Account, here: Option<&Account>, id: String) -> Ac
 /// The pins record.
 pub fn pins_record(pins: &[Pin]) -> Obj {
     let mut o = Map::new();
-    o.insert("pins".into(), Value::Array(pins.iter().map(|p| Value::Object(p.to_json())).collect()));
+    o.insert(
+        "pins".into(),
+        Value::Array(pins.iter().map(|p| Value::Object(p.to_json())).collect()),
+    );
     o
 }
 
@@ -94,7 +104,11 @@ pub fn speakers_from(o: &Obj) -> Vec<(String, String)> {
         .map(|m| {
             m.iter()
                 .filter_map(|(k, v)| v.as_str().map(|s| (k.clone(), s.to_string())))
-                .filter(|(k, v)| prefs::setting_allowed(k) && prefs::PER_OUTPUT.iter().any(|p| k.starts_with(p)) && prefs::speaker_value_ok(k, v))
+                .filter(|(k, v)| {
+                    prefs::setting_allowed(k)
+                        && prefs::PER_OUTPUT.iter().any(|p| k.starts_with(p))
+                        && prefs::speaker_value_ok(k, v)
+                })
                 .take(200)
                 .collect()
         })
@@ -153,15 +167,18 @@ impl AutoId {
             _ => {
                 if let Some(r) = id.strip_prefix("pin:") {
                     let mut p = r.splitn(3, ':');
-                    AutoId::Pin(p.next()?.into(), p.next().unwrap_or("").into(), p.next().unwrap_or("").into())
+                    AutoId::Pin(
+                        p.next()?.into(),
+                        p.next().unwrap_or("").into(),
+                        p.next().unwrap_or("").into(),
+                    )
                 } else if let Some(k) = id.strip_prefix("al:") {
                     AutoId::Album(k.into())
                 } else if let Some(k) = id.strip_prefix("ar:") {
                     AutoId::Artist(k.into())
-                } else if let Some(k) = id.strip_prefix("pl:") {
-                    AutoId::Playlist(k.into())
                 } else {
-                    return None;
+                    let k = id.strip_prefix("pl:")?;
+                    AutoId::Playlist(k.into())
                 }
             }
         })
@@ -204,7 +221,11 @@ pub fn auto_top(offline: bool) -> Vec<(AutoId, &'static str)> {
     if !offline {
         v.push((AutoId::Playlists, "Playlists"));
     }
-    v.extend([(AutoId::Albums, "Albums"), (AutoId::Artists, "Artists"), (AutoId::Downloads, "Downloads")]);
+    v.extend([
+        (AutoId::Albums, "Albums"),
+        (AutoId::Artists, "Artists"),
+        (AutoId::Downloads, "Downloads"),
+    ]);
     v
 }
 
@@ -214,36 +235,109 @@ mod tests {
 
     #[test]
     fn sources_go_with_their_sign_in() {
-        let a = Account { id: "id1".into(), kind: "jellyfin".into(), name: "Home".into(), url: "https://jf.example.com".into(), user: "declan".into(), token: "t0k".into(), user_id: "u1".into(), enabled: true, ..Account::default() };
+        let a = Account {
+            id: "id1".into(),
+            kind: "jellyfin".into(),
+            name: "Home".into(),
+            url: "https://jf.example.com".into(),
+            user: "declan".into(),
+            token: "t0k".into(),
+            user_id: "u1".into(),
+            enabled: true,
+            ..Account::default()
+        };
         let d = source_data(&a);
         assert_eq!(source_from(&d, "").unwrap(), a);
         assert_eq!(source_from(&d, "here").unwrap().id, "here");
         assert!(source_from(&source_data(&Account::local()), "").is_none());
-        assert!(source_from(&source_data(&Account { kind: "ftp".into(), ..a.clone() }), "").is_none());
+        assert!(source_from(
+            &source_data(&Account {
+                kind: "ftp".into(),
+                ..a.clone()
+            }),
+            ""
+        )
+        .is_none());
     }
 
     #[test]
     fn the_same_server_is_one_source() {
-        let a = Account { kind: "jellyfin".into(), url: "https://jf.example.com/".into(), user: "Declan".into(), ..Account::default() };
-        assert!(same_source(&a, &Account { url: "https://JF.example.com".into(), user: "declan".into(), ..a.clone() }));
-        assert!(!same_source(&a, &Account { user: "emily".into(), ..a.clone() }));
-        assert!(!same_source(&a, &Account { kind: "emby".into(), ..a.clone() }));
-        let here = Account { token: "mine".into(), ..a.clone() };
-        assert_eq!(merge_source(a.clone(), Some(&here), "z".into()).token, "mine");
+        let a = Account {
+            kind: "jellyfin".into(),
+            url: "https://jf.example.com/".into(),
+            user: "Declan".into(),
+            ..Account::default()
+        };
+        assert!(same_source(
+            &a,
+            &Account {
+                url: "https://JF.example.com".into(),
+                user: "declan".into(),
+                ..a.clone()
+            }
+        ));
+        assert!(!same_source(
+            &a,
+            &Account {
+                user: "emily".into(),
+                ..a.clone()
+            }
+        ));
+        assert!(!same_source(
+            &a,
+            &Account {
+                kind: "emby".into(),
+                ..a.clone()
+            }
+        ));
+        let here = Account {
+            token: "mine".into(),
+            ..a.clone()
+        };
+        assert_eq!(
+            merge_source(a.clone(), Some(&here), "z".into()).token,
+            "mine"
+        );
     }
 
     #[test]
     fn speakers_checked() {
-        let s = with_speakers(Map::new(), &[("eq_preset_Car".into(), "Car".into()), ("eq_custom_Car".into(), "99".into())]);
-        assert_eq!(speakers_from(&s), vec![("eq_preset_Car".to_string(), "Car".to_string())]);
+        let s = with_speakers(
+            Map::new(),
+            &[
+                ("eq_preset_Car".into(), "Car".into()),
+                ("eq_custom_Car".into(), "99".into()),
+            ],
+        );
+        assert_eq!(
+            speakers_from(&s),
+            vec![("eq_preset_Car".to_string(), "Car".to_string())]
+        );
     }
 
     #[test]
     fn auto_ids_stay() {
-        for id in ["home", "playlists", "albums", "artists", "downloads", "liked", "recent", "mix", "pin:album:src:id", "al:a|1", "ar:a|2", "pl:a|3", "root"] {
+        for id in [
+            "home",
+            "playlists",
+            "albums",
+            "artists",
+            "downloads",
+            "liked",
+            "recent",
+            "mix",
+            "pin:album:src:id",
+            "al:a|1",
+            "ar:a|2",
+            "pl:a|3",
+            "root",
+        ] {
             assert_eq!(AutoId::parse(id).unwrap().id(), id);
         }
-        assert_eq!(AutoId::parse("pin:liked::").unwrap(), AutoId::Pin("liked".into(), "".into(), "".into()));
+        assert_eq!(
+            AutoId::parse("pin:liked::").unwrap(),
+            AutoId::Pin("liked".into(), "".into(), "".into())
+        );
         assert!(AutoId::parse("nope").is_none());
         assert_eq!(auto_top(true).len(), 4);
     }

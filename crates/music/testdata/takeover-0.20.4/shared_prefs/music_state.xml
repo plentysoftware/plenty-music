@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <long name="refresh_jf1" value="1700000000000" />
+    <string name="problem_nd1">Can&apos;t reach the server right now</string>
+    <string name="skipped_nd1">ape:12,wma:3</string>
+    <string name="carry_device">0f8fad5b-d9cb-469f-a165-70867728950e</string>
+    <string name="listen_widget_key">2b1c5c1e-1111-4a4a-9b9b-123456789abc</string>
+</map>

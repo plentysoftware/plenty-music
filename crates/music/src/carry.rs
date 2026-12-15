@@ -64,7 +64,14 @@ impl Session {
             device_id: json::s(o, "deviceId"),
             device: json::s(o, "device"),
             items: json::objs(o, "items")
-                .map(|i| Item { server: json::s(i, "server"), id: json::s(i, "id"), title: json::s(i, "title"), artist: json::s(i, "artist"), album: json::s(i, "album"), duration_ms: json::i(i, "durationMs") })
+                .map(|i| Item {
+                    server: json::s(i, "server"),
+                    id: json::s(i, "id"),
+                    title: json::s(i, "title"),
+                    artist: json::s(i, "artist"),
+                    album: json::s(i, "album"),
+                    duration_ms: json::i(i, "durationMs"),
+                })
                 .collect(),
             index: json::i(o, "index"),
             position_ms: json::i(o, "positionMs"),
@@ -76,7 +83,9 @@ impl Session {
 
 /// The sessions in `GET /api/v1/music/nowplaying`.
 pub fn sessions(v: &Value) -> Vec<Session> {
-    v.as_object().map(|o| json::objs(o, "sessions").map(Session::from_json).collect()).unwrap_or_default()
+    v.as_object()
+        .map(|o| json::objs(o, "sessions").map(Session::from_json).collect())
+        .unwrap_or_default()
 }
 
 /// Where a song comes from, the same on every device of the person: the server's address and their user on it.
@@ -88,7 +97,11 @@ pub fn server_key(a: Option<&Account>) -> String {
             "{}:{}#{}",
             a.kind,
             a.url.trim().trim_end_matches('/').to_lowercase(),
-            if a.user_id.is_empty() { a.user.to_lowercase() } else { a.user_id.to_lowercase() }
+            if a.user_id.is_empty() {
+                a.user.to_lowercase()
+            } else {
+                a.user_id.to_lowercase()
+            }
         ),
     }
 }
@@ -106,7 +119,9 @@ pub fn window(size: usize, index: usize) -> std::ops::Range<usize> {
 
 /// A device id the server takes.
 pub fn is_device_id(s: &str) -> bool {
-    (8..=64).contains(&s.len()) && s.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-')
+    (8..=64).contains(&s.len())
+        && s.chars()
+            .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-')
 }
 
 /// The phone's name ("Google Pixel 9a" → "Pixel 9a"; "Samsung Galaxy" stays).
@@ -115,7 +130,12 @@ pub fn device_name(manufacturer: &str, model: &str) -> String {
     if let Some(f) = m.get(..1) {
         m = format!("{}{}", f.to_uppercase(), m.get(1..).unwrap_or(""));
     }
-    let joined = if model.to_lowercase().starts_with(&m.to_lowercase()) || m.eq_ignore_ascii_case(model) { model.to_string() } else { format!("{m} {model}") };
+    let joined =
+        if model.to_lowercase().starts_with(&m.to_lowercase()) || m.eq_ignore_ascii_case(model) {
+            model.to_string()
+        } else {
+            format!("{m} {model}")
+        };
     for brand in ["Google", "Samsung"] {
         let doubled = format!("{brand} {brand}");
         if joined.to_lowercase().starts_with(&doubled.to_lowercase()) {
@@ -148,7 +168,13 @@ pub fn parse_lrc(s: &str) -> Vec<LyricLine> {
             if !frac.chars().all(|c| c.is_ascii_digit()) {
                 return None;
             }
-            let f: i64 = if frac.is_empty() { 0 } else { format!("{:0<3}", frac.chars().take(3).collect::<String>()).parse().ok()? };
+            let f: i64 = if frac.is_empty() {
+                0
+            } else {
+                format!("{:0<3}", frac.chars().take(3).collect::<String>())
+                    .parse()
+                    .ok()?
+            };
             let mut text = String::new();
             let mut rest_line = line;
             while let (Some(o), Some(c)) = (rest_line.find('['), rest_line.find(']')) {
@@ -159,7 +185,10 @@ pub fn parse_lrc(s: &str) -> Vec<LyricLine> {
                 rest_line = rest_line.get(c + 1..).unwrap_or("");
             }
             text.push_str(rest_line);
-            Some(LyricLine { start_ms: Some(m * 60_000 + s * 1000 + f), text: text.trim().to_string() })
+            Some(LyricLine {
+                start_ms: Some(m * 60_000 + s * 1000 + f),
+                text: text.trim().to_string(),
+            })
         })
         .collect()
 }
@@ -169,7 +198,12 @@ pub fn lrclib_url(title: &str, artist: &str, album: &str, duration_ms: i64) -> S
     let d = (duration_ms > 0).then(|| (duration_ms / 1000).to_string());
     format!(
         "https://lrclib.net/api/get?{}",
-        query(&[("track_name", Some(title.into())), ("artist_name", Some(artist.into())), ("album_name", Some(album.into())), ("duration", d)])
+        query(&[
+            ("track_name", Some(title.into())),
+            ("artist_name", Some(artist.into())),
+            ("album_name", Some(album.into())),
+            ("duration", d)
+        ])
     )
 }
 
@@ -182,12 +216,23 @@ pub fn lrclib_answer(v: &Value) -> Vec<LyricLine> {
     if !synced.trim().is_empty() {
         return parse_lrc(&synced);
     }
-    json::s(o, "plainLyrics").lines().map(|l| LyricLine { start_ms: None, text: l.to_string() }).collect()
+    json::s(o, "plainLyrics")
+        .lines()
+        .map(|l| LyricLine {
+            start_ms: None,
+            text: l.to_string(),
+        })
+        .collect()
 }
 
 /// The line to light up at a moment.
 pub fn line_at(lines: &[LyricLine], ms: i64) -> Option<usize> {
-    lines.iter().enumerate().filter(|(_, l)| l.start_ms.map(|s| s <= ms).unwrap_or(false)).map(|(i, _)| i).last()
+    lines
+        .iter()
+        .enumerate()
+        .filter(|(_, l)| l.start_ms.map(|s| s <= ms).unwrap_or(false))
+        .map(|(i, _)| i)
+        .next_back()
 }
 
 // ------------------------------------------------------------------ share
@@ -198,7 +243,11 @@ pub fn server_link(a: Option<&Account>, kind: &str, id: &str) -> Option<String> 
     if id.trim().is_empty() {
         return None;
     }
-    let base = if a.away_url.trim().is_empty() { &a.url } else { &a.away_url };
+    let base = if a.away_url.trim().is_empty() {
+        &a.url
+    } else {
+        &a.away_url
+    };
     let base = base.trim().trim_end_matches('/');
     if !(base.starts_with("https://") || base.starts_with("http://")) {
         return None;
@@ -225,8 +274,17 @@ pub fn service_link(on: &[String], q: &str) -> Option<(String, String)> {
 }
 
 /// The words that go: the name, who it's by, and the links.
-pub fn share_message(title: &str, by: &str, server: Option<(String, String)>, service: Option<(String, String)>) -> String {
-    let mut v = vec![if by.trim().is_empty() { title.to_string() } else { format!("{title} · {by}") }];
+pub fn share_message(
+    title: &str,
+    by: &str,
+    server: Option<(String, String)>,
+    service: Option<(String, String)>,
+) -> String {
+    let mut v = vec![if by.trim().is_empty() {
+        title.to_string()
+    } else {
+        format!("{title} · {by}")
+    }];
     if let Some((n, u)) = server {
         v.push(format!("On {n}: {u}"));
     }
@@ -242,10 +300,23 @@ mod tests {
 
     #[test]
     fn same_server_same_key() {
-        let a = Account { kind: "jellyfin".into(), url: "http://192.168.1.10:8096/".into(), user_id: "ABC".into(), ..Account::default() };
-        let b = Account { kind: "jellyfin".into(), url: "http://192.168.1.10:8096".into(), user_id: "abc".into(), ..Account::default() };
+        let a = Account {
+            kind: "jellyfin".into(),
+            url: "http://192.168.1.10:8096/".into(),
+            user_id: "ABC".into(),
+            ..Account::default()
+        };
+        let b = Account {
+            kind: "jellyfin".into(),
+            url: "http://192.168.1.10:8096".into(),
+            user_id: "abc".into(),
+            ..Account::default()
+        };
         assert_eq!(server_key(Some(&a)), server_key(Some(&b)));
-        let c = Account { user_id: "emily".into(), ..a.clone() };
+        let c = Account {
+            user_id: "emily".into(),
+            ..a.clone()
+        };
         assert_ne!(server_key(Some(&a)), server_key(Some(&c)));
         assert_eq!(server_key(Some(&Account::local())), "phone");
         assert_eq!(server_key(None), "phone");
@@ -259,12 +330,28 @@ mod tests {
         assert_eq!(window(3, 7), 0..3);
         assert!(window(0, 0).is_empty());
         assert!(is_device_id("0f8fad5b-d9cb-469f-a165-70867728950e"));
-        assert!(!is_device_id("short") && !is_device_id("has spaces in it") && !is_device_id(&"x".repeat(65)));
+        assert!(
+            !is_device_id("short")
+                && !is_device_id("has spaces in it")
+                && !is_device_id(&"x".repeat(65))
+        );
     }
 
     #[test]
     fn session_round_trip() {
-        let s = Session { device_id: "dev12345".into(), device: "Pixel 9a".into(), items: vec![Item { server: "phone".into(), id: "1".into(), ..Item::default() }], index: 0, position_ms: 5, at: 9, from: "Album".into() };
+        let s = Session {
+            device_id: "dev12345".into(),
+            device: "Pixel 9a".into(),
+            items: vec![Item {
+                server: "phone".into(),
+                id: "1".into(),
+                ..Item::default()
+            }],
+            index: 0,
+            position_ms: 5,
+            at: 9,
+            from: "Album".into(),
+        };
         let back = sessions(&json!({"sessions": [s.to_json()]}));
         assert_eq!(back, vec![s]);
         assert_eq!(device_name("Google", "Pixel 9a"), "Pixel 9a");
@@ -279,19 +366,45 @@ mod tests {
         assert_eq!(l[1].text, "World");
         assert_eq!(line_at(&l, 30_000), Some(0));
         assert_eq!(line_at(&l, 1), None);
-        assert!(lrclib_url("A b", "C", "", 0).ends_with("track_name=A%20b&artist_name=C&album_name="));
+        assert!(
+            lrclib_url("A b", "C", "", 0).ends_with("track_name=A%20b&artist_name=C&album_name=")
+        );
     }
 
     #[test]
     fn share_links() {
-        let jf = Account { kind: "jellyfin".into(), url: "http://192.168.1.10:8096".into(), away_url: "https://music.example.com/".into(), ..Account::default() };
-        assert_eq!(server_link(Some(&jf), "song", "abc").unwrap(), "https://music.example.com/web/#/details?id=abc");
-        let nd = Account { kind: "subsonic".into(), url: "https://nd.example.com".into(), ..Account::default() };
-        assert_eq!(server_link(Some(&nd), "album", "al 1").unwrap(), "https://nd.example.com/app/#/album/al%201/show");
+        let jf = Account {
+            kind: "jellyfin".into(),
+            url: "http://192.168.1.10:8096".into(),
+            away_url: "https://music.example.com/".into(),
+            ..Account::default()
+        };
+        assert_eq!(
+            server_link(Some(&jf), "song", "abc").unwrap(),
+            "https://music.example.com/web/#/details?id=abc"
+        );
+        let nd = Account {
+            kind: "subsonic".into(),
+            url: "https://nd.example.com".into(),
+            ..Account::default()
+        };
+        assert_eq!(
+            server_link(Some(&nd), "album", "al 1").unwrap(),
+            "https://nd.example.com/app/#/album/al%201/show"
+        );
         assert!(server_link(Some(&nd), "song", "x").is_none());
-        let smb = Account { kind: "smb".into(), url: "nas.local".into(), ..Account::default() };
+        let smb = Account {
+            kind: "smb".into(),
+            url: "nas.local".into(),
+            ..Account::default()
+        };
         assert!(server_link(Some(&smb), "album", "x").is_none());
-        let text = share_message("Song", "Band", Some(("Home".into(), "https://h/x".into())), service_link(&["spotify".into()], "Song Band"));
+        let text = share_message(
+            "Song",
+            "Band",
+            Some(("Home".into(), "https://h/x".into())),
+            service_link(&["spotify".into()], "Song Band"),
+        );
         assert!(text.starts_with("Song · Band\nOn Home: https://h/x\nFind it on Spotify: https://open.spotify.com/search/"));
         assert!(service_link(&[], "Song").is_none());
     }

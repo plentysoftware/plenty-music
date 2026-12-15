@@ -38,7 +38,10 @@ pub fn sealed_bytes(v: &str) -> Option<Vec<u8>> {
 
 /// A value locked again in 0.20.4's format, from bytes the Keystore sealed (for files 0.20.4 must read back).
 pub fn locked_text(sealed: &[u8]) -> String {
-    format!("{LOCKED}{}", base64::engine::general_purpose::STANDARD.encode(sealed))
+    format!(
+        "{LOCKED}{}",
+        base64::engine::general_purpose::STANDARD.encode(sealed)
+    )
 }
 
 /// Reads an Android `shared_prefs` file. Anything not in Android's shape is left out, never a crash.
@@ -58,7 +61,10 @@ pub fn read_prefs(xml: &str) -> BTreeMap<String, Val> {
                 let mut name = None;
                 let mut value = None;
                 for a in e.attributes().flatten() {
-                    let v = a.unescape_value().map(|c| c.into_owned()).unwrap_or_default();
+                    let v = a
+                        .unescape_value()
+                        .map(|c| c.into_owned())
+                        .unwrap_or_default();
                     match a.key.as_ref() {
                         b"name" => name = Some(v),
                         b"value" => value = Some(v),
@@ -164,7 +170,10 @@ pub struct Taken {
 
 fn read(path: &Path, problems: &mut Vec<(String, String)>) -> Option<String> {
     let meta = fs::metadata(path).ok()?;
-    let name = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+    let name = path
+        .file_name()
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_default();
     if meta.len() > MAX_FILE {
         problems.push((name, "too big".into()));
         return None;
@@ -184,8 +193,12 @@ pub fn read_all(app_dir: &Path) -> Taken {
     let files = app_dir.join("files");
     let sp = app_dir.join("shared_prefs");
     let p = &mut t.problems;
-    let music = read(&sp.join(format!("{}.xml", prefs::FILE)), p).map(|x| read_prefs(&x)).unwrap_or_default();
-    let state = read(&sp.join(format!("{}.xml", prefs::STATE_FILE)), p).map(|x| read_prefs(&x)).unwrap_or_default();
+    let music = read(&sp.join(format!("{}.xml", prefs::FILE)), p)
+        .map(|x| read_prefs(&x))
+        .unwrap_or_default();
+    let state = read(&sp.join(format!("{}.xml", prefs::STATE_FILE)), p)
+        .map(|x| read_prefs(&x))
+        .unwrap_or_default();
     for (k, v) in music {
         if prefs::SECRETS.contains(&k.as_str()) {
             if let Val::Text(s) = v {
@@ -237,7 +250,12 @@ pub fn read_all(app_dir: &Path) -> Taken {
     if let Ok(dir) = fs::read_dir(files.join("listen_offline")) {
         let mut v: Vec<(String, String)> = dir
             .flatten()
-            .map(|e| (e.file_name().to_string_lossy().into_owned(), e.path().to_string_lossy().into_owned()))
+            .map(|e| {
+                (
+                    e.file_name().to_string_lossy().into_owned(),
+                    e.path().to_string_lossy().into_owned(),
+                )
+            })
             .filter(|(n, _)| n.ends_with(".wav"))
             .collect();
         v.sort();
@@ -253,7 +271,10 @@ pub fn read_all(app_dir: &Path) -> Taken {
 fn check_own(k: &str, v: &Val) -> Option<Val> {
     let is_speaker = prefs::PER_OUTPUT.iter().any(|p| k.starts_with(p));
     if is_speaker {
-        return v.as_text().filter(|s| prefs::speaker_value_ok(k, s)).map(|_| v.clone());
+        return v
+            .as_text()
+            .filter(|s| prefs::speaker_value_ok(k, s))
+            .map(|_| v.clone());
     }
     let d = prefs::default_of(k)?;
     match (&d, v) {
@@ -289,8 +310,17 @@ mod tests {
         assert_eq!(p.get("crossfade"), Some(&Val::Int(4)));
         assert_eq!(p.get("refresh_a"), Some(&Val::Long(1_700_000_000_000)));
         assert_eq!(p.get("wifi_quality"), Some(&Val::Text("320".into())));
-        assert!(p.get("pins").and_then(|v| v.as_text()).unwrap().starts_with("[{\"kind\":\"liked\""));
-        assert_eq!(p.get("link_services").and_then(|v| v.as_set()).map(|s| s.len()), Some(2));
+        assert!(p
+            .get("pins")
+            .and_then(|v| v.as_text())
+            .unwrap()
+            .starts_with("[{\"kind\":\"liked\""));
+        assert_eq!(
+            p.get("link_services")
+                .and_then(|v| v.as_set())
+                .map(|s| s.len()),
+            Some(2)
+        );
     }
 
     #[test]
@@ -308,11 +338,27 @@ mod tests {
         // settings: kept and checked; secrets kept locked; state apart; leftovers dropped
         assert_eq!(t.settings.get("crossfade"), Some(&Val::Int(4)));
         assert_eq!(t.settings.get("carry_on"), Some(&Val::Bool(true)));
-        assert_eq!(t.settings.get("eq_preset_Pixel Buds"), Some(&Val::Text("Custom".into())));
-        assert!(!t.settings.contains_key("album_colours") && !t.settings.contains_key("listen_location"));
-        assert!(!t.settings.contains_key("wifi_quality"), "a bad value is left out");
-        assert!(t.secrets.get("audd_token").map(|s| is_locked(s)).unwrap_or(false));
-        assert_eq!(t.state.get("carry_device"), Some(&Val::Text("0f8fad5b-d9cb-469f-a165-70867728950e".into())));
+        assert_eq!(
+            t.settings.get("eq_preset_Pixel Buds"),
+            Some(&Val::Text("Custom".into()))
+        );
+        assert!(
+            !t.settings.contains_key("album_colours")
+                && !t.settings.contains_key("listen_location")
+        );
+        assert!(
+            !t.settings.contains_key("wifi_quality"),
+            "a bad value is left out"
+        );
+        assert!(t
+            .secrets
+            .get("audd_token")
+            .map(|s| is_locked(s))
+            .unwrap_or(false));
+        assert_eq!(
+            t.state.get("carry_device"),
+            Some(&Val::Text("0f8fad5b-d9cb-469f-a165-70867728950e".into()))
+        );
         assert!(t.state.contains_key("refresh_jf1"));
         assert_eq!(t.phone_only.get("downloaded_only"), Some(&Val::Bool(true)));
         assert_eq!(t.pins.len(), 2);
@@ -322,7 +368,11 @@ mod tests {
         assert_eq!(t.libraries.len(), 2);
         assert_eq!(t.libraries[0].tracks.len(), 2);
         // the rest
-        assert_eq!(t.downloads.len(), 0, "the test's download points at a file that isn't there");
+        assert_eq!(
+            t.downloads.len(),
+            0,
+            "the test's download points at a file that isn't there"
+        );
         assert_eq!(t.pending, vec![("jf1|t2".to_string(), true)]);
         assert_eq!(t.plays.len(), 2);
         assert_eq!(t.finds.len(), 1);

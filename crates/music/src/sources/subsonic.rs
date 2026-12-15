@@ -30,7 +30,12 @@ pub struct Subsonic<'a> {
 
 impl<'a> Subsonic<'a> {
     /// A method's path with the sign-in and these parameters; `repeat` adds one parameter many times.
-    pub fn path(&self, method: &str, params: &[(&str, String)], repeat: Option<(&str, &[String])>) -> String {
+    pub fn path(
+        &self,
+        method: &str,
+        params: &[(&str, String)],
+        repeat: Option<(&str, &[String])>,
+    ) -> String {
         let (t, s) = token(&self.account.password, &self.salt);
         let mut p: Vec<(&str, Option<String>)> = vec![
             ("u", Some(self.account.user.clone())),
@@ -64,7 +69,14 @@ impl<'a> Subsonic<'a> {
             let e = json::o(r, "error");
             let code = e.map(|e| json::i(e, "code")).unwrap_or(0);
             let msg = e.map(|e| json::s(e, "message")).unwrap_or_default();
-            return Err((if code == 40 || code == 41 { 401 } else { 400 }, if msg.is_empty() { "The server said no".into() } else { msg }));
+            return Err((
+                if code == 40 || code == 41 { 401 } else { 400 },
+                if msg.is_empty() {
+                    "The server said no".into()
+                } else {
+                    msg
+                },
+            ));
         }
         Ok(r)
     }
@@ -80,7 +92,14 @@ impl<'a> Subsonic<'a> {
     }
     /// A page of albums (500).
     pub fn albums_page(&self, offset: i64) -> Req {
-        self.get("getAlbumList2", &[("type", "alphabeticalByName".into()), ("size", "500".into()), ("offset", offset.to_string())])
+        self.get(
+            "getAlbumList2",
+            &[
+                ("type", "alphabeticalByName".into()),
+                ("size", "500".into()),
+                ("offset", offset.to_string()),
+            ],
+        )
     }
     /// The artists.
     pub fn artists(&self) -> Req {
@@ -92,7 +111,16 @@ impl<'a> Subsonic<'a> {
     }
     /// A page of every song (1000), with an empty search.
     pub fn songs_page(&self, offset: i64) -> Req {
-        self.get("search3", &[("query", String::new()), ("songCount", "1000".into()), ("songOffset", offset.to_string()), ("albumCount", "0".into()), ("artistCount", "0".into())])
+        self.get(
+            "search3",
+            &[
+                ("query", String::new()),
+                ("songCount", "1000".into()),
+                ("songOffset", offset.to_string()),
+                ("albumCount", "0".into()),
+                ("artistCount", "0".into()),
+            ],
+        )
     }
     /// An album's songs.
     pub fn album(&self, id: &str) -> Req {
@@ -108,11 +136,22 @@ impl<'a> Subsonic<'a> {
     }
     /// Searching.
     pub fn search(&self, text: &str) -> Req {
-        self.get("search3", &[("query", text.into()), ("songCount", "60".into()), ("albumCount", "20".into()), ("artistCount", "20".into())])
+        self.get(
+            "search3",
+            &[
+                ("query", text.into()),
+                ("songCount", "60".into()),
+                ("albumCount", "20".into()),
+                ("artistCount", "20".into()),
+            ],
+        )
     }
     /// The newest albums.
     pub fn recently_added(&self, limit: i64) -> Req {
-        self.get("getAlbumList2", &[("type", "newest".into()), ("size", limit.to_string())])
+        self.get(
+            "getAlbumList2",
+            &[("type", "newest".into()), ("size", limit.to_string())],
+        )
     }
     /// The address a song plays from, and whether it's converted.
     pub fn stream(&self, t: &Track, max_kbps: Option<i64>, phone_plays: bool) -> (String, bool) {
@@ -128,11 +167,18 @@ impl<'a> Subsonic<'a> {
             }
             None => p.push(("format", "raw".into())),
         }
-        (self.path("stream", &p, None), max_kbps.is_some() || !phone_plays)
+        (
+            self.path("stream", &p, None),
+            max_kbps.is_some() || !phone_plays,
+        )
     }
     /// A cover's address.
     pub fn cover(&self, id: &str, size: i64) -> String {
-        self.path("getCoverArt", &[("id", id.into()), ("size", size.to_string())], None)
+        self.path(
+            "getCoverArt",
+            &[("id", id.into()), ("size", size.to_string())],
+            None,
+        )
     }
     /// Star or unstar.
     pub fn set_liked(&self, id: &str, liked: bool) -> Req {
@@ -140,8 +186,15 @@ impl<'a> Subsonic<'a> {
     }
     /// Similar songs (Song radio): by the artist first.
     pub fn similar(&self, t: &Track, limit: i64) -> Req {
-        let id = if t.artist_id.is_empty() { t.id.clone() } else { t.artist_id.clone() };
-        self.get("getSimilarSongs2", &[("id", id), ("count", limit.to_string())])
+        let id = if t.artist_id.is_empty() {
+            t.id.clone()
+        } else {
+            t.artist_id.clone()
+        };
+        self.get(
+            "getSimilarSongs2",
+            &[("id", id), ("count", limit.to_string())],
+        )
     }
     /// OpenSubsonic's lyrics.
     pub fn lyrics_by_id(&self, id: &str) -> Req {
@@ -149,26 +202,53 @@ impl<'a> Subsonic<'a> {
     }
     /// Plain lyrics.
     pub fn lyrics(&self, t: &Track) -> Req {
-        self.get("getLyrics", &[("artist", t.artist.clone()), ("title", t.title.clone())])
+        self.get(
+            "getLyrics",
+            &[("artist", t.artist.clone()), ("title", t.title.clone())],
+        )
     }
     /// Makes a playlist.
     pub fn create_playlist(&self, name: &str, ids: &[String]) -> Req {
-        Req::get(self.path("createPlaylist", &[("name", name.into())], Some(("songId", ids))), vec![])
+        Req::get(
+            self.path(
+                "createPlaylist",
+                &[("name", name.into())],
+                Some(("songId", ids)),
+            ),
+            vec![],
+        )
     }
     /// Adds songs.
     pub fn add_to_playlist(&self, id: &str, ids: &[String]) -> Req {
-        Req::get(self.path("updatePlaylist", &[("playlistId", id.into())], Some(("songIdToAdd", ids))), vec![])
+        Req::get(
+            self.path(
+                "updatePlaylist",
+                &[("playlistId", id.into())],
+                Some(("songIdToAdd", ids)),
+            ),
+            vec![],
+        )
     }
     /// Takes songs out by their places (highest first, so earlier ones don't move).
     pub fn remove_from_playlist(&self, id: &str, places: &[i64]) -> Req {
         let mut p = places.to_vec();
         p.sort_unstable_by(|a, b| b.cmp(a));
         let s: Vec<String> = p.iter().map(i64::to_string).collect();
-        Req::get(self.path("updatePlaylist", &[("playlistId", id.into())], Some(("songIndexToRemove", &s))), vec![])
+        Req::get(
+            self.path(
+                "updatePlaylist",
+                &[("playlistId", id.into())],
+                Some(("songIndexToRemove", &s)),
+            ),
+            vec![],
+        )
     }
     /// Renames.
     pub fn rename_playlist(&self, id: &str, name: &str) -> Req {
-        self.get("updatePlaylist", &[("playlistId", id.into()), ("name", name.into())])
+        self.get(
+            "updatePlaylist",
+            &[("playlistId", id.into()), ("name", name.into())],
+        )
     }
     /// Deletes.
     pub fn delete_playlist(&self, id: &str) -> Req {
@@ -176,22 +256,49 @@ impl<'a> Subsonic<'a> {
     }
     /// Public or private (Navidrome).
     pub fn set_public(&self, id: &str, public: bool) -> Req {
-        self.get("updatePlaylist", &[("playlistId", id.into()), ("public", public.to_string())])
+        self.get(
+            "updatePlaylist",
+            &[("playlistId", id.into()), ("public", public.to_string())],
+        )
     }
     /// "Now playing" (not counted).
     pub fn scrobble_start(&self, id: &str) -> Req {
-        self.get("scrobble", &[("id", id.into()), ("submission", "false".into())])
+        self.get(
+            "scrobble",
+            &[("id", id.into()), ("submission", "false".into())],
+        )
     }
     /// A play counted: only once half the song (or 4 minutes) was heard, or it finished.
-    pub fn scrobble_end(&self, t: &Track, position_ms: i64, finished: bool, now: i64) -> Option<Req> {
-        (finished || position_ms >= (t.duration_ms / 2).min(240_000))
-            .then(|| self.get("scrobble", &[("id", t.id.clone()), ("submission", "true".into()), ("time", now.to_string())]))
+    pub fn scrobble_end(
+        &self,
+        t: &Track,
+        position_ms: i64,
+        finished: bool,
+        now: i64,
+    ) -> Option<Req> {
+        (finished || position_ms >= (t.duration_ms / 2).min(240_000)).then(|| {
+            self.get(
+                "scrobble",
+                &[
+                    ("id", t.id.clone()),
+                    ("submission", "true".into()),
+                    ("time", now.to_string()),
+                ],
+            )
+        })
     }
 
     /// A song.
     pub fn track(&self, o: &Obj) -> Track {
         let rg = json::o(o, "replayGain");
-        let album_artist = { let d = json::s(o, "displayAlbumArtist"); if d.is_empty() { json::s(o, "artist") } else { d } };
+        let album_artist = {
+            let d = json::s(o, "displayAlbumArtist");
+            if d.is_empty() {
+                json::s(o, "artist")
+            } else {
+                d
+            }
+        };
         Track {
             source_id: self.account.id.clone(),
             id: json::s(o, "id"),
@@ -206,10 +313,18 @@ impl<'a> Subsonic<'a> {
             disc: json::i(o, "discNumber"),
             year: json::i(o, "year"),
             cover: Some(json::s(o, "coverArt")).filter(|c| !c.is_empty()),
-            isrc: json::a(o, "isrc").first().and_then(Value::as_str).unwrap_or("").to_string(),
+            isrc: json::a(o, "isrc")
+                .first()
+                .and_then(Value::as_str)
+                .unwrap_or("")
+                .to_string(),
             mbid: json::s(o, "musicBrainzId"),
-            gain_db: rg.and_then(|g| json::f(g, "trackGain")).map(json::float_number),
-            album_gain_db: rg.and_then(|g| json::f(g, "albumGain")).map(json::float_number),
+            gain_db: rg
+                .and_then(|g| json::f(g, "trackGain"))
+                .map(json::float_number),
+            album_gain_db: rg
+                .and_then(|g| json::f(g, "albumGain"))
+                .map(json::float_number),
             liked: !json::s(o, "starred").is_empty(),
             play_count: json::i(o, "playCount"),
             added: iso_to_ms(&json::s(o, "created")),
@@ -227,7 +342,14 @@ impl<'a> Subsonic<'a> {
         Album {
             source_id: self.account.id.clone(),
             id: json::s(o, "id"),
-            title: { let n = json::s(o, "name"); if n.is_empty() { json::s(o, "album") } else { n } },
+            title: {
+                let n = json::s(o, "name");
+                if n.is_empty() {
+                    json::s(o, "album")
+                } else {
+                    n
+                }
+            },
             artist: json::s(o, "artist"),
             artist_id: json::s(o, "artistId"),
             year: json::i(o, "year"),
@@ -268,17 +390,30 @@ impl<'a> Subsonic<'a> {
 
     /// Albums in `getAlbumList2`'s answer.
     pub fn albums_answer(&self, r: &Obj) -> Vec<Album> {
-        json::o(r, "albumList2").map(|l| json::objs(l, "album").map(|a| self.album_of(a)).collect()).unwrap_or_default()
+        json::o(r, "albumList2")
+            .map(|l| json::objs(l, "album").map(|a| self.album_of(a)).collect())
+            .unwrap_or_default()
     }
     /// Artists in `getArtists`' answer.
     pub fn artists_answer(&self, r: &Obj) -> Vec<Artist> {
         json::o(r, "artists")
-            .map(|l| json::objs(l, "index").flat_map(|i| json::objs(i, "artist")).map(|a| self.artist_of(a)).collect())
+            .map(|l| {
+                json::objs(l, "index")
+                    .flat_map(|i| json::objs(i, "artist"))
+                    .map(|a| self.artist_of(a))
+                    .collect()
+            })
             .unwrap_or_default()
     }
     /// Playlists in `getPlaylists`' answer.
     pub fn playlists_answer(&self, r: &Obj) -> Vec<Playlist> {
-        json::o(r, "playlists").map(|l| json::objs(l, "playlist").map(|p| self.playlist_of(p)).collect()).unwrap_or_default()
+        json::o(r, "playlists")
+            .map(|l| {
+                json::objs(l, "playlist")
+                    .map(|p| self.playlist_of(p))
+                    .collect()
+            })
+            .unwrap_or_default()
     }
     /// Songs in `search3` (and the search's albums and artists).
     pub fn search_answer(&self, r: &Obj) -> SearchResults {
@@ -294,7 +429,9 @@ impl<'a> Subsonic<'a> {
     }
     /// An album's songs in `getAlbum`.
     pub fn album_answer(&self, r: &Obj) -> Vec<Track> {
-        json::o(r, "album").map(|a| json::objs(a, "song").map(|t| self.track(t)).collect()).unwrap_or_default()
+        json::o(r, "album")
+            .map(|a| json::objs(a, "song").map(|t| self.track(t)).collect())
+            .unwrap_or_default()
     }
     /// A playlist's songs in `getPlaylist`: each one's place is its entry id.
     pub fn playlist_answer(&self, r: &Obj) -> Vec<Track> {
@@ -302,7 +439,10 @@ impl<'a> Subsonic<'a> {
             .map(|p| {
                 json::objs(p, "entry")
                     .enumerate()
-                    .map(|(i, t)| Track { entry_id: i.to_string(), ..self.track(t) })
+                    .map(|(i, t)| Track {
+                        entry_id: i.to_string(),
+                        ..self.track(t)
+                    })
                     .collect()
             })
             .unwrap_or_default()
@@ -315,7 +455,10 @@ impl<'a> Subsonic<'a> {
             if let Some(best) = all.first() {
                 let synced = json::b(best, "synced");
                 return json::objs(best, "line")
-                    .map(|l| LyricLine { start_ms: synced.then(|| json::i(l, "start")), text: json::s(l, "value") })
+                    .map(|l| LyricLine {
+                        start_ms: synced.then(|| json::i(l, "start")),
+                        text: json::s(l, "value"),
+                    })
                     .collect();
             }
         }
@@ -324,7 +467,10 @@ impl<'a> Subsonic<'a> {
                 json::s(l, "value")
                     .lines()
                     .filter(|x| !x.trim().is_empty())
-                    .map(|x| LyricLine { start_ms: None, text: x.to_string() })
+                    .map(|x| LyricLine {
+                        start_ms: None,
+                        text: x.to_string(),
+                    })
                     .collect()
             })
             .unwrap_or_default()
@@ -341,19 +487,41 @@ mod tests {
         let (t, s) = token("sesame", &[1, 2, 3, 4, 5, 6, 7, 8]);
         assert_eq!(s, "0102030405060708");
         assert_eq!(t.len(), 32);
-        let a = Account { user: "declan".into(), password: "sesame".into(), ..Account::default() };
-        let sub = Subsonic { account: &a, salt: [1, 2, 3, 4, 5, 6, 7, 8] };
+        let a = Account {
+            user: "declan".into(),
+            password: "sesame".into(),
+            ..Account::default()
+        };
+        let sub = Subsonic {
+            account: &a,
+            salt: [1, 2, 3, 4, 5, 6, 7, 8],
+        };
         let p = sub.path("ping", &[], None);
-        assert_eq!(p, format!("/rest/ping.view?u=declan&t={t}&s=0102030405060708&v=1.16.1&c=PlentyMusic&f=json"));
-        let p = sub.path("createPlaylist", &[("name", "Road trip".into())], Some(("songId", &["1".into(), "2".into()])));
+        assert_eq!(
+            p,
+            format!(
+                "/rest/ping.view?u=declan&t={t}&s=0102030405060708&v=1.16.1&c=PlentyMusic&f=json"
+            )
+        );
+        let p = sub.path(
+            "createPlaylist",
+            &[("name", "Road trip".into())],
+            Some(("songId", &["1".into(), "2".into()])),
+        );
         assert!(p.ends_with("&name=Road%20trip&songId=1&songId=2"));
     }
 
     #[test]
     fn answers_and_refusals() {
         let ok = serde_json::json!({"subsonic-response":{"status":"ok","openSubsonic":true,"searchResult3":{"song":[{"id":"s1","title":"T","artist":"A","duration":200,"starred":"2024-01-01","replayGain":{"trackGain":-6.5,"albumGain":-7},"isrc":["I1"],"suffix":"flac"}]}}});
-        let a = Account { id: "n".into(), ..Account::default() };
-        let sub = Subsonic { account: &a, salt: [0; 8] };
+        let a = Account {
+            id: "n".into(),
+            ..Account::default()
+        };
+        let sub = Subsonic {
+            account: &a,
+            salt: [0; 8],
+        };
         let r = Subsonic::answer(&ok).unwrap();
         assert!(Subsonic::open_subsonic(r));
         let t = &sub.search_answer(r).tracks[0];
@@ -369,12 +537,21 @@ mod tests {
     #[test]
     fn scrobbles_half_way() {
         let a = Account::default();
-        let sub = Subsonic { account: &a, salt: [0; 8] };
-        let t = Track { id: "1".into(), duration_ms: 200_000, ..Track::default() };
+        let sub = Subsonic {
+            account: &a,
+            salt: [0; 8],
+        };
+        let t = Track {
+            id: "1".into(),
+            duration_ms: 200_000,
+            ..Track::default()
+        };
         assert!(sub.scrobble_end(&t, 99_000, false, 0).is_none());
         assert!(sub.scrobble_end(&t, 100_000, false, 0).is_some());
         assert!(sub.scrobble_end(&t, 0, true, 0).is_some());
         let r = sub.remove_from_playlist("p", &[1, 5, 3]);
-        assert!(r.path.ends_with("songIndexToRemove=5&songIndexToRemove=3&songIndexToRemove=1"));
+        assert!(r
+            .path
+            .ends_with("songIndexToRemove=5&songIndexToRemove=3&songIndexToRemove=1"));
     }
 }
