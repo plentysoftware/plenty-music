@@ -178,7 +178,7 @@ pub trait AppPhone: Phone {
         _show: Box<dyn Fn(String) + Send + Sync>,
         _check: Box<dyn Fn(String, String) -> bool + Send + Sync>,
         _stop: Arc<std::sync::atomic::AtomicBool>,
-        then: Box<dyn FnOnce(Result<String, plenty_sync::phone::runner::PairProblem>) + Send>,
+        then: crate::PairDone,
     ) {
         then(Err(plenty_sync::phone::runner::PairProblem::NoWifi));
     }
@@ -248,6 +248,8 @@ pub trait AppPhone: Phone {
 }
 
 /// Whether music is playing now (the Now playing widget is drawn away from the screen's thread).
+/// What pairing with another device ends with: the other phone's name, or why not.
+pub type PairDone = Box<dyn FnOnce(Result<String, plenty_sync::phone::runner::PairProblem>) + Send>;
 pub static PLAYING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 /// Whether the screens are open (the media service handles the buttons by itself while they aren't).
 pub static UI_ALIVE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
