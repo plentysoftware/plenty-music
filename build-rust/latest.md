@@ -1,9 +1,9 @@
 # build-rust: success
 
-- commit: 879dd206d0a77fa46e7484489f8d10cc852193a5
+- commit: a070cd4ccf5d34225d124f8b73eab6612286aef2
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/49548003390
-- time: 2026-12-15T13:15:41Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/49562878466
+- time: 2026-12-15T14:30:49Z
 
 ## Errors
 ```
@@ -96,28 +96,28 @@ w: file:///home/runner/work/plenty-music/plenty-music/plenty-apps/commons/src/ma
 > Task :plenty-apps:commons:bundleLibCompileToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
-> Task :app:mergeLibDexFossDebug
 
 > Task :app:compileFossDebugKotlin
 w: file:///home/runner/work/plenty-music/plenty-music/app/src/main/kotlin/org/plentysoftware/music/Http.kt:113:86 Condition is always 'true'.
 w: file:///home/runner/work/plenty-music/plenty-music/app/src/main/kotlin/org/plentysoftware/music/listen/Listen.kt:99:68 Cast is redundant.
 
+> Task :app:mergeLibDexFossDebug
 > Task :app:compileFossDebugJavaWithJavac
 > Task :app:compressFossDebugJavaRes
 > Task :app:mergeFossDebugJavaResource
 > Task :app:dexBuilderFossDebug
-> Task :app:bundleFossDebugClassesToRuntimeJar
 > Task :app:bundleFossDebugClassesToCompileJar
+> Task :app:bundleFossDebugClassesToRuntimeJar
 > Task :app:mergeProjectDexFossDebug
-> Task :app:compileFossDebugUnitTestKotlin
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
+> Task :app:compileFossDebugUnitTestKotlin
 > Task :app:compileFossDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:compressFossDebugUnitTestJavaRes
 > Task :app:extractFossDebugUnitTestJavaRes
 > Task :app:testFossDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797340350459.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797344844321.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-music/plenty-music/build/reports/problems/problems-report.html
 
@@ -127,7 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 16s
+BUILD SUCCESSFUL in 2m 18s
 70 actionable tasks: 70 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ```
