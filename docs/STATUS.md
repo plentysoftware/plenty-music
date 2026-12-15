@@ -15,12 +15,12 @@ One library from Jellyfin, Emby, Navidrome, Subsonic, SMB, WebDAV and the phone;
 - Plain http checked on every redirect, download and cover.
 - The server's reasons in plain words.
 
-## Rust rewrite (branch `rust`): part A, PAUSED 15 Dec (laptop warm)
+## Rust rewrite (branch `rust`, 0.21.0, VERSION_CODE 10): part A
 
-- Outline: `/srv/plenty-inbox/4-Apps/Music/20261216 Plenty Music Rust outline 1.0.0.md`.
-- Written, **not yet compiled or tested** (no Cargo run yet): `Cargo.toml` (workspace), `crates/music/` engine modules: json, model, prefs, matching, formats, library, plays, downloads, queue, listen, fingerprint, sources/{mod,jellyfin,subsonic,webdav}, playlists, carry, connect, export, devices (phone sync + Android Auto ids), takeover.
-- Next, in order: `crates/music/src/lib.rs` (mod list, words), `words/en.json`; the takeover test files in `crates/music/testdata/takeover-0.20.4/` (shared_prefs/music.xml and music_state.xml, files/accounts.json, library/jf1.json and nd1.json, plays.jsonl, listen_history.json, listen_sent.txt, listen_removed.txt, listen_offline/<ms>.wav, downloads.json, downloads_pending.txt, queue.json, as the takeover tests expect); then `cargo test -j 4` (after `free -g` shows 4 GB); then Core pieces on `music-core` (worktree `~/plenty/plenty-core-music`, created at 31c14cd, nothing written yet; sample screen 29); then crates/logic, crates/app, android/, build.yml and release.yml.
-- Not done yet: Plenty Core submodule on `rust` (add once `music-core` is pushed); VERSION 0.21.0 / VERSION_CODE 10 in gradle.properties.
+- Outline: `/srv/plenty-inbox/4-Apps/Music/20261216 Plenty Music Rust outline 1.0.0.md`. Plenty Core on `music-core` (submodule).
+- Done: engine `crates/music` (92 tests, takeover byte for byte), `crates/logic` (20 tests), `crates/app`, `android/`, Rust `build.yml` and `release.yml`.
+- Sound: waits for Plenty Core 0.21.0 (Voice Recorder's decoding, speaker and microphone). Until then the queue, screens, lock screen and Android Auto work, and play says so once.
+- Not in part A (for part B or later): Plenty Connect join and round wiring, Backups, Transfer, Sync with another device, App lock, widgets and the Listen tile, Clock's wake hooks, downloads, import/export of playlists and files, Play on, Jam, SMB, new releases, opening places from the tile or a link.
 
 ## Held (waiting for Declan's go)
 
