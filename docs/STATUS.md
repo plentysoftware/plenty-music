@@ -2,7 +2,7 @@
 
 ## Version
 
-0.20.4 (beta) released. Rust rewrite on branch `rust`: 0.21.0, VERSION_CODE 10, Plenty Core on `music-core`.
+0.20.4 (beta) released. Rust rewrite on branch `rust`: 0.21.0, VERSION_CODE 10, Plenty Core on `music-core`. Part B on the Pixel done (16 Dec).
 
 ## Rust rewrite: part A done (three passes, 15–16 Dec)
 
@@ -30,6 +30,8 @@
 - 16 Dec: Sync with another device carries the sources (with sign-ins, locked end to end) and pins, in 0.20.4's records. The settings record waits for Plenty Core's settings file (not in Rust yet); settings travel in the backup and Transfer. Folder sync stays off.
 - 16 Dec: the downloads notification's bar is Plenty Core's new `notify::show_progress`; Settings › Notifications has Downloads (on). "Your requests are here" shows that the server needs an update (no server has `music.requests.ready`).
 - 16 Dec: Listen with the microphone not yet allowed asks for it and says why; the next tap listens.
+- 16 Dec (Pixel): Privacy › Going online lists what Music reaches (your servers, MusicBrainz, Cover Art Archive, LRCLIB, Odesli, Shazam while Listen runs, Plenty Connect once joined).
+- 16 Dec (Pixel): the media session keeps a media-button receiver (Plenty Core), so a button press restarts the media service after Android closed the app; the first press waits two seconds for the queue.
 - 16 Dec: audio "duck" (a short sound) doesn't lower Music to 20% yet: Android's own ducking applies. A call or another app pauses and carries on after.
 
 ## Held (waiting for Declan's go)
@@ -37,17 +39,39 @@
 - SMB (family answer 81: one SMB client for Files and Music in Plenty Core).
 - Android Auto's typed search: a noted gap.
 
-## Part B checks first
+## Part B on the Pixel 9a (16 Dec): done
 
-- **The sound first:** a FLAC and an MP3 album from Jellyfin play with no gap between songs; a seek; the lock screen and notification buttons; headphones unplugged pauses; a call pauses and carries on.
-- **Music closed** (swiped from Recents): the Now playing widget's Play, Next and Previous; Plenty Clock's wake-up music (it fades in); Bluetooth buttons.
-- Listen names a song (Shazam) and the music pauses meanwhile; the microphone question on first use.
-- Downloads: the notification counts, Pause stops, Try again after a failure.
+Debug build from GitHub's Build, a throwaway Navidrome on the laptop (10 made-up songs: a FLAC and an MP3 album with drawn covers, 20 s each), made-up names and passwords, all removed at the end. Screenshots (test content only): `/srv/plenty-inbox/4-Apps/Music/20261216 Music 0.21.0 Pixel screenshots/`.
+
+**Checked and working:** first open and adding a Navidrome source; Home, Library (playlists, albums), Search, an album, Now playing with seeking, Next and Previous; **gapless** (FLAC streamed and MP3 downloaded: a new song every 20.0 s, five songs each); the media session's buttons by `cmd media_session dispatch` (play, pause, next, previous) with the screens open and with them closed; downloads by hand (the notification says "Downloading 1 of 5" with Pause; after the server stopped, "1 song couldn't download" with Try again); playlists (new, add, remove, rename, delete with Undo, Bring it back from the bin), export as M3U to a folder under plenty-test, import an M3U with its check page; Listen (the microphone question, "Only this time", the listening pause, "Couldn't name that one" on silence); every Settings page with Back; About (App 0.21.0, Core 0.21.0); Permissions (asks, shows Allowed); Make it yours (the page); App lock (PIN set, asked on opening, removed); Backups to a folder (locked file written); the takeover from 0.20.4-shaped files (accounts, libraries, queue, plays, finds, prefs: pins, crossfade, Home order, offline mode; a plain-password source worked straight away).
+
+**Found and fixed (all in the green Build below):**
+- Subsonic covers were fetched in a loop (about 100 a second) and never shown: the cover cache was named after the address, which carries a new salt every time. It's named after the cover now.
+- **No sound came out in practice:** `ndk` 0.9 reports AAudio's frame count as an error, so Plenty Core's deck closed and reopened the speaker 50 times a second. Fixed in Plenty Core (`music-core` 96129c1, `plenty-shell` audio): a write that took frames is a success. Every app that plays through `plenty_shell::audio::Output` (Music's deck) needs this.
+- Permissions rows did nothing when tapped and always said Not allowed: they ask now (or open Android's page once allowed) and show Allowed.
+- Privacy › Going online said "This app doesn't go online": it lists the servers, song details and lyrics services, Shazam and Plenty Connect now.
+- Tiles in a row took their width from their words (a playlist's tile filled the row): equal widths.
+- Now playing's "This phone", "Lyrics" and "Up next" were cut off on a 411 dp phone: Lyrics and Up next lose their icons.
+- "1 songs couldn't download" is "1 song couldn't download".
+- Headphones' or the car's button after Android closed the app did nothing (no media-button receiver): the media session keeps one now (Plenty Core 694ea04 and later: the first press waits two seconds for the queue to come back and goes to Rust as the session's callbacks would).
+
+**Not checked on the Pixel (and why):**
+- The downloads notification's Pause and Try again buttons: they are not exported, so adb can't press them; pressing them means the notification shade. The code path is small and read, not run.
+- Plenty Clock's wake-up hooks (WAKE_PLAY, PICK_WAKE, WAKE_PAUSE): protected by the family signature permission, so the shell user is refused (Permission Denial). Needs Plenty Clock's debug build signed alike.
+- Audio focus (a short test sound): no test app to make one without real apps. A call pausing the music, Bluetooth and headphones, Android Auto, widgets and the Quick Settings tile (home screen, Quick Settings, hardware).
+- Crossfade, the equaliser, levelling, the sleep timer, lyrics, Request, Play on, Jam, Smart downloads, Sync with another device (needs two phones), Transfer, Plenty Connect joining, CSV/JSPF/XSPF, a real Jellyfin, a result card from Listen (silence in the room, so Shazam had nothing to name).
+- The takeover can't be tried beside Declan's real Music (a different ID and key): the Keystore-locked sign-ins (`ks1:`) can't be opened by a debug build, so a server that was signed in that way shows a problem here. The real update is the place for that check.
+- The Help row opened Declan's GitHub app, which took the help page link; nothing was tapped there.
+
+**Looked at and left:** the Going online note's first line is Plenty Core's "Switch off any you don't want", but there are no switches on Music's list (a Core wording for the family). A playlist's tile shows its count before the first refresh ("0 songs" until reopened). Playlist tiles show a second line in capitals, cut off ("NAVIDROME / SUBSO…").
+
+## Part B checks still worth a second look (a real server, a real phone)
+
+- The update over 0.20.4 on Declan's phone: sources play-ready without typing passwords; Jellyfin shows no new device; widgets and the tile stay.
+- Headphones unplugged pauses; a call pauses and carries on; Bluetooth buttons after Music was closed; Plenty Clock's wake-up music (it fades in); Android Auto.
+- Listen names a song (Shazam) with music playing nearby.
 - Sync with another device: pair two phones by QR code, a source and pins arrive.
-
-- The update over 0.20.4: sources play-ready without typing passwords; Jellyfin shows no new device; widgets and the tile stay.
-- Downloads, playlist edits and delete/Undo against a real server; import a playlist; Play on and Jam on the Wi-Fi.
-- Plenty Connect join and Use Plenty Connect?; App lock; Transfer to a phone nearby; Backups to a folder.
+- Plenty Connect join and Use Plenty Connect?; Transfer to a phone nearby; Play on and Jam on the Wi-Fi.
 
 ## For the Plenty Connect chat
 

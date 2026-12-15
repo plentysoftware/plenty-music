@@ -10,3 +10,4 @@ Plenty Music is rebuilt in Rust on Plenty Core, the code every Plenty app now sh
 - Ask for songs that aren't in your library straight from an imported playlist or from Listen (with Plenty Connect).
 - Deleting a playlist goes straight to the recycle bin, with Undo. Putting it back makes it again on its server.
 - Now playing and Listen follow your theme (black, dark or light).
+- Privacy and security lists what Music goes online for, Permissions shows what's allowed and asks when you tap, and headphones' or the car's buttons start playback again after Android has closed Music.
