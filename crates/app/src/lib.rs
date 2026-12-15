@@ -1,0 +1,2334 @@
+//! Plenty Music in Rust (design handover 1.0.0): the screens wired to Music's logic (`music-logic`), the engine
+//! (`music`) and Plenty Core's pieces (`plenty-ui`, `plenty-shell`, `plenty-sync`, `plenty-player`). The phone is
+//! reached only through [`AppPhone`]; on Android that's `android.rs`.
+//!
+//! - this file: what's on screen, the four tabs, an album/artist/playlist, Now playing, Listen, the listening story,
+//!   Add a music source, Settings, the bin, menus and dialogs, and the start.
+//! - [`work`]: what happens away from the screen's thread (sources refreshed, covers fetched), handed back.
+
+use std::cell::RefCell;
+use std::collections::HashMap;
+use std::rc::Rc;
+use std::sync::Arc;
+
+use music::model::{Account, Track};
+use music::prefs::{self, Val};
+use music_logic::keep::{Binned, Kept};
+use music_logic::phone::{Period, Phone};
+use music_logic::player::{Player, SLEEP_CHOICES};
+use music_logic::views::{self, Row as VRow, Tile as VTile};
+use music_logic::{count, fill, pages, w, ACCENT, BAR};
+use plenty_shell::media::{Item, NowPlaying};
+use plenty_sync::http::Http;
+use plenty_ui::settings::{Page, Value};
+use plenty_ui::shared::{Ctx, Nav, Shared, Tapped};
+use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
+
+// Slint's generated code isn't held to Music's lints (it indexes and unwraps its own layout caches)
+#[allow(
+    clippy::all,
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::indexing_slicing,
+    clippy::panic,
+    missing_docs
+)]
+mod ui {
+    slint::include_modules!();
+}
+pub use ui::*;
+
+plenty_ui::slint_glue!(MusicWindow, app_icon);
+plenty_ui::colour_glue!(MusicWindow, 6);
+
+#[cfg(target_os = "android")]
+mod android;
+pub mod work;
+
+/// Music's own icons (`ui/icons`), for its Settings rows.
+fn app_icon(name: &str) -> Option<&'static [u8]> {
+    match name {
+        "mu-server" => Some(include_bytes!("../ui/icons/server.svg")),
+        "mu-home-layout" => Some(include_bytes!("../ui/icons/home-layout.svg")),
+        "mu-eq" => Some(include_bytes!("../ui/icons/eq.svg")),
+        "mu-car" => Some(include_bytes!("../ui/icons/car.svg")),
+        "mu-listen" => Some(include_bytes!("../ui/icons/listen.svg")),
+        "mu-request" => Some(include_bytes!("../ui/icons/request.svg")),
+        "mu-library" => Some(include_bytes!("../ui/icons/library.svg")),
+        "mu-discover" => Some(include_bytes!("../ui/icons/discover.svg")),
+        _ => None,
+    }
+}
+
+/// The app's own icon, for Settings' header card.
+const APP_ICON: &[u8] = include_bytes!("../../../docs/icon.svg");
+
+/// What the screens need from the phone besides what Music's logic needs (the shell on Android).
+pub trait AppPhone: Phone {
+    /// The network.
+    fn http(&self) -> Arc<dyn Http>;
+    /// Opens a link.
+    fn open_link(&self, _url: &str) {}
+    /// One of Android's own settings pages.
+    fn open_system(&self, _page: &str) {}
+    /// Hide from screenshots.
+    fn secure_screen(&self, _on: bool) {}
+    /// Copies text.
+    fn copy(&self, _text: &str) {}
+    /// Android's share sheet with words.
+    fn share_text(&self, _title: &str, _words: &str) {}
+    /// Asks for a permission (`audio`, `notifications`, `microphone`, `nearby`).
+    fn ask(&self, _permission: &str) {}
+    /// Tells the phone what's playing (the lock screen, notification, Android Auto).
+    fn media(&self, _now: &NowPlaying, _cover: Option<&[u8]>) {}
+    /// Stops the media service.
+    fn media_stop(&self) {}
+    /// Android's media library.
+    fn phone_songs(&self) -> Vec<plenty_shell::media::PhoneSong> {
+        Vec::new()
+    }
+    /// Asks the home screen to place a widget; false when it can't.
+    fn add_widget(&self, _which: &str) -> bool {
+        false
+    }
+    /// Android's version, for feedback.
+    fn android(&self) -> String {
+        String::new()
+    }
+    /// Whether the phone is in dark mode.
+    fn dark(&self) -> bool {
+        true
+    }
+    /// The phone's region ("AU").
+    fn country(&self) -> String {
+        "AU".into()
+    }
+    /// Saves a file where the person picks.
+    fn save_file(
+        &self,
+        _name: &str,
+        _mime: &str,
+        _bytes: Vec<u8>,
+        then: Box<dyn FnOnce(bool) + Send>,
+    ) {
+        then(false);
+    }
+    /// Opens a file the person picks.
+    fn pick_file(&self, _mime: &str, then: Box<dyn FnOnce(Option<Vec<u8>>) + Send>) {
+        then(None);
+    }
+}
+
+/// Now, ms since 1970.
+pub fn now_ms() -> i64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_millis() as i64)
+        .unwrap_or(0)
+}
+
+/// What a menu is for.
+#[derive(Debug, Clone, PartialEq)]
+enum MenuFor {
+    None,
+    Filter,
+    Sort,
+    LibraryMore,
+    Song(String),
+    Opened,
+    NowPlaying,
+    Listen,
+    Source(String),
+}
+
+/// What a dialog is for.
+#[derive(Debug, Clone, PartialEq)]
+enum Asking {
+    None,
+    Setting,
+    Sleep,
+    NewPlaylist,
+    Secret(&'static str),
+    Text(&'static str),
+    Confirm(String),
+}
+
+/// What's on screen and the state behind it.
+pub struct Ui {
+    phone: Rc<dyn AppPhone>,
+    /// What's kept.
+    pub k: Kept,
+    player: Player,
+    nav: Nav,
+    shared: Shared,
+    http: Arc<dyn Http>,
+    tab: usize,
+    lib_chip: usize,
+    disc_chip: usize,
+    query: String,
+    refreshing: Vec<String>,
+    // what each section's tiles and songs open, for taps by index
+    lists: HashMap<String, (Vec<String>, Vec<String>)>,
+    opened: Vec<String>,
+    opened_keys: Vec<String>,
+    opened_from: String,
+    opened_pin: Option<prefs::Pin>,
+    screen_stack: Vec<i32>,
+    menu: MenuFor,
+    menu_ids: Vec<String>,
+    asking: Asking,
+    undo: Option<Vec<Binned>>,
+    covers: HashMap<String, slint::Image>,
+    wanted_covers: Vec<(String, String)>,
+    story: Period,
+    lyrics: Vec<music::model::LyricLine>,
+    told_no_player: bool,
+    playlist_songs: HashMap<String, Vec<Track>>,
+}
+
+impl Ui {
+    fn ctx(&self) -> Ctx {
+        Ctx {
+            app: pages::app(),
+            bar: BAR,
+            accent: ACCENT,
+            phone_country: self.phone.country(),
+            phone_first_day: None,
+            today: today(),
+            licence: "GPL-3.0".into(),
+            credits: pages::credits(),
+            internet: true,
+            your_data: Vec::new(),
+            lock: (false, 0),
+            online: Vec::new(),
+        }
+    }
+
+    fn own_page(&self, id: &str) -> Option<Page> {
+        pages::page(&self.k, self.phone.as_ref(), id, false)
+    }
+
+    fn save(&mut self) {
+        let mut v = serde_json::Map::new();
+        for (key, val) in self.shared.to_prefs() {
+            v.insert(key, val);
+        }
+        self.k.state.insert(
+            "shared".into(),
+            Val::Text(serde_json::Value::Object(v).to_string()),
+        );
+        if let Err(e) = self.k.save_state() {
+            self.phone.log(&format!("state not saved: {}", e.0.len()));
+        }
+    }
+
+    fn current_key(&self) -> Option<String> {
+        self.player.queue.current().map(str::to_string)
+    }
+}
+
+fn today() -> (i32, u32, u32) {
+    jiff::Timestamp::from_millisecond(now_ms())
+        .map(|t| {
+            let d = t.to_zoned(jiff::tz::TimeZone::UTC).date();
+            (i32::from(d.year()), d.month() as u32, d.day() as u32)
+        })
+        .unwrap_or((2026, 1, 1))
+}
+
+fn s(t: &str) -> SharedString {
+    t.into()
+}
+
+fn model<T: Clone + 'static>(v: Vec<T>) -> ModelRc<T> {
+    ModelRc::new(VecModel::from(v))
+}
+
+fn strings(v: &[String]) -> ModelRc<SharedString> {
+    model(v.iter().map(|x| s(x)).collect())
+}
+
+// ------------------------------------------------------------------ covers
+
+fn cover_image(st: &mut Ui, c: &Option<(String, String)>) -> Option<slint::Image> {
+    let (src, id) = c.as_ref()?;
+    let url = music_logic::sources::cover_url(&st.k, st.phone.as_ref(), src, Some(id), 300)?;
+    if let Some(i) = st.covers.get(&url) {
+        return Some(i.clone());
+    }
+    if let Some(bytes) = work::cached_cover(&st.k, &url) {
+        if let Some(img) = picture(&bytes, 300) {
+            st.covers.insert(url, img.clone());
+            return Some(img);
+        }
+    }
+    if !st.k.offline() && !st.wanted_covers.iter().any(|(u, _)| *u == url) {
+        st.wanted_covers.push((url, src.clone()));
+    }
+    None
+}
+
+/// A picture as Slint shows it.
+pub fn picture(bytes: &[u8], max_side: u32) -> Option<slint::Image> {
+    let p = plenty_ui::picture::decode(
+        bytes,
+        &plenty_ui::picture::Read {
+            max_side,
+            upright: true,
+        },
+    )
+    .ok()?;
+    let rgba = p.to_rgba();
+    let buf =
+        slint::SharedPixelBuffer::<slint::Rgba8Pixel>::clone_from_slice(&rgba, p.width, p.height);
+    Some(slint::Image::from_rgba8(buf))
+}
+
+// ------------------------------------------------------------------ lists as Slint draws them
+
+fn tile(st: &mut Ui, t: &VTile) -> MTile {
+    let pic = cover_image(st, &t.cover);
+    MTile {
+        title: s(&t.title),
+        line: s(&t.line),
+        has_picture: pic.is_some(),
+        picture: pic.unwrap_or_default(),
+        round: t.round,
+        colour: t.colour,
+        heart: t.open == "liked",
+        spoken: s(&[t.title.as_str(), t.line.as_str()]
+            .iter()
+            .filter(|x| !x.is_empty())
+            .copied()
+            .collect::<Vec<_>>()
+            .join(", ")),
+    }
+}
+
+fn song(st: &mut Ui, r: &VRow) -> MRow {
+    let pic = if r.number.is_empty() {
+        cover_image(st, &r.cover)
+    } else {
+        None
+    };
+    let mut spoken = format!("{}, {}", r.title, r.line);
+    if r.downloaded {
+        spoken.push_str(&format!(", {}", w("mu_downloaded")));
+    }
+    MRow {
+        title: s(&r.title),
+        line: s(&r.line),
+        number: s(&r.number),
+        has_picture: pic.is_some(),
+        picture: pic.unwrap_or_default(),
+        downloaded: r.downloaded,
+        current: r.current,
+        spoken: s(&spoken),
+    }
+}
+
+fn per_row(win: &MusicWindow) -> usize {
+    let w = win.window().size().width as f32 / win.window().scale_factor();
+    if w > 900.0 {
+        5
+    } else if w > 600.0 {
+        4
+    } else {
+        2
+    }
+}
+
+fn section(
+    st: &mut Ui,
+    id: &str,
+    title: &str,
+    tiles: &[VTile],
+    rows: &[VRow],
+    see_all: bool,
+    across: usize,
+) -> MSection {
+    st.lists.insert(
+        id.to_string(),
+        (
+            tiles.iter().map(|t| t.open.clone()).collect(),
+            rows.iter().map(|r| r.key.clone()).collect(),
+        ),
+    );
+    let made: Vec<MTile> = tiles.iter().map(|t| tile(st, t)).collect();
+    let rows_of: Vec<MTileRow> = made
+        .chunks(across.max(1))
+        .enumerate()
+        .map(|(i, c)| MTileRow {
+            tiles: model(c.to_vec()),
+            start: (i * across.max(1)) as i32,
+        })
+        .collect();
+    let songs: Vec<MSong> = rows.iter().map(|r| song(st, r)).collect();
+    MSection {
+        id: s(id),
+        title: s(title),
+        rows_of_tiles: model(rows_of),
+        songs: model(songs),
+        see_all,
+    }
+}
+
+type MSong = MRow;
+
+// ------------------------------------------------------------------ the tabs
+
+const TAB_KEYS: [&str; 4] = [
+    "mu_tab_home",
+    "mu_tab_search",
+    "mu_tab_library",
+    "mu_tab_discover",
+];
+const LIB_CHIPS: [&str; 6] = [
+    "mu_playlists",
+    "mu_downloads",
+    "mu_albums",
+    "mu_artists",
+    "mu_songs",
+    "mu_genres",
+];
+const DISC_CHIPS: [&str; 4] = [
+    "mu_for_you",
+    "mu_new_releases",
+    "mu_recently_added",
+    "mu_radio",
+];
+
+fn tab_icon(i: usize) -> slint::Image {
+    let svg: &[u8] = match i {
+        0 => include_bytes!("../../../plenty-core/crates/plenty-ui/ui/icons/home.svg"),
+        1 => include_bytes!("../../../plenty-core/crates/plenty-ui/ui/icons/search.svg"),
+        2 => include_bytes!("../ui/icons/library.svg"),
+        _ => include_bytes!("../ui/icons/discover.svg"),
+    };
+    slint::Image::load_from_svg_data(svg).unwrap_or_default()
+}
+
+fn show_tabs(win: &MusicWindow, st: &mut Ui) {
+    st.lists.clear();
+    let across = per_row(win);
+    let cur = st.current_key();
+    let has_filter = views::has_filter(&st.k);
+    win.set_offline(st.k.offline());
+    win.set_offline_line(s(&w("mu_offline_banner")));
+    win.set_has_filter(has_filter && st.tab != 1);
+    win.set_has_sort(st.tab == 2);
+    win.set_has_more(st.tab == 2);
+    win.set_has_story(st.tab == 3);
+    win.set_searchable(st.tab == 1);
+    win.set_search_hint(s(&w("mu_search_hint")));
+    win.set_main_title(s(&w(TAB_KEYS
+        .get(st.tab)
+        .copied()
+        .unwrap_or("mu_tab_home"))));
+    win.set_has_add(st.tab == 2 && st.lib_chip == 0 && !st.k.offline());
+    win.set_add_label(s(&w("mu_new_playlist")));
+    win.set_empty_title(s(""));
+    win.set_empty_line(s(""));
+    win.set_empty_button(s(""));
+    win.set_empty_second(s(""));
+    win.set_intro(s(""));
+    win.set_list_line(s(""));
+    win.set_list_note(s(""));
+    win.set_list_more(s(""));
+    win.set_foot(s(""));
+    let mut sections: Vec<MSection> = Vec::new();
+    match st.tab {
+        0 => {
+            win.set_chips(strings(&[]));
+            if let Some((t, l)) = views::home_empty(&st.k, !st.refreshing.is_empty()) {
+                win.set_empty_title(s(&t));
+                win.set_empty_line(s(&l));
+                if !st.k.offline() && st.refreshing.is_empty() {
+                    win.set_empty_button(s(&w("mu_add_source")));
+                    win.set_empty_second(s(&w("mu_use_phone_songs")));
+                }
+            } else {
+                for sec in views::home(&st.k, st.phone.as_ref(), cur.as_deref()) {
+                    let m = section(
+                        st,
+                        &sec.id,
+                        &sec.title,
+                        &sec.tiles,
+                        &sec.rows,
+                        sec.id == "added",
+                        across,
+                    );
+                    sections.push(m);
+                }
+                win.set_foot(s(&w("mu_change_home")));
+            }
+        }
+        1 => {
+            win.set_chips(strings(&[]));
+            if st.query.trim().is_empty() {
+                win.set_intro(s(&w("mu_search_intro")));
+                let recent: Vec<VRow> =
+                    st.k.searches
+                        .iter()
+                        .map(|q| VRow {
+                            key: format!("search:{q}"),
+                            title: q.clone(),
+                            ..VRow::default()
+                        })
+                        .collect();
+                if !recent.is_empty() {
+                    sections.push(section(
+                        st,
+                        "recent",
+                        &w("mu_recent_searches"),
+                        &[],
+                        &recent,
+                        false,
+                        across,
+                    ));
+                }
+                let finds: Vec<VRow> =
+                    st.k.finds
+                        .iter()
+                        .take(3)
+                        .map(|f| VRow {
+                            key: format!("find:{}", f.key()),
+                            title: f.title.clone(),
+                            line: f.artist.clone(),
+                            ..VRow::default()
+                        })
+                        .collect();
+                if !finds.is_empty() {
+                    sections.push(section(
+                        st,
+                        "finds",
+                        &w("mu_found_recently"),
+                        &[],
+                        &finds,
+                        false,
+                        across,
+                    ));
+                }
+            } else {
+                let (artists, songs, albums, playlists) =
+                    views::search(&st.k, &st.query, cur.as_deref());
+                if artists.is_empty()
+                    && songs.is_empty()
+                    && albums.is_empty()
+                    && playlists.is_empty()
+                {
+                    win.set_empty_title(s(&w("mu_nothing_matches")));
+                    win.set_empty_line(s(&w("mu_nothing_matches_line")));
+                }
+                for (id, title, tiles, rows) in [
+                    ("artists", "mu_artists", artists, vec![]),
+                    ("songs", "mu_songs", vec![], songs),
+                    ("albums", "mu_albums", albums, vec![]),
+                    ("playlists", "mu_playlists", playlists, vec![]),
+                ] {
+                    if !tiles.is_empty() || !rows.is_empty() {
+                        sections.push(section(st, id, &w(title), &tiles, &rows, false, across));
+                    }
+                }
+            }
+        }
+        2 => {
+            let chips: Vec<String> = LIB_CHIPS.iter().map(|k| w(k)).collect();
+            win.set_chips(strings(&chips));
+            win.set_chip(st.lib_chip as i32);
+            let list = views::library_list(
+                &st.k,
+                views::LIBRARY_TABS
+                    .get(st.lib_chip)
+                    .copied()
+                    .unwrap_or("playlists"),
+                cur.as_deref(),
+            );
+            win.set_list_line(s(&list.line));
+            win.set_list_note(s(&list.note));
+            win.set_list_more(s(&list.more));
+            sections.push(section(
+                st,
+                "library",
+                "",
+                &list.tiles,
+                &list.rows,
+                false,
+                across,
+            ));
+        }
+        _ => {
+            let chips: Vec<String> = DISC_CHIPS.iter().map(|k| w(k)).collect();
+            win.set_chips(strings(&chips));
+            win.set_chip(st.disc_chip as i32);
+            let m = views::library(&st.k);
+            if m.tracks.is_empty() {
+                win.set_empty_line(s(&w("mu_discover_empty")));
+            } else {
+                match st.disc_chip {
+                    0 => {
+                        if let Some((hours, line)) = views::story_card(&st.k, st.phone.as_ref()) {
+                            let card = VTile {
+                                open: "story".into(),
+                                title: format!("{} · {hours}", w("mu_story_card")),
+                                line,
+                                colour: 5,
+                                ..VTile::default()
+                            };
+                            sections.push(section(st, "story", "", &[card], &[], false, 1));
+                        }
+                        let (albums, artists, songs) = views::recently_added(&st.k, cur.as_deref());
+                        let few: Vec<VTile> = albums.into_iter().take(8).collect();
+                        sections.push(section(
+                            st,
+                            "added",
+                            &w("mu_recently_added"),
+                            &few,
+                            &[],
+                            true,
+                            across,
+                        ));
+                        let _ = (artists, songs);
+                        let radio = views::radio(&st.k);
+                        if !radio.is_empty() {
+                            sections.push(section(
+                                st,
+                                "radio",
+                                &w("mu_radio"),
+                                &radio,
+                                &[],
+                                false,
+                                across,
+                            ));
+                        }
+                    }
+                    1 => win.set_list_note(s(&w("mu_checking_mb"))),
+                    2 => {
+                        let (albums, artists, songs) = views::recently_added(&st.k, cur.as_deref());
+                        sections.push(section(
+                            st,
+                            "added_albums",
+                            &w("mu_albums"),
+                            &albums,
+                            &[],
+                            false,
+                            across,
+                        ));
+                        sections.push(section(
+                            st,
+                            "added_artists",
+                            &w("mu_artists"),
+                            &artists,
+                            &[],
+                            false,
+                            across,
+                        ));
+                        sections.push(section(
+                            st,
+                            "added_songs",
+                            &w("mu_songs"),
+                            &[],
+                            &songs,
+                            false,
+                            across,
+                        ));
+                    }
+                    _ => {
+                        let radio = views::radio(&st.k);
+                        sections.push(section(st, "radio", "", &radio, &[], false, across));
+                    }
+                }
+            }
+        }
+    }
+    win.set_sections(model(sections));
+    show_mini(win, st);
+}
+
+fn show_mini(win: &MusicWindow, st: &mut Ui) {
+    let cur = st.player.current(&st.k).cloned();
+    win.set_mini(cur.is_some());
+    win.set_playing(st.player.playing);
+    if let Some(t) = cur {
+        win.set_mini_title(s(&t.title));
+        let src =
+            st.k.account(&t.source_id)
+                .map(|a| a.name.clone())
+                .unwrap_or_default();
+        win.set_mini_line(s(&format!("{} · {src}", t.artist)));
+        let pic = cover_image(st, &t.cover.clone().map(|c| (t.source_id.clone(), c)));
+        win.set_mini_has_picture(pic.is_some());
+        win.set_mini_picture(pic.unwrap_or_default());
+        let len = t.duration_ms.max(1) as f32;
+        win.set_progress(st.player.position_ms as f32 / len);
+    }
+}
+
+// ------------------------------------------------------------------ opened: album, artist, playlist, Liked songs
+
+fn open_thing(win: &MusicWindow, st: &mut Ui, what: &str) {
+    if let Some(key) = what.strip_prefix("playlist:") {
+        if !st.playlist_songs.contains_key(key) {
+            if let Some(p) =
+                st.k.merged(None)
+                    .playlists
+                    .iter()
+                    .find(|p| p.key() == key)
+                    .cloned()
+            {
+                work::fetch_playlist(st, p);
+            }
+        }
+    }
+    st.opened.push(what.to_string());
+    push_screen(win, st, 10);
+    show_opened(win, st);
+}
+
+fn show_opened(win: &MusicWindow, st: &mut Ui) {
+    let Some(what) = st.opened.last().cloned() else {
+        return;
+    };
+    let cur = st.current_key();
+    let songs = what
+        .strip_prefix("playlist:")
+        .and_then(|k| st.playlist_songs.get(k).cloned());
+    let o = views::open(&st.k, &what, songs, cur.as_deref());
+    st.opened_keys = o.keys.clone();
+    st.opened_from = o.from.clone();
+    st.opened_pin = o.pin.clone();
+    win.set_o_title(s(&o.title));
+    win.set_o_line(s(&o.line));
+    let pic = cover_image(st, &o.cover);
+    win.set_o_has_picture(pic.is_some());
+    win.set_o_picture(pic.unwrap_or_default());
+    win.set_o_round(o.round);
+    win.set_o_heart(what == "liked");
+    win.set_o_pinned(
+        o.pin
+            .as_ref()
+            .map(|p| st.k.pins.iter().any(|x| x.key() == p.key()))
+            .unwrap_or(false),
+    );
+    win.set_o_all_downloaded(o.all_downloaded);
+    let empty = o.keys.is_empty();
+    win.set_o_empty_title(s(if empty { &o.empty.0 } else { "" }));
+    win.set_o_empty_line(s(if empty { &o.empty.1 } else { "" }));
+    let across = per_row(win);
+    let mut secs = Vec::new();
+    if !o.albums.is_empty() {
+        secs.push(section(
+            st,
+            "o_albums",
+            &w("mu_albums"),
+            &o.albums,
+            &[],
+            false,
+            across,
+        ));
+    }
+    let rows = o.rows.clone();
+    secs.push(section(
+        st,
+        "o_songs",
+        if o.albums.is_empty() { "" } else { "Songs" },
+        &[],
+        &rows,
+        false,
+        across,
+    ));
+    win.set_o_sections(model(secs));
+    show_mini(win, st);
+}
+
+// ------------------------------------------------------------------ playing
+
+fn play_keys(
+    win: &MusicWindow,
+    st: &mut Ui,
+    keys: Vec<String>,
+    start: usize,
+    from: &str,
+    shuffle: bool,
+) {
+    if keys.is_empty() {
+        return;
+    }
+    let seed = now_ms() as u64;
+    st.player.play(keys, start, from, shuffle, seed);
+    started(win, st);
+}
+
+/// A song started (or the queue changed): what's kept, the media session, and the screens.
+fn started(win: &MusicWindow, st: &mut Ui) {
+    let saved = st.player.save();
+    let _ = st.k.save_queue(&saved);
+    if let Some(t) = st.player.current(&st.k).cloned() {
+        match music_logic::sources::stream(&st.k, st.phone.as_ref(), &t, None) {
+            Some(music_logic::sources::Stream::Url { converted, .. }) => {
+                st.player.converted = converted
+            }
+            Some(_) => st.player.converted = false,
+            None => {
+                st.player.playing = false;
+                say(win, st, &w("mu_cant_play"), false);
+            }
+        }
+        // the sound itself comes with Plenty Core 0.21.0 (Voice Recorder's decoding and speaker): until then the
+        // queue, the screens and the lock screen work, and the person is told once
+        if !st.told_no_player && st.player.playing {
+            st.told_no_player = true;
+            say(win, st, &w("mu_no_player"), false);
+        }
+    }
+    let now = st.player.now_playing(&st.k);
+    st.phone.media(&now, None);
+    refresh(win, st);
+}
+
+fn refresh(win: &MusicWindow, st: &mut Ui) {
+    match win.get_screen() {
+        0 => show_tabs(win, st),
+        10 => show_opened(win, st),
+        11 => show_now_playing(win, st),
+        12 => show_listen(win, st),
+        _ => show_mini(win, st),
+    }
+    work::fetch_covers(st);
+}
+
+fn show_now_playing(win: &MusicWindow, st: &mut Ui) {
+    let Some(t) = st.player.current(&st.k).cloned() else {
+        return;
+    };
+    let from = st.player.queue.from.clone();
+    let (kind, name) = from
+        .split_once(" · ")
+        .map(|(a, b)| (a.to_string(), b.to_string()))
+        .unwrap_or(("".into(), from.clone()));
+    win.set_np_from_label(s(&fill("mu_playing_from", &[&kind.to_uppercase()])));
+    win.set_np_from(s(&name));
+    win.set_np_title(s(&t.title));
+    win.set_np_artist(s(&t.artist));
+    let pic = cover_image(st, &t.cover.clone().map(|c| (t.source_id.clone(), c)));
+    win.set_np_has_picture(pic.is_some());
+    win.set_np_picture(pic.unwrap_or_default());
+    win.set_np_liked(t.liked);
+    win.set_np_can_like(
+        music::sources::caps(
+            st.k.account(&t.source_id)
+                .map(|a| a.kind.as_str())
+                .unwrap_or(""),
+        )
+        .contains(&music::sources::Cap::Like),
+    );
+    let len = t.duration_ms.max(1);
+    win.set_np_seek(st.player.position_ms as f32 / len as f32);
+    win.set_np_at(s(&music::matching::mmss(st.player.position_ms)));
+    win.set_np_length(s(&music::matching::mmss(t.duration_ms)));
+    win.set_np_label(s(&st.player.source_label(&st.k)));
+    win.set_np_shuffle(st.player.queue.shuffle);
+    win.set_np_shuffle_label(s(&w(if st.player.queue.shuffle {
+        "mu_shuffle_on"
+    } else {
+        "mu_shuffle_off"
+    })));
+    win.set_np_repeat(match st.player.queue.repeat {
+        music::queue::Repeat::Off => 0,
+        music::queue::Repeat::All => 1,
+        music::queue::Repeat::One => 2,
+    });
+    win.set_np_repeat_label(s(&st.player.repeat_words()));
+    win.set_np_output(s(&st.phone.output()));
+    win.set_np_sleeping(st.player.sleep.is_some());
+    win.set_np_sleep_line(s(&st.player.sleep_words(now_ms()).unwrap_or_default()));
+    win.set_playing(st.player.playing);
+    let lines: Vec<MLyric> = {
+        let at = music::carry::line_at(&st.lyrics, st.player.position_ms);
+        st.lyrics
+            .iter()
+            .enumerate()
+            .map(|(i, l)| MLyric {
+                text: s(&l.text),
+                now: Some(i) == at,
+            })
+            .collect()
+    };
+    let note = if st.lyrics.is_empty() {
+        w("mu_no_lyrics")
+    } else {
+        String::new()
+    };
+    win.set_np_lyrics_note(s(&note));
+    win.set_np_lyrics(model(lines));
+    let cur = st.current_key();
+    let queue: Vec<MRow> = st
+        .player
+        .queue
+        .up_next()
+        .iter()
+        .filter_map(|(_, key)| {
+            st.k.track(key)
+                .map(|t| views::row(&st.k, t, false, cur.as_deref()))
+        })
+        .collect::<Vec<_>>()
+        .iter()
+        .map(|r| song(st, r))
+        .collect();
+    win.set_np_queue(model(queue));
+}
+
+// ------------------------------------------------------------------ Listen
+
+fn show_listen(win: &MusicWindow, st: &mut Ui) {
+    win.set_l_title(s(&w("mu_listen")));
+    win.set_l_big(s(&w("mu_tap_listen")));
+    win.set_l_line(s(&w("mu_tap_listen_line")));
+    win.set_l_note(s(&music_logic::listen::note(&st.k)));
+    let waiting = music_logic::listen::waiting(&st.k).len();
+    win.set_l_waiting(s(&if waiting > 0 {
+        fill("mu_waiting_clips", &[&waiting.to_string()])
+    } else {
+        String::new()
+    }));
+    let finds: Vec<VRow> =
+        st.k.finds
+            .iter()
+            .take(25)
+            .map(|f| VRow {
+                key: f.key(),
+                title: f.title.clone(),
+                line: f.artist.clone(),
+                ..VRow::default()
+            })
+            .collect();
+    let rows: Vec<MRow> = finds.iter().map(|r| song(st, r)).collect();
+    win.set_l_finds(model(rows));
+}
+
+// ------------------------------------------------------------------ Settings
+
+fn show_settings(win: &MusicWindow, st: &mut Ui) {
+    let cx = st.ctx();
+    let page = {
+        let own = |id: &str| st.own_page(id);
+        st.nav.page(&st.shared, &cx, &own)
+    };
+    let icon_name = {
+        let own = |id: &str| st.own_page(id);
+        st.nav.header_icon(&st.shared, &cx, &own)
+    };
+    let (img, has, is_app) = settings_header_icon(&icon_name, APP_ICON);
+    win.set_settings_header_icon(img);
+    win.set_settings_has_header_icon(has);
+    win.set_settings_header_is_app(is_app);
+    win.set_settings_title(s(if st.nav.stack.is_empty() {
+        "Settings"
+    } else {
+        &page.title
+    }));
+    win.set_settings_header(s(if st.nav.stack.is_empty() {
+        "Music"
+    } else {
+        &page.title
+    }));
+    win.set_settings_line(s(&page.description));
+    win.set_settings_sections(settings_sections(&page));
+}
+
+fn settings_tapped(win: &MusicWindow, st: &mut Ui, sec: usize, row: usize) {
+    let cx = st.ctx();
+    let r = {
+        let own = |id: &str| st.own_page(id);
+        st.nav.row(&st.shared, &cx, &own, sec, row)
+    };
+    let Some(r) = r else {
+        return;
+    };
+    match st.nav.tap(&r) {
+        Tapped::Opened => show_settings(win, st),
+        Tapped::Choose {
+            title,
+            options,
+            chosen,
+        } => {
+            st.asking = Asking::Setting;
+            win.set_choice_title(s(&title));
+            win.set_choice_options(strings(&options));
+            win.set_choice_index(chosen as i32);
+            win.set_dialog(1);
+        }
+        Tapped::Set(key, v) => set_setting(win, st, &key, &v),
+        Tapped::Action(id) => settings_action(win, st, &id),
+        Tapped::Colour => {
+            if let plenty_ui::settings::Row::Colour {
+                title,
+                key,
+                palette,
+                chosen,
+                ..
+            } = r.base()
+            {
+                open_colour(win, title, *key, palette, *chosen);
+            }
+        }
+        Tapped::Nothing => {}
+    }
+}
+
+fn set_setting(win: &MusicWindow, st: &mut Ui, key: &str, v: &Value) {
+    if st.shared.set(key, v) {
+        st.save();
+        apply_look(win, st);
+    } else {
+        match pages::set(&mut st.k, st.phone.as_ref(), key, v) {
+            Ok(true) => {}
+            Ok(false) => say(win, st, "That value can't be used.", false),
+            Err(e) => say(win, st, &e, false),
+        }
+    }
+    show_settings(win, st);
+}
+
+fn settings_action(win: &MusicWindow, st: &mut Ui, id: &str) {
+    if let Some(d) = plenty_ui::actions::action(id, &pages::app(), &st.phone.android()) {
+        match d {
+            plenty_ui::actions::Do::Open(u) => st.phone.open_link(&u),
+            plenty_ui::actions::Do::Copy(t) => {
+                st.phone.copy(&t);
+                say(win, st, "Copied", false);
+            }
+            plenty_ui::actions::Do::System(sys) => st.phone.open_system(match sys {
+                plenty_ui::actions::System::Accessibility => "accessibility",
+                plenty_ui::actions::System::Notifications => "notifications",
+                plenty_ui::actions::System::AppDetails => "app",
+            }),
+            plenty_ui::actions::Do::Confirm {
+                title,
+                body,
+                button,
+                danger,
+                then,
+            } => confirm(win, st, &title, &body, &button, danger, &then),
+            plenty_ui::actions::Do::ResetSettings => {
+                st.shared = Shared::default();
+                let _ = music_logic::data::reset(&mut st.k);
+                st.save();
+                apply_look(win, st);
+                show_settings(win, st);
+            }
+        }
+        return;
+    }
+    if let Some(i) = pages::SOURCE_IDS.iter().position(|x| *x == id) {
+        if let Some(a) = st.k.accounts.get(i).cloned() {
+            source_menu(win, st, &a);
+        }
+        return;
+    }
+    match id {
+        "bin" => show_bin(win, st),
+        "add_source" => open_add_source(win, st),
+        "refresh_all" => {
+            let ids: Vec<String> =
+                st.k.accounts
+                    .iter()
+                    .filter(|a| a.enabled)
+                    .map(|a| a.id.clone())
+                    .collect();
+            for i in ids {
+                work::refresh_source(st, &i);
+            }
+            say(win, st, &w("mu_refreshing"), false);
+        }
+        "home_reset" => {
+            let _ = pages::home_reset(&mut st.k);
+            say(win, st, &w("mu_home_reset_done"), false);
+            show_settings(win, st);
+        }
+        "remove_downloads" => confirm(
+            win,
+            st,
+            &w("mu_remove_all_q"),
+            &w("mu_remove_all_body"),
+            &w("mu_remove"),
+            true,
+            "remove_downloads_now",
+        ),
+        "clear_finds" => {
+            let keys: Vec<String> = st.k.finds.iter().map(|f| f.key()).collect();
+            let _ = music_logic::listen::remove(&mut st.k, &keys, now_ms());
+            say(win, st, &w("mu_moved_to_bin"), false);
+        }
+        "audd_token" | "acr_key" | "acr_secret" | "odesli_key" | "ma_token" => {
+            let key: &'static str = match id {
+                "audd_token" => "audd_token",
+                "acr_key" => "acr_key",
+                "acr_secret" => "acr_secret",
+                "odesli_key" => "odesli_key",
+                _ => "ma_token",
+            };
+            ask_text(win, st, Asking::Secret(key), &r_title(key), "", "", true);
+        }
+        "acr_host" => {
+            let now = st.k.prefs.text("acr_host");
+            ask_text(
+                win,
+                st,
+                Asking::Text("acr_host"),
+                &w("mu_acr_host"),
+                "",
+                &now,
+                false,
+            );
+        }
+        "ma_url" => {
+            let now = st.k.prefs.text("ma_url");
+            ask_text(
+                win,
+                st,
+                Asking::Text("ma_url"),
+                &w("mu_ma_address"),
+                "",
+                &now,
+                false,
+            );
+        }
+        "add_np_widget" | "add_listen_widget" => {
+            if !st.phone.add_widget(id) {
+                say(
+                    win,
+                    st,
+                    "Touch and hold your home screen, tap Widgets, and find Plenty Music.",
+                    true,
+                );
+            }
+        }
+        "add_tile" => say(
+            win,
+            st,
+            "Swipe down twice, tap the pencil, and drag Listen in.",
+            true,
+        ),
+        _ => say(win, st, &w("mu_part_b"), false),
+    }
+}
+
+fn r_title(key: &str) -> String {
+    w(match key {
+        "audd_token" => "mu_audd_token",
+        "acr_key" => "mu_acr_key",
+        "acr_secret" => "mu_acr_secret",
+        "odesli_key" => "mu_odesli_key",
+        _ => "mu_ma_token",
+    })
+}
+
+fn source_menu(win: &MusicWindow, st: &mut Ui, a: &Account) {
+    let items = vec![
+        (w("mu_refresh_now"), false, "refresh"),
+        (
+            if a.enabled {
+                w("mu_turn_off_source")
+            } else {
+                w("mu_turn_on_source")
+            },
+            false,
+            "toggle",
+        ),
+        (w("mu_move_up"), false, "up"),
+        (w("mu_move_down"), false, "down"),
+        (w("mu_remove"), true, "remove"),
+    ];
+    let items: Vec<(String, bool, &str)> = if a.kind == "local" {
+        items.into_iter().filter(|i| i.2 != "remove").collect()
+    } else {
+        items
+    };
+    open_menu(
+        win,
+        st,
+        MenuFor::Source(a.id.clone()),
+        items
+            .iter()
+            .map(|(t, d, id)| (t.clone(), *d, id.to_string()))
+            .collect(),
+        false,
+    );
+}
+
+fn show_bin(win: &MusicWindow, st: &mut Ui) {
+    st.k.tidy_bin(now_ms());
+    win.set_bin_title(s(&w("plenty_bin")));
+    win.set_bin_explain(s(if st.k.bin_explained {
+        ""
+    } else {
+        "Deleted things wait here for 30 days, then go for good."
+    }));
+    win.set_bin_nothing(s("Nothing in the bin"));
+    win.set_bin_empty_label(s("Empty bin"));
+    win.set_bin_restore(s("Bring it back"));
+    let items: Vec<BinItem> =
+        st.k.bin
+            .iter()
+            .map(|b| BinItem {
+                title: s(&b.title),
+                line: s(&b.line),
+            })
+            .collect();
+    win.set_bin_items(model(items));
+    win.set_bin_use(st.shared.use_bin);
+    if !st.k.bin_explained {
+        st.k.bin_explained = true;
+        st.save();
+    }
+    win.set_screen(5);
+}
+
+fn apply_look(win: &MusicWindow, st: &Ui) {
+    apply_theme(win, &st.shared.choices, st.phone.dark(), BAR, ACCENT);
+    st.phone.secure_screen(st.shared.hide_screens);
+}
+
+// ------------------------------------------------------------------ menus, dialogs, messages
+
+fn open_menu(
+    win: &MusicWindow,
+    st: &mut Ui,
+    what: MenuFor,
+    items: Vec<(String, bool, String)>,
+    at_action: bool,
+) {
+    st.menu = what;
+    st.menu_ids = items.iter().map(|(_, _, id)| id.clone()).collect();
+    let m: Vec<MenuItem> = items
+        .iter()
+        .map(|(t, d, _)| MenuItem {
+            title: s(t),
+            line: s(""),
+            ticked: false,
+            danger: *d,
+        })
+        .collect();
+    win.set_menu_items(model(m));
+    win.set_menu_at_action(at_action);
+    win.set_menu(1);
+}
+
+fn open_ticked_menu(
+    win: &MusicWindow,
+    st: &mut Ui,
+    what: MenuFor,
+    items: Vec<(String, bool, String)>,
+) {
+    st.menu = what;
+    st.menu_ids = items.iter().map(|(_, _, id)| id.clone()).collect();
+    let m: Vec<MenuItem> = items
+        .iter()
+        .map(|(t, ticked, _)| MenuItem {
+            title: s(t),
+            line: s(""),
+            ticked: *ticked,
+            danger: false,
+        })
+        .collect();
+    win.set_menu_items(model(m));
+    win.set_menu_at_action(true);
+    win.set_menu(1);
+}
+
+fn say(win: &MusicWindow, st: &mut Ui, text: &str, undo: bool) {
+    if !undo {
+        st.undo = None;
+    }
+    win.set_can_undo(undo && st.undo.is_some());
+    if win.get_screen() == 1 {
+        win.set_settings_message(s(text));
+    } else {
+        win.set_message(s(text));
+    }
+}
+
+fn confirm(
+    win: &MusicWindow,
+    st: &mut Ui,
+    title: &str,
+    body: &str,
+    button: &str,
+    danger: bool,
+    then: &str,
+) {
+    st.asking = Asking::Confirm(then.to_string());
+    win.set_confirm_title(s(title));
+    win.set_confirm_body(s(body));
+    win.set_confirm_button(s(button));
+    win.set_confirm_danger(danger);
+    win.set_dialog(5);
+}
+
+fn ask_text(
+    win: &MusicWindow,
+    st: &mut Ui,
+    what: Asking,
+    title: &str,
+    body: &str,
+    text: &str,
+    secret: bool,
+) {
+    st.asking = what;
+    win.set_text_title(s(title));
+    win.set_text_body(s(body));
+    win.set_text_label(s(title));
+    win.set_text_main(s(&w("mu_save")));
+    win.set_text_secret(secret);
+    win.set_text_text(s(text));
+    win.set_dialog(22);
+}
+
+fn push_screen(win: &MusicWindow, st: &mut Ui, screen: i32) {
+    let now = win.get_screen();
+    if now != screen || screen == 10 {
+        st.screen_stack.push(now);
+    }
+    win.set_screen(screen);
+}
+
+fn screen_back(win: &MusicWindow, st: &mut Ui) {
+    if win.get_screen() == 10 {
+        st.opened.pop();
+    }
+    let to = st.screen_stack.pop().unwrap_or(0);
+    win.set_screen(to);
+    // the bottom bar follows Back to the right tab
+    if to == 0 {
+        win.set_tab(st.tab as i32);
+    }
+    refresh(win, st);
+}
+
+// ------------------------------------------------------------------ add a music source
+
+const KIND_IDS: [&str; 6] = ["jellyfin", "emby", "subsonic", "webdav", "smb", "local"];
+
+fn open_add_source(win: &MusicWindow, st: &mut Ui) {
+    win.set_as_title(s(&w("mu_add_source")));
+    let kinds: Vec<String> = KIND_IDS
+        .iter()
+        .map(|k| w(&format!("mu_kind_{k}")))
+        .collect();
+    win.set_as_kinds(strings(&kinds));
+    win.set_as_kind(0);
+    let setters: [fn(&MusicWindow, SharedString); 6] = [
+        MusicWindow::set_as_name,
+        MusicWindow::set_as_url,
+        MusicWindow::set_as_away,
+        MusicWindow::set_as_user,
+        MusicWindow::set_as_password,
+        MusicWindow::set_as_path,
+    ];
+    for f in setters {
+        f(win, s(""));
+    }
+    win.set_as_note(s(&w("mu_phone_songs_in")));
+    win.set_as_problem(s(""));
+    win.set_as_busy(false);
+    push_screen(win, st, 14);
+}
+
+// ------------------------------------------------------------------ the start
+
+/// Starts the app on the window.
+pub fn run(win: &MusicWindow, phone: Rc<dyn AppPhone>) {
+    let app_dir = phone
+        .app_dir()
+        .unwrap_or_else(|| std::path::PathBuf::from("."));
+    let mut k = Kept::load(&app_dir, phone.as_ref());
+    if let Err(e) = music_logic::takeover::run(&mut k, phone.as_ref()) {
+        phone.log(&format!("takeover problem ({} words)", e.0.len()));
+    }
+    let shared = k
+        .state
+        .get("shared")
+        .and_then(|v| v.as_text().map(str::to_string))
+        .and_then(|t| serde_json::from_str::<serde_json::Map<String, serde_json::Value>>(&t).ok())
+        .map(|m| Shared::from_prefs(&m))
+        .unwrap_or_default();
+    let player = Player::restore(&k);
+    let start = ["home", "search", "library", "discover"]
+        .iter()
+        .position(|t| *t == k.prefs.text("start_tab"))
+        .unwrap_or(0);
+    let lib_chip = views::LIBRARY_TABS
+        .iter()
+        .position(|t| *t == k.prefs.text("library_tab"))
+        .unwrap_or(0);
+    let opened_before = k.opened || (k.taken_over && !k.accounts.iter().all(|a| a.kind == "local"));
+    let st = Rc::new(RefCell::new(Ui {
+        http: phone.http(),
+        phone: phone.clone(),
+        k,
+        player,
+        nav: Nav::default(),
+        shared,
+        tab: start,
+        lib_chip,
+        disc_chip: 0,
+        query: String::new(),
+        refreshing: Vec::new(),
+        lists: HashMap::new(),
+        opened: Vec::new(),
+        opened_keys: Vec::new(),
+        opened_from: String::new(),
+        opened_pin: None,
+        screen_stack: Vec::new(),
+        menu: MenuFor::None,
+        menu_ids: Vec::new(),
+        asking: Asking::None,
+        undo: None,
+        covers: HashMap::new(),
+        wanted_covers: Vec::new(),
+        story: Period::Year,
+        lyrics: Vec::new(),
+        told_no_player: false,
+        playlist_songs: HashMap::new(),
+    }));
+    work::set(win, &st);
+    words(win);
+    let tabs: Vec<Tab> = TAB_KEYS
+        .iter()
+        .enumerate()
+        .map(|(i, k)| Tab {
+            label: s(&w(k)),
+            icon: tab_icon(i),
+            action: false,
+        })
+        .collect();
+    win.set_tabs(model(tabs));
+    win.set_tab(start as i32);
+    win.set_start_tab(start as i32);
+    if let Ok(mut u) = st.try_borrow_mut() {
+        apply_look(win, &u);
+        if opened_before {
+            win.set_screen(0);
+            show_tabs(win, &mut u);
+        } else {
+            first_open_words(win);
+            win.set_screen(2);
+        }
+        for id in music_logic::sources::old(&u.k, now_ms()) {
+            work::refresh_source(&mut u, &id);
+        }
+        let now = u.player.now_playing(&u.k);
+        if !now.id.is_empty() {
+            u.phone.media(&now, None);
+        }
+    }
+    wire(win, &st);
+}
+
+fn first_open_words(win: &MusicWindow) {
+    win.set_fo_title(s("Plenty Music"));
+    win.set_fo_body(s(&w("mu_first_body")));
+    win.set_fo_main(s("Start fresh"));
+    win.set_fo_second(s("Bring in a backup"));
+    win.set_fo_third(s("Join Plenty Connect"));
+    win.set_fo_link(s("Read the privacy policy"));
+}
+
+fn words(win: &MusicWindow) {
+    win.set_w_settings(s("Settings"));
+    win.set_w_more(s("More"));
+    win.set_w_listen(s(&w("mu_listen")));
+    win.set_w_filter(s(&w("mu_filter")));
+    win.set_w_sort(s(&w("mu_sort")));
+    win.set_w_story(s(&w("mu_listening_story")));
+    win.set_w_see_all(s(&w("mu_see_all")));
+    win.set_w_play(s(&w("mu_play")));
+    win.set_w_pause(s(&w("mu_pause")));
+    win.set_w_next(s(&w("mu_next")));
+    win.set_w_previous(s(&w("mu_previous")));
+    win.set_w_shuffle(s(&w("mu_shuffle")));
+    win.set_w_close(s(&w("mu_close")));
+    win.set_w_use(s("Use"));
+    win.set_w_turn_off(s(&w("mu_turn_off")));
+    win.set_w_pin(s(&w("mu_pin")));
+    win.set_w_like(s(&w("mu_like")));
+    win.set_w_sleep(s(&w("mu_sleep_timer")));
+    win.set_w_lyrics(s(&w("mu_lyrics")));
+    win.set_w_up_next(s(&w("mu_up_next")));
+    win.set_w_now_playing(s("Now playing"));
+    win.set_w_add_playlist(s(&w("mu_add_to_playlist")));
+    win.set_w_download_all(s(&w("mu_download")));
+    win.set_w_request(s(&w("mu_request")));
+    win.set_w_listen_again(s(&w("mu_listen_again")));
+    win.set_w_add_to(s(&w("mu_add_to")));
+    win.set_w_name(s(&w("mu_name")));
+    win.set_w_address(s(&w("mu_address")));
+    win.set_w_away(s(&w("mu_away_address")));
+    win.set_w_user(s(&w("mu_user")));
+    win.set_w_password(s(&w("mu_password")));
+    win.set_w_folder(s(&w("mu_folder")));
+    win.set_w_save(s(&w("mu_save")));
+    win.set_l_links_label(s(&w("mu_also_open")));
+    win.set_ss_title(s("Blocked for privacy"));
+    win.set_ss_body(s(""));
+}
+
+/// Runs `f` on the state when it isn't already in use (a callback never borrows twice).
+macro_rules! on {
+    ($win:expr, $st:expr, |$w:ident, $u:ident $(, $a:ident: $t:ty)*| $body:block) => {{
+        let weak = $win.as_weak();
+        let st = $st.clone();
+        move |$($a: $t),*| {
+            let (Some($w), Ok(mut guard)) = (weak.upgrade(), st.try_borrow_mut()) else {
+                return;
+            };
+            let $u: &mut Ui = &mut guard;
+            $body
+        }
+    }};
+}
+
+fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
+    win.on_tab_chosen(on!(win, st, |w, u, i: i32| {
+        u.tab = i.max(0) as usize;
+        w.set_main_search(s(""));
+        u.query.clear();
+        show_tabs(&w, u);
+    }));
+    win.on_chip_chosen(on!(win, st, |w, u, i: i32| {
+        if u.tab == 2 {
+            u.lib_chip = i.max(0) as usize;
+            let tab = views::LIBRARY_TABS
+                .get(u.lib_chip)
+                .copied()
+                .unwrap_or("playlists");
+            u.k.prefs.put("library_tab", Val::Text(tab.into()));
+            let _ = u.k.save_state();
+        } else {
+            u.disc_chip = i.max(0) as usize;
+        }
+        show_tabs(&w, u);
+    }));
+    win.on_main_searched(on!(win, st, |w, u, t: SharedString| {
+        u.query = t.to_string();
+        show_tabs(&w, u);
+    }));
+    win.on_open_settings(on!(win, st, |w, u| {
+        u.nav = Nav::default();
+        push_screen(&w, u, 1);
+        show_settings(&w, u);
+    }));
+    win.on_settings_back(on!(win, st, |w, u| {
+        if u.nav.back() {
+            show_settings(&w, u);
+        } else {
+            screen_back(&w, u);
+        }
+    }));
+    win.on_settings_searched(on!(win, st, |w, u, t: SharedString| {
+        u.nav.query = t.to_string();
+        show_settings(&w, u);
+    }));
+    win.on_settings_tapped(on!(win, st, |w, u, sec: i32, row: i32| {
+        settings_tapped(&w, u, sec.max(0) as usize, row.max(0) as usize);
+    }));
+    win.on_settings_toggled(on!(win, st, |w, u, sec: i32, row: i32, _on: bool| {
+        settings_tapped(&w, u, sec.max(0) as usize, row.max(0) as usize);
+    }));
+    win.on_screen_back(on!(win, st, |w, u| {
+        screen_back(&w, u);
+    }));
+    win.on_offline_off(on!(win, st, |w, u| {
+        let _ = pages::set(
+            &mut u.k,
+            u.phone.as_ref(),
+            "downloaded_only",
+            &Value::Bool(false),
+        );
+        show_tabs(&w, u);
+    }));
+    win.on_empty_tapped(on!(win, st, |w, u| {
+        open_add_source(&w, u);
+    }));
+    win.on_empty_second_tapped(on!(win, st, |w, u| {
+        u.phone.ask("audio");
+        work::refresh_source(u, "local");
+        show_tabs(&w, u);
+    }));
+    win.on_foot_tapped(on!(win, st, |w, u| {
+        u.nav = Nav::default();
+        u.nav.open(pages::HOME);
+        push_screen(&w, u, 1);
+        show_settings(&w, u);
+    }));
+    win.on_listen_tapped(on!(win, st, |w, u| {
+        push_screen(&w, u, 12);
+        show_listen(&w, u);
+    }));
+    win.on_story_tapped(on!(win, st, |w, u| {
+        open_story(&w, u);
+    }));
+    win.on_st_chosen(on!(win, st, |w, u, i: i32| {
+        u.story = match i {
+            0 => Period::Month,
+            1 => Period::Year,
+            _ => Period::All,
+        };
+        show_story(&w, u);
+    }));
+    win.on_filter_tapped(on!(win, st, |w, u| {
+        let chosen = views::chosen_source(&u.k).unwrap_or_default();
+        let mut items = vec![(w_all(), chosen.is_empty(), String::new())];
+        items.extend(
+            u.k.accounts
+                .iter()
+                .filter(|a| a.enabled)
+                .map(|a| (a.name.clone(), a.id == chosen, a.id.clone())),
+        );
+        open_ticked_menu(&w, u, MenuFor::Filter, items);
+    }));
+    win.on_sort_tapped(on!(win, st, |w, u| {
+        let added = u.k.prefs.text("library_sort") == "added";
+        open_ticked_menu(
+            &w,
+            u,
+            MenuFor::Sort,
+            vec![
+                (w_("mu_a_to_z"), !added, "name".into()),
+                (w_("mu_recently_added_sort"), added, "added".into()),
+            ],
+        );
+    }));
+    win.on_more_tapped(on!(win, st, |w, u| {
+        let off = u.k.offline();
+        open_ticked_menu(
+            &w,
+            u,
+            MenuFor::LibraryMore,
+            vec![
+                (w_("mu_import_playlist"), false, "import".into()),
+                (w_("mu_offline_mode"), off, "offline".into()),
+            ],
+        );
+    }));
+    win.on_add_tapped(on!(win, st, |w, u| {
+        ask_text(
+            &w,
+            u,
+            Asking::NewPlaylist,
+            &w_("mu_new_playlist"),
+            "",
+            "",
+            false,
+        );
+    }));
+    win.on_tile_tapped(on!(win, st, |w, u, id: SharedString, i: i32| {
+        let open = u
+            .lists
+            .get(id.as_str())
+            .and_then(|(t, _)| t.get(i.max(0) as usize).cloned());
+        if let Some(o) = open {
+            tile_open(&w, u, &o);
+        }
+    }));
+    win.on_tile_held(on!(win, st, |w, u, id: SharedString, i: i32| {
+        if id.as_str() == "pinned" {
+            if let Some(p) = u.k.pins.get(i.max(0) as usize).cloned() {
+                u.k.pins.retain(|x| x.key() != p.key());
+                let _ = u.k.save_state();
+                show_tabs(&w, u);
+            }
+        }
+    }));
+    win.on_see_all(on!(win, st, |w, u, _id: SharedString| {
+        u.tab = 3;
+        u.disc_chip = 2;
+        w.set_tab(3);
+        show_tabs(&w, u);
+    }));
+    win.on_song_tapped(on!(win, st, |w, u, id: SharedString, i: i32| {
+        let Some((_, keys)) = u.lists.get(id.as_str()).cloned() else {
+            return;
+        };
+        let Some(key) = keys.get(i.max(0) as usize).cloned() else {
+            return;
+        };
+        if let Some(q) = key.strip_prefix("search:") {
+            w.set_main_search(s(q));
+            u.query = q.to_string();
+            show_tabs(&w, u);
+            return;
+        }
+        if key.starts_with("find:") {
+            push_screen(&w, u, 12);
+            show_listen(&w, u);
+            return;
+        }
+        if u.tab == 1 && !u.query.trim().is_empty() {
+            let q = u.query.clone();
+            prefs::add_search(&mut u.k.searches, &q);
+            let _ = u.k.save_state();
+        }
+        let from = if w.get_screen() == 10 {
+            u.opened_from.clone()
+        } else {
+            w_(TAB_KEYS.get(u.tab).copied().unwrap_or("mu_tab_home"))
+        };
+        let all = if w.get_screen() == 10 {
+            u.opened_keys.clone()
+        } else {
+            keys.clone()
+        };
+        let start = all.iter().position(|k| *k == key).unwrap_or(0);
+        play_keys(&w, u, all, start, &from, false);
+    }));
+    win.on_song_more(on!(win, st, |w, u, id: SharedString, i: i32| {
+        let key = u
+            .lists
+            .get(id.as_str())
+            .and_then(|(_, k)| k.get(i.max(0) as usize).cloned());
+        if let Some(key) = key {
+            let liked = u.k.track(&key).map(|t| t.liked).unwrap_or(false);
+            let downloaded = u.k.downloads.iter().any(|d| d.key == key);
+            let items = vec![
+                (w_("mu_play_next"), false, "play_next".to_string()),
+                (w_("mu_add_queue"), false, "add_queue".into()),
+                (
+                    w_(if liked { "mu_unlike" } else { "mu_like" }),
+                    false,
+                    "like".into(),
+                ),
+                (w_("mu_song_radio"), false, "radio".into()),
+                (
+                    w_(if downloaded {
+                        "mu_remove_download"
+                    } else {
+                        "mu_download"
+                    }),
+                    downloaded,
+                    "download".into(),
+                ),
+                (w_("mu_go_album"), false, "album".into()),
+                (w_("mu_go_artist"), false, "artist".into()),
+                (w_("mu_share"), false, "share".into()),
+            ];
+            open_menu(&w, u, MenuFor::Song(key), items, true);
+        }
+    }));
+    win.on_menu_picked(on!(win, st, |w, u, i: i32| {
+        w.set_menu(0);
+        let id = u
+            .menu_ids
+            .get(i.max(0) as usize)
+            .cloned()
+            .unwrap_or_default();
+        let what = std::mem::replace(&mut u.menu, MenuFor::None);
+        menu_picked(&w, u, what, &id);
+    }));
+    win.on_chose(on!(win, st, |w, u, i: i32| {
+        let asking = std::mem::replace(&mut u.asking, Asking::None);
+        match asking {
+            Asking::Setting => {
+                if let Some((key, v)) = u.nav.chose(if i < 0 { None } else { Some(i as usize) }) {
+                    set_setting(&w, u, &key, &v);
+                }
+            }
+            Asking::Sleep => {
+                if i >= 0 {
+                    let mins = SLEEP_CHOICES.get(i as usize).map(|(m, _)| *m);
+                    u.player.set_sleep(
+                        if (i as usize) >= SLEEP_CHOICES.len() {
+                            None
+                        } else {
+                            mins
+                        },
+                        now_ms(),
+                    );
+                    show_now_playing(&w, u);
+                }
+            }
+            _ => {}
+        }
+    }));
+    win.on_text_done(on!(win, st, |w, u, t: SharedString| {
+        let asking = std::mem::replace(&mut u.asking, Asking::None);
+        let phone = u.phone.clone();
+        match asking {
+            Asking::Secret(key) => {
+                u.k.set_secret(phone.as_ref(), key, t.trim());
+                let _ = u.k.save_state();
+                show_settings(&w, u);
+            }
+            Asking::Text(key) => {
+                if prefs::text_rule(key, t.trim()).unwrap_or(true) {
+                    u.k.prefs.put(key, Val::Text(t.trim().to_string()));
+                    let _ = u.k.save_state();
+                }
+                show_settings(&w, u);
+            }
+            Asking::NewPlaylist => say(&w, u, &w_("mu_part_b"), false),
+            _ => {}
+        }
+    }));
+    win.on_confirmed(on!(win, st, |w, u| {
+        let asking = std::mem::replace(&mut u.asking, Asking::None);
+        if let Asking::Confirm(then) = asking {
+            match then.as_str() {
+                "remove_downloads_now" => {
+                    for d in std::mem::take(&mut u.k.downloads) {
+                        let _ = std::fs::remove_file(&d.file);
+                    }
+                    u.k.pending.clear();
+                    let _ = u.k.save_downloads();
+                    show_settings(&w, u);
+                }
+                id if id.starts_with("remove_source:") => {
+                    let sid = id.trim_start_matches("remove_source:").to_string();
+                    u.k.accounts.retain(|a| a.id != sid);
+                    u.k.libraries.retain(|l| l.source_id != sid);
+                    let phone = u.phone.clone();
+                    let _ = u.k.save_accounts(phone.as_ref());
+                    show_settings(&w, u);
+                }
+                other => settings_action(&w, u, other),
+            }
+        }
+    }));
+    win.on_bin_restored(on!(win, st, |w, u, i: i32| {
+        if let Some(b) = u.k.bin.get(i.max(0) as usize).cloned() {
+            if b.kind == "music_find" {
+                let _ = music_logic::listen::restore(&mut u.k, &b.id);
+            }
+            show_bin(&w, u);
+        }
+    }));
+    win.on_bin_emptied(on!(win, st, |w, u| {
+        u.k.bin.clear();
+        let _ = u.k.save_state();
+        show_bin(&w, u);
+    }));
+    win.on_bin_use_toggled(on!(win, st, |_w, u, on: bool| {
+        u.shared.use_bin = on;
+        u.save();
+    }));
+    win.on_undo(on!(win, st, |w, u| {
+        if let Some(items) = u.undo.take() {
+            for b in items {
+                if b.kind == "music_find" {
+                    let _ = music_logic::listen::restore(&mut u.k, &b.id);
+                }
+            }
+        }
+        w.set_message(s(""));
+        refresh(&w, u);
+    }));
+    win.on_message_gone(on!(win, st, |w, u| {
+        u.undo = None;
+        w.set_message(s(""));
+    }));
+    // the player
+    win.on_toggle_play(on!(win, st, |w, u| {
+        if u.player.queue.keys.is_empty() {
+            return;
+        }
+        u.player.playing = !u.player.playing;
+        started(&w, u);
+    }));
+    win.on_next(on!(win, st, |w, u| {
+        if u.player.queue.next(false) {
+            u.player.position_ms = 0;
+            started(&w, u);
+        }
+    }));
+    win.on_previous(on!(win, st, |w, u| {
+        if u.player.position_ms > 3_000 || !u.player.queue.previous() {
+            u.player.position_ms = 0;
+        } else {
+            u.player.position_ms = 0;
+        }
+        started(&w, u);
+    }));
+    win.on_open_now_playing(on!(win, st, |w, u| {
+        push_screen(&w, u, 11);
+        if let Some(t) = u.player.current(&u.k).cloned() {
+            work::fetch_lyrics(u, &t);
+        }
+        show_now_playing(&w, u);
+    }));
+    win.on_np_close(on!(win, st, |w, u| {
+        screen_back(&w, u);
+    }));
+    win.on_np_seeked(on!(win, st, |w, u, v: f32| {
+        if let Some(t) = u.player.current(&u.k) {
+            u.player.position_ms = (f64::from(v) * t.duration_ms as f64) as i64;
+        }
+        show_now_playing(&w, u);
+    }));
+    win.on_np_shuffled(on!(win, st, |w, u| {
+        let on = !u.player.queue.shuffle;
+        u.player.queue.set_shuffle(on, now_ms() as u64);
+        show_now_playing(&w, u);
+    }));
+    win.on_np_repeated(on!(win, st, |w, u| {
+        u.player.cycle_repeat();
+        show_now_playing(&w, u);
+    }));
+    win.on_np_sleep_tapped(on!(win, st, |w, u| {
+        sleep_choices(&w, u);
+    }));
+    win.on_np_like(on!(win, st, |w, u| {
+        if let Some(t) = u.player.current(&u.k).cloned() {
+            work::like(u, t);
+        }
+        show_now_playing(&w, u);
+    }));
+    win.on_np_artist_tapped(on!(win, st, |w, u| {
+        if let Some(t) = u.player.current(&u.k).cloned() {
+            open_thing(&w, u, &format!("artist:{}|{}", t.source_id, t.artist_id));
+        }
+    }));
+    win.on_np_more(on!(win, st, |w, u| {
+        let items = vec![
+            (w_("mu_sleep_timer"), false, "sleep".to_string()),
+            (w_("mu_sound_eq"), false, "sound".into()),
+            (w_("mu_song_radio"), false, "radio".into()),
+            (w_("mu_go_album"), false, "album".into()),
+        ];
+        open_menu(&w, u, MenuFor::NowPlaying, items, true);
+    }));
+    win.on_np_queue_tapped(on!(win, st, |w, u, i: i32| {
+        let up = u.player.queue.up_next();
+        if let Some((at, _)) = up.get(i.max(0) as usize) {
+            u.player.queue.jump(*at);
+            u.player.position_ms = 0;
+            started(&w, u);
+        }
+    }));
+    win.on_np_queue_remove(on!(win, st, |w, u, i: i32| {
+        let up = u.player.queue.up_next();
+        if let Some((at, _)) = up.get(i.max(0) as usize) {
+            u.player.queue.remove(*at);
+            started(&w, u);
+        }
+    }));
+    win.on_np_lyric_tapped(on!(win, st, |w, u, i: i32| {
+        if let Some(ms) = u.lyrics.get(i.max(0) as usize).and_then(|l| l.start_ms) {
+            u.player.position_ms = ms;
+            show_now_playing(&w, u);
+        }
+    }));
+    win.on_np_output_tapped(on!(win, st, |w, u| {
+        say(&w, u, &w_("mu_part_b"), false);
+    }));
+    // an opened album, artist, playlist
+    win.on_o_play(on!(win, st, |w, u| {
+        let (keys, from) = (u.opened_keys.clone(), u.opened_from.clone());
+        play_keys(&w, u, keys, 0, &from, false);
+    }));
+    win.on_o_shuffle(on!(win, st, |w, u| {
+        let (keys, from) = (u.opened_keys.clone(), u.opened_from.clone());
+        play_keys(&w, u, keys, 0, &from, true);
+    }));
+    win.on_o_pin(on!(win, st, |w, u| {
+        if let Some(p) = u.opened_pin.clone() {
+            if !prefs::toggle_pin(&mut u.k.pins, p) {
+                say(&w, u, &w_("mu_pins_full"), false);
+            }
+            let _ = u.k.save_state();
+            show_opened(&w, u);
+        }
+    }));
+    win.on_o_download(on!(win, st, |w, u| {
+        say(&w, u, &w_("mu_part_b"), false);
+    }));
+    win.on_o_more(on!(win, st, |w, u| {
+        let items = vec![
+            (w_("mu_play_next"), false, "play_next".to_string()),
+            (w_("mu_add_queue"), false, "add_queue".into()),
+            (w_("mu_share"), false, "share".into()),
+        ];
+        open_menu(&w, u, MenuFor::Opened, items, true);
+    }));
+    // Listen
+    win.on_l_tapped(on!(win, st, |w, u| {
+        u.phone.ask("microphone");
+        say(&w, u, &w_("mu_part_b"), false);
+    }));
+    win.on_l_more(on!(win, st, |w, u| {
+        open_menu(
+            &w,
+            u,
+            MenuFor::Listen,
+            vec![
+                (w_("mu_listen_settings"), false, "settings".to_string()),
+                (w_("mu_clear_finds"), true, "clear".into()),
+            ],
+            true,
+        );
+    }));
+    win.on_l_find_held(on!(win, st, |w, u, i: i32| {
+        if let Some(f) = u.k.finds.get(i.max(0) as usize).cloned() {
+            let _ = music_logic::listen::remove(&mut u.k, &[f.key()], now_ms());
+            u.undo = u.k.bin.first().cloned().map(|b| vec![b]);
+            say(&w, u, &w_("mu_moved_to_bin"), true);
+            show_listen(&w, u);
+        }
+    }));
+    // add a source
+    win.on_as_save(on!(win, st, |w, u| {
+        let kind = KIND_IDS
+            .get(w.get_as_kind().max(0) as usize)
+            .copied()
+            .unwrap_or("jellyfin");
+        if kind == "local" {
+            u.phone.ask("audio");
+            work::refresh_source(u, "local");
+            screen_back(&w, u);
+            return;
+        }
+        let a = Account {
+            id: music_logic::phone::uuid(u.phone.as_ref()),
+            kind: kind.into(),
+            name: {
+                let n = w.get_as_name().trim().to_string();
+                if n.is_empty() {
+                    Account::kind_name(kind).to_string()
+                } else {
+                    n
+                }
+            },
+            url: w.get_as_url().trim().trim_end_matches('/').to_string(),
+            away_url: w.get_as_away().trim().trim_end_matches('/').to_string(),
+            user: w.get_as_user().trim().to_string(),
+            password: w.get_as_password().to_string(),
+            path: w.get_as_path().trim().to_string(),
+            enabled: true,
+            ..Account::default()
+        };
+        if a.url.is_empty() {
+            w.set_as_problem(s("Type the server's address."));
+            return;
+        }
+        w.set_as_busy(true);
+        work::add_source(u, a);
+    }));
+    // first open
+    win.on_fo_start(on!(win, st, |w, u| {
+        u.k.opened = true;
+        let _ = u.k.save_state();
+        w.set_screen(0);
+        show_tabs(&w, u);
+    }));
+    win.on_fo_backup(on!(win, st, |w, u| {
+        u.k.opened = true;
+        let _ = u.k.save_state();
+        w.set_screen(0);
+        show_tabs(&w, u);
+        say(&w, u, &w_("mu_part_b"), false);
+    }));
+    win.on_fo_join(on!(win, st, |w, u| {
+        u.k.opened = true;
+        let _ = u.k.save_state();
+        w.set_screen(0);
+        show_tabs(&w, u);
+        say(&w, u, &w_("mu_part_b"), false);
+    }));
+    win.on_fo_link_pressed(on!(win, st, |_w, u| {
+        u.phone.open_link(plenty_ui::actions::PRIVACY);
+    }));
+    win.on_tick(on!(win, st, |w, u| {
+        work::tick(&w, u);
+    }));
+    wire_colour(win, {
+        let weak = win.as_weak();
+        let st = st.clone();
+        move |key, colour| {
+            if let (Some(w), Ok(mut u)) = (weak.upgrade(), st.try_borrow_mut()) {
+                set_setting(&w, &mut u, key, &Value::Int(i64::from(colour)));
+            }
+        }
+    });
+}
+
+fn w_(key: &str) -> String {
+    w(key)
+}
+
+fn w_all() -> String {
+    w("mu_all_sources")
+}
+
+fn tile_open(win: &MusicWindow, st: &mut Ui, open: &str) {
+    if let Some(id) = open.strip_prefix("mix:") {
+        let keys = views::mix_keys(&st.k, id, now_ms());
+        let from = format!(
+            "Mix · {}",
+            w(match id {
+                "liked" => "mu_liked_mix",
+                "fresh" => "mu_fresh",
+                "rediscover" => "mu_rediscover",
+                _ => "mu_everything",
+            })
+        );
+        play_keys(win, st, keys, 0, &from, true);
+    } else if open == "listen" {
+        push_screen(win, st, 12);
+        show_listen(win, st);
+    } else if open == "story" {
+        open_story(win, st);
+    } else if let Some(key) = open.strip_prefix("radio:") {
+        if let Some(t) = st.k.track(key).cloned() {
+            work::song_radio(st, t);
+        }
+    } else if let Some(g) = open.strip_prefix("genre:") {
+        let o = views::open(&st.k, &format!("genre:{g}"), None, None);
+        play_keys(win, st, o.keys, 0, g, true);
+    } else {
+        open_thing(win, st, open);
+    }
+}
+
+fn open_story(win: &MusicWindow, st: &mut Ui) {
+    let chips = vec![
+        "Month".to_string(),
+        "Year".to_string(),
+        "All time".to_string(),
+    ];
+    win.set_st_chips(strings(&chips));
+    win.set_st_chip(1);
+    st.story = Period::Year;
+    push_screen(win, st, 13);
+    show_story(win, st);
+}
+
+fn show_story(win: &MusicWindow, st: &mut Ui) {
+    let s_ = views::story(&st.k, st.phone.as_ref(), st.story);
+    win.set_st_hours(s(&fill(
+        "mu_hours",
+        &[&format!("{}", s_.hours.round() as i64)],
+    )));
+    win.set_st_line(s(&format!(
+        "{} · {}",
+        count("mu_plays_n", s_.plays as i64),
+        count("mu_songs_n", s_.songs as i64)
+    )));
+    win.set_st_artist(s(&if s_.top_artist.is_empty() {
+        String::new()
+    } else {
+        format!("Top artist: {}", s_.top_artist)
+    }));
+    win.set_st_busiest(s(&if s_.plays == 0 {
+        String::new()
+    } else {
+        format!("Mostly around {}", hour_words(s_.busiest_hour))
+    }));
+    let rows: Vec<VRow> = s_
+        .top
+        .iter()
+        .map(|(p, n)| VRow {
+            key: p.key.clone(),
+            title: p.title.clone(),
+            line: format!("{} · {}", p.artist, count("mu_plays_n", *n as i64)),
+            ..VRow::default()
+        })
+        .collect();
+    let made: Vec<MRow> = rows.iter().map(|r| song(st, r)).collect();
+    win.set_st_top(model(made));
+    win.set_st_note(s(
+        "From what played in Plenty Music on this phone. It stays on your phone.",
+    ));
+}
+
+fn hour_words(h: usize) -> String {
+    match h {
+        0 => "midnight".into(),
+        12 => "midday".into(),
+        h if h < 12 => format!("{h} am"),
+        h => format!("{} pm", h - 12),
+    }
+}
+
+fn sleep_choices(win: &MusicWindow, st: &mut Ui) {
+    st.asking = Asking::Sleep;
+    let mut options: Vec<String> = SLEEP_CHOICES.iter().map(|(_, k)| w(k)).collect();
+    if st.player.sleep.is_some() {
+        options.push(w("mu_sleep_off"));
+    }
+    win.set_choice_title(s(&w("mu_sleep_timer")));
+    win.set_choice_options(strings(&options));
+    win.set_choice_index(1);
+    win.set_dialog(1);
+}
+
+fn menu_picked(win: &MusicWindow, st: &mut Ui, what: MenuFor, id: &str) {
+    match what {
+        MenuFor::Filter => {
+            st.k.prefs.put("home_source", Val::Text(id.to_string()));
+            let _ = st.k.save_state();
+            show_tabs(win, st);
+        }
+        MenuFor::Sort => {
+            st.k.prefs.put("library_sort", Val::Text(id.to_string()));
+            let _ = st.k.save_state();
+            show_tabs(win, st);
+        }
+        MenuFor::LibraryMore => match id {
+            "offline" => {
+                let on = !st.k.offline();
+                let _ = pages::set(
+                    &mut st.k,
+                    st.phone.as_ref(),
+                    "downloaded_only",
+                    &Value::Bool(on),
+                );
+                show_tabs(win, st);
+            }
+            _ => say(win, st, &w("mu_part_b"), false),
+        },
+        MenuFor::Song(key) => match id {
+            "play_next" => {
+                st.player.queue.play_next(vec![key]);
+                started(win, st);
+            }
+            "add_queue" => {
+                st.player.queue.add(vec![key]);
+                started(win, st);
+            }
+            "like" => {
+                if let Some(t) = st.k.track(&key).cloned() {
+                    work::like(st, t);
+                }
+            }
+            "radio" => {
+                if let Some(t) = st.k.track(&key).cloned() {
+                    work::song_radio(st, t);
+                }
+            }
+            "album" => {
+                if let Some(t) = st.k.track(&key).cloned() {
+                    open_thing(win, st, &format!("album:{}|{}", t.source_id, t.album_id));
+                }
+            }
+            "artist" => {
+                if let Some(t) = st.k.track(&key).cloned() {
+                    open_thing(win, st, &format!("artist:{}|{}", t.source_id, t.artist_id));
+                }
+            }
+            "share" => {
+                if let Some(t) = st.k.track(&key).cloned() {
+                    let a = st.k.account(&t.source_id);
+                    let link = music::carry::server_link(a, "song", &t.id)
+                        .or_else(|| music::carry::server_link(a, "album", &t.album_id));
+                    let on: Vec<String> = st.k.prefs.set("link_services").into_iter().collect();
+                    let text = music::carry::share_message(
+                        &t.title,
+                        &t.artist,
+                        link.map(|l| (a.map(|a| a.name.clone()).unwrap_or_default(), l)),
+                        music::carry::service_link(&on, &format!("{} {}", t.title, t.artist)),
+                    );
+                    st.phone.share_text(&t.title, &text);
+                }
+            }
+            _ => say(win, st, &w("mu_part_b"), false),
+        },
+        MenuFor::Opened => match id {
+            "play_next" => {
+                let keys = st.opened_keys.clone();
+                st.player.queue.play_next(keys);
+                started(win, st);
+            }
+            "add_queue" => {
+                let keys = st.opened_keys.clone();
+                st.player.queue.add(keys);
+                started(win, st);
+            }
+            _ => say(win, st, &w("mu_part_b"), false),
+        },
+        MenuFor::NowPlaying => match id {
+            "sleep" => sleep_choices(win, st),
+            "sound" => {
+                st.nav = Nav::default();
+                st.nav.open(pages::SOUND);
+                push_screen(win, st, 1);
+                show_settings(win, st);
+            }
+            "radio" => {
+                if let Some(t) = st.player.current(&st.k).cloned() {
+                    work::song_radio(st, t);
+                }
+            }
+            "album" => {
+                if let Some(t) = st.player.current(&st.k).cloned() {
+                    open_thing(win, st, &format!("album:{}|{}", t.source_id, t.album_id));
+                }
+            }
+            _ => {}
+        },
+        MenuFor::Listen => match id {
+            "settings" => {
+                st.nav = Nav::default();
+                st.nav.open(pages::LISTEN);
+                push_screen(win, st, 1);
+                show_settings(win, st);
+            }
+            _ => {
+                let keys: Vec<String> = st.k.finds.iter().map(|f| f.key()).collect();
+                let before = st.k.bin.len();
+                let _ = music_logic::listen::remove(&mut st.k, &keys, now_ms());
+                st.undo = Some(
+                    st.k.bin
+                        .iter()
+                        .take(st.k.bin.len() - before)
+                        .cloned()
+                        .collect(),
+                );
+                say(win, st, &w("mu_moved_to_bin"), true);
+                show_listen(win, st);
+            }
+        },
+        MenuFor::Source(sid) => {
+            let i = st.k.accounts.iter().position(|a| a.id == sid);
+            match (id, i) {
+                ("refresh", _) => work::refresh_source(st, &sid),
+                ("toggle", Some(i)) => {
+                    if let Some(a) = st.k.accounts.get_mut(i) {
+                        a.enabled = !a.enabled;
+                    }
+                    let phone = st.phone.clone();
+                    let _ = st.k.save_accounts(phone.as_ref());
+                }
+                ("up", Some(i)) | ("down", Some(i)) => {
+                    prefs::move_in(&mut st.k.accounts, i, id == "up");
+                    let phone = st.phone.clone();
+                    let _ = st.k.save_accounts(phone.as_ref());
+                }
+                ("remove", Some(i)) => {
+                    let name =
+                        st.k.accounts
+                            .get(i)
+                            .map(|a| a.name.clone())
+                            .unwrap_or_default();
+                    confirm(
+                        win,
+                        st,
+                        &fill("mu_remove_source_q", &[&name]),
+                        &w("mu_remove_source_body"),
+                        &w("mu_remove"),
+                        true,
+                        &format!("remove_source:{sid}"),
+                    );
+                    return;
+                }
+                _ => {}
+            }
+            show_settings(win, st);
+        }
+        MenuFor::None => {}
+    }
+}
+
+/// Android Auto's lists and the media session's buttons (the shell's `media` hook).
+pub fn media_items(k: &Kept, phone: &dyn Phone, id: &str) -> Vec<Item> {
+    music_logic::player::auto_children(k, phone, id)
+}
