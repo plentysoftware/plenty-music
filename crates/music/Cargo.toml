@@ -1,0 +1,23 @@
+[package]
+name = "music"
+description = "Plenty Music's engine: 0.20.4's files read and written byte for byte (settings, sources, libraries, downloads, plays, finds, the queue), the settings' rules, the sources' requests and answers (Jellyfin, Emby, Subsonic and Navidrome, WebDAV), the library merged and searched, the listening story, smart downloads, Home and pins, playlist files in and out, Listen's fingerprint and song finders, Carry on, Plenty Connect's music records, the app's own export, Android Auto's tree, share links and the words"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order", "arbitrary_precision"] }
+base64 = "0.22"
+md-5 = "0.10"
+sha1 = "0.10"
+hmac = "0.12"
+crc32fast = "1"
+unicode-normalization = "0.1"
+quick-xml = "0.37"
+jiff = { version = "0.2", default-features = false, features = ["std"] }
+
+[dev-dependencies]
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+
+[lints]
+workspace = true
