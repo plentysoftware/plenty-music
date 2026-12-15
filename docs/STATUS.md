@@ -13,7 +13,8 @@
 
 ## Last green
 
-- (filled in when the runs finish)
+- `rust` 8a9ec1f: Build 49639766744; Screens 49642093074 (six variants; one Maven Central re-run), Household 49642099347, Music checks 49642107164, all green.
+- Plenty Core `music-core` 998f5af: Check 49636232011 green (the native job's whisper.cpp test hit SIGILL on one runner and passed on its re-run; not Music's code).
 
 ## Decisions made for Declan
 
