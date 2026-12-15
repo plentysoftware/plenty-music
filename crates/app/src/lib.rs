@@ -329,9 +329,12 @@ fn keep_lock(k: &mut Kept, l: &plenty_ui::lock::Lock) {
     let _ = k.save_state();
 }
 
+/// What Android's Stop (false) and Start (true) do.
+type Life = Option<Box<dyn Fn(bool)>>;
+
 thread_local! {
     /// What Android's Stop and Start do (set once the window is wired).
-    static LIFE: RefCell<Option<Box<dyn Fn(bool)>>> = const { RefCell::new(None) };
+    static LIFE: RefCell<Life> = const { RefCell::new(None) };
 }
 
 /// Android's Stop (false) and Start (true): App lock locks when the app comes back after its time.

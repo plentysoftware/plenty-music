@@ -16,8 +16,16 @@ use crate::{s, say, show_settings, show_tabs, work, MusicWindow, Ui};
 /// The background job for a round.
 pub const JOB: &str = "music_connect";
 
+/// The join link being used, Sync now's state, the app that has joined here, and whether joining just finished.
+type Now = (
+    Option<JoinLink>,
+    SyncNow,
+    Option<(String, plenty_sync::family::Status)>,
+    bool,
+);
+
 thread_local! {
-    static NOW: RefCell<(Option<JoinLink>, SyncNow, Option<(String, plenty_sync::family::Status)>, bool)> =
+    static NOW: RefCell<Now> =
         const { RefCell::new((None, SyncNow::Idle, None, false)) };
 }
 
