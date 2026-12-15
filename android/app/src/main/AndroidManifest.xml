@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <!-- your own music servers, Plenty Connect, and only while you use them: Shazam, AudD or ACRCloud (Listen),
+         MusicBrainz and Cover Art Archive (Discover), LRCLIB (lyrics), Odesli (links) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- DLNA speakers and Jam on your Wi-Fi, and finding your other device for Sync with another device -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- music playing with the screen off: the media session's foreground service -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Listen: only while the Listen screen listens (asked for the first time it does) -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- songs on this phone (asked when "Use the songs on this phone" is tapped) -->
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <!-- car mode and each speaker's own sound: Bluetooth devices' names -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" tools:node="remove" />
+    <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher"
+        android:allowBackup="false" android:extractNativeLibs="false" android:supportsRtl="true"
+        android:appCategory="audio">
+        <!-- the Rust library plenty-shell loads when the app isn't open (the media session, Bluetooth, jobs) -->
+        <meta-data android:name="org.plentysoftware.rust_lib" android:value="plenty_music" />
+        <!-- plenty-shell's PlentyActivity: Android's NativeActivity -->
+        <activity android:name="org.plentysoftware.shell.PlentyActivity" android:exported="true" android:label="@string/app_home_name"
+            android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|density|fontScale|uiMode">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_music" />
+        </activity>
+        <!-- 0.20.4's main activity's name, kept so home-screen icons keep working; also the phone's music app -->
+        <activity-alias android:name="org.plentysoftware.music.MainActivity" android:exported="true"
+            android:label="@string/app_home_name" android:targetActivity="org.plentysoftware.shell.PlentyActivity">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_music" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.APP_MUSIC" />
+            </intent-filter>
+        </activity-alias>
+        <!-- 0.20.4's Listen screen's name and action (the tile and the Listen widget open it) -->
+        <activity-alias android:name="org.plentysoftware.music.ListenActivity" android:exported="true"
+            android:targetActivity="org.plentysoftware.shell.PlentyActivity">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_music" />
+            <intent-filter>
+                <action android:name="org.plentysoftware.music.action.LISTEN" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+        <!-- 0.20.4's Import a playlist: text shared in, or an M3U or XSPF opened -->
+        <activity-alias android:name="org.plentysoftware.music.ImportActivity" android:exported="true"
+            android:targetActivity="org.plentysoftware.shell.PlentyActivity">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_music" />
+            <intent-filter android:label="Import into Plenty Music">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/*" />
+            </intent-filter>
+            <intent-filter android:label="Import into Plenty Music">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:mimeType="audio/x-mpegurl" />
+                <data android:mimeType="audio/mpegurl" />
+                <data android:mimeType="application/vnd.apple.mpegurl" />
+                <data android:mimeType="application/xspf+xml" />
+            </intent-filter>
+        </activity-alias>
+        <!-- Android's app-settings button: 0.20.4's name; PlentyOpen opens Music at Settings -->
+        <activity android:name="org.plentysoftware.music.activities.SettingsEntry" android:exported="true"
+            android:label="@string/settings" android:theme="@android:style/Theme.NoDisplay"
+            android:excludeFromRecents="true" android:noHistory="true">
+            <meta-data android:name="org.plentysoftware.open_place" android:value="settings" />
+            <intent-filter>
+                <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <!-- what's playing: 0.20.4's service name, plenty-shell's PlentyMedia inside (Android's own media session and
+             MediaBrowserService), so Android Auto, Bluetooth and the lock screen find the same app -->
+        <service android:name="org.plentysoftware.music.player.PlaybackService" android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+        </service>
+        <!-- a car's or headphones' Bluetooth connecting and going: 0.20.4's receiver name -->
+        <receiver android:name="org.plentysoftware.music.CarReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.bluetooth.device.action.ACL_CONNECTED" />
+                <action android:name="android.bluetooth.device.action.ACL_DISCONNECTED" />
+            </intent-filter>
+        </receiver>
+        <meta-data android:name="com.google.android.gms.car.application" android:resource="@xml/automotive_app_desc" />
+        <meta-data android:name="com.google.android.gms.car.notification.SmallIcon" android:resource="@drawable/plenty_notification" />
+    </application>
+</manifest>
