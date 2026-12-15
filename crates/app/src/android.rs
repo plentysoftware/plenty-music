@@ -134,7 +134,7 @@ impl Phone for Android<'_> {
 }
 
 impl crate::AppPhone for Android<'static> {
-    fn mic(&self, each: Option<Box<dyn FnMut(&[i16]) + Send>>) -> Result<(), String> {
+    fn mic(&self, each: Option<crate::MicSink>) -> Result<(), String> {
         match each {
             Some(mut f) => plenty_shell::audio::start_mic(
                 self.0,
