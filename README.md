@@ -55,7 +55,7 @@ Plenty Music plays your own music library from Jellyfin, Emby, Navidrome or any 
 - **Offline mode**: one switch shows only downloaded songs and music on the phone, and nothing is fetched.
 - **Carry on elsewhere**: start a song on your phone and pick it up at the same spot on your tablet (through Plenty Connect 0.20.0 or newer).
 - **Share with someone**: send a song, album or playlist as a link, by QR code or any app.
-- **Sync with your other phone**: your sources, pins and settings, end to end encrypted between your own two phones on the same Wi-Fi (Settings › Plenty Connect › Other ways to sync). Never the music itself.
+- **Sync with another device**: your sources, pins and settings, end to end encrypted between your own devices on the same Wi-Fi (Settings › Plenty Connect › Other ways to sync). Never the music itself.
 - **Widgets**: Now playing on your home screen, and a one-tap Listen button.
 - **Listen**: Names the song playing around you, plays it from your library if you have it, or opens it in Apple Music, Spotify, YouTube Music, Qobuz, Tidal and more.
 - **Request**: Ask for a song, album or whole artist and Plenty Connect sends it to Lidarr, with approval if the household wants it.
@@ -67,7 +67,7 @@ Plenty Music plays your own music library from Jellyfin, Emby, Navidrome or any 
 - **Your listening story**: What you played most, by week, month and year, kept on your phone.
 - **Car mode and alarms**: Big buttons that open by themselves when the phone connects to your car, and Plenty Clock can wake you to a playlist.
 - **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
-- **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.
+- **Transfer between devices and backups**: back up to a folder you pick (locked with your backup password), or send everything to another device by QR code over Wi-Fi.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
 - **Privacy and security**: App lock (fingerprint, PIN or pattern) and Hide from screenshots.
 - **For tinkerers**: save your settings as a readable JSON file, bring them into another phone, and see exactly what the app stores.
@@ -376,10 +376,16 @@ Still stuck? [Open an issue](https://github.com/plentysoftware/plenty-music/issu
 
 ## Build
 
+From 0.21.0 Plenty Music is written in Rust on Plenty Core (`crates/`), with a thin Android shell (`android/`). GitHub
+Actions builds it (`.github/workflows/build.yml`); to build on your own computer you need Rust, the Android NDK and
+`cargo-ndk`:
+
 ```
 git clone --recurse-submodules https://github.com/plentysoftware/plenty-music
 cd plenty-music
-./gradlew :app:assembleFossDebug
+cargo test --workspace                 # the engine and the app logic
+tools/build-rust.sh                    # the app's library for the emulator (x86_64)
+cd android && ./gradlew :app:checkDebug
 ```
 
 ## Credits

@@ -235,6 +235,28 @@ impl crate::AppPhone for Android<'static> {
             );
         }
     }
+    fn has_backup_password(&self) -> bool {
+        plenty_shell::secret::has_backup_password(self.0)
+    }
+    fn backup_password(&self) -> Option<String> {
+        plenty_shell::secret::backup_password(self.0)
+    }
+    fn set_backup_password(&self, password: Option<&str>) -> Result<(), String> {
+        plenty_shell::secret::set_backup_password(self.0, password)
+    }
+    fn pick_folder(&self, then: Box<dyn FnOnce(Option<String>) + Send>) {
+        let _ = plenty_shell::files::pick(self.0, &plenty_shell::files::Pick::Folder, then);
+    }
+    fn backup_into(
+        &self,
+        tree: &str,
+        bytes: &[u8],
+        name: &str,
+        local: &str,
+        keep: usize,
+    ) -> Result<(), String> {
+        backup_into(self.0, tree, bytes, name, local, keep)
+    }
     fn schedule_smart(&self, on: bool) {
         schedule_smart(self.0, on);
     }
@@ -374,9 +396,19 @@ fn background_hook(job: &str, p: &ShellPhone) -> bool {
         http: &h,
         check: &check,
     };
-    if job.starts_with(crate::connect::JOB) {
-        if let Some(c) = client(p) {
-            let _ = crate::connect::round(&mut k, &c, crate::now_ms());
+    if job.starts_with(crate::connect::JOB) || job.starts_with(crate::glue::BACKUP_JOB) {
+        let c = client(p);
+        if job.starts_with(crate::connect::JOB) {
+            if let Some(c) = c.as_ref() {
+                let _ = crate::connect::round(&mut k, c, crate::now_ms());
+            }
+        }
+        let joined = c.as_ref().is_some_and(|c| c.is_joined());
+        if crate::glue::due(&k, joined, crate::now_ms()) {
+            let password = plenty_shell::secret::backup_password(p);
+            let into =
+                |t: &str, b: &[u8], n: &str, l: &str, keep: usize| backup_into(p, t, b, n, l, keep);
+            let _ = crate::glue::back_up(&mut k, &phone, c, password, &into);
         }
         return true;
     }
@@ -403,6 +435,37 @@ fn background_hook(job: &str, p: &ShellPhone) -> bool {
         }
     }
     true
+}
+
+/// Writes a backup into the picked folder (Plenty Core's schedule: locked with the backup password, the newest kept).
+fn backup_into(
+    p: &ShellPhone,
+    tree: &str,
+    bytes: &[u8],
+    name: &str,
+    local: &str,
+    keep: usize,
+) -> Result<(), String> {
+    use plenty_sync::phone::folder::Folder;
+    let folder = plenty_shell::files::TreeFolder::new(p, tree);
+    let password = plenty_shell::secret::backup_password(p);
+    plenty_backup::schedule::run(
+        bytes,
+        "music",
+        name,
+        local,
+        password.as_deref(),
+        keep,
+        |n| folder.write(None, n),
+        || {
+            folder
+                .list(None)
+                .map(|l| l.into_iter().map(|f| f.name).collect())
+        },
+        |n| folder.remove(None, n),
+    )
+    .map(|_| ())
+    .map_err(|e| e.to_string())
 }
 
 /// Smart downloads come round every 6 hours while they're on.

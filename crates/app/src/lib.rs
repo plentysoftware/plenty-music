@@ -155,6 +155,33 @@ pub trait AppPhone: Phone {
     }
     /// Runs a background job every so many minutes.
     fn every(&self, _job: &str, _minutes: i64) {}
+    /// Whether a backup password is kept.
+    fn has_backup_password(&self) -> bool {
+        false
+    }
+    /// The backup password (None when there's none).
+    fn backup_password(&self) -> Option<String> {
+        None
+    }
+    /// Keeps (or with None, removes) the backup password.
+    fn set_backup_password(&self, _password: Option<&str>) -> Result<(), String> {
+        Err("Not on this device".into())
+    }
+    /// Picks a folder (kept across restarts).
+    fn pick_folder(&self, then: Box<dyn FnOnce(Option<String>) + Send>) {
+        then(None);
+    }
+    /// Writes a backup into a picked folder, keeping the newest `keep`.
+    fn backup_into(
+        &self,
+        _tree: &str,
+        _bytes: &[u8],
+        _name: &str,
+        _local: &str,
+        _keep: usize,
+    ) -> Result<(), String> {
+        Err("Not on this device".into())
+    }
     /// Opens a file the person picks.
     fn pick_file(&self, _mime: &str, then: Box<dyn FnOnce(Option<Vec<u8>>) + Send>) {
         then(None);
@@ -257,6 +284,9 @@ impl Ui {
     fn own_page(&self, id: &str) -> Option<Page> {
         if id == plenty_ui::settings::ids::CONNECT {
             return connect::page(self);
+        }
+        if id == plenty_ui::settings::ids::BACKUPS {
+            return Some(glue::backups_page(self));
         }
         pages::page(&self.k, self.phone.as_ref(), id, false)
     }
@@ -1069,6 +1099,10 @@ fn settings_tapped(win: &MusicWindow, st: &mut Ui, sec: usize, row: usize) {
 }
 
 fn set_setting(win: &MusicWindow, st: &mut Ui, key: &str, v: &Value) {
+    if glue::set(win, st, key, v) {
+        show_settings(win, st);
+        return;
+    }
     if st.shared.set(key, v) {
         st.save();
         apply_look(win, st);
@@ -1542,11 +1576,9 @@ pub fn run(win: &MusicWindow, phone: Rc<dyn AppPhone>) {
     }
     wire(win, &st);
     wire_app_lock(win, &st);
-    if let Ok(u) = st.try_borrow() {
-        let lock = lock_of(&u.k);
-        if lock.on {
-            open_lock(win, plenty_ui::lock::Purpose::Open, &lock);
-        }
+    let lock = st.try_borrow().map(|u| lock_of(&u.k)).ok();
+    if let Some(lock) = lock.filter(|l| l.on) {
+        open_lock(win, plenty_ui::lock::Purpose::Open, &lock);
     }
 }
 
