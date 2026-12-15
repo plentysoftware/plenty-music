@@ -98,6 +98,8 @@ component SectionView inherits VerticalLayout {
     callback song-more(string, int);
     callback see-all(string);
     spacing: 8px;
+    // as many tiles across as `per_row` in lib.rs says, each the same width (a tile's own width follows its words otherwise)
+    property <int> across: root.width > 900px ? 5 : (root.width > 600px ? 4 : 2);
     if root.section.title != "": HorizontalLayout {
         padding-left: 16px;
         padding-right: 16px;
@@ -116,7 +118,8 @@ component SectionView inherits VerticalLayout {
         padding-left: 16px;
         padding-right: 16px;
         spacing: 12px;
-        for t[i] in r.tiles: TileView { tile: t; tapped => { root.tile-tapped(root.section.id, r.start + i); } held => { root.tile-held(root.section.id, r.start + i); } }
+        alignment: start;
+        for t[i] in r.tiles: TileView { width: (root.width - 32px - 12px * (root.across - 1)) / root.across; tile: t; tapped => { root.tile-tapped(root.section.id, r.start + i); } held => { root.tile-held(root.section.id, r.start + i); } }
     }
     for s[i] in root.section.songs: SongRow { song: s; more-label: root.more-label; tapped => { root.song-tapped(root.section.id, i); } more => { root.song-more(root.section.id, i); } }
 }

@@ -131,6 +131,24 @@ impl Phone for Android<'_> {
     fn log(&self, line: &str) {
         self.0.log(line);
     }
+    fn permission_allowed(&self, permission: &str) -> bool {
+        permission_name(self.0, permission)
+            .map(|p| plenty_shell::permission::has(self.0, p))
+            .unwrap_or(false)
+    }
+}
+
+/// Android's name for one of Music's permissions (`audio`, `notifications`, `microphone`, `nearby`).
+fn permission_name(p: &ShellPhone, permission: &str) -> Option<&'static str> {
+    Some(match permission {
+        "notifications" => plenty_shell::permission::NOTIFICATIONS,
+        "camera" => plenty_shell::permission::CAMERA,
+        "microphone" => "android.permission.RECORD_AUDIO",
+        "audio" if plenty_shell::phone::sdk(p) >= 33 => "android.permission.READ_MEDIA_AUDIO",
+        "audio" => "android.permission.READ_EXTERNAL_STORAGE",
+        "nearby" if plenty_shell::phone::sdk(p) >= 31 => "android.permission.BLUETOOTH_CONNECT",
+        _ => return None,
+    })
 }
 
 impl crate::AppPhone for Android<'static> {
@@ -257,18 +275,8 @@ impl crate::AppPhone for Android<'static> {
         let _ = plenty_shell::files::share_text(self.0, title, words);
     }
     fn ask(&self, permission: &str) {
-        let p = match permission {
-            "notifications" => plenty_shell::permission::NOTIFICATIONS,
-            "camera" => plenty_shell::permission::CAMERA,
-            "microphone" => "android.permission.RECORD_AUDIO",
-            "audio" if plenty_shell::phone::sdk(self.0) >= 33 => {
-                "android.permission.READ_MEDIA_AUDIO"
-            }
-            "audio" => "android.permission.READ_EXTERNAL_STORAGE",
-            "nearby" if plenty_shell::phone::sdk(self.0) >= 31 => {
-                "android.permission.BLUETOOTH_CONNECT"
-            }
-            _ => return,
+        let Some(p) = permission_name(self.0, permission) else {
+            return;
         };
         let _ = plenty_shell::permission::ask(self.0, &[p]);
     }
@@ -718,7 +726,7 @@ fn downloads_note(p: &ShellPhone, now: Option<(usize, usize, String)>, failed: u
             let note = notify::Notice {
                 id: DOWNLOADS_NOTE,
                 channel: "music_downloads".into(),
-                title: fill("mu_couldnt_download", &[&failed.to_string()]),
+                title: music::words::count("mu_couldnt_download", failed as i64),
                 text: w("mu_check_connection"),
                 actions: vec![("dl_retry".into(), w("mu_try_again"))],
                 silent: true,
