@@ -31,7 +31,7 @@ pub struct Net<'a> {
     pub check: &'a dyn Fn(&str) -> bool,
 }
 
-fn jf<'a>(a: &'a Account, phone: &dyn Phone) -> Jellyfin<'a> {
+pub(crate) fn jf<'a>(a: &'a Account, phone: &dyn Phone) -> Jellyfin<'a> {
     Jellyfin {
         account: a,
         device_id: phone.device_id(),
@@ -40,18 +40,18 @@ fn jf<'a>(a: &'a Account, phone: &dyn Phone) -> Jellyfin<'a> {
     }
 }
 
-fn sub<'a>(a: &'a Account, phone: &dyn Phone) -> Subsonic<'a> {
+pub(crate) fn sub<'a>(a: &'a Account, phone: &dyn Phone) -> Subsonic<'a> {
     Subsonic {
         account: a,
         salt: phone::salt(phone),
     }
 }
 
-fn get(n: &Net<'_>, a: &Account, r: &Req) -> Result<Value, NetProblem> {
+pub(crate) fn get(n: &Net<'_>, a: &Account, r: &Req) -> Result<Value, NetProblem> {
     net::json_from_source(n.http, a, r, n.check).map(|(_, v)| v)
 }
 
-fn subsonic_call(v: &Value) -> Result<&music::json::Obj, String> {
+pub(crate) fn subsonic_call(v: &Value) -> Result<&music::json::Obj, String> {
     Subsonic::answer(v).map_err(|(_, m)| m)
 }
 
