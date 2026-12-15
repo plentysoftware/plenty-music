@@ -252,9 +252,9 @@ pub fn add_source(st: &mut Ui, mut a: Account) {
     });
 }
 
-fn cover_path(k: &Kept, url: &str) -> PathBuf {
+fn cover_path(k: &Kept, key: &str) -> PathBuf {
     let mut h = Sha256::new();
-    h.update(url.as_bytes());
+    h.update(key.as_bytes());
     let name: String = h
         .finalize()
         .iter()
@@ -265,8 +265,8 @@ fn cover_path(k: &Kept, url: &str) -> PathBuf {
 }
 
 /// A cover already fetched.
-pub fn cached_cover(k: &Kept, url: &str) -> Option<Vec<u8>> {
-    std::fs::read(cover_path(k, url)).ok()
+pub fn cached_cover(k: &Kept, key: &str) -> Option<Vec<u8>> {
+    std::fs::read(cover_path(k, key)).ok()
 }
 
 /// Fetches the covers the screens asked for (a few at a time), then draws again.
@@ -278,8 +278,8 @@ pub fn fetch_covers(st: &mut Ui) {
         .wanted_covers
         .drain(..)
         .take(24)
-        .map(|(url, src)| {
-            let p = cover_path(&st.k, &url);
+        .map(|(key, url, src)| {
+            let p = cover_path(&st.k, &key);
             let a = st.k.account(&src).cloned();
             (url, src, p, a)
         })

@@ -319,7 +319,7 @@ pub struct Ui {
     asking: Asking,
     undo: Option<Vec<Binned>>,
     covers: HashMap<String, slint::Image>,
-    wanted_covers: Vec<(String, String)>,
+    wanted_covers: Vec<(String, String, String)>,
     story: Period,
     lyrics: Vec<music::model::LyricLine>,
     /// The sleep timer's fade has started.
@@ -349,7 +349,7 @@ impl Ui {
                 let l = lock_of(&self.k);
                 (l.on, l.after_ms)
             },
-            online: Vec::new(),
+            online: pages::online(),
         }
     }
 
@@ -450,17 +450,24 @@ fn strings(v: &[String]) -> ModelRc<SharedString> {
 fn cover_image(st: &mut Ui, c: &Option<(String, String)>) -> Option<slint::Image> {
     let (src, id) = c.as_ref()?;
     let url = music_logic::sources::cover_url(&st.k, st.phone.as_ref(), src, Some(id), 300)?;
-    if let Some(i) = st.covers.get(&url) {
+    // The cache's name is the cover itself, never its address: a Subsonic address carries a new salt every time.
+    let key =
+        if url.starts_with("http") && (id.starts_with("http://") || id.starts_with("https://")) {
+            url.clone()
+        } else {
+            format!("{src}|{id}|300")
+        };
+    if let Some(i) = st.covers.get(&key) {
         return Some(i.clone());
     }
-    if let Some(bytes) = work::cached_cover(&st.k, &url) {
+    if let Some(bytes) = work::cached_cover(&st.k, &key) {
         if let Some(img) = picture(&bytes, 300) {
-            st.covers.insert(url, img.clone());
+            st.covers.insert(key, img.clone());
             return Some(img);
         }
     }
-    if !st.k.offline() && !st.wanted_covers.iter().any(|(u, _)| *u == url) {
-        st.wanted_covers.push((url, src.clone()));
+    if !st.k.offline() && !st.wanted_covers.iter().any(|(k, _, _)| *k == key) {
+        st.wanted_covers.push((key, url, src.clone()));
     }
     None
 }

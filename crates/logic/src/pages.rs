@@ -126,6 +126,16 @@ pub fn app() -> App {
     }
 }
 
+/// Privacy and security's "Going online": every service the app can reach, and what for.
+pub fn online() -> Vec<Row> {
+    vec![
+        make::note(&w("mu_online_servers")),
+        make::note(&w("mu_online_extras")),
+        make::note(&w("mu_online_listen")),
+        make::note(&w("mu_online_connect")),
+    ]
+}
+
 /// About's credits: the crates and services.
 pub fn credits() -> Vec<String> {
     vec![
