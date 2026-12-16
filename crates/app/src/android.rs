@@ -8,8 +8,8 @@ use std::sync::{Arc, Mutex, OnceLock};
 
 use music_logic::keep::Kept;
 use music_logic::phone::Phone;
-use plenty_shell::playing::{Event, NowPlaying};
 use plenty_shell::phone::Phone as ShellPhone;
+use plenty_shell::playing::{Event, NowPlaying};
 use plenty_sync::calendar_bridge::Zone as _;
 use plenty_sync::http::Http;
 use plenty_sync::phone::keep::Sealer;
