@@ -2,7 +2,11 @@
 
 ## Problems
 
-None found.
+- Opus: didn't play (player state PAUSED).
+- AC-3: 'Tone AC3' isn't in the library.
+- Matroska audio: 'Tone MKA' isn't in the library.
+- Listen didn't stay open (on org.plentysoftware.music.MainActivity now).
+- Library's Offline switch wasn't found.
 
 # Music checks: org.plentysoftware.music.debug
 
@@ -37,43 +41,56 @@ Library: Songs
 
 - Ogg Vorbis: plays.
 
-- Opus: plays.
+**Problem:** Opus: didn't play (player state PAUSED).
 
-- AC-3: plays.
+![Problem: Opus: didn't play (player state PAUSED).](shots/003-problem-opus-didn-t-play-player-state-paused.png)  
+Problem: Opus: didn't play (player state PAUSED).
 
-- Matroska audio: plays.
+![Opus didn't play](shots/004-opus-didn-t-play.png)  
+Opus didn't play
+
+**Problem:** AC-3: 'Tone AC3' isn't in the library.
+
+![Problem: AC-3: 'Tone AC3' isn't in the library.](shots/005-problem-ac-3-tone-ac3-isn-t-in-the-library.png)  
+Problem: AC-3: 'Tone AC3' isn't in the library.
+
+**Problem:** Matroska audio: 'Tone MKA' isn't in the library.
+
+![Problem: Matroska audio: 'Tone MKA' isn't in the library.](shots/006-problem-matroska-audio-tone-mka-isn-t-in-the-library.png)  
+Problem: Matroska audio: 'Tone MKA' isn't in the library.
 
 
 ## Listen while music plays
 
 
-![Listen, started while music played (player was PLAYING)](shots/003-listen-started-while-music-played-player-was-playing.png)  
-Listen, started while music played (player was PLAYING)
+![Listen, started while music played (player was PAUSED)](shots/007-listen-started-while-music-played-player-was-paused.png)  
+Listen, started while music played (player was PAUSED)
 
-- Listen started with music playing (player was PLAYING) and the app stayed open.
+**Problem:** Listen didn't stay open (on org.plentysoftware.music.MainActivity now).
+
+![Problem: Listen didn't stay open (on org.plentysoftware.mus](shots/008-problem-listen-didn-t-stay-open-on-org-plentysoftware-mus.png)  
+Problem: Listen didn't stay open (on org.plentysoftware.mus
 
 
 ## Offline mode
 
 
-![Offline mode on](shots/004-offline-mode-on.png)  
-Offline mode on
+**Problem:** Library's Offline switch wasn't found.
 
-- Offline mode shows its banner, and songs on this phone are still there.
+![Problem: Library's Offline switch wasn't found.](shots/009-problem-library-s-offline-switch-wasn-t-found.png)  
+Problem: Library's Offline switch wasn't found.
 
 
 ## Pinning
 
 
-![Home with a pin](shots/005-home-with-a-pin.png)  
+![Home with a pin](shots/010-home-with-a-pin.png)  
 Home with a pin
 
 - Pinned the album, and Home shows it.
 
-![Settings: Home and Library](shots/006-settings-home-and-library.png)  
+![Settings: Home and Library](shots/011-settings-home-and-library.png)  
 Settings: Home and Library
 
-- Home sections move up and down.
 
-
-- No wrong-thread player use in the log.
+- No Rust panics in the log.
