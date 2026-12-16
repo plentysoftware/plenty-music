@@ -7,8 +7,6 @@
 - The screenshot for **light: tab Home** came out empty
 - The screenshot for **light: tab Search** came out empty
 - The screenshot for **light: tab Library** came out empty
-- The screenshot for **light: tab Library: Liked songs** came out empty
-- The screenshot for **light: tab Library: Liked songs > More (changed)** came out empty
 - The screenshot for **light: tab Discover** came out empty
 - The screenshot for **light: top bar Listen** came out empty
 - The screenshot for **light: top bar Your listening story** came out empty
@@ -20,11 +18,11 @@
 - Nothing happened after tapping **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes**
 - The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes (changed)** came out empty
 - The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour (changed)** came out empty
-- The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours (changed)** came out empty
 - The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced (changed)** came out empty
+- The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours (changed)** came out empty
 - The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours (changed)** came out empty
-- The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day (changed)** came out empty
 - The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On (changed)** came out empty
+- The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day (changed)** came out empty
 - The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel (changed)** came out empty
 - The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use (changed)** came out empty
 - The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Songs you found with Listen, and music requests** came out empty
@@ -64,40 +62,32 @@ light: tab Search
 ![light: tab Library](shots/006-light-tab-library.png)  
 light: tab Library
 
-![light: tab Library: Liked songs](shots/007-light-tab-library-liked-songs.png)  
-light: tab Library: Liked songs
-
-- light: tab Library: opened Liked songs
-
-![light: tab Library: Liked songs > More (changed)](shots/008-light-tab-library-liked-songs-more-changed.png)  
-light: tab Library: Liked songs > More (changed)
-
-![light: tab Discover](shots/009-light-tab-discover.png)  
+![light: tab Discover](shots/007-light-tab-discover.png)  
 light: tab Discover
 
-![light: top bar Listen](shots/010-light-top-bar-listen.png)  
+![light: top bar Listen](shots/008-light-top-bar-listen.png)  
 light: top bar Listen
 
-![light: top bar Your listening story](shots/011-light-top-bar-your-listening-story.png)  
+![light: top bar Your listening story](shots/009-light-top-bar-your-listening-story.png)  
 light: top bar Your listening story
 
-![light: top bar New releases](shots/012-light-top-bar-new-releases.png)  
+![light: top bar New releases](shots/010-light-top-bar-new-releases.png)  
 light: top bar New releases
 
-![light: settings](shots/013-light-settings.png)  
+![light: settings](shots/011-light-settings.png)  
 light: settings
 
-![Settings > Plenty Connect](shots/014-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/012-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen
 
 - Settings > Plenty Connect > Sync now: changed something on the page
 
-![Settings > Plenty Connect > Sync now (changed)](shots/015-settings-plenty-connect-sync-now-changed.png)  
+![Settings > Plenty Connect > Sync now (changed)](shots/013-settings-plenty-connect-sync-now-changed.png)  
 Settings > Plenty Connect > Sync now (changed)
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes](shots/016-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes](shots/014-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
 Settings > Plenty Connect > Sync in the background, Every 15 minutes
 
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a new screen
@@ -106,50 +96,50 @@ Settings > Plenty Connect > Sync in the background, Every 15 minutes
 
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes: changed something on the page
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes (changed)](shots/017-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes (changed)](shots/015-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
 Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes (changed)
 
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour: changed something on the page
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour (changed)](shots/018-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour (changed)](shots/016-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
 Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour (changed)
-
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours: changed something on the page
-
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours (changed)](shots/019-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours (changed)
 
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced: changed something on the page
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced (changed)](shots/020-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced (changed)](shots/017-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
 Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced (changed)
+
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours: changed something on the page
+
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours (changed)](shots/018-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours (changed)
 
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours: changed something on the page
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours (changed)](shots/021-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours (changed)](shots/019-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
 Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours (changed)
-
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day: changed something on the page
-
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day (changed)](shots/022-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day (changed)
 
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On: changed something on the page
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On (changed)](shots/023-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On (changed)](shots/020-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
 Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On (changed)
+
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day: changed something on the page
+
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day (changed)](shots/021-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day (changed)
 
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel: changed something on the page
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel (changed)](shots/024-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel (changed)](shots/022-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
 Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel (changed)
 
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use: changed something on the page
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use (changed)](shots/025-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use (changed)](shots/023-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
 Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use (changed)
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Songs you found with Listen, and music requests](shots/026-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Songs you found with Listen, and music requests](shots/024-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
 Settings > Plenty Connect > Sync in the background, Every 15 minutes > Songs you found with Listen, and music requests
 
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes > Songs you found with Listen, and music requests: opened a new screen
@@ -158,20 +148,20 @@ Settings > Plenty Connect > Sync in the background, Every 15 minutes > Songs you
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:Qiph5c1GQVsHQxStKI08eSJp7MKV94yVfS7mIWUftfd1oIRE9FBFI3Hhdf8vYgXE4KFJfv-Q", "dev_6IX4Wdov.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:S41uA8hkqxC3GnlKx8speqYYQ9Cks2WARooxvW-ncnGzm9LrIB4qg0Ots3IwM4uY-mbco521", "dev_VGcSglGW.", "on", null]], "records": {}}
 
-![reinstalled: first open 1](shots/027-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/025-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-- uninstalled and installed again: {"devices": [["s1:Qiph5c1GQVsHQxStKI08eSJp7MKV94yVfS7mIWUftfd1oIRE9FBFI3Hhdf8vYgXE4KFJfv-Q", "dev_6IX4Wdov.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:S41uA8hkqxC3GnlKx8speqYYQ9Cks2WARooxvW-ncnGzm9LrIB4qg0Ots3IwM4uY-mbco521", "dev_VGcSglGW.", "on", null]], "records": {}}
 
-![reinstalled: main screen](shots/028-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/026-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/029-plenty-connect-page.png)  
+![Plenty Connect page](shots/027-plenty-connect-page.png)  
 Plenty Connect page
 
-![Plenty Connect page: no Disconnect this app](shots/030-plenty-connect-page-no-disconnect-this-app.png)  
+![Plenty Connect page: no Disconnect this app](shots/028-plenty-connect-page-no-disconnect-this-app.png)  
 Plenty Connect page: no Disconnect this app
 # The test household
 
@@ -190,5 +180,5 @@ Plenty Connect page: no Disconnect this app
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.31.0 on port 8787, data in /tmp/household-iYx3pb
+Plenty Connect 0.31.0 on port 8787, data in /tmp/household-Yoe9yL
 ```
