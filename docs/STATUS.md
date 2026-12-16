@@ -33,6 +33,7 @@ Released: **0.21.0 (beta), rewritten in Rust** (16 Dec 2026, `v0.21.0 at 310c2f0
 - 16 Dec: Listen with the microphone not yet allowed asks for it and says why; the next tap listens.
 - 16 Dec (Pixel): Privacy › Going online lists what Music reaches (your servers, MusicBrainz, Cover Art Archive, LRCLIB, Odesli, Shazam while Listen runs, Plenty Connect once joined).
 - 16 Dec: audio "duck" (a short sound) doesn't lower Music to 20% yet: Android's own ducking applies. A call or another app pauses and carries on after.
+- 16 Dec: the old Kotlin app/ removed (Declan); main gets it at the next release, when Build checks it. The root settings.gradle.kts, build.gradle.kts and gradle/libs.versions.toml went with it (the Rust build uses android/'s own); gradlew, gradle/wrapper and gradle.properties stay.
 
 ## Held (waiting for Declan's go)
 
