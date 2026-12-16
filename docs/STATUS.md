@@ -13,8 +13,9 @@
 
 ## Last green
 
-- `rust` 8a9ec1f: Build 49639766744; Screens 49642093074 (six variants; one Maven Central re-run), Household 49642099347, Music checks 49642107164, all green.
-- Plenty Core `music-core` 998f5af: Check 49636232011 green (the native job's whisper.cpp test hit SIGILL on one runner and passed on its re-run; not Music's code).
+- `rust` 4620e61 (last code commit; 94d1f3b and later only change STATUS): Build 49678029739, Music checks 49678160198, Household 49678165449 green; Screens 49678170927 was still running when part B ended (check it before release) (the first Screens run, on 4b39878, failed on a Maven Central resolve error, a known flake).
+- Earlier part A: 8a9ec1f, Build 49639766744, Screens 49642093074, Household 49642099347, Music checks 49642107164.
+- Plenty Core `music-core` 6c2d926 (the audio write fix 96129c1 is in it; Check not re-run since 998f5af, which was green: run 49636232011). Only `plenty-shell`'s audio write changed in Rust.
 
 ## Decisions made for Declan
 
@@ -40,7 +41,7 @@
 
 ## Part B on the Pixel 9a (16 Dec): done
 
-_Paused 16 Dec at the coordinator's word (Declan is using the Pixel for Camera). Left to do: install Build 49678029739's APK for a last look, wait for Screens, Household and Music checks on 4620e61, then uninstall the debug app, remove /sdcard/Download/plenty-test, stop the test Navidrome (container plenty-test-navidrome, files in the scratchpad), put the phone on the launcher, fill Last green and the Inbox-log row._
+_Part B finished 16 Dec; the test server, the debug app and plenty-test are gone from the phone and laptop._
 
 Debug build from GitHub's Build, a throwaway Navidrome on the laptop (10 made-up songs: a FLAC and an MP3 album with drawn covers, 20 s each), made-up names and passwords, all removed at the end. Screenshots (test content only): `the inbox/4-Apps/Music/20261216 Music 0.21.0 Pixel screenshots/`.
 
