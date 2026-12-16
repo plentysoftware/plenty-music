@@ -2,7 +2,7 @@
 
 ## Version
 
-Released: **0.21.0 (beta), rewritten in Rust** (16 Dec 2026), on `main` and `rust`, VERSION_CODE 10 (APKs 101, 102, 103), on **Plenty Core 0.23.0** (b0e71d0, Music's pieces released; the shell's what's-playing piece is `playing` / `PlentyPlaying`). Before it: 0.20.4 (beta), Kotlin. Part B on the Pixel done (16 Dec).
+Released: **0.21.0 (beta), rewritten in Rust** (16 Dec 2026, `v0.21.0 at 310c2f0`), on `main` and `rust`, VERSION_CODE 10 (APKs 101, 102, 103), on **Plenty Core 0.23.0** (b0e71d0, Music's pieces released; the shell's what's-playing piece is `playing` / `PlentyPlaying`). Before it: 0.20.4 (beta), Kotlin. Part B on the Pixel done (16 Dec).
 
 ## Rust rewrite: part A done (three passes, 15–16 Dec)
 

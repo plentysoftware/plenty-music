@@ -1,4 +1,4 @@
-**Plenty Music  0.21.0 (beta)**
+**Plenty Music 0.21.0 (beta)**
 
 Plenty Music is rebuilt in Rust on Plenty Core, the code every Plenty app now shares. It updates in place: your sources, sign-ins, downloads, pins, finds, playlists, widgets and the Listen tile all stay.
 
