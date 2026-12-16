@@ -80,3 +80,7 @@ Debug build from GitHub's Build, a throwaway Navidrome on the laptop (10 made-up
 ## For the Plenty Connect chat
 
 - Nothing.
+
+## Screens pictures (17 Dec 2026)
+
+- Screens screenshots were black (the app hides itself from screenshots until "Allow screenshots?" is answered, and the check never answered it). Fixed on `rust` dbf0c6d: Screens now runs on `rust` too, and plenty-apps' shared check runs `tools/screens_seed.sh` after first open. The seed allows screenshots under `shared` in `files/rust/music-app.json` (the look chosen at first open stays) on the emulator's debug build only (run-as), and a broken seed fails the check. Screens 49894172286 green (all six screens); every picture after first open shows the app (ci-results `screens-rust*`). First open's own pictures are still empty: the shared check runs the seed only after first open (its report lists them as problems). Release builds still start hidden.
