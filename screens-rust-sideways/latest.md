@@ -1,9 +1,9 @@
 # screens-rust-sideways: success
 
-- commit: 8a9ec1f0a55d9687722b802a4613c7428b721a0f
+- commit: 4620e613f12128ee35759bfa6687645dee897d1d
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/49642093074
-- time: 2026-12-15T21:30:07Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/49678170927
+- time: 2026-12-16T00:32:05Z
 
 ## Errors
 ```
@@ -11,20 +11,23 @@
 ## End of the log
 ```
 > Task :shell:writeDebugAarMetadata
-> Task :app:mapDebugSourceSetPaths
 > Task :shell:bundleLibRuntimeToDirDebug
+> Task :app:mapDebugSourceSetPaths
 > Task :app:checkDebugAarMetadata
 > Task :app:compileDebugNavigationResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :shell:extractDeepLinksDebug
+> Task :app:mergeDebugResources
+> Task :shell:mapDebugSourceSetPaths
+> Task :app:mergeLibDexDebug
+> Task :shell:compileDebugLibraryResources
 
 > Task :shell:processDebugManifest
 /home/runner/work/plenty-music/plenty-music/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:79:9-80:96 Warning:
 	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:79 to replace other declarations but no other declaration present
 
-> Task :app:mergeLibDexDebug
-> Task :app:mergeDebugResources
+> Task :app:mergeDebugJniLibFolders
 
 > Task :app:processDebugMainManifest
 /home/runner/work/plenty-music/plenty-music/android/app/src/main/AndroidManifest.xml:25:37-70 Warning:
@@ -34,14 +37,11 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 	uses-permission#android.permission.USE_FINGERPRINT was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
 > Task :app:processDebugManifest
-> Task :shell:mapDebugSourceSetPaths
-> Task :app:processDebugManifestForPackage
-> Task :shell:compileDebugLibraryResources
-> Task :app:mergeDebugJniLibFolders
-> Task :app:mergeExtDexDebug
 > Task :shell:mergeDebugJniLibFolders
 > Task :shell:mergeDebugNativeLibs NO-SOURCE
+> Task :app:processDebugManifestForPackage
 > Task :shell:copyDebugJniLibsProjectOnly
+> Task :app:mergeExtDexDebug
 > Task :app:processDebugResources
 > Task :app:validateSigningDebug
 > Task :app:dexBuilderDebug
@@ -57,7 +57,7 @@ Unable to strip the following libraries, packaging them as they are: libplenty_m
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
 > Task :app:checkDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797367890221.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797378852012.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-music/plenty-music/android/build/reports/problems/problems-report.html
 
@@ -67,7 +67,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 5m 43s
+BUILD SUCCESSFUL in 4m 17s
 53 actionable tasks: 53 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: sideways, 2400x1080, text 1x
@@ -75,7 +75,7 @@ Screen: sideways, 2400x1080, text 1x
 ## light
 
 - Settings > Plenty Connect: opened a new screen
-- Settings > Plenty Connect > Scan the QR code: opened a dialog
+- Settings > Plenty Connect > Scan the QR code: opened another app (com.google.android.apps.nexuslauncher)
 - Settings > Plenty Connect > Paste a join link: changed something on the page
 - Settings > Other ways to sync: opened a new screen
 - Settings > Other ways to sync > Sync with another device, Off: opened a new screen
