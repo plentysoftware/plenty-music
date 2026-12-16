@@ -1,9 +1,9 @@
 # screens-rust: success
 
-- commit: 8a9ec1f0a55d9687722b802a4613c7428b721a0f
+- commit: 4620e613f12128ee35759bfa6687645dee897d1d
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/49642093074
-- time: 2026-12-15T21:52:12Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/49678170927
+- time: 2026-12-16T00:53:52Z
 
 ## Errors
 ```
@@ -20,7 +20,7 @@ Unable to strip the following libraries, packaging them as they are: libplenty_m
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
 > Task :app:checkDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797367890221.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797378852012.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-music/plenty-music/android/build/reports/problems/problems-report.html
 
@@ -30,7 +30,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 5m 43s
+BUILD SUCCESSFUL in 4m 17s
 53 actionable tasks: 53 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: normal, 1080x2400, text 1x
