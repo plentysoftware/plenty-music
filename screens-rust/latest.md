@@ -1,26 +1,24 @@
 # screens-rust: success
 
-- commit: 4620e613f12128ee35759bfa6687645dee897d1d
+- commit: dbf0c6db915b3456fa24ae1cf4f11825674a763a
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/49678170927
-- time: 2026-12-16T00:53:52Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/49894172286
+- time: 2026-12-16T20:50:32Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
-> Task :app:mergeDebugNativeLibs
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libplenty_music.so. Run with --info option to learn more.
-
+> Task :app:mergeLibDexDebug
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
 > Task :app:checkDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797378852012.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797452044362.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-music/plenty-music/android/build/reports/problems/problems-report.html
 
@@ -30,13 +28,14 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 17s
+BUILD SUCCESSFUL in 6m 11s
 53 actionable tasks: 53 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: normal, 1080x2400, text 1x
 
 ## light
 
+- test data from tools/screens_seed.sh: added
 - light: tab Library: opened Liked songs
 - Settings > Plenty Connect: opened a new screen
 - Settings > Plenty Connect > Scan the QR code: opened a dialog
@@ -106,13 +105,14 @@ Screen: normal, 1080x2400, text 1x
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
 - Settings > About > App version, 0.21.0: changed something on the page
-- Settings > About > Core version, 0.21.0: changed something on the page
+- Settings > About > Core version, 0.23.0: changed something on the page
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > Privacy: opened another app (com.android.chrome)
 - Settings > About > What's new: opened another app (com.android.chrome)
 
 ## dark (true black)
 
+- test data from tools/screens_seed.sh: added
 - dark (true black): tab Library: opened Liked songs
 - Settings > Plenty Connect: opened a new screen
 - Settings > Other ways to sync: opened a new screen
@@ -129,5 +129,5 @@ Screen: normal, 1080x2400, text 1x
 
 ## The icon on the home screen
 
-99 problems
+3 problems
 ```

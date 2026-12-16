@@ -3,104 +3,8 @@
 ## Problems
 
 - The screenshot for **light: first open 1** came out empty
-- The screenshot for **light: main screen** came out empty
-- The screenshot for **light: tab Home** came out empty
-- The screenshot for **light: tab Search** came out empty
-- The screenshot for **light: tab Library** came out empty
-- The screenshot for **light: tab Library: Liked songs** came out empty
-- The screenshot for **light: tab Library: Liked songs > More (changed)** came out empty
-- The screenshot for **light: tab Discover** came out empty
-- The screenshot for **light: top bar Listen** came out empty
-- The screenshot for **light: top bar Your listening story** came out empty
-- The screenshot for **light: top bar New releases** came out empty
-- The screenshot for **light: settings** came out empty
-- The screenshot for **Settings > Plenty Connect** came out empty
-- The screenshot for **Settings > Plenty Connect > Paste a join link (changed)** came out empty
-- The screenshot for **Settings > Other ways to sync** came out empty
-- The screenshot for **Settings > Other ways to sync > Sync with another device, Off** came out empty
-- The screenshot for **Settings > Your data** came out empty
-- The screenshot for **Settings > Your data > Choose what to export (changed)** came out empty
-- The screenshot for **Settings > Your data > Choose what to import (changed)** came out empty
-- The screenshot for **Settings > Your data > What's stored (changed)** came out empty
-- The screenshot for **Settings > Backups** came out empty
-- The screenshot for **Settings > Backups > How often, Off (changed)** came out empty
-- The screenshot for **Settings > Backups > Keep, The newest 7 (changed)** came out empty
-- The screenshot for **Settings > Backups > Password for backups (changed)** came out empty
 - Nothing happened after tapping **Settings > Backups > Back up now, Never**
-- The screenshot for **Settings > Recycle bin** came out empty
-- The screenshot for **Settings > Recycle bin > Use the recycle bin (changed)** came out empty
-- The screenshot for **Settings > Music sources** came out empty
-- The screenshot for **Settings > Music sources > On this phone, 0 songs (changed)** came out empty
-- The screenshot for **Settings > Music sources > Add a source** came out empty
-- The screenshot for **Settings > Music sources > Merge duplicates (changed)** came out empty
-- The screenshot for **Settings > Music sources > Refresh every source now (changed)** came out empty
-- The screenshot for **Settings > Home and Library** came out empty
-- The screenshot for **Settings > Home and Library > Opens on, Home (changed)** came out empty
-- The screenshot for **Settings > Home and Library > Pinned. Albums, artists and playlists you pinned (changed)** came out empty
-- The screenshot for **Settings > Home and Library > Pinned (changed)** came out empty
-- The screenshot for **Settings > Home and Library > Jump back in. Liked songs and albums you played lately (changed)** came out empty
-- The screenshot for **Settings > Home and Library > Jump back in (changed)** came out empty
-- The screenshot for **Settings > Home and Library > Mixes for you. Shuffled mixes made from your own library (changed)** came out empty
-- The screenshot for **Settings > Home and Library > Mixes for you (changed)** came out empty
-- The screenshot for **Settings > Home and Library > Recently added. New albums in your library (changed)** came out empty
-- The screenshot for **Settings > Home and Library > Recently added (changed)** came out empty
-- The screenshot for **Settings > Home and Library > Recently played. The songs you played last (changed)** came out empty
-- The screenshot for **Settings > Home and Library > Recently played (changed)** came out empty
-- The screenshot for **Settings > Home and Library > Carry on. Pick up where you left off on another phone or tablet (changed)** came out empty
-- The screenshot for **Settings > Home and Library > Carry on (changed)** came out empty
-- The screenshot for **Settings > Streaming and downloads** came out empty
-- The screenshot for **Settings > Streaming and downloads > Offline mode (changed)** came out empty
-- The screenshot for **Settings > Streaming and downloads > On Wi-Fi, Original** came out empty
-- The screenshot for **Settings > Streaming and downloads > On mobile data, 192 kbps** came out empty
-- The screenshot for **Settings > Streaming and downloads > Downloads, Original** came out empty
-- The screenshot for **Settings > Streaming and downloads > Download only on Wi-Fi (changed)** came out empty
-- The screenshot for **Settings > Streaming and downloads > Smart downloads (changed)** came out empty
-- The screenshot for **Settings > Streaming and downloads > Space used, 0 MB · 0 songs (changed)** came out empty
-- The screenshot for **Settings > Sound** came out empty
-- The screenshot for **Settings > Sound > Equaliser (changed)** came out empty
-- The screenshot for **Settings > Sound > This phone, Flat** came out empty
-- The screenshot for **Settings > Sound > Crossfade, Off** came out empty
-- The screenshot for **Settings > Sound > Volume levelling, By album (changed)** came out empty
-- The screenshot for **Settings > Sound > Play when headphones connect (changed)** came out empty
-- The screenshot for **Settings > Sound > Keep the screen on with lyrics (changed)** came out empty
-- The screenshot for **Settings > Speakers and Music Assistant** came out empty
-- The screenshot for **Settings > Speakers and Music Assistant > Play on a speaker (changed)** came out empty
-- The screenshot for **Settings > Speakers and Music Assistant > Use your household's (changed)** came out empty
-- The screenshot for **Settings > Speakers and Music Assistant > Address (changed)** came out empty
-- The screenshot for **Settings > Speakers and Music Assistant > Token, Not set (changed)** came out empty
-- The screenshot for **Settings > Listen (changed)** came out empty
-- The screenshot for **Settings > Make it yours** came out empty
-- The screenshot for **Settings > Make it yours > Add Listen to quick settings (changed)** came out empty
-- The screenshot for **Settings > Make it yours > Widget style, Match the app (changed)** came out empty
-- The screenshot for **Settings > Make it yours > Theme, True black (changed)** came out empty
-- The screenshot for **Settings > Make it yours > App colour (changed)** came out empty
-- The screenshot for **Settings > About** came out empty
-- The screenshot for **Settings > About > App version, 0.21.0 (changed)** came out empty
-- The screenshot for **Settings > About > Core version, 0.21.0 (changed)** came out empty
 - The screenshot for **dark (true black): first open 1** came out empty
-- The screenshot for **dark (true black): main screen** came out empty
-- The screenshot for **dark (true black): tab Home** came out empty
-- The screenshot for **dark (true black): tab Search** came out empty
-- The screenshot for **dark (true black): tab Library** came out empty
-- The screenshot for **dark (true black): tab Library: Liked songs** came out empty
-- The screenshot for **dark (true black): tab Library: Liked songs > More (changed)** came out empty
-- The screenshot for **dark (true black): tab Discover** came out empty
-- The screenshot for **dark (true black): top bar Listen** came out empty
-- The screenshot for **dark (true black): top bar Your listening story** came out empty
-- The screenshot for **dark (true black): top bar New releases** came out empty
-- The screenshot for **dark (true black): settings** came out empty
-- The screenshot for **Settings > Plenty Connect** came out empty
-- The screenshot for **Settings > Other ways to sync** came out empty
-- The screenshot for **Settings > Your data** came out empty
-- The screenshot for **Settings > Backups** came out empty
-- The screenshot for **Settings > Recycle bin** came out empty
-- The screenshot for **Settings > Music sources** came out empty
-- The screenshot for **Settings > Home and Library** came out empty
-- The screenshot for **Settings > Streaming and downloads** came out empty
-- The screenshot for **Settings > Sound** came out empty
-- The screenshot for **Settings > Speakers and Music Assistant** came out empty
-- The screenshot for **Settings > Listen (changed)** came out empty
-- The screenshot for **Settings > Make it yours** came out empty
 Screen: normal, 1080x2400, text 1x
 
 
@@ -109,6 +13,8 @@ Screen: normal, 1080x2400, text 1x
 
 ![light: first open 1](shots/001-light-first-open-1.png)  
 light: first open 1
+
+- test data from tools/screens_seed.sh: added
 
 ![light: main screen](shots/002-light-main-screen.png)  
 light: main screen
@@ -467,10 +373,10 @@ Settings > About
 ![Settings > About > App version, 0.21.0 (changed)](shots/074-settings-about-app-version-0-21-0-changed.png)  
 Settings > About > App version, 0.21.0 (changed)
 
-- Settings > About > Core version, 0.21.0: changed something on the page
+- Settings > About > Core version, 0.23.0: changed something on the page
 
-![Settings > About > Core version, 0.21.0 (changed)](shots/075-settings-about-core-version-0-21-0-changed.png)  
-Settings > About > Core version, 0.21.0 (changed)
+![Settings > About > Core version, 0.23.0 (changed)](shots/075-settings-about-core-version-0-23-0-changed.png)  
+Settings > About > Core version, 0.23.0 (changed)
 
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 
@@ -484,6 +390,8 @@ Settings > About > Core version, 0.21.0 (changed)
 
 ![dark (true black): first open 1](shots/076-dark-true-black-first-open-1.png)  
 dark (true black): first open 1
+
+- test data from tools/screens_seed.sh: added
 
 ![dark (true black): main screen](shots/077-dark-true-black-main-screen.png)  
 dark (true black): main screen
