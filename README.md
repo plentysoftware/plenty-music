@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/plentysoftware/plenty-music/releases/latest"><img alt="Download the APK from GitHub" src="docs/badge-download-apk.svg" height="54"></a>
+  <a href="https://github.com/plentysoftware/plenty-music/releases"><img alt="Download the APK from GitHub" src="docs/badge-download-apk.svg" height="54"></a>
   <a href="https://plentysoftware.org/apps/music/#install"><img alt="Get it on F-Droid from the Plenty Apps repo" src="docs/badge-fdroid.svg" height="54"></a>
   <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/plentysoftware/plenty-music"><img alt="Get it on Obtainium" src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="62"></a>
 </p>
@@ -82,7 +82,7 @@ Plenty Music plays your own music library from Jellyfin, Emby, Navidrome or any 
 |---|---|
 | **F-Droid** (recommended) | Add the Plenty Apps repo: on your phone, open [https://plentysoftware.org/apps/music/](https://plentysoftware.org/apps/music/) and tap **Add the Plenty Apps repo**, or in F-Droid go to Settings → Repositories → + and paste the link below. Then search for Plenty Music. |
 | **Obtainium** | [Add Plenty Music to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/plentysoftware/plenty-music), or add `https://github.com/plentysoftware/plenty-music`. |
-| **APK** | Download it from [Releases](https://github.com/plentysoftware/plenty-music/releases/latest). |
+| **APK** | Download it from [Releases](https://github.com/plentysoftware/plenty-music/releases). |
 
 ```
 https://apps.plentysoftware.org/repo?fingerprint=DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87
@@ -101,7 +101,7 @@ real thing (SHA-256):
 <details>
 <summary><b>Which servers does it work with?</b></summary>
 
-Jellyfin, Emby, Navidrome and any Subsonic server, SMB and WebDAV folders (like a NAS), and the music on your phone, all merged into one library with no doubles. Add each one as a source in the app.
+Jellyfin, Emby, Navidrome and any Subsonic server, WebDAV folders (like a NAS), and the music on your phone (SMB folders come in a later version), all merged into one library with no doubles. Add each one as a source in the app.
 
 </details>
 
@@ -422,7 +422,7 @@ cargo test --workspace
 - [Symphonia](https://github.com/pdeljanov/Symphonia) (MPL-2.0): reading songs on the phone.
 - [LRCLIB](https://lrclib.net/): lyrics. [MusicBrainz](https://musicbrainz.org/): new releases.
 
-And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): [every one, with its licence](https://plentysoftware.org/apps/credits/).
+Every library it uses, with its licence: [the credits page](https://plentysoftware.org/apps/credits/).
 
 ## Privacy
 
