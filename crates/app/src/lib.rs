@@ -18,7 +18,7 @@ use music_logic::phone::{Period, Phone};
 use music_logic::player::{Player, SLEEP_CHOICES};
 use music_logic::views::{self, Row as VRow, Tile as VTile};
 use music_logic::{count, fill, pages, w, ACCENT, BAR};
-use plenty_shell::media::{Item, NowPlaying};
+use plenty_shell::playing::{Item, NowPlaying};
 use plenty_sync::http::Http;
 use plenty_ui::settings::{Page, Value};
 use plenty_ui::shared::{Ctx, Nav, Shared, Tapped};
@@ -91,7 +91,7 @@ pub trait AppPhone: Phone {
     /// Stops the media service.
     fn media_stop(&self) {}
     /// Android's media library.
-    fn phone_songs(&self) -> Vec<plenty_shell::media::PhoneSong> {
+    fn phone_songs(&self) -> Vec<plenty_shell::playing::PhoneSong> {
         Vec::new()
     }
     /// Asks the home screen to place a widget; false when it can't.

@@ -64,7 +64,7 @@ pub fn fetch(
     a: &Account,
     phone: &dyn Phone,
     n: &Net<'_>,
-    phone_songs: &dyn Fn() -> Vec<plenty_shell::media::PhoneSong>,
+    phone_songs: &dyn Fn() -> Vec<plenty_shell::playing::PhoneSong>,
 ) -> Result<(Snapshot, Vec<String>), String> {
     let now = phone.now();
     let mut snap = Snapshot {
@@ -279,7 +279,7 @@ pub fn refresh(
     phone: &dyn Phone,
     n: &Net<'_>,
     id: &str,
-    phone_songs: &dyn Fn() -> Vec<plenty_shell::media::PhoneSong>,
+    phone_songs: &dyn Fn() -> Vec<plenty_shell::playing::PhoneSong>,
 ) -> Result<(), String> {
     let Some(a) = k.account(id).cloned() else {
         return Ok(());
@@ -655,7 +655,7 @@ mod tests {
         };
         let songs = || {
             vec![
-                plenty_shell::media::PhoneSong {
+                plenty_shell::playing::PhoneSong {
                     id: "5".into(),
                     title: "Song".into(),
                     artist: "Sam".into(),
@@ -665,7 +665,7 @@ mod tests {
                     uri: "content://x/5".into(),
                     ..Default::default()
                 },
-                plenty_shell::media::PhoneSong {
+                plenty_shell::playing::PhoneSong {
                     id: "6".into(),
                     name: "x.ape".into(),
                     ..Default::default()
