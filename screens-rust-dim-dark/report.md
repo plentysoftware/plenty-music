@@ -3,29 +3,6 @@
 ## Problems
 
 - The screenshot for **dark (not true black): first open 1** came out empty
-- The screenshot for **dark (not true black): main screen** came out empty
-- The screenshot for **dark (not true black): tab Home** came out empty
-- The screenshot for **dark (not true black): tab Search** came out empty
-- The screenshot for **dark (not true black): tab Library** came out empty
-- The screenshot for **dark (not true black): tab Library: Liked songs** came out empty
-- The screenshot for **dark (not true black): tab Library: Liked songs > More (changed)** came out empty
-- The screenshot for **dark (not true black): tab Discover** came out empty
-- The screenshot for **dark (not true black): top bar Listen** came out empty
-- The screenshot for **dark (not true black): top bar Your listening story** came out empty
-- The screenshot for **dark (not true black): top bar New releases** came out empty
-- The screenshot for **dark (not true black): settings** came out empty
-- The screenshot for **Settings > Plenty Connect** came out empty
-- The screenshot for **Settings > Other ways to sync** came out empty
-- The screenshot for **Settings > Your data** came out empty
-- The screenshot for **Settings > Backups** came out empty
-- The screenshot for **Settings > Recycle bin** came out empty
-- The screenshot for **Settings > Music sources** came out empty
-- The screenshot for **Settings > Home and Library** came out empty
-- The screenshot for **Settings > Streaming and downloads** came out empty
-- The screenshot for **Settings > Sound** came out empty
-- The screenshot for **Settings > Speakers and Music Assistant** came out empty
-- The screenshot for **Settings > Listen (changed)** came out empty
-- The screenshot for **Settings > Make it yours** came out empty
 Screen: dim-dark, 1080x2400, text 1x
 
 
@@ -34,6 +11,8 @@ Screen: dim-dark, 1080x2400, text 1x
 
 ![dark (not true black): first open 1](shots/001-dark-not-true-black-first-open-1.png)  
 dark (not true black): first open 1
+
+- test data from tools/screens_seed.sh: added
 
 ![dark (not true black): main screen](shots/002-dark-not-true-black-main-screen.png)  
 dark (not true black): main screen
