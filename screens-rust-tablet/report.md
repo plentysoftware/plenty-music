@@ -3,49 +3,8 @@
 ## Problems
 
 - The screenshot for **light: first open 1** came out empty
-- The screenshot for **light: main screen** came out empty
-- The screenshot for **light: tab Home** came out empty
-- The screenshot for **light: tab Search** came out empty
-- The screenshot for **light: tab Library** came out empty
-- The screenshot for **light: tab Discover** came out empty
-- The screenshot for **light: top bar Listen** came out empty
-- The screenshot for **light: top bar Your listening story** came out empty
-- The screenshot for **light: top bar New releases** came out empty
-- The screenshot for **light: settings** came out empty
-- The screenshot for **Settings > Plenty Connect** came out empty
-- The screenshot for **Settings > Plenty Connect > Paste a join link (changed)** came out empty
-- The screenshot for **Settings > Other ways to sync** came out empty
-- The screenshot for **Settings > Other ways to sync > Sync with another device, Off** came out empty
-- The screenshot for **Settings > Your data** came out empty
-- The screenshot for **Settings > Your data > Choose what to export (changed)** came out empty
-- The screenshot for **Settings > Your data > Choose what to import (changed)** came out empty
-- The screenshot for **Settings > Your data > Transfer between devices (changed)** came out empty
-- The screenshot for **Settings > Your data > What's stored (changed)** came out empty
 - The screenshot for **dark (true black): first open 1** came out empty
-- The screenshot for **dark (true black): main screen** came out empty
-- The screenshot for **dark (true black): tab Home** came out empty
-- The screenshot for **dark (true black): tab Search** came out empty
-- The screenshot for **dark (true black): tab Library** came out empty
-- The screenshot for **dark (true black): tab Discover** came out empty
-- The screenshot for **dark (true black): top bar Listen** came out empty
-- The screenshot for **dark (true black): top bar Your listening story** came out empty
-- The screenshot for **dark (true black): top bar New releases** came out empty
-- The screenshot for **dark (true black): settings** came out empty
-- The screenshot for **Settings > Plenty Connect** came out empty
-- The screenshot for **Settings > Other ways to sync** came out empty
-- The screenshot for **Settings > Your data** came out empty
-- The screenshot for **Settings > Backups** came out empty
-- The screenshot for **Settings > Recycle bin** came out empty
-- The screenshot for **Settings > Music sources** came out empty
-- The screenshot for **Settings > Home and Library** came out empty
-- The screenshot for **Settings > Streaming and downloads** came out empty
-- The screenshot for **Settings > Sound** came out empty
-- The screenshot for **Settings > Speakers and Music Assistant** came out empty
-- The screenshot for **Settings > In the car** came out empty
-- The screenshot for **Settings > Listen** came out empty
-- The screenshot for **Settings > Requests** came out empty
 - Nothing happened after tapping **Settings > Notifications**
-- The screenshot for **Settings > Make it yours** came out empty
 Screen: tablet, 1600x2560, text 1x
 
 
@@ -54,6 +13,8 @@ Screen: tablet, 1600x2560, text 1x
 
 ![light: first open 1](shots/001-light-first-open-1.png)  
 light: first open 1
+
+- test data from tools/screens_seed.sh: added
 
 ![light: main screen](shots/002-light-main-screen.png)  
 light: main screen
@@ -138,6 +99,8 @@ Settings > Your data > What's stored (changed)
 
 ![dark (true black): first open 1](shots/021-dark-true-black-first-open-1.png)  
 dark (true black): first open 1
+
+- test data from tools/screens_seed.sh: added
 
 ![dark (true black): main screen](shots/022-dark-true-black-main-screen.png)  
 dark (true black): main screen
