@@ -8,7 +8,7 @@ use std::sync::{Arc, Mutex, OnceLock};
 
 use music_logic::keep::Kept;
 use music_logic::phone::Phone;
-use plenty_shell::media::{Event, NowPlaying};
+use plenty_shell::playing::{Event, NowPlaying};
 use plenty_shell::phone::Phone as ShellPhone;
 use plenty_sync::calendar_bridge::Zone as _;
 use plenty_sync::http::Http;
@@ -126,7 +126,7 @@ impl Phone for Android<'_> {
         plenty_shell::phone::device_name(self.0)
     }
     fn output(&self) -> String {
-        plenty_shell::media::output(self.0)
+        plenty_shell::playing::output(self.0)
     }
     fn log(&self, line: &str) {
         self.0.log(line);
@@ -281,15 +281,15 @@ impl crate::AppPhone for Android<'static> {
         let _ = plenty_shell::permission::ask(self.0, &[p]);
     }
     fn media(&self, now: &NowPlaying, cover: Option<&[u8]>) {
-        if let Err(e) = plenty_shell::media::update(self.0, now, cover) {
+        if let Err(e) = plenty_shell::playing::update(self.0, now, cover) {
             self.0.log(&format!("media session: {} words", e.len()));
         }
     }
     fn media_stop(&self) {
-        plenty_shell::media::stop(self.0);
+        plenty_shell::playing::stop(self.0);
     }
-    fn phone_songs(&self) -> Vec<plenty_shell::media::PhoneSong> {
-        plenty_shell::media::phone_songs(self.0)
+    fn phone_songs(&self) -> Vec<plenty_shell::playing::PhoneSong> {
+        plenty_shell::playing::phone_songs(self.0)
     }
     fn android(&self) -> String {
         format!("API {}", plenty_shell::phone::sdk(self.0))
@@ -434,18 +434,18 @@ fn media_hook(event: &Event, p: &ShellPhone) -> Option<String> {
     match event {
         Event::Browse(id) => {
             let k = kept_for_auto(&phone)?;
-            Some(plenty_shell::media::items_json(&crate::media_items(
+            Some(plenty_shell::playing::items_json(&crate::media_items(
                 &k, &phone, id,
             )))
         }
         Event::Find(q) => {
             let k = kept_for_auto(&phone)?;
             let r = music::library::search(&k.merged(None), q);
-            let items: Vec<plenty_shell::media::Item> = r
+            let items: Vec<plenty_shell::playing::Item> = r
                 .tracks
                 .iter()
                 .take(20)
-                .map(|t| plenty_shell::media::Item {
+                .map(|t| plenty_shell::playing::Item {
                     id: format!("song:{}", t.key()),
                     title: t.title.clone(),
                     sub: t.artist.clone(),
@@ -453,7 +453,7 @@ fn media_hook(event: &Event, p: &ShellPhone) -> Option<String> {
                     ..Default::default()
                 })
                 .collect();
-            Some(plenty_shell::media::items_json(&items))
+            Some(plenty_shell::playing::items_json(&items))
         }
         Event::WakeChoices => {
             let k = Kept::load(&phone.app_dir()?, &phone);
@@ -968,7 +968,7 @@ impl plenty_player::deck::Speaker for Speaker {
         self.out.rate()
     }
     fn start(&mut self) -> Result<(), String> {
-        // audio focus and unplugging are the media service's (PlentyMedia), asked for when it shows playing
+        // audio focus and unplugging are the media service's (PlentyPlaying), asked for when it shows playing
         self.out.start()
     }
     fn pause(&mut self) -> Result<(), String> {
@@ -1121,7 +1121,7 @@ fn head_run(job: HeadJob) {
         let _ = h.k.save_queue(&h.player.save());
         crate::sound::follow(&h.k, &h.player, &phone, &h_http, false);
         let now = h.player.now_playing(&h.k);
-        let _ = plenty_shell::media::update(bg, &now, None);
+        let _ = plenty_shell::playing::update(bg, &now, None);
         crate::PLAYING.store(h.player.playing, std::sync::atomic::Ordering::Relaxed);
         let _ = plenty_shell::widget::refresh_all(bg);
     }

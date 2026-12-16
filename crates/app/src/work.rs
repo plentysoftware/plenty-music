@@ -472,8 +472,8 @@ pub fn tick(win: &MusicWindow, st: &mut Ui) {
 }
 
 /// The media session's buttons and Android Auto's choices, on the screen's thread.
-pub fn media_event(ev: &plenty_shell::media::Event) {
-    use plenty_shell::media::Event;
+pub fn media_event(ev: &plenty_shell::playing::Event) {
+    use plenty_shell::playing::Event;
     let ev = ev.clone();
     HERE.with(|h| {
         let Some((weak, st)) = h.borrow().clone() else {

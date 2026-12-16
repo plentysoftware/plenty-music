@@ -80,7 +80,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
-        <!-- what's playing: 0.20.4's service name, plenty-shell's PlentyMedia inside (Android's own media session and
+        <!-- what's playing: 0.20.4's service name, plenty-shell's PlentyPlaying inside (Android's own media session and
              MediaBrowserService), so Android Auto, Bluetooth and the lock screen find the same app -->
         <service android:name="org.plentysoftware.music.player.PlaybackService" android:exported="true"
             android:foregroundServiceType="mediaPlayback">

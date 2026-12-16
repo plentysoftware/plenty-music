@@ -8,7 +8,7 @@ use music::plays::Play;
 use music::queue::{Queue, Repeat, Saved};
 use plenty_player::engine::SongInfo;
 use plenty_player::eq::levelling_db;
-use plenty_shell::media::{Item, NowPlaying};
+use plenty_shell::playing::{Item, NowPlaying};
 
 use crate::keep::Kept;
 use crate::phone::Phone;
