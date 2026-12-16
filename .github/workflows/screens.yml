@@ -3,13 +3,15 @@ name: Screens
 # settings page and button, in light and dark, with large text, on a small phone, a tablet, sideways and dark without
 # true black. The shared workflow sets each screen itself (PLENTY_SCREEN_VARIANT) and checks it took. Screenshots and
 # reports go to the ci-results branch ("screens", "screens-<variant>"; on a work branch "screens-<branch>..."). Runs on
-# every push to main and to the round's work branches (p2-..., p3-...), or by hand.
+# every push to main, rust and the round's work branches (p2-..., p3-...), or by hand. After first open,
+# tools/screens_seed.sh has the made-up person allow screenshots (a new install hides itself from them until asked),
+# so the pictures show the app; a broken seed fails the check.
 # From 0.21.0 the app is the Rust one: android/'s :app:checkDebug (and :app:checkRelease) builds the Rust library for
 # the emulator first (tools/build-rust.sh), so the shared check's one Gradle task builds the Rust app.
 on:
   workflow_dispatch:
   push:
-    branches: [main, 'p2-*', 'p3-*']
+    branches: [main, rust, 'p2-*', 'p3-*']
 concurrency:
   group: screens-${{ github.ref }}
   cancel-in-progress: true
@@ -25,4 +27,5 @@ jobs:
       release-build: ':app:checkRelease'
       release-apk: 'android/app/build/outputs/apk/release'
       variants: '["normal", "large-text", "small-phone", "tablet", "sideways", "dim-dark"]'
+      seed: tools/screens_seed.sh
       name: ${{ github.ref_name == 'main' && 'screens' || format('screens-{0}', github.ref_name) }}
