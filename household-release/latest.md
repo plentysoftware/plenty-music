@@ -1,9 +1,9 @@
 # household-release: success
 
-- commit: 310c2f0b31a332ff2730874c2a6eba15b62e36ba
+- commit: 39b0caa6864fccb862314216fa7b6fbf93fb3fdb
 - ref: main
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/49688726700
-- time: 2026-12-16T01:27:08Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/49732018807
+- time: 2026-12-16T07:36:10Z
 
 ## Errors
 ```
@@ -65,8 +65,8 @@ w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/
 > Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
 > Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
 > Task :plenty-apps:commons:compressReleaseJavaRes
-> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 > Task :plenty-apps:commons:bundleLibCompileToJarRelease
+> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 
 > Task :app:compileFossReleaseKotlin
 w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:114:19 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
@@ -88,7 +88,7 @@ w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797383169079.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797405306946.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -98,7 +98,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 9s
+BUILD SUCCESSFUL in 3m
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -127,7 +127,7 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:gbPaz5nz6L_jOc8Xmg01JK-EPX9-9lXsvWG9jbfIbPJOv578umsnVJHP-DpCzABeNOrNwwkx", "dev_O7qVOS5D.", "on", null]], "records": {}}
-- uninstalled and installed again: {"devices": [["s1:gbPaz5nz6L_jOc8Xmg01JK-EPX9-9lXsvWG9jbfIbPJOv578umsnVJHP-DpCzABeNOrNwwkx", "dev_O7qVOS5D.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:yZe-NKfznw_SgXz2-P4dA6MfvUUdYhKKhjhweA2_zW07O28GSNii5QRH6nJOEQEsxfTaOGb9", "dev_dCVVPC5e.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:yZe-NKfznw_SgXz2-P4dA6MfvUUdYhKKhjhweA2_zW07O28GSNii5QRH6nJOEQEsxfTaOGb9", "dev_dCVVPC5e.", "on", null]], "records": {}}
 32 problems
 ```
