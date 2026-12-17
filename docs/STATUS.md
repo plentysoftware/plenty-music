@@ -1,5 +1,10 @@
 # Plenty Music: status
 
+## Alignment round (18 Dec, on `rust`, goes out with 0.22.0)
+
+- No row shows "That isn't ready in this test build yet." any more: Music Assistant's Forget works (the token and address cleared); Add from Plenty Connect, Chosen playlists (Smart downloads) and the custom equaliser's page are hidden until built; Space used only shows the size.
+- 746ffd2: Build 50074630284, Screens 50074631090 green.
+
 ## Version
 
 Released: **0.21.0 (beta), rewritten in Rust** (16 Dec 2026, `v0.21.0 at 310c2f0`), on `main` and `rust`, VERSION_CODE 10 (APKs 101, 102, 103), on **Plenty Core 0.23.0** (b0e71d0, Music's pieces released; the shell's what's-playing piece is `playing` / `PlentyPlaying`). Before it: 0.20.4 (beta), Kotlin. Part B on the Pixel done (16 Dec).
