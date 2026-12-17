@@ -34,6 +34,7 @@ Released: **0.21.0 (beta), rewritten in Rust** (16 Dec 2026, `v0.21.0 at 310c2f0
 - 16 Dec (Pixel): Privacy › Going online lists what Music reaches (your servers, MusicBrainz, Cover Art Archive, LRCLIB, Odesli, Shazam while Listen runs, Plenty Connect once joined).
 - 16 Dec: audio "duck" (a short sound) doesn't lower Music to 20% yet: Android's own ducking applies. A call or another app pauses and carries on after.
 - 16 Dec: the old Kotlin app/ removed (Declan); main gets it at the next release, when Build checks it. The root settings.gradle.kts, build.gradle.kts and gradle/libs.versions.toml went with it (the Rust build uses android/'s own); gradlew, gradle/wrapper and gradle.properties stay.
+- 17 Dec, Declan ("all yes"): **every app's backup carries the bin.** The Export everything file a backup (and Move to a new phone) writes gains a top-level `bin` list (deleted song finds and playlists, as music-app.json keeps them), which 0.20.4 passes over; bringing it in puts each back in the bin with its deletion time (not ones here already, nor ones 30 days old), and a find waiting in this phone's bin is no longer brought back live. Also: Screens pictures keep showing the app already set up for first open; the privacy round's design calls are accepted as in Plenty Core's STATUS.
 
 ## Held (waiting for Declan's go)
 
