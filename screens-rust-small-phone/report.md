@@ -3,6 +3,7 @@
 ## Problems
 
 - The screenshot for **light: first open 1** came out empty
+- Nothing happened after tapping **Settings > Speakers and Music Assistant > Play on a speaker**
 - The screenshot for **dark (true black): first open 1** came out empty
 Screen: small-phone, 720x1280, text 1x
 
@@ -167,67 +168,64 @@ Settings > Speakers and Music Assistant
 
 - Settings > Speakers and Music Assistant: opened a new screen
 
-- Settings > Speakers and Music Assistant > Play on a speaker: changed something on the page
-
-![Settings > Speakers and Music Assistant > Play on a speaker (changed)](shots/036-settings-speakers-and-music-assistant-play-on-a-speaker-chan.png)  
-Settings > Speakers and Music Assistant > Play on a speaker (changed)
+- Settings > Speakers and Music Assistant > Play on a speaker: **nothing happened**
 
 - Settings > Speakers and Music Assistant > Use your household's: changed something on the page
 
-![Settings > Speakers and Music Assistant > Use your household's (changed)](shots/037-settings-speakers-and-music-assistant-use-your-household-s-c.png)  
+![Settings > Speakers and Music Assistant > Use your household's (changed)](shots/036-settings-speakers-and-music-assistant-use-your-household-s-c.png)  
 Settings > Speakers and Music Assistant > Use your household's (changed)
 
 - Settings > Speakers and Music Assistant > Address: changed something on the page
 
-![Settings > Speakers and Music Assistant > Address (changed)](shots/038-settings-speakers-and-music-assistant-address-changed.png)  
+![Settings > Speakers and Music Assistant > Address (changed)](shots/037-settings-speakers-and-music-assistant-address-changed.png)  
 Settings > Speakers and Music Assistant > Address (changed)
 
 - Settings > Speakers and Music Assistant > Token, Not set: changed something on the page
 
-![Settings > Speakers and Music Assistant > Token, Not set (changed)](shots/039-settings-speakers-and-music-assistant-token-not-set-changed.png)  
+![Settings > Speakers and Music Assistant > Token, Not set (changed)](shots/038-settings-speakers-and-music-assistant-token-not-set-changed.png)  
 Settings > Speakers and Music Assistant > Token, Not set (changed)
 
-![Settings > Listen](shots/040-settings-listen.png)  
+![Settings > Listen](shots/039-settings-listen.png)  
 Settings > Listen
 
 - Settings > Listen: opened a new screen
 
-![Settings > Listen > Plenty Connect](shots/041-settings-listen-plenty-connect.png)  
+![Settings > Listen > Plenty Connect](shots/040-settings-listen-plenty-connect.png)  
 Settings > Listen > Plenty Connect
 
 - Settings > Listen > Plenty Connect: opened a new screen
 
-![Settings > Listen > Other ways to sync](shots/042-settings-listen-other-ways-to-sync.png)  
+![Settings > Listen > Other ways to sync](shots/041-settings-listen-other-ways-to-sync.png)  
 Settings > Listen > Other ways to sync
 
 - Settings > Listen > Other ways to sync: opened a new screen
 
-![Settings > Listen > Your data](shots/043-settings-listen-your-data.png)  
+![Settings > Listen > Your data](shots/042-settings-listen-your-data.png)  
 Settings > Listen > Your data
 
 - Settings > Listen > Your data: opened a new screen
 
-![Settings > Listen > Backups](shots/044-settings-listen-backups.png)  
+![Settings > Listen > Backups](shots/043-settings-listen-backups.png)  
 Settings > Listen > Backups
 
 - Settings > Listen > Backups: opened a new screen
 
-![Settings > Listen > Recycle bin](shots/045-settings-listen-recycle-bin.png)  
+![Settings > Listen > Recycle bin](shots/044-settings-listen-recycle-bin.png)  
 Settings > Listen > Recycle bin
 
 - Settings > Listen > Recycle bin: opened a new screen
 
-![Settings > Listen > Music sources](shots/046-settings-listen-music-sources.png)  
+![Settings > Listen > Music sources](shots/045-settings-listen-music-sources.png)  
 Settings > Listen > Music sources
 
 - Settings > Listen > Music sources: opened a new screen
 
 - Settings > Listen > Sound: changed something on the page
 
-![Settings > Listen > Sound (changed)](shots/047-settings-listen-sound-changed.png)  
+![Settings > Listen > Sound (changed)](shots/046-settings-listen-sound-changed.png)  
 Settings > Listen > Sound (changed)
 
-![Settings > Listen > Speakers and Music Assistant](shots/048-settings-listen-speakers-and-music-assistant.png)  
+![Settings > Listen > Speakers and Music Assistant](shots/047-settings-listen-speakers-and-music-assistant.png)  
 Settings > Listen > Speakers and Music Assistant
 
 - Settings > Listen > Speakers and Music Assistant: opened a new screen
@@ -236,87 +234,87 @@ Settings > Listen > Speakers and Music Assistant
 ## dark (true black)
 
 
-![dark (true black): first open 1](shots/049-dark-true-black-first-open-1.png)  
+![dark (true black): first open 1](shots/048-dark-true-black-first-open-1.png)  
 dark (true black): first open 1
 
 - test data from tools/screens_seed.sh: added
 
-![dark (true black): main screen](shots/050-dark-true-black-main-screen.png)  
+![dark (true black): main screen](shots/049-dark-true-black-main-screen.png)  
 dark (true black): main screen
 
-![dark (true black): tab Home](shots/051-dark-true-black-tab-home.png)  
+![dark (true black): tab Home](shots/050-dark-true-black-tab-home.png)  
 dark (true black): tab Home
 
-![dark (true black): tab Search](shots/052-dark-true-black-tab-search.png)  
+![dark (true black): tab Search](shots/051-dark-true-black-tab-search.png)  
 dark (true black): tab Search
 
-![dark (true black): tab Library](shots/053-dark-true-black-tab-library.png)  
+![dark (true black): tab Library](shots/052-dark-true-black-tab-library.png)  
 dark (true black): tab Library
 
-![dark (true black): tab Library: Liked songs](shots/054-dark-true-black-tab-library-liked-songs.png)  
+![dark (true black): tab Library: Liked songs](shots/053-dark-true-black-tab-library-liked-songs.png)  
 dark (true black): tab Library: Liked songs
 
 - dark (true black): tab Library: opened Liked songs
 
-![dark (true black): tab Library: Liked songs > More (changed)](shots/055-dark-true-black-tab-library-liked-songs-more-changed.png)  
+![dark (true black): tab Library: Liked songs > More (changed)](shots/054-dark-true-black-tab-library-liked-songs-more-changed.png)  
 dark (true black): tab Library: Liked songs > More (changed)
 
-![dark (true black): tab Discover](shots/056-dark-true-black-tab-discover.png)  
+![dark (true black): tab Discover](shots/055-dark-true-black-tab-discover.png)  
 dark (true black): tab Discover
 
-![dark (true black): top bar Listen](shots/057-dark-true-black-top-bar-listen.png)  
+![dark (true black): top bar Listen](shots/056-dark-true-black-top-bar-listen.png)  
 dark (true black): top bar Listen
 
-![dark (true black): top bar Your listening story](shots/058-dark-true-black-top-bar-your-listening-story.png)  
+![dark (true black): top bar Your listening story](shots/057-dark-true-black-top-bar-your-listening-story.png)  
 dark (true black): top bar Your listening story
 
-![dark (true black): top bar New releases](shots/059-dark-true-black-top-bar-new-releases.png)  
+![dark (true black): top bar New releases](shots/058-dark-true-black-top-bar-new-releases.png)  
 dark (true black): top bar New releases
 
-![dark (true black): settings](shots/060-dark-true-black-settings.png)  
+![dark (true black): settings](shots/059-dark-true-black-settings.png)  
 dark (true black): settings
 
-![Settings > Plenty Connect](shots/061-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/060-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen
 
-![Settings > Other ways to sync](shots/062-settings-other-ways-to-sync.png)  
+![Settings > Other ways to sync](shots/061-settings-other-ways-to-sync.png)  
 Settings > Other ways to sync
 
 - Settings > Other ways to sync: opened a new screen
 
-![Settings > Your data](shots/063-settings-your-data.png)  
+![Settings > Your data](shots/062-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen
 
-![Settings > Backups](shots/064-settings-backups.png)  
+![Settings > Backups](shots/063-settings-backups.png)  
 Settings > Backups
 
 - Settings > Backups: opened a new screen
 
-![Settings > Recycle bin](shots/065-settings-recycle-bin.png)  
+![Settings > Recycle bin](shots/064-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen
 
-![Settings > Music sources](shots/066-settings-music-sources.png)  
+![Settings > Music sources](shots/065-settings-music-sources.png)  
 Settings > Music sources
 
 - Settings > Music sources: opened a new screen
 
 - Settings > Sound: changed something on the page
 
-![Settings > Sound (changed)](shots/067-settings-sound-changed.png)  
+![Settings > Sound (changed)](shots/066-settings-sound-changed.png)  
 Settings > Sound (changed)
 
-![Settings > Speakers and Music Assistant](shots/068-settings-speakers-and-music-assistant.png)  
+![Settings > Speakers and Music Assistant](shots/067-settings-speakers-and-music-assistant.png)  
 Settings > Speakers and Music Assistant
 
 - Settings > Speakers and Music Assistant: opened a new screen
 
-![Settings > Listen](shots/069-settings-listen.png)  
+![Settings > Listen](shots/068-settings-listen.png)  
 Settings > Listen
 
 - Settings > Listen: opened a new screen
@@ -325,5 +323,5 @@ Settings > Listen
 ## The icon on the home screen
 
 
-![app drawer](shots/070-app-drawer.png)  
+![app drawer](shots/069-app-drawer.png)  
 app drawer
