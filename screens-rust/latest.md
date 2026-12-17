@@ -1,9 +1,9 @@
 # screens-rust: success
 
-- commit: c779777bc1a44407c6c72a411611d97d6421968e
+- commit: 746ffd21fb681894c64dbbd3e9a6e9daacfce50a
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/49951431113
-- time: 2026-12-17T02:12:26Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/50074631090
+- time: 2026-12-17T15:00:04Z
 
 ## Errors
 ```
@@ -18,7 +18,7 @@
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
 > Task :app:checkDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797471393045.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797517350176.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-music/plenty-music/android/build/reports/problems/problems-report.html
 
@@ -28,7 +28,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 1s
+BUILD SUCCESSFUL in 5m 27s
 53 actionable tasks: 53 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: normal, 1080x2400, text 1x
@@ -81,7 +81,7 @@ Screen: normal, 1080x2400, text 1x
 - Settings > Streaming and downloads > Downloads, Original: opened a new screen
 - Settings > Streaming and downloads > Download only on Wi-Fi: changed something on the page
 - Settings > Streaming and downloads > Smart downloads: changed something on the page
-- Settings > Streaming and downloads > Space used, 0 MB · 0 songs: changed something on the page
+- Settings > Streaming and downloads > Space used, 0 MB · 0 songs: **nothing happened**
 - Settings > Sound: opened a new screen
 - Settings > Sound > Equaliser: changed something on the page
 - Settings > Sound > This phone, Flat: opened a new screen
@@ -90,7 +90,7 @@ Screen: normal, 1080x2400, text 1x
 - Settings > Sound > Play when headphones connect: changed something on the page
 - Settings > Sound > Keep the screen on with lyrics: changed something on the page
 - Settings > Speakers and Music Assistant: opened a new screen
-- Settings > Speakers and Music Assistant > Play on a speaker: changed something on the page
+- Settings > Speakers and Music Assistant > Play on a speaker: **nothing happened**
 - Settings > Speakers and Music Assistant > Use your household's: changed something on the page
 - Settings > Speakers and Music Assistant > Address: changed something on the page
 - Settings > Speakers and Music Assistant > Token, Not set: changed something on the page
@@ -129,5 +129,5 @@ Screen: normal, 1080x2400, text 1x
 
 ## The icon on the home screen
 
-3 problems
+5 problems
 ```
