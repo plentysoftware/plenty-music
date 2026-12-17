@@ -1,9 +1,9 @@
 # screens-rust-dim-dark: success
 
-- commit: c779777bc1a44407c6c72a411611d97d6421968e
+- commit: 746ffd21fb681894c64dbbd3e9a6e9daacfce50a
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/49951431113
-- time: 2026-12-17T01:56:59Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/50074631090
+- time: 2026-12-17T14:48:57Z
 
 ## Errors
 ```
@@ -26,12 +26,12 @@
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :shell:generateDebugAssets UP-TO-DATE
 > Task :app:javaPreCompileDebug
-> Task :shell:parseDebugLocalResources
 > Task :shell:mergeDebugAssets
+> Task :shell:parseDebugLocalResources
 > Task :app:parseDebugLocalResources
 > Task :shell:generateDebugRFile
-> Task :app:generateDebugRFile
 > Task :app:mergeDebugAssets
+> Task :app:generateDebugRFile
 > Task :shell:compileDebugKotlin NO-SOURCE
 
 > Task :shell:compileDebugJavaWithJavac
@@ -48,22 +48,23 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:mergeDebugJavaResource
 > Task :app:desugarDebugFileDependencies
 > Task :app:checkDebugDuplicateClasses
+> Task :shell:writeDebugAarMetadata
 > Task :shell:bundleLibRuntimeToDirDebug
 > Task :app:mapDebugSourceSetPaths
-> Task :shell:writeDebugAarMetadata
-> Task :app:compileDebugNavigationResources
 > Task :app:checkDebugAarMetadata
+> Task :app:compileDebugNavigationResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :shell:extractDeepLinksDebug
 > Task :app:mergeDebugResources
 > Task :shell:mapDebugSourceSetPaths
+> Task :shell:compileDebugLibraryResources
 
 > Task :shell:processDebugManifest
 /home/runner/work/plenty-music/plenty-music/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:79:9-80:96 Warning:
 	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:79 to replace other declarations but no other declaration present
 
-> Task :shell:compileDebugLibraryResources
+> Task :app:mergeDebugJniLibFolders
 
 > Task :app:processDebugMainManifest
 /home/runner/work/plenty-music/plenty-music/android/app/src/main/AndroidManifest.xml:25:37-70 Warning:
@@ -73,19 +74,18 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 	uses-permission#android.permission.USE_FINGERPRINT was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
 > Task :app:processDebugManifest
-> Task :app:mergeDebugJniLibFolders
-> Task :app:processDebugManifestForPackage
 > Task :shell:mergeDebugJniLibFolders
 > Task :shell:mergeDebugNativeLibs NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectOnly
-> Task :app:processDebugResources
+> Task :app:processDebugManifestForPackage
 > Task :app:mergeDebugNativeLibs
-> Task :app:dexBuilderDebug
-> Task :app:mergeProjectDexDebug
+> Task :app:processDebugResources
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libplenty_music.so. Run with --info option to learn more.
 
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
 > Task :app:mergeExtDexDebug
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
@@ -95,7 +95,7 @@ Unable to strip the following libraries, packaging them as they are: libplenty_m
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
 > Task :app:checkDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797471393045.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797517350176.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-music/plenty-music/android/build/reports/problems/problems-report.html
 
@@ -105,7 +105,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 1s
+BUILD SUCCESSFUL in 5m 27s
 53 actionable tasks: 53 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: dim-dark, 1080x2400, text 1x
