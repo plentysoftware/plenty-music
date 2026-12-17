@@ -1,9 +1,9 @@
 # screens-rust: success
 
-- commit: dbf0c6db915b3456fa24ae1cf4f11825674a763a
+- commit: c779777bc1a44407c6c72a411611d97d6421968e
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/49894172286
-- time: 2026-12-16T20:50:32Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/49951431113
+- time: 2026-12-17T02:12:26Z
 
 ## Errors
 ```
@@ -18,7 +18,7 @@
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
 > Task :app:checkDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797452044362.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797471393045.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-music/plenty-music/android/build/reports/problems/problems-report.html
 
@@ -28,7 +28,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 6m 11s
+BUILD SUCCESSFUL in 4m 1s
 53 actionable tasks: 53 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: normal, 1080x2400, text 1x
