@@ -1350,7 +1350,14 @@ fn settings_action(win: &MusicWindow, st: &mut Ui, id: &str) {
             "Swipe down twice, tap the pencil, and drag Listen in.",
             true,
         ),
-        _ => say(win, st, &w("mu_part_b"), false),
+        "ma_forget" => {
+            st.k.set_secret(st.phone.as_ref(), "ma_token", "");
+            st.k.prefs.put("ma_url", Val::Text(String::new()));
+            let _ = st.k.save_state();
+            show_settings(win, st);
+        }
+        // Space used only shows how much the downloads take
+        _ => {}
     }
 }
 
@@ -2652,7 +2659,7 @@ fn menu_picked(win: &MusicWindow, st: &mut Ui, what: MenuFor, id: &str) {
                     st.phone.share_text(&t.title, &text);
                 }
             }
-            _ => say(win, st, &w("mu_part_b"), false),
+            _ => {}
         },
         MenuFor::Opened => match id {
             "play_next" => {

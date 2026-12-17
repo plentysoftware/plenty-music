@@ -229,15 +229,7 @@ pub fn page(k: &Kept, phone: &dyn Phone, id: &str, joined: bool) -> Option<Page>
                     )
                 })
                 .collect();
-            if joined {
-                rows.push(make::action(
-                    &w("mu_add_from_connect"),
-                    None,
-                    "add_from_connect",
-                    None,
-                    false,
-                ));
-            }
+            // "Add from Plenty Connect" isn't offered until it's built (it reached "not ready" words)
             rows.push(make::action(
                 &w("mu_add_a_source"),
                 None,
@@ -373,18 +365,7 @@ pub fn page(k: &Kept, phone: &dyn Phone, id: &str, joined: bool) -> Option<Page>
                     k.prefs.on("smart_new"),
                     Some(&w("mu_smart_new_line")),
                 ));
-                let chosen = k.prefs.set("smart_playlists").len();
-                smart.push(make::action(
-                    &w("mu_chosen_playlists"),
-                    None,
-                    "smart_playlists",
-                    Some(&if chosen == 0 {
-                        w("mu_none")
-                    } else {
-                        fill("mu_n_chosen", &[&chosen.to_string()])
-                    }),
-                    false,
-                ));
+                // choosing the playlists isn't offered until its picker is built
                 smart.push(make::toggle(
                     &w("mu_only_wifi"),
                     None,
@@ -513,15 +494,7 @@ pub fn page(k: &Kept, phone: &dyn Phone, id: &str, joined: bool) -> Option<Page>
                 presets,
                 Value::Text(k.prefs.eq_preset(&output)),
             ));
-            if k.prefs.eq_preset(&output) == "Custom" {
-                eq.push(make::action(
-                    &fill("mu_custom_for", &[&output]),
-                    None,
-                    "eq_custom",
-                    None,
-                    false,
-                ));
-            }
+            // the custom equaliser's own page isn't offered until it's built
             make::page(
                 id,
                 &w("mu_sound"),
