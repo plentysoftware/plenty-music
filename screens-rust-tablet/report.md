@@ -5,6 +5,7 @@
 - The screenshot for **light: first open 1** came out empty
 - The screenshot for **dark (true black): first open 1** came out empty
 - Nothing happened after tapping **Settings > Notifications**
+- Nothing happened after tapping **Settings > About**
 Screen: tablet, 1600x2560, text 1x
 
 
@@ -203,7 +204,7 @@ Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen
 
-- Settings > About: opened another app (com.android.chrome)
+- Settings > About: **nothing happened**
 
 - Settings > Plenty Software: opened another app (com.android.chrome)
 
