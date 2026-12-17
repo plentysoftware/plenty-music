@@ -6,10 +6,11 @@
 use std::collections::BTreeMap;
 
 use music::export::{self, Bundle};
-use music::listen;
+use music::listen::{self, Found};
 use music::prefs::{self, Val};
+use serde_json::Value;
 
-use crate::keep::Kept;
+use crate::keep::{Binned, Kept, BIN_DAYS};
 use crate::phone::{self, Phone};
 use crate::{count, fill};
 
@@ -24,6 +25,8 @@ pub struct Ticks {
     pub finds: bool,
     /// Plays.
     pub plays: bool,
+    /// The recycle bin (as `bin`, which 0.20.4 and older builds pass over).
+    pub bin: bool,
 }
 
 impl Default for Ticks {
@@ -33,6 +36,7 @@ impl Default for Ticks {
             settings: true,
             finds: true,
             plays: true,
+            bin: true,
         }
     }
 }
@@ -70,7 +74,15 @@ pub fn export(k: &Kept, phone: &dyn Phone, t: Ticks) -> (String, String) {
             export::file_name(z.year(), z.month(), z.day(), z.hour(), z.minute())
         })
         .unwrap_or_else(|_| "plenty-music.json".into());
-    (name, b.to_text())
+    let mut text = b.to_text();
+    if t.bin && !k.bin.is_empty() {
+        if let Some(Value::Object(mut o)) = music::json::parse(&text) {
+            let bin = k.bin.iter().map(Binned::to_json).collect();
+            o.insert("bin".into(), Value::Array(bin));
+            text = music::json::text(&Value::Object(o));
+        }
+    }
+    (name, text)
 }
 
 /// Brings a file in: the words saying what was added, or why it couldn't.
@@ -105,9 +117,18 @@ pub fn import(k: &mut Kept, phone: &dyn Phone, bytes: &[u8]) -> Result<String, S
         .filter(|f| !f.title.trim().is_empty())
         .take(500)
         .collect();
-    let add = listen::to_merge(&k.finds, &incoming, &[]);
+    // a find waiting in this phone's bin stays there
+    let in_bin: Vec<String> = k
+        .bin
+        .iter()
+        .filter(|b| b.kind == FIND_KIND)
+        .filter_map(|b| b.data.as_object())
+        .map(|o| Found::from_json(o).key())
+        .collect();
+    let add = listen::to_merge(&k.finds, &incoming, &in_bin);
     let finds = add.len();
     k.finds.extend(add);
+    bin_back(k, bytes, phone.now());
     let plays = if k.plays.is_empty() && !b.plays.is_empty() {
         k.plays = b.plays;
         k.save_plays().map_err(|e| e.0)?;
@@ -126,6 +147,44 @@ pub fn import(k: &mut Kept, phone: &dyn Phone, bytes: &[u8]) -> Result<String, S
             &count("mu_plays_n", plays as i64),
         ],
     ))
+}
+
+/// The bin's kind for a song find.
+const FIND_KIND: &str = "music_find";
+
+/// Puts a file's bin entries back in the bin with the time each was deleted, leaving out ones already here (in the
+/// bin, or a find or playlist that's here) and ones that have waited 30 days. A binned thing never comes back as a
+/// live one. Gives back how many went in.
+fn bin_back(k: &mut Kept, bytes: &[u8], now: i64) -> usize {
+    let Some(v) = std::str::from_utf8(bytes).ok().and_then(music::json::parse) else {
+        return 0;
+    };
+    let Some(o) = v.as_object() else {
+        return 0;
+    };
+    let mut added = 0;
+    for b in music::json::objs(o, "bin").map(Binned::from_json) {
+        let here = match b.kind.as_str() {
+            FIND_KIND => k.finds.iter().any(|f| format!("find:{}", f.key()) == b.id),
+            crate::playlists::BIN_KIND => k.libraries.iter().any(|l| {
+                l.playlists
+                    .iter()
+                    .any(|p| format!("playlist:{}", p.key()) == b.id)
+            }),
+            _ => true,
+        };
+        if here
+            || b.id.is_empty()
+            || now - b.at >= BIN_DAYS * 86_400_000
+            || k.bin.iter().any(|x| x.id == b.id)
+        {
+            continue;
+        }
+        k.bin.push(b);
+        added += 1;
+    }
+    k.bin.sort_by_key(|b| std::cmp::Reverse(b.at));
+    added
 }
 
 /// Reset all settings: Music's settings, pins and recent searches back to how they started (sources, downloads,
@@ -204,5 +263,55 @@ mod tests {
         assert_eq!(k2.account("j").unwrap().token, "tok");
         assert!(!k2.offline());
         assert!(import(&mut k2, &phone2, b"#EXTM3U").is_err());
+    }
+
+    #[test]
+    fn the_bin_goes_in_the_backup_and_comes_back_to_the_bin() {
+        let dir = tempfile::tempdir().unwrap();
+        let phone = FakePhone::new(dir.path());
+        let now = phone.now();
+        let mut k = Kept::load(dir.path(), &phone);
+        let find = |title: &str, at: i64| Found {
+            title: title.into(),
+            artist: "Mira Vale".into(),
+            at,
+            by: "Shazam".into(),
+            ..Found::default()
+        };
+        k.finds.push(find("Kept", now - 7_200_000));
+        let gone = find("Binned", now - 3_600_000);
+        k.finds.push(gone.clone());
+        crate::listen::remove(&mut k, &[gone.key()], now - 1000).unwrap();
+        assert_eq!(k.bin.len(), 1);
+        let id = k.bin[0].id.clone();
+        // one that has waited 30 days doesn't come back
+        k.bin.push(Binned {
+            id: "find:old".into(),
+            at: now - BIN_DAYS * 86_400_000,
+            ..k.bin[0].clone()
+        });
+        let (_, text) = export(&k, &phone, Ticks::default());
+        let dir2 = tempfile::tempdir().unwrap();
+        let phone2 = FakePhone::new(dir2.path());
+        let mut k2 = Kept::load(dir2.path(), &phone2);
+        import(&mut k2, &phone2, text.as_bytes()).unwrap();
+        assert_eq!(
+            k2.finds.len(),
+            1,
+            "the live one is live, the binned one isn't"
+        );
+        assert_eq!(k2.finds[0].title, "Kept");
+        let k2 = Kept::load(dir2.path(), &phone2);
+        assert_eq!(k2.bin.len(), 1, "it's back in the bin");
+        assert_eq!(k2.bin[0].id, id);
+        assert_eq!(k2.bin[0].at, now - 1000, "with the same time");
+        // again: nothing new
+        let mut k2 = k2;
+        import(&mut k2, &phone2, text.as_bytes()).unwrap();
+        assert_eq!(k2.bin.len(), 1);
+        assert_eq!(k2.finds.len(), 1);
+        // and it comes back from the bin
+        assert!(crate::listen::restore(&mut k2, &id).unwrap());
+        assert_eq!(k2.finds.len(), 2);
     }
 }

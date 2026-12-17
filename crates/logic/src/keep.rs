@@ -61,6 +61,25 @@ pub struct Binned {
     pub data: Value,
 }
 
+impl Binned {
+    /// From what `music-app.json` (and a backup's `bin`) keeps.
+    pub fn from_json(b: &Obj) -> Binned {
+        Binned {
+            id: json::s(b, "id"),
+            kind: json::s(b, "kind"),
+            title: json::s(b, "title"),
+            line: json::s(b, "line"),
+            at: json::i(b, "at"),
+            data: b.get("data").cloned().unwrap_or(Value::Null),
+        }
+    }
+
+    /// As `music-app.json` (and a backup's `bin`) keeps it.
+    pub fn to_json(&self) -> Value {
+        json!({"id": self.id, "kind": self.kind, "title": self.title, "line": self.line, "at": self.at, "data": self.data})
+    }
+}
+
 /// Everything kept, in memory.
 #[derive(Debug, Clone, Default)]
 pub struct Kept {
@@ -201,16 +220,7 @@ impl Kept {
                 k.taken_over = json::b(o, "takenOver");
                 k.opened = json::b(o, "opened");
                 k.bin_explained = json::b(o, "binExplained");
-                k.bin = json::objs(o, "bin")
-                    .map(|b| Binned {
-                        id: json::s(b, "id"),
-                        kind: json::s(b, "kind"),
-                        title: json::s(b, "title"),
-                        line: json::s(b, "line"),
-                        at: json::i(b, "at"),
-                        data: b.get("data").cloned().unwrap_or(Value::Null),
-                    })
-                    .collect();
+                k.bin = json::objs(o, "bin").map(Binned::from_json).collect();
             }
         }
         if let Some(t) = read(&files.join("accounts.json")) {
@@ -254,11 +264,7 @@ impl Kept {
 
     /// Writes `music-app.json`.
     pub fn save_state(&self) -> Result<(), Problem> {
-        let bin: Vec<Value> = self
-            .bin
-            .iter()
-            .map(|b| json!({"id": b.id, "kind": b.kind, "title": b.title, "line": b.line, "at": b.at, "data": b.data}))
-            .collect();
+        let bin: Vec<Value> = self.bin.iter().map(Binned::to_json).collect();
         let v = Out::new()
             .i("version", 1)
             .v("settings", vals_json(&self.prefs.0))
