@@ -203,6 +203,8 @@ Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen
 
+- Settings > About: opened another app (com.android.chrome)
+
 - Settings > Plenty Software: opened another app (com.android.chrome)
 
 
