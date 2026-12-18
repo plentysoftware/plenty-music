@@ -1,133 +1,133 @@
 # screens-rust-sideways: success
 
-- commit: 4b8c19a6c52cc64c1f3d903b0fdf78aa0ccb318d
+- commit: 0f6341e19d2d7ada2948b8f436be5f4d579fc8ac
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/50279586371
-- time: 2026-12-18T11:42:00Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/50376823874
+- time: 2026-12-18T21:33:56Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-warning: plenty-music@0.22.0:      |             ^^^^^^^^^^^^^^^
-   Compiling plenty-backup v0.31.2 (/home/runner/work/plenty-music/plenty-music/plenty-core/crates/plenty-backup)
-    Finished `release` profile [optimized] target(s) in 2m 07s
-     Copying libraries to /home/runner/work/plenty-music/plenty-music/crates/app/jniLibs
-To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-Daemon will be stopped at the end of the build 
-> Task :app:preBuild UP-TO-DATE
-> Task :app:preDebugBuild UP-TO-DATE
-> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
-> Task :app:generateDebugResources
-> Task :app:packageDebugResources
-> Task :shell:preBuild UP-TO-DATE
-> Task :shell:preDebugBuild UP-TO-DATE
-> Task :shell:processDebugNavigationResources
-> Task :app:processDebugNavigationResources
-> Task :shell:generateDebugResources
-> Task :shell:packageDebugResources
-> Task :shell:javaPreCompileDebug
-> Task :app:generateDebugAssets UP-TO-DATE
-> Task :shell:generateDebugAssets UP-TO-DATE
-> Task :app:javaPreCompileDebug
-> Task :shell:mergeDebugAssets
-> Task :shell:parseDebugLocalResources
-> Task :app:parseDebugLocalResources
-> Task :app:mergeDebugAssets
-> Task :app:compressDebugAssets
-> Task :app:generateDebugRFile
-> Task :shell:generateDebugRFile
-> Task :app:generateDebugGlobalSynthetics
-> Task :shell:compileDebugKotlin NO-SOURCE
-
-> Task :shell:compileDebugJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :shell:compressDebugJavaRes NO-SOURCE
-> Task :shell:bundleLibCompileToJarDebug
-> Task :app:compileDebugKotlin NO-SOURCE
-> Task :app:checkDebugDuplicateClasses
-> Task :app:compileDebugJavaWithJavac
-> Task :app:compressDebugJavaRes NO-SOURCE
-> Task :app:desugarDebugFileDependencies
-> Task :app:mergeDebugJavaResource
-> Task :shell:writeDebugAarMetadata
-> Task :app:mapDebugSourceSetPaths
-> Task :shell:bundleLibRuntimeToDirDebug
-> Task :app:checkDebugAarMetadata
-> Task :app:compileDebugNavigationResources
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :shell:extractDeepLinksDebug
-
-> Task :shell:processDebugManifest
-/home/runner/work/plenty-music/plenty-music/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
-
-> Task :app:mergeDebugResources
-
-> Task :app:processDebugMainManifest
-/home/runner/work/plenty-music/plenty-music/android/app/src/main/AndroidManifest.xml:25:37-70 Warning:
-	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
-The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
-/home/runner/work/plenty-music/plenty-music/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.USE_FINGERPRINT was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-
-> Task :app:processDebugManifest
-> Task :shell:mapDebugSourceSetPaths
-> Task :app:processDebugManifestForPackage
-> Task :shell:compileDebugLibraryResources
-> Task :app:mergeDebugJniLibFolders
-> Task :app:mergeLibDexDebug
-> Task :shell:mergeDebugJniLibFolders
-> Task :shell:mergeDebugNativeLibs NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectOnly
-> Task :app:processDebugResources
-> Task :app:validateSigningDebug
-> Task :app:dexBuilderDebug
-> Task :app:mergeProjectDexDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:mergeExtDexDebug
-> Task :app:writeDebugSigningConfigVersions
-> Task :shell:checkDebugAarMetadata
-> Task :shell:stripDebugDebugSymbols NO-SOURCE
-> Task :app:mergeDebugNativeLibs
-> Task :shell:copyDebugJniLibsProjectAndLocalJars
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libplenty_music.so. Run with --info option to learn more.
-
-> Task :shell:extractDebugAnnotations
-> Task :shell:extractDeepLinksForAarDebug
-> Task :shell:mergeDebugGeneratedProguardFiles
-> Task :shell:mergeDebugConsumerProguardFiles
-> Task :shell:prepareDebugArtProfile
-> Task :shell:prepareLintJarForPublish
-> Task :shell:mergeDebugJavaResource
-> Task :shell:syncDebugLibJars
-> Task :shell:bundleDebugAar
-> Task :shell:assembleDebug
-
-> Task :app:packageDebug
-There are no .so files available to package in the APK for arm64-v8a.
-There are no .so files available to package in the APK for armeabi-v7a.
-
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797591149978.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-music/plenty-music/android/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 38s
-63 actionable tasks: 63 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-120 screenshots, 0 problems: out/report.md
+walk: sideways: Settings › Music sources › On this phone, 0 songs
+walk: sideways: Settings › Music sources › Refresh now
+walk: sideways: Settings › Music sources › Add a source
+walk: sideways: Settings › Music sources › Add a source › Jellyfin
+walk: sideways: Settings › Music sources › Add a source › Emby
+walk: sideways: Settings › Music sources › Add a source › Navidrome / Subsonic
+walk: sideways: Settings › Music sources › Add a source › WebDAV folder
+walk: sideways: Settings › Music sources › Add a source › Save
+walk: sideways: Settings › Music sources › Add a source › On this phone
+walk: sideways: Settings › Music sources › Add a source › Network folder (SMB)
+walk: sideways: Settings › Music sources › Merge duplicates
+walk: sideways: Settings › Music sources › Refresh every source now
+walk: sideways: Settings › Home and Library
+walk: sideways: Settings › Streaming and downloads
+walk: sideways: Settings › Streaming and downloads › Offline mode
+walk: sideways: Settings › Streaming and downloads › On Wi-Fi, Original
+walk: sideways: Settings › Streaming and downloads › On mobile data, 192 kbps
+walk: sideways: Settings › Streaming and downloads › Downloads, Original
+walk: sideways: Settings › Streaming and downloads › Download only on Wi-Fi
+walk: sideways: Settings › Streaming and downloads › Smart downloads
+walk: sideways: Settings › Streaming and downloads › Space used, 0 MB · 0 songs
+walk: sideways: Settings › Sound
+walk: sideways: Settings › Speakers and Music Assistant
+walk: sideways: Settings › Speakers and Music Assistant › Play on a speaker
+walk: sideways: Settings › Speakers and Music Assistant › Use your household's
+walk: sideways: Settings › Speakers and Music Assistant › Address
+walk: sideways: Settings › Speakers and Music Assistant › Token, Not set
+walk: sideways: Settings › In the car
+walk: sideways: Settings › In the car › Open by itself in the car
+walk: sideways: Settings › In the car › Open car mode now
+walk: sideways: Settings › In the car › Open car mode now › Exit
+walk: sideways: Settings › In the car › Open car mode now › Play
+walk: sideways: Settings › In the car › Open car mode now › Shuffle: off
+walk: sideways: Settings › In the car › Open car mode now › Shuffle: on
+walk: sideways: Settings › In the car › Open car mode now › Previous
+walk: sideways: Settings › In the car › Open car mode now › Next
+walk: sideways: Settings › In the car › Open car mode now › Repeat: off
+walk: sideways: Settings › In the car › Open car mode now › Repeat: all
+walk: sideways: Settings › In the car › Open car mode now › Repeat: this song
+walk: sideways: Settings › In the car › Open car mode now › Liked songs
+walk: sideways: Settings › In the car › Open car mode now › Liked mix
+walk: sideways: Settings › Listen
+walk: sideways: Settings › Listen › Apple Music
+walk: sideways: Settings › Listen › Spotify
+walk: sideways: Settings › Listen › YouTube Music
+walk: sideways: Settings › Listen › Qobuz
+walk: sideways: Settings › Listen › Tidal
+walk: sideways: Settings › Listen › Deezer
+walk: sideways: Settings › Listen › Amazon Music
+walk: sideways: Settings › Listen › SoundCloud
+walk: sideways: Settings › Listen › Bandcamp
+walk: sideways: Settings › Listen › Song finder, Shazam
+walk: sideways: Settings › Listen › Odesli key, Not set
+walk: sideways: Settings › Listen › Keep a list of finds
+walk: sideways: Settings › Listen › Save with no internet
+walk: sideways: Settings › Requests
+walk: sideways: Settings › Requests › Offer requests
+walk: sideways: Settings › Notifications
+walk: sideways: Settings › Notifications › Downloads
+walk: sideways: Settings › Notifications › Notification settings
+walk: sideways: Settings › Permissions
+walk: sideways: Settings › Permissions › Microphone, Not allowed. Listen hears the song playing near you, only while the Listen screen is listening. Nothing is recorded.
+walk: sideways: Settings › Permissions › Music and audio, Not allowed. Plays the songs stored on this phone, alongside the music on your servers.
+walk: sideways: Settings › Permissions › Nearby devices, Not allowed. Knows when your car's Bluetooth connects (for car mode), and which speaker or headphones are playing (each keeps its own sound).
+walk: sideways: Settings › Permissions › Notifications, Not allowed. Shows what's playing, with play, pause and skip, on the lock screen and in the notification shade.
+walk: sideways: Settings › Permissions › App permissions
+walk: sideways: Settings › Make it yours
+walk: sideways: Settings › Make it yours › Add the Now playing widget
+walk: sideways: Settings › Make it yours › Add the Listen widget
+walk: sideways: Settings › Make it yours › Add Listen to quick settings
+walk: sideways: Settings › Make it yours › Widget style, Match the app
+walk: sideways: Settings › Make it yours › Theme, True black
+walk: sideways: Settings › Make it yours › App colour
+walk: sideways: Settings › Make it yours › Accent
+walk: sideways: Settings › Make it yours › Same colours in every Plenty app
+walk: sideways: Settings › Make it yours › Style, Plenty
+walk: sideways: Settings › Make it yours › Corners, Round
+walk: sideways: Settings › Make it yours › Spacing, Normal
+walk: sideways: Settings › Make it yours › Names under the tabs, Always
+walk: sideways: Settings › Accessibility
+walk: sideways: Settings › Accessibility › Text size, Normal
+walk: sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: sideways: Settings › Accessibility › Bold text
+walk: sideways: Settings › Accessibility › High contrast
+walk: sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: sideways: Settings › Accessibility › Easier reading spacing
+walk: sideways: Settings › Accessibility › Show ticks on switches
+walk: sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: sideways: Settings › Accessibility › Bigger buttons
+walk: sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: sideways: Settings › Accessibility › No swiping
+walk: sideways: Settings › Accessibility › Less motion
+walk: sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: sideways: Settings › Accessibility › Messages stay longer
+walk: sideways: Settings › Accessibility › Phone's accessibility settings
+walk: sideways: Settings › Language and region
+walk: sideways: Settings › Format
+walk: sideways: Settings › Format › Units, Region default: Metric
+walk: sideways: Settings › Format › Temperature, Region default: Celsius (°C)
+walk: sideways: Settings › Format › Currency, Region default: AUD
+walk: sideways: Settings › Format › Thousands marks, $1,234.00
+walk: sideways: Settings › Format › Energy, Region default: Kilojoules (kJ)
+walk: sideways: Settings › Format › Date format, Region default: 18/12/2026
+walk: sideways: Settings › Format › Time format, Region default: 12-hour
+walk: sideways: Settings › Format › First day of the week, Region default: Monday
+walk: sideways: Settings › Privacy and security
+walk: sideways: Settings › Privacy and security › App lock, Off
+walk: sideways: Settings › Pattern
+walk: sideways: Settings › PIN
+walk: sideways: Settings › Fingerprint
+walk: sideways: Settings › 1
+walk: sideways: Settings › 2
+walk: sideways: Settings › 3
+walk: sideways: Settings › 4
+walk: sideways: Settings › 5
+walk: sideways: Settings › 6
+walk: sideways: Settings › 7
+walk: sideways: Settings › 8
+walk: sideways: Settings › 9
+115 screenshots, 0 problems: out/report.md
 ```

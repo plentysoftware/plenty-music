@@ -13,57 +13,58 @@ Made-up content: tools/screens-before.sh (done).
 
 - `001.png` sideways: first open 1
 - `002.png` sideways: first open 2
-- `003.png` sideways: main screen
-- `004.png` sideways: the Search tab
+- `003.png` sideways: Join Plenty Connect
+- `004.png` sideways: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `005.png` sideways: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `006.png` sideways: main screen
+- `007.png` sideways: the Search tab
   - Search tab: pictured
-- `005.png` sideways: the Library tab
+- `008.png` sideways: the Library tab
   - Library tab: pictured
-- `006.png` sideways: the Discover tab
+- `009.png` sideways: the Discover tab
   - Discover tab: pictured
-- `007.png` sideways: Settings
-- `008.png` sideways: Settings › Plenty Connect
+- `010.png` sideways: Settings
+- `011.png` sideways: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-- `009.png` sideways: Settings › Plenty Connect › Paste a join link (over the page)
-  - Paste a join link: opened a dialog
-- `010.png` sideways: Settings › Other ways to sync
+- `012.png` sideways: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `013.png` sideways: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `011.png` sideways: Settings › Other ways to sync › Sync with another device, Off
+- `014.png` sideways: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `012.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `015.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `013.png` sideways: Settings › Your data
+- `016.png` sideways: Settings › Your data
   - Your data: opened Your data
   - Choose what to export: did nothing on screen
   - Choose what to import: opened another app or Android's own screen
-- `014.png` sideways: Settings › Your data › Transfer between devices
+- `017.png` sideways: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
-- `015.png` sideways: Settings › Your data › Transfer between devices › Save to a folder (over the page)
-  - Save to a folder: opened a dialog
-- `016.png` sideways: Settings › Your data › Transfer between devices › Share (over the page)
-  - Share: opened a dialog
-- `017.png` sideways: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+- `018.png` sideways: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `019.png` sideways: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `020.png` sideways: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
   - Send to a device nearby: opened a dialog
   - From a file: opened another app or Android's own screen
-  - Scan another device's code: opened another app or Android's own screen
-- `018.png` sideways: Settings › Your data › Transfer between devices › OK (over the page)
-  - OK: changed the page
-- `019.png` sideways: Settings › Your data › What's stored (over the page)
+- `021.png` sideways: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
-- `020.png` sideways: Settings › Backups
+- `022.png` sideways: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `021.png` sideways: Settings › Backups › How often, Off (over the page)
+- `023.png` sideways: Settings › Backups › How often, Off (over the page)
   - How often, Off: opened a dialog
-- `022.png` sideways: Settings › Backups › Keep, The newest 7 (over the page)
+- `024.png` sideways: Settings › Backups › Keep, The newest 7 (over the page)
   - Keep, The newest 7: opened a dialog
-- `023.png` sideways: Settings › Backups › Password for backups (switched)
+- `025.png` sideways: Settings › Backups › Password for backups (switched)
   - Password for backups: switched on, then back
-- `024.png` sideways: Settings › Backups › Cancel (over the page)
+- `026.png` sideways: Settings › Backups › Cancel (over the page)
   - Cancel: changed the page
-- `025.png` sideways: Settings › Backups › Back up now, Never (over the page)
-  - Back up now, Never: changed the page
-- `026.png` sideways: Settings › Backups › Back up now, A copy on Plenty Connect needs a backup password, so your server can't read it. Set one above. (over the page)
-  - Back up now, A copy on Plenty Connect needs a backup password, so your server can't read it. Set one above.: changed the page
+  - Back up now, Never: did nothing on screen
   - Recycle bin: did nothing on screen
 - `027.png` sideways: Settings › Music sources
   - Music sources: opened Music sources
@@ -84,197 +85,188 @@ Made-up content: tools/screens-before.sh (done).
   - Save: did nothing on screen
 - `035.png` sideways: Settings › Music sources › Add a source › On this phone (switched)
   - On this phone: switched on, then back
-- `036.png` sideways: Settings › Music sources › Merge duplicates (switched)
+- `036.png` sideways: Settings › Music sources › Add a source › Network folder (SMB) (switched)
+  - Network folder (SMB): switched on, then back
+- `037.png` sideways: Settings › Music sources › Merge duplicates (switched)
   - Merge duplicates: switched on, then back
-- `037.png` sideways: Settings › Music sources › Refresh every source now (over the page)
+- `038.png` sideways: Settings › Music sources › Refresh every source now (over the page)
   - Refresh every source now: changed the page
   - Home and Library: did nothing on screen
-- `038.png` sideways: Settings › Streaming and downloads
+- `039.png` sideways: Settings › Streaming and downloads
   - Streaming and downloads: opened Streaming and downloads
-- `039.png` sideways: Settings › Streaming and downloads › Offline mode (switched)
+- `040.png` sideways: Settings › Streaming and downloads › Offline mode (switched)
   - Offline mode: switched on, then back
-- `040.png` sideways: Settings › Streaming and downloads › On Wi-Fi, Original (over the page)
+- `041.png` sideways: Settings › Streaming and downloads › On Wi-Fi, Original (over the page)
   - On Wi-Fi, Original: opened a dialog
-- `041.png` sideways: Settings › Streaming and downloads › On mobile data, 192 kbps (over the page)
+- `042.png` sideways: Settings › Streaming and downloads › On mobile data, 192 kbps (over the page)
   - On mobile data, 192 kbps: opened a dialog
-- `042.png` sideways: Settings › Streaming and downloads › Downloads, Original (over the page)
+- `043.png` sideways: Settings › Streaming and downloads › Downloads, Original (over the page)
   - Downloads, Original: opened a dialog
-- `043.png` sideways: Settings › Streaming and downloads › Download only on Wi-Fi (switched)
+- `044.png` sideways: Settings › Streaming and downloads › Download only on Wi-Fi (switched)
   - Download only on Wi-Fi: switched on, then back
-- `044.png` sideways: Settings › Streaming and downloads › Smart downloads (switched)
+- `045.png` sideways: Settings › Streaming and downloads › Smart downloads (switched)
   - Smart downloads: switched on, then back
   - Space used, 0 MB · 0 songs: did nothing on screen
-- `045.png` sideways: Settings › Sound
-  - Sound: opened Sound
-- `046.png` sideways: Settings › Sound › Equaliser (switched)
-  - Equaliser: switched on, then back
-  - This phone, Flat: did nothing on screen
-- `047.png` sideways: Settings › Sound › Custom (This phone) (over the page)
-  - Custom (This phone): opened a dialog
-- `048.png` sideways: Settings › Sound › Crossfade, Off (over the page)
-  - Crossfade, Off: opened a dialog
-- `049.png` sideways: Settings › Sound › Volume levelling, By album (over the page)
-  - Volume levelling, By album: opened a dialog
-- `050.png` sideways: Settings › Sound › Play when headphones connect (switched)
-  - Play when headphones connect: switched (no change shown), then back
-- `051.png` sideways: Settings › Sound › Keep the screen on with lyrics (switched)
-  - Keep the screen on with lyrics: switched on, then back
-- `052.png` sideways: Settings › Speakers and Music Assistant
+  - Sound: did nothing on screen
+- `046.png` sideways: Settings › Speakers and Music Assistant
   - Speakers and Music Assistant: opened Speakers and Music Assistant
   - Play on a speaker: did nothing on screen
-- `053.png` sideways: Settings › Speakers and Music Assistant › Use your household's (switched)
+- `047.png` sideways: Settings › Speakers and Music Assistant › Use your household's (switched)
   - Use your household's: switched on, then back
-- `054.png` sideways: Settings › Speakers and Music Assistant › Address (over the page)
+- `048.png` sideways: Settings › Speakers and Music Assistant › Address (over the page)
   - Address: opened a dialog
-- `055.png` sideways: Settings › Speakers and Music Assistant › Token, Not set (over the page)
+- `049.png` sideways: Settings › Speakers and Music Assistant › Token, Not set (over the page)
   - Token, Not set: opened a dialog
-- `056.png` sideways: Settings › In the car
+- `050.png` sideways: Settings › In the car
   - In the car: opened In the car
-- `057.png` sideways: Settings › In the car › Open by itself in the car (switched)
+- `051.png` sideways: Settings › In the car › Open by itself in the car (switched)
   - Open by itself in the car: switched on, then back
-- `058.png` sideways: Settings › In the car › Open car mode now
+- `052.png` sideways: Settings › In the car › Open car mode now
   - Open car mode now: opened Car mode
-- `059.png` sideways: Settings › In the car › Open car mode now › Exit (back to In the car)
+- `053.png` sideways: Settings › In the car › Open car mode now › Exit (back to In the car)
   - Exit: closed Car mode, back to In the car
   - (opened Car mode again to carry on)
   - Play: did nothing on screen
-- `060.png` sideways: Settings › In the car › Open car mode now › Shuffle: off (over the page)
+- `054.png` sideways: Settings › In the car › Open car mode now › Shuffle: off (over the page)
   - Shuffle: off: changed the page
-- `061.png` sideways: Settings › In the car › Open car mode now › Shuffle: on (over the page)
+- `055.png` sideways: Settings › In the car › Open car mode now › Shuffle: on (over the page)
   - Shuffle: on: changed the page
   - Previous: did nothing on screen
   - Next: did nothing on screen
-- `062.png` sideways: Settings › In the car › Open car mode now › Repeat: off (over the page)
+- `056.png` sideways: Settings › In the car › Open car mode now › Repeat: off (over the page)
   - Repeat: off: changed the page
-- `063.png` sideways: Settings › In the car › Open car mode now › Repeat: all (over the page)
+- `057.png` sideways: Settings › In the car › Open car mode now › Repeat: all (over the page)
   - Repeat: all: changed the page
-- `064.png` sideways: Settings › In the car › Open car mode now › Repeat: this song (over the page)
+- `058.png` sideways: Settings › In the car › Open car mode now › Repeat: this song (over the page)
   - Repeat: this song: changed the page
   - Liked songs: did nothing on screen
   - Liked mix: did nothing on screen
-- `065.png` sideways: Settings › Listen
+- `059.png` sideways: Settings › Listen
   - Listen: opened Listen
-- `066.png` sideways: Settings › Listen › Apple Music (switched)
+- `060.png` sideways: Settings › Listen › Apple Music (switched)
   - Apple Music: switched on, then back
-- `067.png` sideways: Settings › Listen › Spotify (switched)
+- `061.png` sideways: Settings › Listen › Spotify (switched)
   - Spotify: switched (no change shown), then back
-- `068.png` sideways: Settings › Listen › YouTube Music (switched)
+- `062.png` sideways: Settings › Listen › YouTube Music (switched)
   - YouTube Music: switched on, then back
-- `069.png` sideways: Settings › Listen › Qobuz (switched)
+- `063.png` sideways: Settings › Listen › Qobuz (switched)
   - Qobuz: switched on, then back
-- `070.png` sideways: Settings › Listen › Tidal (switched)
+- `064.png` sideways: Settings › Listen › Tidal (switched)
   - Tidal: switched on, then back
-- `071.png` sideways: Settings › Listen › Deezer (switched)
+- `065.png` sideways: Settings › Listen › Deezer (switched)
   - Deezer: switched on, then back
-- `072.png` sideways: Settings › Listen › Amazon Music (switched)
-  - Amazon Music: switched (no change shown), then back
-- `073.png` sideways: Settings › Listen › SoundCloud (switched)
+- `066.png` sideways: Settings › Listen › Amazon Music (switched)
+  - Amazon Music: switched on, then back
+- `067.png` sideways: Settings › Listen › SoundCloud (switched)
   - SoundCloud: switched on, then back
-- `074.png` sideways: Settings › Listen › Bandcamp (switched)
+- `068.png` sideways: Settings › Listen › Bandcamp (switched)
   - Bandcamp: switched on, then back
-- `075.png` sideways: Settings › Listen › Song finder, Shazam (over the page)
+- `069.png` sideways: Settings › Listen › Song finder, Shazam (over the page)
   - Song finder, Shazam: opened a dialog
-- `076.png` sideways: Settings › Listen › Odesli key, Not set (over the page)
+- `070.png` sideways: Settings › Listen › Odesli key, Not set (over the page)
   - Odesli key, Not set: opened a dialog
-- `077.png` sideways: Settings › Listen › Keep a list of finds (switched)
+- `071.png` sideways: Settings › Listen › Keep a list of finds (switched)
   - Keep a list of finds: switched on, then back
-- `078.png` sideways: Settings › Listen › Save with no internet (switched)
+- `072.png` sideways: Settings › Listen › Save with no internet (switched)
   - Save with no internet: switched on, then back
-- `079.png` sideways: Settings › Requests
+- `073.png` sideways: Settings › Requests
   - Requests: opened Requests
-- `080.png` sideways: Settings › Requests › Offer requests (switched)
-  - Offer requests: switched on, then back
-  - Notifications: did nothing on screen
-- `081.png` sideways: Settings › Permissions
+- `074.png` sideways: Settings › Requests › Offer requests (switched)
+  - Offer requests: switched (no change shown), then back
+- `075.png` sideways: Settings › Notifications
+  - Notifications: opened Notifications
+- `076.png` sideways: Settings › Notifications › Downloads (switched)
+  - Downloads: switched on, then back
+  - Notification settings: opened another app or Android's own screen
+- `077.png` sideways: Settings › Permissions
   - Permissions: opened Permissions
   - Microphone, Not allowed. Listen hears the song playing near you, only while the Listen screen is listening. Nothing is recorded.: opened another app or Android's own screen
   - Music and audio, Not allowed. Plays the songs stored on this phone, alongside the music on your servers.: did nothing on screen
   - Nearby devices, Not allowed. Knows when your car's Bluetooth connects (for car mode), and which speaker or headphones are playing (each keeps its own sound).: opened another app or Android's own screen
   - Notifications, Not allowed. Shows what's playing, with play, pause and skip, on the lock screen and in the notification shade.: opened another app or Android's own screen
   - App permissions: opened another app or Android's own screen
-- `082.png` sideways: Settings › Make it yours
+- `078.png` sideways: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the Now playing widget: opened another app or Android's own screen
   - Add the Listen widget: did nothing on screen
-- `083.png` sideways: Settings › Make it yours › Add Listen to quick settings (over the page)
+- `079.png` sideways: Settings › Make it yours › Add Listen to quick settings (over the page)
   - Add Listen to quick settings: changed the page
-- `084.png` sideways: Settings › Make it yours › Widget style, Match the app (over the page)
+- `080.png` sideways: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-- `085.png` sideways: Settings › Make it yours › Theme, True black (over the page)
-  - Theme, True black: opened a dialog
-- `086.png` sideways: Settings › Make it yours › App colour (a list of 10)
+  - Theme, True black: did nothing on screen
+- `081.png` sideways: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `087.png` sideways: Settings › Make it yours › Accent (a list of 10)
+- `082.png` sideways: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `088.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `083.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `089.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
+- `084.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `090.png` sideways: Settings › Make it yours › Corners, Round (over the page)
+- `085.png` sideways: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `091.png` sideways: Settings › Make it yours › Spacing, Normal (over the page)
+- `086.png` sideways: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `092.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `087.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `093.png` sideways: Settings › Accessibility
+- `088.png` sideways: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `094.png` sideways: Settings › Accessibility › Text size, Normal (over the page)
+- `089.png` sideways: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `095.png` sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `090.png` sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched (no change shown), then back
-- `096.png` sideways: Settings › Accessibility › Bold text (switched)
+- `091.png` sideways: Settings › Accessibility › Bold text (switched)
   - Bold text: switched (no change shown), then back
-- `097.png` sideways: Settings › Accessibility › High contrast (switched)
+- `092.png` sideways: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `098.png` sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `093.png` sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `099.png` sideways: Settings › Accessibility › Easier reading spacing (switched)
+- `094.png` sideways: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `100.png` sideways: Settings › Accessibility › Show ticks on switches (switched)
+- `095.png` sideways: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `101.png` sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `096.png` sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `102.png` sideways: Settings › Accessibility › Bigger buttons (switched)
+- `097.png` sideways: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `103.png` sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `098.png` sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `104.png` sideways: Settings › Accessibility › No swiping (switched)
+- `099.png` sideways: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `105.png` sideways: Settings › Accessibility › Less motion (switched)
-  - Less motion: switched (no change shown), then back
-- `106.png` sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `100.png` sideways: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `101.png` sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `107.png` sideways: Settings › Accessibility › Messages stay longer (switched)
+- `102.png` sideways: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
   - Language and region: did nothing on screen
-- `108.png` sideways: Settings › Format
+- `103.png` sideways: Settings › Format
   - Format: opened Format
-- `109.png` sideways: Settings › Format › Units, Region default: Metric (over the page)
+- `104.png` sideways: Settings › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
   - Temperature, Region default: Celsius (°C): did nothing on screen
-- `110.png` sideways: Settings › Format › Currency, Region default: AUD (over the page)
+- `105.png` sideways: Settings › Format › Currency, Region default: AUD (over the page)
   - Currency, Region default: AUD: opened a dialog
-- `111.png` sideways: Settings › Format › Thousands marks, $1,234.00 (over the page)
+- `106.png` sideways: Settings › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `112.png` sideways: Settings › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `107.png` sideways: Settings › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `113.png` sideways: Settings › Format › Date format, Region default: 18/12/2026 (over the page)
+- `108.png` sideways: Settings › Format › Date format, Region default: 18/12/2026 (over the page)
   - Date format, Region default: 18/12/2026: opened a dialog
-- `114.png` sideways: Settings › Format › Time format, Region default: 12-hour (over the page)
+- `109.png` sideways: Settings › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `115.png` sideways: Settings › Format › First day of the week, Region default: Monday (over the page)
+- `110.png` sideways: Settings › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `116.png` sideways: Settings › Privacy and security
+- `111.png` sideways: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `117.png` sideways: Settings › Privacy and security › App lock, Off (a list of 12)
+- `112.png` sideways: Settings › Privacy and security › App lock, Off (a list of 12)
   - App lock, Off: opened a list of 12 choices
   - (came back to Settings, not Privacy and security)
-- `118.png` sideways: Settings › Pattern (switched)
+- `113.png` sideways: Settings › Pattern (switched)
   - Pattern: switched on, then back
-- `119.png` sideways: Settings › PIN (switched)
+- `114.png` sideways: Settings › PIN (switched)
   - PIN: switched (no change shown), then back
-- `120.png` sideways: Settings › Fingerprint (switched)
+- `115.png` sideways: Settings › Fingerprint (switched)
   - Fingerprint: switched on, then back
   - 1: did nothing on screen
   - 2: did nothing on screen
