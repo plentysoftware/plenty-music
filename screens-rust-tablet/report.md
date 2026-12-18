@@ -2,9 +2,7 @@
 
 ## Problems
 
-- A button with no words at (536, 496, 632, 592) (a screen reader can't name it)
-- A button with no words at (968, 496, 1064, 592) (a screen reader can't name it)
-- tablet: the walk didn't come back to Settings (it ended on another app)
+None.
 
 The app's language: en-AU.
 Made-up content: tools/screens-before.sh (done).
@@ -179,14 +177,182 @@ Made-up content: tools/screens-before.sh (done).
   - Exit: closed Car mode, back to In the car
   - (opened Car mode again to carry on)
   - Play: did nothing on screen
+- `083.png` tablet: Settings › In the car › Open car mode now › Shuffle: off (over the page)
+  - Shuffle: off: changed the page
+- `084.png` tablet: Settings › In the car › Open car mode now › Shuffle: on (over the page)
+  - Shuffle: on: changed the page
   - Previous: did nothing on screen
   - Next: did nothing on screen
+- `085.png` tablet: Settings › In the car › Open car mode now › Repeat: off (over the page)
+  - Repeat: off: changed the page
+- `086.png` tablet: Settings › In the car › Open car mode now › Repeat: all (over the page)
+  - Repeat: all: changed the page
+- `087.png` tablet: Settings › In the car › Open car mode now › Repeat: this song (over the page)
+  - Repeat: this song: changed the page
   - Liked songs: did nothing on screen
   - Liked mix: did nothing on screen
   - Shuffle everything: did nothing on screen
   - Downloads: did nothing on screen
-- `083.png` tablet: Settings › In the car › Open car mode now › Playlists
-  - Playlists: opened Library
-  - (came back to Home, not Car mode)
-  - (came back to , not In the car)
-  - (came back to , not Settings)
+  - Playlists: did nothing on screen
+- `088.png` tablet: Settings › In the car › Open car mode now › Listen
+  - Listen: opened Listen
+- `089.png` tablet: Settings › Listen
+  - Listen: opened Listen
+- `090.png` tablet: Settings › Listen › Apple Music (switched)
+  - Apple Music: switched on, then back
+- `091.png` tablet: Settings › Listen › Spotify (switched)
+  - Spotify: switched on, then back
+- `092.png` tablet: Settings › Listen › YouTube Music (switched)
+  - YouTube Music: switched on, then back
+- `093.png` tablet: Settings › Listen › Qobuz (switched)
+  - Qobuz: switched on, then back
+- `094.png` tablet: Settings › Listen › Tidal (switched)
+  - Tidal: switched on, then back
+- `095.png` tablet: Settings › Listen › Deezer (switched)
+  - Deezer: switched on, then back
+- `096.png` tablet: Settings › Listen › Amazon Music (switched)
+  - Amazon Music: switched on, then back
+- `097.png` tablet: Settings › Listen › SoundCloud (switched)
+  - SoundCloud: switched on, then back
+- `098.png` tablet: Settings › Listen › Bandcamp (switched)
+  - Bandcamp: switched on, then back
+  - Song finder, Shazam: did nothing on screen
+- `099.png` tablet: Settings › Listen › Odesli key, Not set (over the page)
+  - Odesli key, Not set: opened a dialog
+- `100.png` tablet: Settings › Listen › Keep a list of finds (switched)
+  - Keep a list of finds: switched on, then back
+- `101.png` tablet: Settings › Listen › Save with no internet (switched)
+  - Save with no internet: switched on, then back
+- `102.png` tablet: Settings › Requests
+  - Requests: opened Requests
+- `103.png` tablet: Settings › Requests › Offer requests (switched)
+  - Offer requests: switched on, then back
+- `104.png` tablet: Settings › Notifications
+  - Notifications: opened Notifications
+- `105.png` tablet: Settings › Notifications › Downloads (switched)
+  - Downloads: switched on, then back
+  - Notification settings: opened another app or Android's own screen
+- `106.png` tablet: Settings › Permissions
+  - Permissions: opened Permissions
+  - Microphone, Not allowed. Listen hears the song playing near you, only while the Listen screen is listening. Nothing is recorded.: opened another app or Android's own screen
+  - Music and audio, Not allowed. Plays the songs stored on this phone, alongside the music on your servers.: opened another app or Android's own screen
+  - Nearby devices, Not allowed. Knows when your car's Bluetooth connects (for car mode), and which speaker or headphones are playing (each keeps its own sound).: opened another app or Android's own screen
+  - Notifications, Not allowed. Shows what's playing, with play, pause and skip, on the lock screen and in the notification shade.: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
+- `107.png` tablet: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the Now playing widget: opened another app or Android's own screen
+  - Add the Listen widget: opened another app or Android's own screen
+- `108.png` tablet: Settings › Make it yours › Add Listen to quick settings (over the page)
+  - Add Listen to quick settings: changed the page
+- `109.png` tablet: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `110.png` tablet: Settings › Make it yours › Theme, True black (over the page)
+  - Theme, True black: opened a dialog
+- `111.png` tablet: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `112.png` tablet: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `113.png` tablet: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `114.png` tablet: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `115.png` tablet: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+  - Spacing, Normal: did nothing on screen
+- `116.png` tablet: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `117.png` tablet: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `118.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `119.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `120.png` tablet: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `121.png` tablet: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `122.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `123.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `124.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `125.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `126.png` tablet: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `127.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `128.png` tablet: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `129.png` tablet: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `130.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `131.png` tablet: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+- `132.png` tablet: Settings › Language and region
+  - Language and region: opened Language and region
+- `133.png` tablet: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `134.png` tablet: Settings › Language and region › Region, As the phone: Australia (a list of 14)
+  - Region, As the phone: Australia: opened a list of 14 choices
+- `135.png` tablet: Settings › Language and region › Format
+  - Format: opened Format
+- `136.png` tablet: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `137.png` tablet: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `138.png` tablet: Settings › Language and region › Format › Currency, Region default: AUD (a list of 14)
+  - Currency, Region default: AUD: opened a list of 14 choices
+- `139.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `140.png` tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `141.png` tablet: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 10)
+  - Date format, Region default: 18/12/2026: opened a list of 10 choices
+- `142.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `143.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `144.png` tablet: Settings › Format
+  - Format: opened Format
+- `145.png` tablet: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `146.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+  - (came back to Settings, not Privacy and security)
+- `147.png` tablet: Settings › Pattern (switched)
+  - Pattern: switched on, then back
+- `148.png` tablet: Settings › PIN (switched)
+  - PIN: switched (no change shown), then back
+- `149.png` tablet: Settings › Fingerprint (switched)
+  - Fingerprint: switched on, then back
+  - 1: did nothing on screen
+  - 2: did nothing on screen
+  - 3: did nothing on screen
+  - 4: did nothing on screen
+  - 5: did nothing on screen
+  - 6: did nothing on screen
+  - 7: did nothing on screen
+  - 8: did nothing on screen
+  - 9: did nothing on screen
+  - 0: did nothing on screen
+- `150.png` tablet: Settings › OK (over the page)
+  - OK: changed the page
+- `151.png` tablet: Settings › Cancel (over the page)
+  - Cancel: changed the page
+  - Help: opened another app or Android's own screen
+- `152.png` tablet: Settings › About
+  - About: opened About
+- `153.png` tablet: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `154.png` tablet: Settings › About › Core version, 0.31.2 (over the page)
+  - Core version, 0.31.2: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen
