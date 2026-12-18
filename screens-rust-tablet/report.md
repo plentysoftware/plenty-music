@@ -1,216 +1,190 @@
-# Screen check: org.plentysoftware.music.debug
+# Screens check: org.plentysoftware.music.debug
 
 ## Problems
 
-- The screenshot for **light: first open 1** came out empty
-- The screenshot for **dark (true black): first open 1** came out empty
-- Nothing happened after tapping **Settings > Notifications**
-- Nothing happened after tapping **Settings > About**
-Screen: tablet, 1600x2560, text 1x
-
-
-## light
-
-
-![light: first open 1](shots/001-light-first-open-1.png)  
-light: first open 1
-
-- test data from tools/screens_seed.sh: added
-
-![light: main screen](shots/002-light-main-screen.png)  
-light: main screen
-
-![light: tab Home](shots/003-light-tab-home.png)  
-light: tab Home
-
-![light: tab Search](shots/004-light-tab-search.png)  
-light: tab Search
-
-![light: tab Library](shots/005-light-tab-library.png)  
-light: tab Library
-
-![light: tab Discover](shots/006-light-tab-discover.png)  
-light: tab Discover
-
-![light: top bar Listen](shots/007-light-top-bar-listen.png)  
-light: top bar Listen
-
-![light: top bar Your listening story](shots/008-light-top-bar-your-listening-story.png)  
-light: top bar Your listening story
-
-![light: top bar New releases](shots/009-light-top-bar-new-releases.png)  
-light: top bar New releases
-
-![light: settings](shots/010-light-settings.png)  
-light: settings
-
-![Settings > Plenty Connect](shots/011-settings-plenty-connect.png)  
-Settings > Plenty Connect
-
-- Settings > Plenty Connect: opened a new screen
-
-![Settings > Plenty Connect > Scan the QR code](shots/012-settings-plenty-connect-scan-the-qr-code.png)  
-Settings > Plenty Connect > Scan the QR code
-
-- Settings > Plenty Connect > Scan the QR code: opened a dialog
-
-- Settings > Plenty Connect > Paste a join link: changed something on the page
-
-![Settings > Plenty Connect > Paste a join link (changed)](shots/013-settings-plenty-connect-paste-a-join-link-changed.png)  
-Settings > Plenty Connect > Paste a join link (changed)
-
-![Settings > Other ways to sync](shots/014-settings-other-ways-to-sync.png)  
-Settings > Other ways to sync
-
-- Settings > Other ways to sync: opened a new screen
-
-![Settings > Other ways to sync > Sync with another device, Off](shots/015-settings-other-ways-to-sync-sync-with-another-device-off.png)  
-Settings > Other ways to sync > Sync with another device, Off
-
-- Settings > Other ways to sync > Sync with another device, Off: opened a new screen
-
-![Settings > Your data](shots/016-settings-your-data.png)  
-Settings > Your data
-
-- Settings > Your data: opened a new screen
-
-- Settings > Your data > Choose what to export: changed something on the page
-
-![Settings > Your data > Choose what to export (changed)](shots/017-settings-your-data-choose-what-to-export-changed.png)  
-Settings > Your data > Choose what to export (changed)
-
-- Settings > Your data > Choose what to import: changed something on the page
-
-![Settings > Your data > Choose what to import (changed)](shots/018-settings-your-data-choose-what-to-import-changed.png)  
-Settings > Your data > Choose what to import (changed)
-
-- Settings > Your data > Transfer between devices: changed something on the page
-
-![Settings > Your data > Transfer between devices (changed)](shots/019-settings-your-data-transfer-between-devices-changed.png)  
-Settings > Your data > Transfer between devices (changed)
-
-- Settings > Your data > What's stored: changed something on the page
-
-![Settings > Your data > What's stored (changed)](shots/020-settings-your-data-what-s-stored-changed.png)  
-Settings > Your data > What's stored (changed)
-
-
-## dark (true black)
-
-
-![dark (true black): first open 1](shots/021-dark-true-black-first-open-1.png)  
-dark (true black): first open 1
-
-- test data from tools/screens_seed.sh: added
-
-![dark (true black): main screen](shots/022-dark-true-black-main-screen.png)  
-dark (true black): main screen
-
-![dark (true black): tab Home](shots/023-dark-true-black-tab-home.png)  
-dark (true black): tab Home
-
-![dark (true black): tab Search](shots/024-dark-true-black-tab-search.png)  
-dark (true black): tab Search
-
-![dark (true black): tab Library](shots/025-dark-true-black-tab-library.png)  
-dark (true black): tab Library
-
-![dark (true black): tab Discover](shots/026-dark-true-black-tab-discover.png)  
-dark (true black): tab Discover
-
-![dark (true black): top bar Listen](shots/027-dark-true-black-top-bar-listen.png)  
-dark (true black): top bar Listen
-
-![dark (true black): top bar Your listening story](shots/028-dark-true-black-top-bar-your-listening-story.png)  
-dark (true black): top bar Your listening story
-
-![dark (true black): top bar New releases](shots/029-dark-true-black-top-bar-new-releases.png)  
-dark (true black): top bar New releases
-
-![dark (true black): settings](shots/030-dark-true-black-settings.png)  
-dark (true black): settings
-
-![Settings > Plenty Connect](shots/031-settings-plenty-connect.png)  
-Settings > Plenty Connect
-
-- Settings > Plenty Connect: opened a new screen
-
-![Settings > Other ways to sync](shots/032-settings-other-ways-to-sync.png)  
-Settings > Other ways to sync
-
-- Settings > Other ways to sync: opened a new screen
-
-![Settings > Your data](shots/033-settings-your-data.png)  
-Settings > Your data
-
-- Settings > Your data: opened a new screen
-
-![Settings > Backups](shots/034-settings-backups.png)  
-Settings > Backups
-
-- Settings > Backups: opened a new screen
-
-![Settings > Recycle bin](shots/035-settings-recycle-bin.png)  
-Settings > Recycle bin
-
-- Settings > Recycle bin: opened a new screen
-
-![Settings > Music sources](shots/036-settings-music-sources.png)  
-Settings > Music sources
-
-- Settings > Music sources: opened a new screen
-
-![Settings > Home and Library](shots/037-settings-home-and-library.png)  
-Settings > Home and Library
-
-- Settings > Home and Library: opened a new screen
-
-![Settings > Streaming and downloads](shots/038-settings-streaming-and-downloads.png)  
-Settings > Streaming and downloads
-
-- Settings > Streaming and downloads: opened a new screen
-
-![Settings > Sound](shots/039-settings-sound.png)  
-Settings > Sound
-
-- Settings > Sound: opened a new screen
-
-![Settings > Speakers and Music Assistant](shots/040-settings-speakers-and-music-assistant.png)  
-Settings > Speakers and Music Assistant
-
-- Settings > Speakers and Music Assistant: opened a new screen
-
-![Settings > In the car](shots/041-settings-in-the-car.png)  
-Settings > In the car
-
-- Settings > In the car: opened a new screen
-
-![Settings > Listen](shots/042-settings-listen.png)  
-Settings > Listen
-
-- Settings > Listen: opened a new screen
-
-![Settings > Requests](shots/043-settings-requests.png)  
-Settings > Requests
-
-- Settings > Requests: opened a new screen
-
-- Settings > Notifications: **nothing happened**
-
-- Settings > Permissions: opened another app (com.android.chrome)
-
-![Settings > Make it yours](shots/044-settings-make-it-yours.png)  
-Settings > Make it yours
-
-- Settings > Make it yours: opened a new screen
-
-- Settings > About: **nothing happened**
-
-- Settings > Plenty Software: opened another app (com.android.chrome)
-
-
-## The icon on the home screen
-
-
-![app drawer](shots/045-app-drawer.png)  
-app drawer
+- A button with no words at (536, 496, 632, 592) (a screen reader can't name it)
+- A button with no words at (968, 496, 1064, 592) (a screen reader can't name it)
+- tablet: the walk didn't come back to Settings (it ended on another app)
+
+The app's language: en-AU.
+Made-up content: tools/screens-before.sh (done).
+
+## tablet
+
+- `001.png` tablet: first open 1
+- `002.png` tablet: first open 2
+- `003.png` tablet: main screen
+- `004.png` tablet: the Search tab
+  - Search tab: pictured
+- `005.png` tablet: the Library tab
+  - Library tab: pictured
+- `006.png` tablet: the Discover tab
+  - Discover tab: pictured
+- `007.png` tablet: Settings
+- `008.png` tablet: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+- `009.png` tablet: Settings › Plenty Connect › Paste a join link (over the page)
+  - Paste a join link: opened a dialog
+- `010.png` tablet: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `011.png` tablet: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `012.png` tablet: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `013.png` tablet: Settings › Your data
+  - Your data: opened Your data
+- `014.png` tablet: Settings › Your data › Choose what to export (over the page)
+  - Choose what to export: opened a dialog
+  - Choose what to import: opened another app or Android's own screen
+- `015.png` tablet: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+- `016.png` tablet: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog
+- `017.png` tablet: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog
+- `018.png` tablet: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
+  - Scan another device's code: opened another app or Android's own screen
+- `019.png` tablet: Settings › Your data › Transfer between devices › OK (over the page)
+  - OK: changed the page
+- `020.png` tablet: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `021.png` tablet: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `022.png` tablet: Settings › Backups › How often, Off (over the page)
+  - How often, Off: opened a dialog
+- `023.png` tablet: Settings › Backups › Keep, The newest 7 (a list of 9)
+  - Keep, The newest 7: opened a list of 9 choices
+- `024.png` tablet: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched on, then back
+- `025.png` tablet: Settings › Backups › Cancel (over the page)
+  - Cancel: changed the page
+- `026.png` tablet: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+- `027.png` tablet: Settings › Backups › Back up now, A copy on Plenty Connect needs a backup password, so your server can't read it. Set one above. (over the page)
+  - Back up now, A copy on Plenty Connect needs a backup password, so your server can't read it. Set one above.: changed the page
+- `028.png` tablet: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `029.png` tablet: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `030.png` tablet: Settings › Music sources
+  - Music sources: opened Music sources
+- `031.png` tablet: Settings › Music sources › On this phone, 0 songs (over the page)
+  - On this phone, 0 songs: changed the page
+- `032.png` tablet: Settings › Music sources › Refresh now (over the page)
+  - Refresh now: changed the page
+- `033.png` tablet: Settings › Music sources › Add a source
+  - Add a source: opened Add a music source
+- `034.png` tablet: Settings › Music sources › Add a source › Jellyfin (switched)
+  - Jellyfin: switched (no change shown), then back
+- `035.png` tablet: Settings › Music sources › Add a source › Emby (switched)
+  - Emby: switched on, then back
+- `036.png` tablet: Settings › Music sources › Add a source › Navidrome / Subsonic (switched)
+  - Navidrome / Subsonic: switched on, then back
+- `037.png` tablet: Settings › Music sources › Add a source › WebDAV folder (switched)
+  - WebDAV folder: switched on, then back
+- `038.png` tablet: Settings › Music sources › Add a source › On this phone (switched)
+  - On this phone: switched on, then back
+- `039.png` tablet: Settings › Music sources › Add a source › Save (over the page)
+  - Save: changed the page
+- `040.png` tablet: Settings › Music sources › Merge duplicates (switched)
+  - Merge duplicates: switched on, then back
+- `041.png` tablet: Settings › Music sources › Refresh every source now (over the page)
+  - Refresh every source now: changed the page
+- `042.png` tablet: Settings › Home and Library
+  - Home and Library: opened Home and Library
+- `043.png` tablet: Settings › Home and Library › Opens on, Home (over the page)
+  - Opens on, Home: opened a dialog
+- `044.png` tablet: Settings › Home and Library › Pinned. Albums, artists and playlists you pinned (switched)
+  - Pinned. Albums, artists and playlists you pinned: switched on, then back
+- `045.png` tablet: Settings › Home and Library › Pinned (switched)
+  - Pinned: switched on, then back
+- `046.png` tablet: Settings › Home and Library › Jump back in. Liked songs and albums you played lately (switched)
+  - Jump back in. Liked songs and albums you played lately: switched on, then back
+- `047.png` tablet: Settings › Home and Library › Jump back in (switched)
+  - Jump back in: switched on, then back
+- `048.png` tablet: Settings › Home and Library › Mixes for you. Shuffled mixes made from your own library (switched)
+  - Mixes for you. Shuffled mixes made from your own library: switched on, then back
+- `049.png` tablet: Settings › Home and Library › Mixes for you (switched)
+  - Mixes for you: switched on, then back
+- `050.png` tablet: Settings › Home and Library › Recently added. New albums in your library (switched)
+  - Recently added. New albums in your library: switched on, then back
+- `051.png` tablet: Settings › Home and Library › Recently added (switched)
+  - Recently added: switched on, then back
+- `052.png` tablet: Settings › Home and Library › Recently played. The songs you played last (switched)
+  - Recently played. The songs you played last: switched on, then back
+- `053.png` tablet: Settings › Home and Library › Recently played (switched)
+  - Recently played: switched on, then back
+- `054.png` tablet: Settings › Home and Library › Carry on. Pick up where you left off on another phone or tablet (switched)
+  - Carry on. Pick up where you left off on another phone or tablet: switched on, then back
+- `055.png` tablet: Settings › Home and Library › Carry on (switched)
+  - Carry on: switched on, then back
+- `056.png` tablet: Settings › Home and Library › Pinned and recently played at the top (switched)
+  - Pinned and recently played at the top: switched (no change shown), then back
+- `057.png` tablet: Settings › Home and Library › Carry on between your devices. Needs Plenty Connect (switched)
+  - Carry on between your devices. Needs Plenty Connect: switched on, then back
+- `058.png` tablet: Settings › Home and Library › Carry on between your devices (switched)
+  - Carry on between your devices: switched on, then back
+- `059.png` tablet: Settings › Home and Library › Put Home back the way it was (over the page)
+  - Put Home back the way it was: changed the page
+- `060.png` tablet: Settings › Streaming and downloads
+  - Streaming and downloads: opened Streaming and downloads
+- `061.png` tablet: Settings › Streaming and downloads › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `062.png` tablet: Settings › Streaming and downloads › On Wi-Fi, Original (over the page)
+  - On Wi-Fi, Original: opened a dialog
+- `063.png` tablet: Settings › Streaming and downloads › On mobile data, 192 kbps (over the page)
+  - On mobile data, 192 kbps: opened a dialog
+- `064.png` tablet: Settings › Streaming and downloads › Downloads, Original (over the page)
+  - Downloads, Original: opened a dialog
+- `065.png` tablet: Settings › Streaming and downloads › Download only on Wi-Fi (switched)
+  - Download only on Wi-Fi: switched on, then back
+- `066.png` tablet: Settings › Streaming and downloads › Smart downloads (switched)
+  - Smart downloads: switched on, then back
+  - Space used, 0 MB · 0 songs: did nothing on screen
+- `067.png` tablet: Settings › Sound
+  - Sound: opened Sound
+- `068.png` tablet: Settings › Sound › Equaliser (switched)
+  - Equaliser: switched on, then back
+- `069.png` tablet: Settings › Sound › This phone, Flat (a list of 10)
+  - This phone, Flat: opened a list of 10 choices
+- `070.png` tablet: Settings › Sound › Crossfade, Off (a list of 9)
+  - Crossfade, Off: opened a list of 9 choices
+- `071.png` tablet: Settings › Sound › Volume levelling, By album (over the page)
+  - Volume levelling, By album: opened a dialog
+- `072.png` tablet: Settings › Sound › Play when headphones connect (switched)
+  - Play when headphones connect: switched on, then back
+- `073.png` tablet: Settings › Sound › Keep the screen on with lyrics (switched)
+  - Keep the screen on with lyrics: switched on, then back
+- `074.png` tablet: Settings › Speakers and Music Assistant
+  - Speakers and Music Assistant: opened Speakers and Music Assistant
+  - Play on a speaker: did nothing on screen
+- `075.png` tablet: Settings › Speakers and Music Assistant › Use your household's (switched)
+  - Use your household's: switched on, then back
+- `076.png` tablet: Settings › Speakers and Music Assistant › Address (over the page)
+  - Address: opened a dialog
+- `077.png` tablet: Settings › Speakers and Music Assistant › Token, Not set (over the page)
+  - Token, Not set: opened a dialog
+- `078.png` tablet: Settings › In the car
+  - In the car: opened In the car
+- `079.png` tablet: Settings › In the car › Open by itself in the car (switched)
+  - Open by itself in the car: switched on, then back
+- `080.png` tablet: Settings › In the car › Open car mode now
+  - Open car mode now: opened Car mode
+- `081.png` tablet: Settings › In the car › Open car mode now › Exit (back to In the car)
+  - Exit: closed Car mode, back to In the car
+  - (opened Car mode again to carry on)
+  - Play: did nothing on screen
+  - Previous: did nothing on screen
+  - Next: did nothing on screen
+  - Liked songs: did nothing on screen
+  - Liked mix: did nothing on screen
+  - Shuffle everything: did nothing on screen
+  - Downloads: did nothing on screen
+- `082.png` tablet: Settings › In the car › Open car mode now › Playlists
+  - Playlists: opened Library
+  - (came back to Home, not Car mode)
+  - (came back to , not In the car)
+  - (came back to , not Settings)
