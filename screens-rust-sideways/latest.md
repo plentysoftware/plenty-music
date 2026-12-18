@@ -1,28 +1,15 @@
 # screens-rust-sideways: success
 
-- commit: 0f6341e19d2d7ada2948b8f436be5f4d579fc8ac
+- commit: 65b45a5288189b9729514fce619b38559307a8c7
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/50376823874
-- time: 2026-12-18T21:33:56Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/50404744400
+- time: 2026-12-18T23:54:00Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: sideways: Settings › Music sources › On this phone, 0 songs
-walk: sideways: Settings › Music sources › Refresh now
-walk: sideways: Settings › Music sources › Add a source
-walk: sideways: Settings › Music sources › Add a source › Jellyfin
-walk: sideways: Settings › Music sources › Add a source › Emby
-walk: sideways: Settings › Music sources › Add a source › Navidrome / Subsonic
-walk: sideways: Settings › Music sources › Add a source › WebDAV folder
-walk: sideways: Settings › Music sources › Add a source › Save
-walk: sideways: Settings › Music sources › Add a source › On this phone
-walk: sideways: Settings › Music sources › Add a source › Network folder (SMB)
-walk: sideways: Settings › Music sources › Merge duplicates
-walk: sideways: Settings › Music sources › Refresh every source now
-walk: sideways: Settings › Home and Library
 walk: sideways: Settings › Streaming and downloads
 walk: sideways: Settings › Streaming and downloads › Offline mode
 walk: sideways: Settings › Streaming and downloads › On Wi-Fi, Original
@@ -106,28 +93,41 @@ walk: sideways: Settings › Accessibility › Messages stay longer. Short messa
 walk: sideways: Settings › Accessibility › Messages stay longer
 walk: sideways: Settings › Accessibility › Phone's accessibility settings
 walk: sideways: Settings › Language and region
+walk: sideways: Settings › Language and region › Language, English
+walk: sideways: Settings › Language and region › Region, As the phone: Australia
+walk: sideways: Settings › Language and region › Format
+walk: sideways: Settings › Language and region › Format › Units, Region default: Metric
+walk: sideways: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: sideways: Settings › Language and region › Format › Currency, Region default: AUD
+walk: sideways: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: sideways: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: sideways: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: sideways: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: sideways: Settings › Format
-walk: sideways: Settings › Format › Units, Region default: Metric
-walk: sideways: Settings › Format › Temperature, Region default: Celsius (°C)
-walk: sideways: Settings › Format › Currency, Region default: AUD
-walk: sideways: Settings › Format › Thousands marks, $1,234.00
-walk: sideways: Settings › Format › Energy, Region default: Kilojoules (kJ)
-walk: sideways: Settings › Format › Date format, Region default: 18/12/2026
-walk: sideways: Settings › Format › Time format, Region default: 12-hour
-walk: sideways: Settings › Format › First day of the week, Region default: Monday
 walk: sideways: Settings › Privacy and security
-walk: sideways: Settings › Privacy and security › App lock, Off
-walk: sideways: Settings › Pattern
-walk: sideways: Settings › PIN
-walk: sideways: Settings › Fingerprint
-walk: sideways: Settings › 1
-walk: sideways: Settings › 2
-walk: sideways: Settings › 3
-walk: sideways: Settings › 4
-walk: sideways: Settings › 5
-walk: sideways: Settings › 6
-walk: sideways: Settings › 7
-walk: sideways: Settings › 8
-walk: sideways: Settings › 9
-115 screenshots, 0 problems: out/report.md
+walk: sideways: Settings › Help
+walk: sideways: Settings › Help › Getting started
+walk: sideways: Settings › Help › Playing
+walk: sideways: Settings › Help › Home and Library
+walk: sideways: Settings › Help › Listen (what's this song?)
+walk: sideways: Settings › Help › In the car
+walk: sideways: Settings › Help › Sharing and your other devices
+walk: sideways: Settings › Help › Widgets
+walk: sideways: Settings › Help › Which files play?
+walk: sideways: Settings › Help › Something's wrong
+walk: sideways: Settings › Help › Is it really free? What's the catch?
+walk: sideways: Settings › Help › Do I need a server or an account?
+walk: sideways: Settings › Help › How do I keep my things safe?
+walk: sideways: Settings › Help › How do I get updates?
+walk: sideways: Settings › Help › More help on the web
+walk: sideways: Settings › About
+walk: sideways: Settings › About › App version, 0.22.0
+walk: sideways: Settings › About › Core version, 0.33.0
+walk: sideways: Settings › About › Made by, Plenty Software
+walk: sideways: Settings › About › What's new
+walk: sideways: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: sideways: Settings › About › Privacy
+walk: sideways: Settings › Plenty Software
+113 screenshots, 0 problems: out/report.md
 ```
