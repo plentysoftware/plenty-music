@@ -1,9 +1,9 @@
 # household-rust: success
 
-- commit: ed6e19b61d8e1c78139b6c95d450f090837371d5
+- commit: 4b8c19a6c52cc64c1f3d903b0fdf78aa0ccb318d
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/50268346856
-- time: 2026-12-18T10:01:12Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/50279587306
+- time: 2026-12-18T11:09:11Z
 
 ## Errors
 ```
@@ -85,7 +85,7 @@ w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797587323440.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797591354983.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -95,7 +95,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 52s
+BUILD SUCCESSFUL in 2m 9s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 - screenshots allowed in org.plentysoftware.music.debug before its first start (run-as)
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:Pgak5T-Xvm6Sun0plH9e4AF94DSkPIl40z_qtWdwXxaU32N1K-GKUVEKJk9-IKw6LF8hBpgJ", "dev_kdwJBZTN.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:gRM5odyJd6njB2D3aI8LSxHXImQzionnnMxZSF14yDVKbd-6DTm-QAWrLWOIp8KcpLo8Ddde", "dev_yFsvfwgj.", "on", null]], "records": {}}
 - screenshots allowed in org.plentysoftware.music.debug before its first start (run-as)
-- uninstalled and installed again: {"devices": [["s1:Pgak5T-Xvm6Sun0plH9e4AF94DSkPIl40z_qtWdwXxaU32N1K-GKUVEKJk9-IKw6LF8hBpgJ", "dev_kdwJBZTN.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:gRM5odyJd6njB2D3aI8LSxHXImQzionnnMxZSF14yDVKbd-6DTm-QAWrLWOIp8KcpLo8Ddde", "dev_yFsvfwgj.", "on", null]], "records": {}}
 3 problems
 ```
