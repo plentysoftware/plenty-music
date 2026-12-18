@@ -265,77 +265,76 @@ Made-up content: tools/screens-before.sh (done).
   - Style, Plenty: opened a dialog
 - `117.png` tablet: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `118.png` tablet: Settings › Make it yours › Spacing, Normal (over the page)
-  - Spacing, Normal: opened a dialog
-- `119.png` tablet: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Spacing, Normal: did nothing on screen
+- `118.png` tablet: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `120.png` tablet: Settings › Accessibility
+- `119.png` tablet: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `121.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
+- `120.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `122.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `121.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `123.png` tablet: Settings › Accessibility › Bold text (switched)
+- `122.png` tablet: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `124.png` tablet: Settings › Accessibility › High contrast (switched)
+- `123.png` tablet: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `125.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `124.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `126.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
+- `125.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `127.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
+- `126.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `128.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `127.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `129.png` tablet: Settings › Accessibility › Bigger buttons (switched)
+- `128.png` tablet: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `130.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `129.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `131.png` tablet: Settings › Accessibility › No swiping (switched)
+- `130.png` tablet: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `132.png` tablet: Settings › Accessibility › Less motion (switched)
+- `131.png` tablet: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `133.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `132.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `134.png` tablet: Settings › Accessibility › Messages stay longer (switched)
+- `133.png` tablet: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
-- `135.png` tablet: Settings › Language and region
+- `134.png` tablet: Settings › Language and region
   - Language and region: opened Language and region
-- `136.png` tablet: Settings › Language and region › Language, English (over the page)
+- `135.png` tablet: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `137.png` tablet: Settings › Language and region › Region, As the phone: Australia (a list of 13)
+- `136.png` tablet: Settings › Language and region › Region, As the phone: Australia (a list of 13)
   - Region, As the phone: Australia: opened a list of 13 choices
-- `138.png` tablet: Settings › Language and region › Format
+- `137.png` tablet: Settings › Language and region › Format
   - Format: opened Format
-- `139.png` tablet: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `138.png` tablet: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `140.png` tablet: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `139.png` tablet: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `141.png` tablet: Settings › Language and region › Format › Currency, Region default: AUD (a list of 13)
+- `140.png` tablet: Settings › Language and region › Format › Currency, Region default: AUD (a list of 13)
   - Currency, Region default: AUD: opened a list of 13 choices
-- `142.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `141.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `143.png` tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `142.png` tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `144.png` tablet: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 9)
+- `143.png` tablet: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 9)
   - Date format, Region default: 18/12/2026: opened a list of 9 choices
-- `145.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `144.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `146.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `145.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `147.png` tablet: Settings › Format
+- `146.png` tablet: Settings › Format
   - Format: opened Format
-- `148.png` tablet: Settings › Privacy and security
+- `147.png` tablet: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `149.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
+- `148.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
   - (came back to Settings, not Privacy and security)
-- `150.png` tablet: Settings › Pattern (switched)
+- `149.png` tablet: Settings › Pattern (switched)
   - Pattern: switched on, then back
-- `151.png` tablet: Settings › PIN (switched)
+- `150.png` tablet: Settings › PIN (switched)
   - PIN: switched (no change shown), then back
-- `152.png` tablet: Settings › Fingerprint (switched)
+- `151.png` tablet: Settings › Fingerprint (switched)
   - Fingerprint: switched on, then back
   - 1: did nothing on screen
   - 2: did nothing on screen
@@ -347,16 +346,16 @@ Made-up content: tools/screens-before.sh (done).
   - 8: did nothing on screen
   - 9: did nothing on screen
   - 0: did nothing on screen
-- `153.png` tablet: Settings › OK (over the page)
+- `152.png` tablet: Settings › OK (over the page)
   - OK: changed the page
-- `154.png` tablet: Settings › Cancel (over the page)
+- `153.png` tablet: Settings › Cancel (over the page)
   - Cancel: changed the page
   - Help: did nothing on screen
-- `155.png` tablet: Settings › About
+- `154.png` tablet: Settings › About
   - About: opened About
-- `156.png` tablet: Settings › About › App version, 0.22.0 (over the page)
+- `155.png` tablet: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `157.png` tablet: Settings › About › Core version, 0.33.0 (over the page)
+- `156.png` tablet: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen
