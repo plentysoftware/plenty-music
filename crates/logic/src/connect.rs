@@ -536,10 +536,13 @@ mod tests {
         assert!(session(&mut k, &phone, &p).is_none());
     }
 
+    /// What a call answers: the JSON, or (status, code, message).
+    type Answer = Result<Value, (u16, String, String)>;
+
     /// Plenty Connect as Add from Plenty Connect sees it: its features, and what each call answers.
     struct P {
         features: Vec<&'static str>,
-        answers: Vec<(&'static str, Result<Value, (u16, String, String)>)>,
+        answers: Vec<(&'static str, Answer)>,
         calls: RefCell<Vec<(String, Option<Value>)>>,
     }
     impl Server for P {
@@ -564,10 +567,7 @@ mod tests {
         }
     }
 
-    fn p(
-        features: Vec<&'static str>,
-        answers: Vec<(&'static str, Result<Value, (u16, String, String)>)>,
-    ) -> P {
+    fn p(features: Vec<&'static str>, answers: Vec<(&'static str, Answer)>) -> P {
         P {
             features,
             answers,
