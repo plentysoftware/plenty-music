@@ -49,8 +49,8 @@ Plenty Music plays your own music library from Jellyfin, Emby, Navidrome or any 
 
 - **All your music together**: Jellyfin, Emby, Navidrome and Subsonic servers, WebDAV folders, and this phone, merged into one library with no doubles.
 - **Plays nearly everything**: MP3, AAC, ALAC, FLAC, Ogg Vorbis, WAV, AIFF, WebM and Matroska on the phone. Anything else (Opus, WMA, APE, WavPack, DSD and more) plays from Jellyfin, Emby and Navidrome, which convert it as it plays.
-- **Sounds right**: Gapless playback, a 10-band equaliser saved for each pair of headphones or speaker, volume levelling and a sleep timer.
-- **Android Auto**: your pins, Liked songs, playlists, albums, artists and downloads on the car's screen, and "Hey Google, play … on Plenty Music".
+- **Sounds right**: Gapless playback, a 10-band equaliser (presets, or your own ten sliders) saved for each pair of headphones or speaker, volume levelling and a sleep timer.
+- **Android Auto**: your pins, Liked songs, playlists, albums, artists and downloads on the car's screen, search with the car's keyboard, and "Hey Google, play … on Plenty Music".
 - **Home your way**: pin albums, artists and playlists; choose which sections Home shows and in what order, and which tab it opens on. Recently played and pinned items sit at the top of Library too.
 - **Offline mode**: one switch shows only downloaded songs and music on the phone, and nothing is fetched.
 - **Carry on elsewhere**: start a song on your phone and pick it up at the same spot on your tablet (through Plenty Connect 0.20.0 or newer).
@@ -101,7 +101,7 @@ real thing (SHA-256):
 <details>
 <summary><b>Which servers does it work with?</b></summary>
 
-Jellyfin, Emby, Navidrome and any Subsonic server, WebDAV folders (like a NAS), and the music on your phone (SMB folders come in a later version), all merged into one library with no doubles. Add each one as a source in the app.
+Jellyfin, Emby, Navidrome and any Subsonic server, WebDAV folders (like a NAS), SMB network folders (a NAS or a PC's shared folder) and the music on your phone, all merged into one library with no doubles. Add each one as a source in the app.
 
 </details>
 

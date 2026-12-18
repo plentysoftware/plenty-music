@@ -23,11 +23,9 @@ pub const OLD_AFTER_MS: i64 = 6 * 3_600_000;
 /// The most folders a WebDAV source reads.
 pub const MAX_FOLDERS: usize = 5_000;
 
-/// SMB network folders (family answer 81) wait for Plenty Core's one SMB client for Files and Music, being built now.
-/// The hook: when it lands, `fetch`'s "smb" arm walks the share's audio files as the WebDAV arm walks a folder (the
-/// share and folder in `Account::path`, the password locked as WebDAV's), playing and downloading go through the same
-/// client, and this turns on Add a music source's "Network folder (SMB)".
-pub const SMB_READY: bool = false;
+/// SMB network folders (family answer 81) are on: Plenty Core 0.33.0's one SMB client for Files and Music
+/// (`crate::smb`). Add a music source offers "Network folder (SMB)".
+pub const SMB_READY: bool = true;
 
 /// What's needed to talk to the network.
 pub struct Net<'a> {
@@ -188,8 +186,20 @@ pub fn fetch(
             }
             fill_albums(&mut snap);
         }
-        // the SMB hook (see SMB_READY): Plenty Core's SMB client lists the share here
-        "smb" => return Err(crate::w("mu_smb_later")),
+        // a network folder: the share walked through Plenty Core's SMB client, as a WebDAV folder is
+        "smb" => {
+            let c = crate::smb::client().ok_or_else(|| crate::w("mu_smb_later"))?;
+            for e in crate::smb::walk(c, a, MAX_FOLDERS)? {
+                if formats::is_audio(&e.path) {
+                    if formats::phone_plays(&e.path) {
+                        snap.tracks.push(folder_track(a, &e.path, e.modified));
+                    } else {
+                        skipped.push(formats::ext(&e.path));
+                    }
+                }
+            }
+            fill_albums(&mut snap);
+        }
         _ => {
             for s in phone_songs() {
                 let path = if s.name.is_empty() {
@@ -359,6 +369,8 @@ pub enum Stream {
     File(String),
     /// Android's media library (`content:` address).
     Content(String),
+    /// A file on a network folder (its path inside the share), fetched through the SMB client to play.
+    Smb(String),
     /// An address with headers; converted by the server or not.
     Url {
         /// The address.
@@ -420,6 +432,7 @@ pub fn stream(k: &Kept, phone: &dyn Phone, t: &Track, base: Option<&str>) -> Opt
             headers: webdav::auth(a),
             converted: false,
         }),
+        "smb" => Some(Stream::Smb(t.location.clone())),
         _ => None,
     }
 }

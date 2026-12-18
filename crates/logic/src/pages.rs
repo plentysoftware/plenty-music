@@ -738,31 +738,7 @@ pub fn page(k: &Kept, phone: &dyn Phone, id: &str, joined: bool) -> Option<Page>
                 ],
             )
         }
-        REQUESTS => make::page(
-            id,
-            &w("mu_requests"),
-            &w("mu_requests_line"),
-            vec![
-                make::section(
-                    None,
-                    vec![make::note(&if joined {
-                        w("mu_checking_server")
-                    } else {
-                        w("mu_needs_connect")
-                    })],
-                ),
-                make::section(
-                    None,
-                    vec![make::toggle(
-                        &w("mu_offer_requests"),
-                        None,
-                        "offer_requests",
-                        k.prefs.on("offer_requests"),
-                        None,
-                    )],
-                ),
-            ],
-        ),
+        REQUESTS => requests_page(k, joined, None),
         plenty_ui::settings::ids::NOTIFICATIONS => plenty_ui::settings::notifications(
             vec![make::section(
                 None,
@@ -910,6 +886,137 @@ pub fn eq_custom_band(
     Ok(levels)
 }
 
+/// Music's own Help questions, from `docs/help.md` (each `## ` heading and what's under it, the Markdown's marks taken
+/// out), shown before the family's on Help.
+pub fn help_questions() -> Vec<(String, String)> {
+    help_from(include_str!("../../../docs/help.md"))
+}
+
+fn help_from(md: &str) -> Vec<(String, String)> {
+    let plain = |t: &str| -> String {
+        let mut out = String::new();
+        let mut rest = t.replace("**", "");
+        // [words](address): the words
+        while let Some(a) = rest.find('[') {
+            let Some(b) = rest.get(a..).and_then(|r| r.find("](")).map(|b| a + b) else {
+                break;
+            };
+            let Some(c) = rest.get(b..).and_then(|r| r.find(')')).map(|c| b + c) else {
+                break;
+            };
+            out.push_str(rest.get(..a).unwrap_or(""));
+            out.push_str(rest.get(a + 1..b).unwrap_or(""));
+            rest = rest.get(c + 1..).unwrap_or("").to_string();
+        }
+        out.push_str(&rest);
+        out
+    };
+    let mut items: Vec<(String, String)> = Vec::new();
+    for part in md.split("\n## ").skip(1) {
+        let mut lines = part.lines();
+        let q = lines.next().unwrap_or("").trim().to_string();
+        let mut a = String::new();
+        for l in lines {
+            let l = l.trim_end();
+            if l.trim().is_empty() {
+                if !a.is_empty() && !a.ends_with("\n\n") {
+                    a.push_str("\n\n");
+                }
+                continue;
+            }
+            let t = l.trim();
+            if let Some(b) = t.strip_prefix("- ") {
+                if !a.is_empty() && !a.ends_with('\n') {
+                    a.push('\n');
+                }
+                a.push_str("• ");
+                a.push_str(b);
+            } else {
+                if !a.is_empty() && !a.ends_with('\n') {
+                    a.push(' ');
+                }
+                a.push_str(t);
+            }
+        }
+        let a = plain(a.trim());
+        if !q.is_empty() && !a.is_empty() {
+            items.push((plain(&q), a));
+        }
+    }
+    items
+}
+
+/// What the household's server said for Requests: None while it's being asked, Some(None) when it couldn't be
+/// reached, else its music config and the person's requests.
+pub type RequestsCheck<'a> =
+    Option<Option<(&'a music::connect::Config, &'a [music::connect::Request])>>;
+
+/// Settings › Requests (0.20.4's `requests()`): what the household's Plenty Connect server says (checking, not joined,
+/// couldn't be reached, no Lidarr yet, or ready with its rules), Offer requests, and the person's requests.
+pub fn requests_page(k: &Kept, joined: bool, check: RequestsCheck<'_>) -> Page {
+    let note = if !joined {
+        w("mu_requests_join")
+    } else {
+        match check {
+            None => w("mu_checking_server"),
+            Some(None) => w("mu_requests_unreachable"),
+            Some(Some((c, _))) if !c.requests => {
+                c.why.clone().unwrap_or_else(|| w("mu_requests_no_lidarr"))
+            }
+            Some(Some((c, _))) => {
+                let mut t = w("mu_lidarr_ready");
+                if c.approval {
+                    t.push(' ');
+                    t.push_str(&w("mu_requests_approval"));
+                }
+                if !c.whole_artist {
+                    t.push(' ');
+                    t.push_str(&w("mu_requests_no_artist"));
+                }
+                t
+            }
+        }
+    };
+    let mine: Vec<Row> = match check {
+        Some(Some((_, list))) => list
+            .iter()
+            .take(30)
+            .map(|r| {
+                make::action(
+                    &format!("{} · {}", r.title, r.artist),
+                    None,
+                    "request_row",
+                    Some(&r.status),
+                    false,
+                )
+            })
+            .collect(),
+        _ => Vec::new(),
+    };
+    let mut sections = vec![
+        make::section(None, vec![make::note(&note)]),
+        make::section(
+            None,
+            vec![make::toggle(
+                &w("mu_offer_requests"),
+                Some(&w("mu_offer_requests_line")),
+                "offer_requests",
+                k.prefs.on("offer_requests"),
+                None,
+            )],
+        ),
+    ];
+    if !mine.is_empty() {
+        sections.push(make::section(Some(&w("mu_your_requests")), mine));
+    }
+    make::page(
+        REQUESTS,
+        &w("mu_requests"),
+        &w("mu_requests_line"),
+        sections,
+    )
+}
+
 /// Home and Library's "Put Home back the way it was".
 pub fn home_reset(k: &mut Kept) -> Result<(), String> {
     for key in ["home_sections", "start_tab", "library_top"] {
@@ -1008,6 +1115,62 @@ mod tests {
             .and_then(|o| o.as_set().cloned())
             .unwrap_or_default()
             .contains("This phone"));
+    }
+
+    #[test]
+    fn help_comes_from_the_help_page() {
+        let h = help_questions();
+        assert!(h.len() >= 6);
+        assert_eq!(h[0].0, "Getting started");
+        assert!(h
+            .iter()
+            .all(|(q, a)| !q.contains("**") && !a.contains("**") && !a.contains("](")));
+        let md = "# Title\n\nIntro.\n\n## One\n\n**Bold** and [a link](https://x).\n\n- first\n  more\n- second\n";
+        let h = help_from(md);
+        assert_eq!(h.len(), 1);
+        assert_eq!(h[0].0, "One");
+        assert_eq!(h[0].1, "Bold and a link.\n\n• first more\n• second");
+    }
+
+    #[test]
+    fn requests_says_what_the_server_says() {
+        let dir = tempfile::tempdir().unwrap();
+        let phone = FakePhone::new(dir.path());
+        let k = Kept::load(dir.path(), &phone);
+        let note = |p: &Page| match p.sections.first().and_then(|s| s.rows.first()) {
+            Some(Row::Note { text }) => text.clone(),
+            _ => String::new(),
+        };
+        assert_eq!(note(&requests_page(&k, false, None)), w("mu_requests_join"));
+        // joined: never "join" again (the click-through: it said join when joined)
+        assert_eq!(
+            note(&requests_page(&k, true, None)),
+            w("mu_checking_server")
+        );
+        assert_eq!(
+            note(&requests_page(&k, true, Some(None))),
+            w("mu_requests_unreachable")
+        );
+        let off = music::connect::Config::default();
+        assert_eq!(
+            note(&requests_page(&k, true, Some(Some((&off, &[]))))),
+            w("mu_requests_no_lidarr")
+        );
+        let on = music::connect::Config {
+            requests: true,
+            approval: true,
+            ..Default::default()
+        };
+        let mine = vec![music::connect::Request {
+            title: "Song".into(),
+            artist: "Band".into(),
+            status: "pending".into(),
+            ..Default::default()
+        }];
+        let p = requests_page(&k, true, Some(Some((&on, &mine))));
+        let n = note(&p);
+        assert!(n.starts_with(&w("mu_lidarr_ready")) && n.contains(&w("mu_requests_approval")));
+        assert_eq!(p.sections.len(), 3);
     }
 
     #[test]

@@ -1,9 +1,9 @@
 // Plenty Music in Rust: every screen (design handover 1.0.0 §5, §6, §7), on Plenty Core's plenty-ui pieces only.
 // The Rust in src/ fills the properties and answers the callbacks; nothing here decides anything.
 
-import { PlentyTheme, PlentyWindow, SettingsRowData, SettingsSectionData, ColourPicker, FirstOpen, LockScreen, JoinScreen, QrCode, TopBar, BottomBar, Tab, Card, Dialog, Choice, Message, SettingsPage, SettingsList, IconButton, PlentyMenu, MenuItem, TickList, TickRowData, SliderRow, RecycleBin, BinItem, ScreenshotBlocked, Row, Button, MainAction, EmptyScreen, TextBox, MiniPlayer, SeekBar, PlayerControls, Pill, TilePalette } from "@plenty/plenty.slint";
+import { PlentyTheme, PlentyWindow, SettingsRowData, SettingsSectionData, ColourPicker, FirstOpen, LockScreen, JoinScreen, QrCode, TopBar, BottomBar, Tab, Card, Dialog, Choice, Message, SettingsPage, SettingsList, IconButton, PlentyMenu, MenuItem, TickList, TickRowData, SliderRow, RecycleBin, BinItem, ScreenshotBlocked, Row, Button, MainAction, EmptyScreen, TextBox, MiniPlayer, SeekBar, PlayerControls, Pill, TilePalette, PlentyJoin, JoinStart, HelpScreen, HelpItem, FeedbackScreen, ChoiceDialog } from "@plenty/plenty.slint";
 import { ScrollView } from "std-widgets.slint";
-export { PlentyTheme, SettingsSectionData, SettingsRowData, BinItem, MenuItem, TickRowData, Tab }
+export { PlentyTheme, PlentyJoin, HelpItem, SettingsSectionData, SettingsRowData, BinItem, MenuItem, TickRowData, Tab }
 
 // A tile: an album, artist, playlist, mix or pin. colour: a TilePalette colour, or -1 for the cover.
 export struct MTile { title: string, line: string, picture: image, has-picture: bool, round: bool, colour: int, heart: bool, spoken: string }
@@ -129,9 +129,10 @@ component SectionView inherits VerticalLayout {
 export component MusicWindow inherits PlentyWindow {
     title: "Plenty Music";
     // Back: the menu, a dialog, then the screen
-    depth: (root.menu != 0 ? 1 : 0) + (root.dialog != 0 ? 1 : 0) + (root.screen == 0 && root.tab != root.start-tab ? 1 : 0) + (root.screen != 0 && root.screen != 2 && root.screen != 8 && root.screen != 9 ? 1 : 0);
+    depth: (PlentyJoin.open ? 1 : 0) + (root.menu != 0 ? 1 : 0) + (root.dialog != 0 ? 1 : 0) + (root.screen == 0 && root.tab != root.start-tab ? 1 : 0) + (root.screen != 0 && root.screen != 2 && root.screen != 8 && root.screen != 9 ? 1 : 0);
     go-back => {
-        if (root.menu != 0) { root.menu = 0; }
+        if (PlentyJoin.open) { PlentyJoin.tapped("back"); }
+        else if (root.menu != 0) { root.menu = 0; }
         else if (root.dialog != 0) {
             if (root.dialog == 9) { root.qr-closed(); }
             if (root.dialog == 5) { root.confirm-cancelled(); }
@@ -144,9 +145,10 @@ export component MusicWindow inherits PlentyWindow {
         else if (root.screen == 15) { root.pg-back(); }
         else { root.screen-back(); }
     }
-    // 0 the tabs, 1 settings, 2 first open, 5 the bin, 7 join Plenty Connect, 8 use Plenty Connect?, 9 blocked for
+    // 0 the tabs, 1 settings, 2 first open, 5 the bin, 7 join Plenty Connect, 9 blocked for
     // privacy, 10 an album, artist or playlist, 11 Now playing, 12 Listen, 13 the listening story, 14 add a source,
-    // 15 a page of rows (Play on, Jam, Import a playlist, Share a playlist, Downloads), 16 car mode
+    // 15 a page of rows (Play on, Jam, Import a playlist, Share a playlist, Downloads), 16 car mode, 17 Help, 18 Send
+    // feedback
     in-out property <int> screen: 2;
     callback screen-back();
     // 0 none, 1 a choice, 5 confirm, 6 colour, 9 a code to scan, 14 a password, 22 words, 31 ticks (Chosen
@@ -246,7 +248,15 @@ export component MusicWindow inherits PlentyWindow {
     callback previous();
     callback open-now-playing();
 
-    if root.screen == 0: Rectangle {
+    // Two columns on a tablet or sideways (Plenty Core 0.33.0's list and detail, as ListDetail sizes them): an album,
+    // artist or playlist opened from the tabs shows beside them; on a phone held upright it fills the screen
+    out property <bool> wide: root.width >= 840px || (root.width >= 600px && root.width > root.height);
+    in property <bool> from-tabs;
+    property <bool> beside: root.wide && root.from-tabs && root.screen == 10;
+    property <length> list-w: clamp(root.width * 0.38, 300px, 420px);
+    if root.screen == 0 || root.beside: Rectangle {
+        x: 0;
+        width: root.beside ? root.list-w : root.width;
         background: PlentyTheme.page;
         VerticalLayout {
             TopBar {
@@ -373,7 +383,11 @@ export component MusicWindow inherits PlentyWindow {
     callback o-pin();
     callback o-more();
     if root.screen == 10: Rectangle {
+        x: root.beside ? root.list-w : 0;
+        width: root.beside ? root.width - root.list-w : root.width;
         background: PlentyTheme.page;
+        // the thin line between the two columns
+        if root.beside: Rectangle { x: 0; width: 1px; background: PlentyTheme.quiet.with-alpha(0.3); }
         VerticalLayout {
             TopBar {
                 title: root.o-title;
@@ -998,26 +1012,6 @@ export component MusicWindow inherits PlentyWindow {
         go-back => { root.join-back(); }
         pressed => { root.join-pressed(); }
     }
-    in property <string> fo-tagline;
-    in property <string> fo-card-title;
-    in property <[string]> fo-card-lines;
-    callback uc-yes();
-    callback uc-no();
-    if root.screen == 8: FirstOpen {
-        icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/plenty-connect.svg");
-        show-icon: true;
-        title: root.fo-title;
-        body: root.fo-body;
-        tagline: root.fo-tagline;
-        main: root.fo-main;
-        second: root.fo-second;
-        card-title: root.fo-card-title;
-        card-lines: root.fo-card-lines;
-        steps: 1;
-        main-pressed => { root.uc-yes(); }
-        second-pressed => { root.uc-no(); }
-    }
-
     // ================================================================ first open, settings, the bin
     in property <string> fo-title;
     in property <string> fo-body;
@@ -1117,11 +1111,12 @@ export component MusicWindow inherits PlentyWindow {
     in property <[string]> choice-options;
     in-out property <int> choice-index;
     callback chose(int);
-    if root.dialog == 1: Dialog {
+    // a choice acts on one tap (Plenty Core 0.33.0's ChoiceDialog)
+    if root.dialog == 1: ChoiceDialog {
         title: root.choice-title;
-        main-label: root.w-use;
-        for name[i] in root.choice-options: Choice { label: name; chosen: root.choice-index == i; clicked => { root.choice-index = i; } }
-        main => { root.dialog = 0; root.chose(root.choice-index); }
+        options: root.choice-options;
+        chosen: root.choice-index;
+        picked(i) => { root.choice-index = i; root.dialog = 0; root.chose(i); }
         cancel => { root.dialog = 0; root.chose(-1); }
     }
     in property <string> text-title;
@@ -1308,4 +1303,26 @@ export component MusicWindow inherits PlentyWindow {
         fingerprint => { root.lock-fingerprint(); }
         cancel => { root.lock-cancel(); }
     }
+
+    // Help and Send feedback (Plenty Core 0.33.0's HelpScreen and FeedbackScreen): 17 and 18
+    in property <[HelpItem]> help-items;
+    in property <string> feedback-details;
+    callback help-web();
+    callback help-feedback();
+    callback feedback-send(bool, string, bool);
+    if root.screen == 17: HelpScreen {
+        items: root.help-items;
+        go-back => { root.screen-back(); }
+        web => { root.help-web(); }
+        feedback => { root.help-feedback(); }
+    }
+    if root.screen == 18: FeedbackScreen {
+        details: root.feedback-details;
+        go-back => { root.screen-back(); }
+        email(m, d) => { root.feedback-send(true, m, d); }
+        github(m, d) => { root.feedback-send(false, m, d); }
+    }
+
+    // Join Plenty Connect (Plenty Core 0.33.0's one join flow), over everything
+    if PlentyJoin.open: JoinStart { }
 }

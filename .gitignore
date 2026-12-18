@@ -7,6 +7,8 @@ local.properties
 .kotlin/
 *.jks
 *.keystore
+# the debug key is no secret: it signs only the .debug app, so each debug build installs over the last
+!android/app/debug.keystore
 /target
 /crates/app/target
 /crates/app/jniLibs
