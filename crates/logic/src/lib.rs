@@ -54,7 +54,7 @@ pub const APP: &str = "music";
 /// The app's ID.
 pub const APP_ID: &str = "org.plentysoftware.music";
 /// The version.
-pub const VERSION: &str = "0.21.0";
+pub const VERSION: &str = "0.22.0";
 
 /// A word: Music's own, else Plenty Core's.
 pub fn w(key: &str) -> String {

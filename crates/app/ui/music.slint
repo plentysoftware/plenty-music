@@ -37,7 +37,8 @@ component TileView inherits Rectangle {
             if !root.tile.has-picture && !root.tile.heart && root.tile.colour < 0: Image { source: @image-url("icons/album.svg"); colorize: PlentyTheme.quiet; width: parent.width * 0.4; height: parent.width * 0.4; accessible-role: none; }
             if root.tile.colour >= 0: Text { text: root.tile.title; color: #FFFFFF; font-size: 1.0rem; font-weight: 700; wrap: word-wrap; x: 10px; y: parent.height - self.height - 10px; width: parent.width - 20px; accessible-role: none; }
         }
-        Text { text: root.tile.title; color: PlentyTheme.text; font-size: 0.929rem; font-weight: 600; overflow: elide; horizontal-alignment: root.tile.round ? TextHorizontalAlignment.center : TextHorizontalAlignment.left; accessible-role: none; }
+        // a coloured tile (a playlist) has its name on it already: not said twice
+        if root.tile.colour < 0: Text { text: root.tile.title; color: PlentyTheme.text; font-size: 0.929rem; font-weight: 600; overflow: elide; horizontal-alignment: root.tile.round ? TextHorizontalAlignment.center : TextHorizontalAlignment.left; accessible-role: none; }
         if root.tile.line != "": Text { text: root.tile.line; color: PlentyTheme.quiet; font-size: 0.857rem; overflow: elide; horizontal-alignment: root.tile.round ? TextHorizontalAlignment.center : TextHorizontalAlignment.left; accessible-role: none; }
     }
     // a hold is never also a tap when the finger lifts
@@ -786,18 +787,22 @@ export component MusicWindow inherits PlentyWindow {
                     padding: 16px;
                     spacing: 10px;
                     for k[i] in root.as-kinds: Choice { label: k; chosen: root.as-kind == i; clicked => { root.as-kind = i; } }
-                    if root.as-kind < 5: TextBox { label: root.w-name; text <=> root.as-name; }
-                    if root.as-kind < 5: TextBox { label: root.w-address; input-type: InputType.text; text <=> root.as-url; }
+                    // the fields for the kind chosen (0 Jellyfin, 1 Emby, 2 Navidrome, 3 a WebDAV folder; 4 the songs on
+                    // this phone needs none)
+                    if root.as-kind < 4: TextBox { label: root.w-name; text <=> root.as-name; }
+                    if root.as-kind < 4: TextBox { label: root.w-address; input-type: InputType.text; text <=> root.as-url; }
                     if root.as-kind < 3: TextBox { label: root.w-away; text <=> root.as-away; }
-                    if root.as-kind < 5: TextBox { label: root.w-user; text <=> root.as-user; }
-                    if root.as-kind < 5: TextBox { label: root.w-password; input-type: InputType.password; text <=> root.as-password; }
-                    if root.as-kind == 3 || root.as-kind == 4: TextBox { label: root.w-folder; text <=> root.as-path; }
+                    if root.as-kind < 4: TextBox { label: root.w-user; text <=> root.as-user; }
+                    if root.as-kind < 4: TextBox { label: root.w-password; input-type: InputType.password; text <=> root.as-password; }
+                    if root.as-kind == 3: TextBox { label: root.w-folder; text <=> root.as-path; }
                     if root.as-note != "": Text { text: root.as-note; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }
                     if root.as-problem != "": Text { text: root.as-problem; color: PlentyTheme.danger; font-size: 0.929rem; wrap: word-wrap; }
                 }
             }
+            // Save pinned under the form, clear of the gesture bar (Plenty Core 0.30.1)
             HorizontalLayout {
                 padding: 16px;
+                padding-bottom: 16px + PlentyTheme.inset-bottom;
                 Button { label: root.as-busy ? "…" : root.w-save; main: true; horizontal-stretch: 1; clicked => { if (!root.as-busy) { root.as-save(); } } }
             }
         }
