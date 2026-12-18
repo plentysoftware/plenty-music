@@ -67,6 +67,9 @@ android {
 dependencies {
     implementation(project(":shell"))
     implementation(project(":shell-smb"))
+    // Music's media service and Plenty Clock's picker subclass the shell's PlentyPlaying, androidx's
+    // MediaBrowserServiceCompat from Plenty Core 0.33.0 (Android Auto's typed search): the same androidx.media
+    implementation("androidx.media:media:1.7.0")
 }
 
 tasks.register<Exec>("buildRust") {
