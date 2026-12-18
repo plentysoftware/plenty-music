@@ -2,9 +2,7 @@
 
 ## Problems
 
-- A button with no words at (244, 271, 292, 319) (a screen reader can't name it)
-- A button with no words at (28, 271, 76, 319) (a screen reader can't name it)
-- normal: the walk didn't come back to Settings (it ended on another app)
+None.
 
 The app's language: en-AU.
 Made-up content: tools/screens-before.sh (done).
@@ -163,14 +161,158 @@ Made-up content: tools/screens-before.sh (done).
   - Exit: closed Car mode, back to In the car
   - (opened Car mode again to carry on)
   - Play: did nothing on screen
+- `074.png` normal: Settings › In the car › Open car mode now › Shuffle: off (over the page)
+  - Shuffle: off: changed the page
+- `075.png` normal: Settings › In the car › Open car mode now › Shuffle: on (over the page)
+  - Shuffle: on: changed the page
   - Previous: did nothing on screen
   - Next: did nothing on screen
+- `076.png` normal: Settings › In the car › Open car mode now › Repeat: off (over the page)
+  - Repeat: off: changed the page
+- `077.png` normal: Settings › In the car › Open car mode now › Repeat: all (over the page)
+  - Repeat: all: changed the page
+- `078.png` normal: Settings › In the car › Open car mode now › Repeat: this song (over the page)
+  - Repeat: this song: changed the page
   - Liked songs: did nothing on screen
   - Liked mix: did nothing on screen
   - Shuffle everything: did nothing on screen
   - Downloads: did nothing on screen
-- `074.png` normal: Settings › In the car › Open car mode now › Playlists
-  - Playlists: opened Library
-  - (came back to Home, not Car mode)
-  - (came back to , not In the car)
-  - (came back to , not Settings)
+  - Playlists: did nothing on screen
+- `079.png` normal: Settings › In the car › Open car mode now › Listen
+  - Listen: opened Listen
+- `080.png` normal: Settings › Listen
+  - Listen: opened Listen
+- `081.png` normal: Settings › Listen › Apple Music (switched)
+  - Apple Music: switched on, then back
+- `082.png` normal: Settings › Listen › Spotify (switched)
+  - Spotify: switched on, then back
+- `083.png` normal: Settings › Listen › YouTube Music (switched)
+  - YouTube Music: switched on, then back
+- `084.png` normal: Settings › Listen › Qobuz (switched)
+  - Qobuz: switched on, then back
+- `085.png` normal: Settings › Listen › Tidal (switched)
+  - Tidal: switched (no change shown), then back
+- `086.png` normal: Settings › Listen › Deezer (switched)
+  - Deezer: switched on, then back
+- `087.png` normal: Settings › Listen › Amazon Music (switched)
+  - Amazon Music: switched on, then back
+- `088.png` normal: Settings › Listen › SoundCloud (switched)
+  - SoundCloud: switched on, then back
+- `089.png` normal: Settings › Listen › Bandcamp (switched)
+  - Bandcamp: switched on, then back
+- `090.png` normal: Settings › Listen › Song finder, Shazam (over the page)
+  - Song finder, Shazam: opened a dialog
+- `091.png` normal: Settings › Listen › Odesli key, Not set (over the page)
+  - Odesli key, Not set: opened a dialog
+- `092.png` normal: Settings › Listen › Keep a list of finds (switched)
+  - Keep a list of finds: switched (no change shown), then back
+- `093.png` normal: Settings › Listen › Save with no internet (switched)
+  - Save with no internet: switched on, then back
+  - Requests: did nothing on screen
+- `094.png` normal: Settings › Notifications
+  - Notifications: opened Notifications
+- `095.png` normal: Settings › Notifications › Downloads (switched)
+  - Downloads: switched on, then back
+  - Notification settings: opened another app or Android's own screen
+- `096.png` normal: Settings › Permissions
+  - Permissions: opened Permissions
+  - Microphone, Not allowed. Listen hears the song playing near you, only while the Listen screen is listening. Nothing is recorded.: opened another app or Android's own screen
+  - Music and audio, Not allowed. Plays the songs stored on this phone, alongside the music on your servers.: opened another app or Android's own screen
+  - Nearby devices, Not allowed. Knows when your car's Bluetooth connects (for car mode), and which speaker or headphones are playing (each keeps its own sound).: opened another app or Android's own screen
+  - Notifications, Not allowed. Shows what's playing, with play, pause and skip, on the lock screen and in the notification shade.: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
+  - Make it yours: did nothing on screen
+- `097.png` normal: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `098.png` normal: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `099.png` normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `100.png` normal: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `101.png` normal: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `102.png` normal: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `103.png` normal: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `104.png` normal: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `105.png` normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `106.png` normal: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `107.png` normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `108.png` normal: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `109.png` normal: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `110.png` normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `111.png` normal: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+- `112.png` normal: Settings › Language and region
+  - Language and region: opened Language and region
+- `113.png` normal: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `114.png` normal: Settings › Language and region › Region, As the phone: Australia (a list of 9)
+  - Region, As the phone: Australia: opened a list of 9 choices
+- `115.png` normal: Settings › Language and region › Format
+  - Format: opened Format
+- `116.png` normal: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `117.png` normal: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `118.png` normal: Settings › Language and region › Format › Currency, Region default: AUD (a list of 9)
+  - Currency, Region default: AUD: opened a list of 9 choices
+- `119.png` normal: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `120.png` normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `121.png` normal: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 9)
+  - Date format, Region default: 18/12/2026: opened a list of 9 choices
+- `122.png` normal: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `123.png` normal: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `124.png` normal: Settings › Format
+  - Format: opened Format
+- `125.png` normal: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `126.png` normal: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+  - (came back to Settings, not Privacy and security)
+- `127.png` normal: Settings › Pattern (switched)
+  - Pattern: switched on, then back
+- `128.png` normal: Settings › PIN (switched)
+  - PIN: switched (no change shown), then back
+- `129.png` normal: Settings › Fingerprint (switched)
+  - Fingerprint: switched on, then back
+  - 1: did nothing on screen
+  - 2: did nothing on screen
+  - 3: did nothing on screen
+  - 4: did nothing on screen
+  - 5: did nothing on screen
+  - 6: did nothing on screen
+  - 7: did nothing on screen
+  - 8: did nothing on screen
+  - 9: did nothing on screen
+  - 0: did nothing on screen
+- `130.png` normal: Settings › OK (over the page)
+  - OK: changed the page
+- `131.png` normal: Settings › Cancel (over the page)
+  - Cancel: changed the page
+  - Help: opened another app or Android's own screen
+- `132.png` normal: Settings › About
+  - About: opened About
+- `133.png` normal: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `134.png` normal: Settings › About › Core version, 0.31.2 (over the page)
+  - Core version, 0.31.2: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen
