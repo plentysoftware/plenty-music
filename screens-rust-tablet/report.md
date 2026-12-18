@@ -11,324 +11,331 @@ Made-up content: tools/screens-before.sh (done).
 
 - `001.png` tablet: first open 1
 - `002.png` tablet: first open 2
-- `003.png` tablet: main screen
-- `004.png` tablet: the Search tab
+- `003.png` tablet: Join Plenty Connect
+- `004.png` tablet: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `005.png` tablet: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `006.png` tablet: main screen
+- `007.png` tablet: the Search tab
   - Search tab: pictured
-- `005.png` tablet: the Library tab
+- `008.png` tablet: the Library tab
   - Library tab: pictured
-- `006.png` tablet: the Discover tab
+- `009.png` tablet: the Discover tab
   - Discover tab: pictured
-- `007.png` tablet: Settings
-- `008.png` tablet: Settings › Plenty Connect
+- `010.png` tablet: Settings
+- `011.png` tablet: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-- `009.png` tablet: Settings › Plenty Connect › Paste a join link (over the page)
-  - Paste a join link: opened a dialog
-- `010.png` tablet: Settings › Other ways to sync
+- `012.png` tablet: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `013.png` tablet: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `011.png` tablet: Settings › Other ways to sync › Sync with another device, Off
+- `014.png` tablet: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `012.png` tablet: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `015.png` tablet: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `013.png` tablet: Settings › Your data
+- `016.png` tablet: Settings › Your data
   - Your data: opened Your data
-- `014.png` tablet: Settings › Your data › Choose what to export (over the page)
-  - Choose what to export: opened a dialog
+- `017.png` tablet: Settings › Your data › Choose what to export (over the page)
+  - Choose what to export: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
   - Choose what to import: opened another app or Android's own screen
-- `015.png` tablet: Settings › Your data › Transfer between devices
+- `018.png` tablet: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
-- `016.png` tablet: Settings › Your data › Transfer between devices › Save to a folder (over the page)
-  - Save to a folder: opened a dialog
-- `017.png` tablet: Settings › Your data › Transfer between devices › Share (over the page)
-  - Share: opened a dialog
-- `018.png` tablet: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+- `019.png` tablet: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `020.png` tablet: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `021.png` tablet: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
   - Send to a device nearby: opened a dialog
   - From a file: opened another app or Android's own screen
-  - Scan another device's code: opened another app or Android's own screen
-- `019.png` tablet: Settings › Your data › Transfer between devices › OK (over the page)
-  - OK: changed the page
-- `020.png` tablet: Settings › Your data › What's stored (over the page)
+- `022.png` tablet: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
-- `021.png` tablet: Settings › Backups
+- `023.png` tablet: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `022.png` tablet: Settings › Backups › How often, Off (over the page)
+- `024.png` tablet: Settings › Backups › How often, Off (over the page)
   - How often, Off: opened a dialog
-- `023.png` tablet: Settings › Backups › Keep, The newest 7 (a list of 9)
-  - Keep, The newest 7: opened a list of 9 choices
-- `024.png` tablet: Settings › Backups › Password for backups (switched)
+- `025.png` tablet: Settings › Backups › Keep, The newest 7 (over the page)
+  - Keep, The newest 7: opened a dialog
+- `026.png` tablet: Settings › Backups › Password for backups (switched)
   - Password for backups: switched on, then back
-- `025.png` tablet: Settings › Backups › Cancel (over the page)
+- `027.png` tablet: Settings › Backups › Cancel (over the page)
   - Cancel: changed the page
-- `026.png` tablet: Settings › Backups › Back up now, Never (over the page)
+- `028.png` tablet: Settings › Backups › Back up now, Never (over the page)
   - Back up now, Never: changed the page
-- `027.png` tablet: Settings › Backups › Back up now, A copy on Plenty Connect needs a backup password, so your server can't read it. Set one above. (over the page)
+- `029.png` tablet: Settings › Backups › Back up now, A copy on Plenty Connect needs a backup password, so your server can't read it. Set one above. (over the page)
   - Back up now, A copy on Plenty Connect needs a backup password, so your server can't read it. Set one above.: changed the page
-- `028.png` tablet: Settings › Recycle bin
+- `030.png` tablet: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `029.png` tablet: Settings › Recycle bin › Use the recycle bin (switched)
+- `031.png` tablet: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `030.png` tablet: Settings › Music sources
+- `032.png` tablet: Settings › Music sources
   - Music sources: opened Music sources
-- `031.png` tablet: Settings › Music sources › On this phone, 0 songs (over the page)
+- `033.png` tablet: Settings › Music sources › On this phone, 0 songs (over the page)
   - On this phone, 0 songs: changed the page
-- `032.png` tablet: Settings › Music sources › Refresh now (over the page)
+- `034.png` tablet: Settings › Music sources › Refresh now (over the page)
   - Refresh now: changed the page
-- `033.png` tablet: Settings › Music sources › Add a source
+- `035.png` tablet: Settings › Music sources › Add a source
   - Add a source: opened Add a music source
-- `034.png` tablet: Settings › Music sources › Add a source › Jellyfin (switched)
+- `036.png` tablet: Settings › Music sources › Add a source › Jellyfin (switched)
   - Jellyfin: switched (no change shown), then back
-- `035.png` tablet: Settings › Music sources › Add a source › Emby (switched)
+- `037.png` tablet: Settings › Music sources › Add a source › Emby (switched)
   - Emby: switched on, then back
-- `036.png` tablet: Settings › Music sources › Add a source › Navidrome / Subsonic (switched)
+- `038.png` tablet: Settings › Music sources › Add a source › Navidrome / Subsonic (switched)
   - Navidrome / Subsonic: switched on, then back
-- `037.png` tablet: Settings › Music sources › Add a source › WebDAV folder (switched)
+- `039.png` tablet: Settings › Music sources › Add a source › WebDAV folder (switched)
   - WebDAV folder: switched on, then back
-- `038.png` tablet: Settings › Music sources › Add a source › On this phone (switched)
+- `040.png` tablet: Settings › Music sources › Add a source › On this phone (switched)
   - On this phone: switched on, then back
-- `039.png` tablet: Settings › Music sources › Add a source › Save (over the page)
-  - Save: changed the page
-- `040.png` tablet: Settings › Music sources › Merge duplicates (switched)
+- `041.png` tablet: Settings › Music sources › Add a source › Network folder (SMB) (switched)
+  - Network folder (SMB): switched on, then back
+  - Save: did nothing on screen
+- `042.png` tablet: Settings › Music sources › Merge duplicates (switched)
   - Merge duplicates: switched on, then back
-- `041.png` tablet: Settings › Music sources › Refresh every source now (over the page)
+- `043.png` tablet: Settings › Music sources › Refresh every source now (over the page)
   - Refresh every source now: changed the page
-- `042.png` tablet: Settings › Home and Library
+- `044.png` tablet: Settings › Home and Library
   - Home and Library: opened Home and Library
-- `043.png` tablet: Settings › Home and Library › Opens on, Home (over the page)
+- `045.png` tablet: Settings › Home and Library › Opens on, Home (over the page)
   - Opens on, Home: opened a dialog
-- `044.png` tablet: Settings › Home and Library › Pinned. Albums, artists and playlists you pinned (switched)
+- `046.png` tablet: Settings › Home and Library › Pinned. Albums, artists and playlists you pinned (switched)
   - Pinned. Albums, artists and playlists you pinned: switched on, then back
-- `045.png` tablet: Settings › Home and Library › Pinned (switched)
+- `047.png` tablet: Settings › Home and Library › Pinned (switched)
   - Pinned: switched on, then back
-- `046.png` tablet: Settings › Home and Library › Jump back in. Liked songs and albums you played lately (switched)
+- `048.png` tablet: Settings › Home and Library › Jump back in. Liked songs and albums you played lately (switched)
   - Jump back in. Liked songs and albums you played lately: switched on, then back
-- `047.png` tablet: Settings › Home and Library › Jump back in (switched)
+- `049.png` tablet: Settings › Home and Library › Jump back in (switched)
   - Jump back in: switched on, then back
-- `048.png` tablet: Settings › Home and Library › Mixes for you. Shuffled mixes made from your own library (switched)
+- `050.png` tablet: Settings › Home and Library › Mixes for you. Shuffled mixes made from your own library (switched)
   - Mixes for you. Shuffled mixes made from your own library: switched on, then back
-- `049.png` tablet: Settings › Home and Library › Mixes for you (switched)
+- `051.png` tablet: Settings › Home and Library › Mixes for you (switched)
   - Mixes for you: switched on, then back
-- `050.png` tablet: Settings › Home and Library › Recently added. New albums in your library (switched)
+- `052.png` tablet: Settings › Home and Library › Recently added. New albums in your library (switched)
   - Recently added. New albums in your library: switched on, then back
-- `051.png` tablet: Settings › Home and Library › Recently added (switched)
+- `053.png` tablet: Settings › Home and Library › Recently added (switched)
   - Recently added: switched on, then back
-- `052.png` tablet: Settings › Home and Library › Recently played. The songs you played last (switched)
+- `054.png` tablet: Settings › Home and Library › Recently played. The songs you played last (switched)
   - Recently played. The songs you played last: switched on, then back
-- `053.png` tablet: Settings › Home and Library › Recently played (switched)
+- `055.png` tablet: Settings › Home and Library › Recently played (switched)
   - Recently played: switched on, then back
-- `054.png` tablet: Settings › Home and Library › Carry on. Pick up where you left off on another phone or tablet (switched)
+- `056.png` tablet: Settings › Home and Library › Carry on. Pick up where you left off on another phone or tablet (switched)
   - Carry on. Pick up where you left off on another phone or tablet: switched on, then back
-- `055.png` tablet: Settings › Home and Library › Carry on (switched)
+- `057.png` tablet: Settings › Home and Library › Carry on (switched)
   - Carry on: switched on, then back
-- `056.png` tablet: Settings › Home and Library › Pinned and recently played at the top (switched)
+- `058.png` tablet: Settings › Home and Library › Pinned and recently played at the top (switched)
   - Pinned and recently played at the top: switched (no change shown), then back
-- `057.png` tablet: Settings › Home and Library › Carry on between your devices. Needs Plenty Connect (switched)
+- `059.png` tablet: Settings › Home and Library › Carry on between your devices. Needs Plenty Connect (switched)
   - Carry on between your devices. Needs Plenty Connect: switched on, then back
-- `058.png` tablet: Settings › Home and Library › Carry on between your devices (switched)
+- `060.png` tablet: Settings › Home and Library › Carry on between your devices (switched)
   - Carry on between your devices: switched on, then back
-- `059.png` tablet: Settings › Home and Library › Put Home back the way it was (over the page)
+- `061.png` tablet: Settings › Home and Library › Put Home back the way it was (over the page)
   - Put Home back the way it was: changed the page
-- `060.png` tablet: Settings › Streaming and downloads
+- `062.png` tablet: Settings › Streaming and downloads
   - Streaming and downloads: opened Streaming and downloads
-- `061.png` tablet: Settings › Streaming and downloads › Offline mode (switched)
+- `063.png` tablet: Settings › Streaming and downloads › Offline mode (switched)
   - Offline mode: switched on, then back
-- `062.png` tablet: Settings › Streaming and downloads › On Wi-Fi, Original (over the page)
+- `064.png` tablet: Settings › Streaming and downloads › On Wi-Fi, Original (over the page)
   - On Wi-Fi, Original: opened a dialog
-- `063.png` tablet: Settings › Streaming and downloads › On mobile data, 192 kbps (over the page)
+- `065.png` tablet: Settings › Streaming and downloads › On mobile data, 192 kbps (over the page)
   - On mobile data, 192 kbps: opened a dialog
-- `064.png` tablet: Settings › Streaming and downloads › Downloads, Original (over the page)
+- `066.png` tablet: Settings › Streaming and downloads › Downloads, Original (over the page)
   - Downloads, Original: opened a dialog
-- `065.png` tablet: Settings › Streaming and downloads › Download only on Wi-Fi (switched)
+- `067.png` tablet: Settings › Streaming and downloads › Download only on Wi-Fi (switched)
   - Download only on Wi-Fi: switched on, then back
-- `066.png` tablet: Settings › Streaming and downloads › Smart downloads (switched)
+- `068.png` tablet: Settings › Streaming and downloads › Smart downloads (switched)
   - Smart downloads: switched on, then back
   - Space used, 0 MB · 0 songs: did nothing on screen
-- `067.png` tablet: Settings › Sound
+- `069.png` tablet: Settings › Sound
   - Sound: opened Sound
-- `068.png` tablet: Settings › Sound › Equaliser (switched)
+- `070.png` tablet: Settings › Sound › Equaliser (switched)
   - Equaliser: switched on, then back
-- `069.png` tablet: Settings › Sound › This phone, Flat (a list of 10)
-  - This phone, Flat: opened a list of 10 choices
-- `070.png` tablet: Settings › Sound › Custom (This phone) (over the page)
+- `071.png` tablet: Settings › Sound › This phone, Flat (a list of 9)
+  - This phone, Flat: opened a list of 9 choices
+- `072.png` tablet: Settings › Sound › Custom (This phone) (over the page)
   - Custom (This phone): opened a dialog
-- `071.png` tablet: Settings › Sound › Crossfade, Off (a list of 9)
-  - Crossfade, Off: opened a list of 9 choices
-- `072.png` tablet: Settings › Sound › Volume levelling, By album (over the page)
+- `073.png` tablet: Settings › Sound › Crossfade, Off (over the page)
+  - Crossfade, Off: opened a dialog
+- `074.png` tablet: Settings › Sound › Volume levelling, By album (over the page)
   - Volume levelling, By album: opened a dialog
-- `073.png` tablet: Settings › Sound › Play when headphones connect (switched)
+- `075.png` tablet: Settings › Sound › Play when headphones connect (switched)
   - Play when headphones connect: switched on, then back
-- `074.png` tablet: Settings › Sound › Keep the screen on with lyrics (switched)
+- `076.png` tablet: Settings › Sound › Keep the screen on with lyrics (switched)
   - Keep the screen on with lyrics: switched on, then back
-- `075.png` tablet: Settings › Speakers and Music Assistant
+- `077.png` tablet: Settings › Speakers and Music Assistant
   - Speakers and Music Assistant: opened Speakers and Music Assistant
   - Play on a speaker: did nothing on screen
-- `076.png` tablet: Settings › Speakers and Music Assistant › Use your household's (switched)
+- `078.png` tablet: Settings › Speakers and Music Assistant › Use your household's (switched)
   - Use your household's: switched on, then back
-- `077.png` tablet: Settings › Speakers and Music Assistant › Address (over the page)
+- `079.png` tablet: Settings › Speakers and Music Assistant › Address (over the page)
   - Address: opened a dialog
-- `078.png` tablet: Settings › Speakers and Music Assistant › Token, Not set (over the page)
+- `080.png` tablet: Settings › Speakers and Music Assistant › Token, Not set (over the page)
   - Token, Not set: opened a dialog
-- `079.png` tablet: Settings › In the car
+- `081.png` tablet: Settings › In the car
   - In the car: opened In the car
-- `080.png` tablet: Settings › In the car › Open by itself in the car (switched)
+- `082.png` tablet: Settings › In the car › Open by itself in the car (switched)
   - Open by itself in the car: switched on, then back
-- `081.png` tablet: Settings › In the car › Open car mode now
+- `083.png` tablet: Settings › In the car › Open car mode now
   - Open car mode now: opened Car mode
-- `082.png` tablet: Settings › In the car › Open car mode now › Exit (back to In the car)
+- `084.png` tablet: Settings › In the car › Open car mode now › Exit (back to In the car)
   - Exit: closed Car mode, back to In the car
   - (opened Car mode again to carry on)
   - Play: did nothing on screen
-- `083.png` tablet: Settings › In the car › Open car mode now › Shuffle: off (over the page)
+- `085.png` tablet: Settings › In the car › Open car mode now › Shuffle: off (over the page)
   - Shuffle: off: changed the page
-- `084.png` tablet: Settings › In the car › Open car mode now › Shuffle: on (over the page)
+- `086.png` tablet: Settings › In the car › Open car mode now › Shuffle: on (over the page)
   - Shuffle: on: changed the page
   - Previous: did nothing on screen
   - Next: did nothing on screen
-- `085.png` tablet: Settings › In the car › Open car mode now › Repeat: off (over the page)
+- `087.png` tablet: Settings › In the car › Open car mode now › Repeat: off (over the page)
   - Repeat: off: changed the page
-- `086.png` tablet: Settings › In the car › Open car mode now › Repeat: all (over the page)
+- `088.png` tablet: Settings › In the car › Open car mode now › Repeat: all (over the page)
   - Repeat: all: changed the page
-- `087.png` tablet: Settings › In the car › Open car mode now › Repeat: this song (over the page)
+- `089.png` tablet: Settings › In the car › Open car mode now › Repeat: this song (over the page)
   - Repeat: this song: changed the page
   - Liked songs: did nothing on screen
   - Liked mix: did nothing on screen
   - Shuffle everything: did nothing on screen
   - Downloads: did nothing on screen
   - Playlists: did nothing on screen
-- `088.png` tablet: Settings › In the car › Open car mode now › Listen
+- `090.png` tablet: Settings › In the car › Open car mode now › Listen
   - Listen: opened Listen
-- `089.png` tablet: Settings › Listen
+- `091.png` tablet: Settings › Listen
   - Listen: opened Listen
-- `090.png` tablet: Settings › Listen › Apple Music (switched)
+- `092.png` tablet: Settings › Listen › Apple Music (switched)
   - Apple Music: switched on, then back
-- `091.png` tablet: Settings › Listen › Spotify (switched)
+- `093.png` tablet: Settings › Listen › Spotify (switched)
   - Spotify: switched on, then back
-- `092.png` tablet: Settings › Listen › YouTube Music (switched)
+- `094.png` tablet: Settings › Listen › YouTube Music (switched)
   - YouTube Music: switched on, then back
-- `093.png` tablet: Settings › Listen › Qobuz (switched)
+- `095.png` tablet: Settings › Listen › Qobuz (switched)
   - Qobuz: switched on, then back
-- `094.png` tablet: Settings › Listen › Tidal (switched)
+- `096.png` tablet: Settings › Listen › Tidal (switched)
   - Tidal: switched on, then back
-- `095.png` tablet: Settings › Listen › Deezer (switched)
+- `097.png` tablet: Settings › Listen › Deezer (switched)
   - Deezer: switched on, then back
-- `096.png` tablet: Settings › Listen › Amazon Music (switched)
+- `098.png` tablet: Settings › Listen › Amazon Music (switched)
   - Amazon Music: switched on, then back
-- `097.png` tablet: Settings › Listen › SoundCloud (switched)
+- `099.png` tablet: Settings › Listen › SoundCloud (switched)
   - SoundCloud: switched on, then back
-- `098.png` tablet: Settings › Listen › Bandcamp (switched)
+- `100.png` tablet: Settings › Listen › Bandcamp (switched)
   - Bandcamp: switched on, then back
   - Song finder, Shazam: did nothing on screen
-- `099.png` tablet: Settings › Listen › Odesli key, Not set (over the page)
+- `101.png` tablet: Settings › Listen › Odesli key, Not set (over the page)
   - Odesli key, Not set: opened a dialog
-- `100.png` tablet: Settings › Listen › Keep a list of finds (switched)
+- `102.png` tablet: Settings › Listen › Keep a list of finds (switched)
   - Keep a list of finds: switched on, then back
-- `101.png` tablet: Settings › Listen › Save with no internet (switched)
+- `103.png` tablet: Settings › Listen › Save with no internet (switched)
   - Save with no internet: switched on, then back
-- `102.png` tablet: Settings › Requests
+- `104.png` tablet: Settings › Requests
   - Requests: opened Requests
-- `103.png` tablet: Settings › Requests › Offer requests (switched)
+- `105.png` tablet: Settings › Requests › Offer requests (switched)
   - Offer requests: switched on, then back
-- `104.png` tablet: Settings › Notifications
+- `106.png` tablet: Settings › Notifications
   - Notifications: opened Notifications
-- `105.png` tablet: Settings › Notifications › Downloads (switched)
+- `107.png` tablet: Settings › Notifications › Downloads (switched)
   - Downloads: switched on, then back
   - Notification settings: opened another app or Android's own screen
-- `106.png` tablet: Settings › Permissions
+- `108.png` tablet: Settings › Permissions
   - Permissions: opened Permissions
   - Microphone, Not allowed. Listen hears the song playing near you, only while the Listen screen is listening. Nothing is recorded.: opened another app or Android's own screen
   - Music and audio, Not allowed. Plays the songs stored on this phone, alongside the music on your servers.: opened another app or Android's own screen
   - Nearby devices, Not allowed. Knows when your car's Bluetooth connects (for car mode), and which speaker or headphones are playing (each keeps its own sound).: opened another app or Android's own screen
   - Notifications, Not allowed. Shows what's playing, with play, pause and skip, on the lock screen and in the notification shade.: opened another app or Android's own screen
   - App permissions: opened another app or Android's own screen
-- `107.png` tablet: Settings › Make it yours
+- `109.png` tablet: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the Now playing widget: opened another app or Android's own screen
   - Add the Listen widget: opened another app or Android's own screen
-- `108.png` tablet: Settings › Make it yours › Add Listen to quick settings (over the page)
+- `110.png` tablet: Settings › Make it yours › Add Listen to quick settings (over the page)
   - Add Listen to quick settings: changed the page
-- `109.png` tablet: Settings › Make it yours › Widget style, Match the app (over the page)
+- `111.png` tablet: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-- `110.png` tablet: Settings › Make it yours › Theme, True black (over the page)
+- `112.png` tablet: Settings › Make it yours › Theme, True black (over the page)
   - Theme, True black: opened a dialog
-- `111.png` tablet: Settings › Make it yours › App colour (a list of 10)
+- `113.png` tablet: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `112.png` tablet: Settings › Make it yours › Accent (a list of 10)
+- `114.png` tablet: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `113.png` tablet: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `115.png` tablet: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `114.png` tablet: Settings › Make it yours › Style, Plenty (over the page)
+- `116.png` tablet: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `115.png` tablet: Settings › Make it yours › Corners, Round (over the page)
+- `117.png` tablet: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-  - Spacing, Normal: did nothing on screen
-- `116.png` tablet: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `118.png` tablet: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `119.png` tablet: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `117.png` tablet: Settings › Accessibility
+- `120.png` tablet: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `118.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
+- `121.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `119.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `122.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `120.png` tablet: Settings › Accessibility › Bold text (switched)
+- `123.png` tablet: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `121.png` tablet: Settings › Accessibility › High contrast (switched)
+- `124.png` tablet: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `122.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `125.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `123.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
+- `126.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `124.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
+- `127.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `125.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `128.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `126.png` tablet: Settings › Accessibility › Bigger buttons (switched)
+- `129.png` tablet: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `127.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `130.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `128.png` tablet: Settings › Accessibility › No swiping (switched)
+- `131.png` tablet: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `129.png` tablet: Settings › Accessibility › Less motion (switched)
+- `132.png` tablet: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `130.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `133.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `131.png` tablet: Settings › Accessibility › Messages stay longer (switched)
+- `134.png` tablet: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
-- `132.png` tablet: Settings › Language and region
+- `135.png` tablet: Settings › Language and region
   - Language and region: opened Language and region
-- `133.png` tablet: Settings › Language and region › Language, English (over the page)
+- `136.png` tablet: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `134.png` tablet: Settings › Language and region › Region, As the phone: Australia (a list of 14)
-  - Region, As the phone: Australia: opened a list of 14 choices
-- `135.png` tablet: Settings › Language and region › Format
+- `137.png` tablet: Settings › Language and region › Region, As the phone: Australia (a list of 13)
+  - Region, As the phone: Australia: opened a list of 13 choices
+- `138.png` tablet: Settings › Language and region › Format
   - Format: opened Format
-- `136.png` tablet: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `139.png` tablet: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `137.png` tablet: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `140.png` tablet: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `138.png` tablet: Settings › Language and region › Format › Currency, Region default: AUD (a list of 14)
-  - Currency, Region default: AUD: opened a list of 14 choices
-- `139.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `141.png` tablet: Settings › Language and region › Format › Currency, Region default: AUD (a list of 13)
+  - Currency, Region default: AUD: opened a list of 13 choices
+- `142.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `140.png` tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `143.png` tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `141.png` tablet: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 10)
-  - Date format, Region default: 18/12/2026: opened a list of 10 choices
-- `142.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `144.png` tablet: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 9)
+  - Date format, Region default: 18/12/2026: opened a list of 9 choices
+- `145.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `143.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `146.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `144.png` tablet: Settings › Format
+- `147.png` tablet: Settings › Format
   - Format: opened Format
-- `145.png` tablet: Settings › Privacy and security
+- `148.png` tablet: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `146.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
+- `149.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
   - (came back to Settings, not Privacy and security)
-- `147.png` tablet: Settings › Pattern (switched)
+- `150.png` tablet: Settings › Pattern (switched)
   - Pattern: switched on, then back
-- `148.png` tablet: Settings › PIN (switched)
+- `151.png` tablet: Settings › PIN (switched)
   - PIN: switched (no change shown), then back
-- `149.png` tablet: Settings › Fingerprint (switched)
+- `152.png` tablet: Settings › Fingerprint (switched)
   - Fingerprint: switched on, then back
   - 1: did nothing on screen
   - 2: did nothing on screen
@@ -340,17 +347,17 @@ Made-up content: tools/screens-before.sh (done).
   - 8: did nothing on screen
   - 9: did nothing on screen
   - 0: did nothing on screen
-- `150.png` tablet: Settings › OK (over the page)
+- `153.png` tablet: Settings › OK (over the page)
   - OK: changed the page
-- `151.png` tablet: Settings › Cancel (over the page)
+- `154.png` tablet: Settings › Cancel (over the page)
   - Cancel: changed the page
-  - Help: opened another app or Android's own screen
-- `152.png` tablet: Settings › About
+  - Help: did nothing on screen
+- `155.png` tablet: Settings › About
   - About: opened About
-- `153.png` tablet: Settings › About › App version, 0.22.0 (over the page)
+- `156.png` tablet: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `154.png` tablet: Settings › About › Core version, 0.31.2 (over the page)
-  - Core version, 0.31.2: changed the page
+- `157.png` tablet: Settings › About › Core version, 0.33.0 (over the page)
+  - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen
   - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
