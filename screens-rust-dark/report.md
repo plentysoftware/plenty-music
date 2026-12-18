@@ -143,23 +143,38 @@ Made-up content: tools/screens-before.sh (done).
 - `065.png` dark: Settings › Streaming and downloads › Smart downloads (switched)
   - Smart downloads: switched on, then back
   - Space used, 0 MB · 0 songs: did nothing on screen
-  - Sound: did nothing on screen
-- `066.png` dark: Settings › Speakers and Music Assistant
+- `066.png` dark: Settings › Sound
+  - Sound: opened Sound
+- `067.png` dark: Settings › Sound › Equaliser (switched)
+  - Equaliser: switched on, then back
+- `068.png` dark: Settings › Sound › This phone, Flat (a list of 9)
+  - This phone, Flat: opened a list of 9 choices
+- `069.png` dark: Settings › Sound › Custom (This phone) (over the page)
+  - Custom (This phone): opened a dialog
+- `070.png` dark: Settings › Sound › Crossfade, Off (a list of 9)
+  - Crossfade, Off: opened a list of 9 choices
+- `071.png` dark: Settings › Sound › Volume levelling, By album (over the page)
+  - Volume levelling, By album: opened a dialog
+- `072.png` dark: Settings › Sound › Play when headphones connect (switched)
+  - Play when headphones connect: switched on, then back
+- `073.png` dark: Settings › Sound › Keep the screen on with lyrics (switched)
+  - Keep the screen on with lyrics: switched on, then back
+- `074.png` dark: Settings › Speakers and Music Assistant
   - Speakers and Music Assistant: opened Speakers and Music Assistant
   - Play on a speaker: did nothing on screen
-- `067.png` dark: Settings › Speakers and Music Assistant › Use your household's (switched)
+- `075.png` dark: Settings › Speakers and Music Assistant › Use your household's (switched)
   - Use your household's: switched on, then back
-- `068.png` dark: Settings › Speakers and Music Assistant › Address (over the page)
+- `076.png` dark: Settings › Speakers and Music Assistant › Address (over the page)
   - Address: opened a dialog
-- `069.png` dark: Settings › Speakers and Music Assistant › Token, Not set (over the page)
+- `077.png` dark: Settings › Speakers and Music Assistant › Token, Not set (over the page)
   - Token, Not set: opened a dialog
-- `070.png` dark: Settings › In the car
+- `078.png` dark: Settings › In the car
   - In the car: opened In the car
-- `071.png` dark: Settings › In the car › Open by itself in the car (switched)
+- `079.png` dark: Settings › In the car › Open by itself in the car (switched)
   - Open by itself in the car: switched on, then back
-- `072.png` dark: Settings › In the car › Open car mode now
+- `080.png` dark: Settings › In the car › Open car mode now
   - Open car mode now: opened Car mode
-- `073.png` dark: Settings › In the car › Open car mode now › Exit (back to In the car)
+- `081.png` dark: Settings › In the car › Open car mode now › Exit (back to In the car)
   - Exit: closed Car mode, back to In the car
   - (opened Car mode again to carry on)
   - Play: did nothing on screen
@@ -169,7 +184,7 @@ Made-up content: tools/screens-before.sh (done).
   - Liked mix: did nothing on screen
   - Shuffle everything: did nothing on screen
   - Downloads: did nothing on screen
-- `074.png` dark: Settings › In the car › Open car mode now › Playlists
+- `082.png` dark: Settings › In the car › Open car mode now › Playlists
   - Playlists: opened Library
   - (came back to Home, not Car mode)
   - (came back to , not In the car)
