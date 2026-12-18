@@ -123,6 +123,7 @@ pub fn app() -> App {
             make::action(&w("mu_add_listen_tile"), None, "add_tile", None, false),
         ],
         bottom_bar: true,
+        export: Default::default(),
     }
 }
 

@@ -341,7 +341,7 @@ impl Ui {
             phone_country: self.phone.country(),
             phone_first_day: None,
             today: today(),
-            licence: "GPL-3.0".into(),
+            licence: "GPL-3.0-only".into(),
             credits: pages::credits(),
             internet: true,
             your_data: Vec::new(),
@@ -350,6 +350,7 @@ impl Ui {
                 (l.on, l.after_ms)
             },
             online: pages::online(),
+            privacy: Default::default(),
         }
     }
 
@@ -1183,6 +1184,10 @@ fn settings_tapped(win: &MusicWindow, st: &mut Ui, sec: usize, row: usize) {
                 open_colour(win, title, key, palette, *chosen);
             }
         }
+        // Transfer between devices' buttons and What's stored (Plenty Core 0.32.0): Music's answers (glue.rs)
+        Tapped::Move(m) => settings_action(win, st, m.id()),
+        // Help and About's links (Plenty Software, Help, the privacy policy)
+        Tapped::Open(url) => st.phone.open_link(&url),
         Tapped::Nothing => {}
     }
 }
@@ -1580,7 +1585,9 @@ fn screen_back(win: &MusicWindow, st: &mut Ui) {
 
 // ------------------------------------------------------------------ add a music source
 
-const KIND_IDS: [&str; 6] = ["jellyfin", "emby", "subsonic", "webdav", "smb", "local"];
+/// The kinds Add a music source offers, in order (the form's fields follow the place in this list). A Network folder
+/// (SMB) is hidden until Plenty Core has its client (family answer 81): it only said "later".
+const KIND_IDS: [&str; 5] = ["jellyfin", "emby", "subsonic", "webdav", "local"];
 
 fn open_add_source(win: &MusicWindow, st: &mut Ui) {
     win.set_as_title(s(&w("mu_add_source")));
