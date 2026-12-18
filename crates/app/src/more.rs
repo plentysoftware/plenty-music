@@ -530,6 +530,28 @@ pub fn chose(win: &MusicWindow, st: &mut Ui, what: &str, i: i32) {
     };
     match what {
         "pc_server" => crate::fromconnect::server_chosen(win, st, &id),
+        "car_playlist" => {
+            let name = playlist_of(&st.k, &id).map(|p| p.name).unwrap_or_default();
+            net_job(
+                st,
+                move |k, o, n| {
+                    playlist_of(k, &id)
+                        .and_then(|p| music_logic::sources::playlist_tracks(k, o, n, &p).ok())
+                        .map(|v| v.iter().map(Track::key).collect::<Vec<String>>())
+                        .unwrap_or_default()
+                },
+                move |w, u, keys| {
+                    if keys.is_empty() {
+                        crate::say(w, u, &music_logic::w("mu_cant_play"), false);
+                        return;
+                    }
+                    crate::play_keys(w, u, keys, 0, &name, false);
+                    if w.get_screen() == 16 {
+                        show_car(w, u);
+                    }
+                },
+            );
+        }
         "pc_user" => crate::fromconnect::user_chosen(win, st, &id),
         "volume" => {
             let v: i64 = id.parse().unwrap_or(50);
@@ -1901,6 +1923,7 @@ pub fn show_car(win: &MusicWindow, st: &mut Ui) {
     win.set_car_has_picture(pic.is_some());
     win.set_car_picture(pic.unwrap_or_default());
     win.set_playing(st.player.playing);
+    crate::show_modes(win, st);
     let tiles: Vec<(&str, &str, i32)> = vec![
         ("liked", "mu_liked_songs", -1),
         ("mix:liked", "mu_liked_mix", 0),
@@ -1940,13 +1963,16 @@ pub fn car_tile(win: &MusicWindow, st: &mut Ui, i: usize) {
             let keys: Vec<String> = st.k.downloads.iter().map(|e| e.key.clone()).collect();
             crate::play_keys(win, st, keys, 0, &w("mu_downloads"), true);
         }
+        // a playlist picked over car mode plays there (car mode stays: Back from the Library left the car)
         "playlists" => {
-            st.tab = 2;
-            st.lib_chip = 0;
-            st.screen_stack.clear();
-            win.set_screen(0);
-            win.set_tab(2);
-            crate::show_tabs(win, st);
+            let lists = st.k.merged(None).playlists;
+            if lists.is_empty() {
+                crate::say(win, st, &w("mu_no_playlists_yet"), false);
+            } else {
+                let options: Vec<(String, String)> =
+                    lists.iter().map(|p| (p.key(), p.name.clone())).collect();
+                choose(win, st, "car_playlist", &w("mu_playlists"), options, 0);
+            }
         }
         "listen" => {
             crate::push_screen(win, st, 12);
