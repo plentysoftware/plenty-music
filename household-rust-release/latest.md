@@ -1,18 +1,15 @@
 # household-rust-release: success
 
-- commit: 4620e613f12128ee35759bfa6687645dee897d1d
+- commit: e865782165749a1acf35c1f0ffc578cd5523562e
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/49678165449
-- time: 2026-12-16T00:21:22Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/50247174647
+- time: 2026-12-18T07:44:46Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:28 'static field PROTOCOL_YAHOO: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:28 'static field PROTOCOL_MSN: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:28 'static field PROTOCOL_ICQ: Int' is deprecated. Deprecated in Java.
@@ -88,7 +85,7 @@ w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797379226043.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797579074710.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -98,13 +95,15 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 12s
+BUILD SUCCESSFUL in 3m 1s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+- screenshots allowed in org.plentysoftware.music before its first start (su)
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Plenty Connect app first
 
+- screenshots allowed in org.plentysoftware.connect before its first start (su)
 - the Plenty Connect app joined the test household
 
 ## light
@@ -127,7 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:BgHhxNnp0sSbeX6hcy3pmmNhTAJUzfs5058NqNUav76s4k95LFR7byg-QTpDhOfMoy5RQ1CE", "dev_4-LxmOKR.", "on", null]], "records": {}}
-- uninstalled and installed again: {"devices": [["s1:BgHhxNnp0sSbeX6hcy3pmmNhTAJUzfs5058NqNUav76s4k95LFR7byg-QTpDhOfMoy5RQ1CE", "dev_4-LxmOKR.", "on", null]], "records": {}}
-32 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:npEOcHtd-wsEo6fxqe5PN70TcyShTsk05axzwlW6InV21TZ0z2Dco9y0bMOxrKn6_JEQ16L1", "dev_szzUVPwa.", "on", null]], "records": {}}
+- screenshots allowed in org.plentysoftware.music before its first start (su)
+- uninstalled and installed again: {"devices": [["s1:npEOcHtd-wsEo6fxqe5PN70TcyShTsk05axzwlW6InV21TZ0z2Dco9y0bMOxrKn6_JEQ16L1", "dev_szzUVPwa.", "on", null]], "records": {}}
+3 problems
 ```
