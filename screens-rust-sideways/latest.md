@@ -1,19 +1,18 @@
-# screens-rust-sideways: cancelled
+# screens-rust-sideways: failure
 
-- commit: e865782165749a1acf35c1f0ffc578cd5523562e
+- commit: ed6e19b61d8e1c78139b6c95d450f090837371d5
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/50247174386
-- time: 2026-12-18T09:03:04Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/50268346235
+- time: 2026-12-18T10:37:59Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-warning: plenty-music@0.22.0:      |
 warning: plenty-music@0.22.0: 5971 |             viewport-height: rows.preferred-height;
 warning: plenty-music@0.22.0:      |             ^^^^^^^^^^^^^^^
-    Finished `release` profile [optimized] target(s) in 3m 32s
+    Finished `release` profile [optimized] target(s) in 2m 51s
      Copying libraries to /home/runner/work/plenty-music/plenty-music/crates/app/jniLibs
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -28,46 +27,48 @@ Daemon will be stopped at the end of the build
 > Task :app:processDebugNavigationResources
 > Task :shell:generateDebugResources
 > Task :shell:packageDebugResources
-> Task :shell:javaPreCompileDebug
-> Task :app:generateDebugAssets UP-TO-DATE
 > Task :app:javaPreCompileDebug
+> Task :app:generateDebugAssets UP-TO-DATE
 > Task :shell:generateDebugAssets UP-TO-DATE
-> Task :shell:mergeDebugAssets
+> Task :shell:javaPreCompileDebug
 > Task :shell:parseDebugLocalResources
+> Task :shell:mergeDebugAssets
 > Task :app:parseDebugLocalResources
-> Task :app:mergeDebugAssets
-> Task :app:compressDebugAssets
 > Task :shell:generateDebugRFile
+> Task :app:mergeDebugAssets
 > Task :app:generateDebugRFile
-> Task :app:generateDebugGlobalSynthetics
 > Task :shell:compileDebugKotlin NO-SOURCE
 
 > Task :shell:compileDebugJavaWithJavac
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
-> Task :shell:compressDebugJavaRes NO-SOURCE
+> Task :app:compressDebugAssets
 > Task :shell:bundleLibCompileToJarDebug
+> Task :app:generateDebugGlobalSynthetics
 > Task :app:compileDebugKotlin NO-SOURCE
-> Task :app:checkDebugDuplicateClasses
 > Task :app:compileDebugJavaWithJavac
 > Task :app:compressDebugJavaRes NO-SOURCE
-> Task :app:desugarDebugFileDependencies
+> Task :shell:compressDebugJavaRes NO-SOURCE
 > Task :app:mergeDebugJavaResource
-> Task :shell:writeDebugAarMetadata
+> Task :app:desugarDebugFileDependencies
 > Task :app:mapDebugSourceSetPaths
+> Task :shell:writeDebugAarMetadata
+> Task :app:checkDebugDuplicateClasses
+> Task :app:compileDebugNavigationResources
 > Task :shell:bundleLibRuntimeToDirDebug
 > Task :app:checkDebugAarMetadata
-> Task :app:compileDebugNavigationResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :shell:extractDeepLinksDebug
+> Task :app:mergeDebugResources
+> Task :shell:mapDebugSourceSetPaths
 
 > Task :shell:processDebugManifest
 /home/runner/work/plenty-music/plenty-music/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
 	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
 
-> Task :app:mergeDebugResources
+> Task :shell:compileDebugLibraryResources
 
 > Task :app:processDebugMainManifest
 /home/runner/work/plenty-music/plenty-music/android/app/src/main/AndroidManifest.xml:25:37-70 Warning:
@@ -77,14 +78,13 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 	uses-permission#android.permission.USE_FINGERPRINT was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
 > Task :app:processDebugManifest
-> Task :shell:mapDebugSourceSetPaths
-> Task :app:processDebugManifestForPackage
-> Task :shell:compileDebugLibraryResources
-> Task :app:mergeLibDexDebug
 > Task :app:mergeDebugJniLibFolders
 > Task :shell:mergeDebugJniLibFolders
 > Task :shell:mergeDebugNativeLibs NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectOnly
+> Task :app:processDebugManifestForPackage
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugNativeLibs
 > Task :app:processDebugResources
 > Task :app:mergeExtDexDebug
 > Task :app:validateSigningDebug
@@ -92,13 +92,17 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 > Task :app:mergeProjectDexDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
-> Task :shell:stripDebugDebugSymbols NO-SOURCE
 > Task :shell:checkDebugAarMetadata
-> Task :app:mergeDebugNativeLibs
-> Task :shell:copyDebugJniLibsProjectAndLocalJars
+> Task :shell:stripDebugDebugSymbols NO-SOURCE
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libplenty_music.so. Run with --info option to learn more.
+
+> Task :shell:copyDebugJniLibsProjectAndLocalJars
+
+> Task :app:packageDebug
+There are no .so files available to package in the APK for armeabi-v7a.
+There are no .so files available to package in the APK for arm64-v8a.
 
 > Task :shell:extractDebugAnnotations
 > Task :shell:extractDeepLinksForAarDebug
@@ -106,18 +110,13 @@ Unable to strip the following libraries, packaging them as they are: libplenty_m
 > Task :shell:mergeDebugConsumerProguardFiles
 > Task :shell:prepareDebugArtProfile
 > Task :shell:prepareLintJarForPublish
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
 > Task :shell:mergeDebugJavaResource
 > Task :shell:syncDebugLibJars
 > Task :shell:bundleDebugAar
 > Task :shell:assembleDebug
-
-> Task :app:packageDebug
-There are no .so files available to package in the APK for armeabi-v7a.
-There are no .so files available to package in the APK for arm64-v8a.
-
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797579417006.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797587039851.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-music/plenty-music/android/build/reports/problems/problems-report.html
 
@@ -127,7 +126,8 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 45s
+BUILD SUCCESSFUL in 56s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+111 screenshots, 2 problems: out/report.md
 ```
