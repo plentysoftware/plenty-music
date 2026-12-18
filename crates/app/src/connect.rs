@@ -45,6 +45,16 @@ impl Server for ClientServer<'_> {
     fn hello(&self) -> Option<Value> {
         self.0.hello().ok()
     }
+    fn call_status(
+        &self,
+        method: &str,
+        path: &str,
+        body: Option<&Value>,
+    ) -> Result<Value, (u16, String, String)> {
+        self.0
+            .call(method, path, body)
+            .map_err(|e| (e.status, e.code, e.message))
+    }
 }
 
 /// One round, away from the screen's thread (the background job runs it too).

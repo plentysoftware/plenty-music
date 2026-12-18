@@ -23,6 +23,12 @@ pub const OLD_AFTER_MS: i64 = 6 * 3_600_000;
 /// The most folders a WebDAV source reads.
 pub const MAX_FOLDERS: usize = 5_000;
 
+/// SMB network folders (family answer 81) wait for Plenty Core's one SMB client for Files and Music, being built now.
+/// The hook: when it lands, `fetch`'s "smb" arm walks the share's audio files as the WebDAV arm walks a folder (the
+/// share and folder in `Account::path`, the password locked as WebDAV's), playing and downloading go through the same
+/// client, and this turns on Add a music source's "Network folder (SMB)".
+pub const SMB_READY: bool = false;
+
 /// What's needed to talk to the network.
 pub struct Net<'a> {
     /// The network.
@@ -182,6 +188,7 @@ pub fn fetch(
             }
             fill_albums(&mut snap);
         }
+        // the SMB hook (see SMB_READY): Plenty Core's SMB client lists the share here
         "smb" => return Err(crate::w("mu_smb_later")),
         _ => {
             for s in phone_songs() {

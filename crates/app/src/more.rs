@@ -40,6 +40,8 @@ pub struct More {
     dl_done: usize,
     dl_total: usize,
     choose_ids: Vec<String>,
+    /// Chosen playlists' picker while it's open: (key, name, ticked).
+    ticks: Vec<(String, String, bool)>,
     car_tiles: Vec<String>,
     menu_key: String,
 }
@@ -64,6 +66,100 @@ struct Share {
     was: Vec<i64>,
 }
 
+// ------------------------------------------------------------------ Chosen playlists and the custom equaliser
+
+/// Smart downloads' Chosen playlists (0.20.4's `pickPlaylists`): a tick for each playlist, or "No playlists yet".
+pub fn pick_playlists(win: &MusicWindow, st: &mut Ui) {
+    let choices = downloads::playlist_choices(&st.k);
+    if choices.is_empty() {
+        crate::say(win, st, &w("mu_no_playlists_yet"), false);
+        return;
+    }
+    st.more.ticks = choices;
+    win.set_ticks_title(s(&w("mu_keep_these_playlists")));
+    show_ticks(win, st);
+    win.set_dialog(31);
+}
+
+fn show_ticks(win: &MusicWindow, st: &Ui) {
+    let rows: Vec<crate::TickRowData> = st
+        .more
+        .ticks
+        .iter()
+        .map(|(_, name, ticked)| crate::TickRowData {
+            title: s(name),
+            line: s(""),
+            ticked: *ticked,
+            own: false,
+            remove_spoken: s(""),
+        })
+        .collect();
+    win.set_ticks(model(rows));
+}
+
+/// A playlist ticked or unticked in the picker.
+pub fn tick_toggled(win: &MusicWindow, st: &mut Ui, i: i32) {
+    if let Some(t) = st.more.ticks.get_mut(i.max(0) as usize) {
+        t.2 = !t.2;
+    }
+    show_ticks(win, st);
+}
+
+/// The picker's Save: the chosen playlists kept, and smart downloads works out what to keep now.
+pub fn ticks_saved(win: &MusicWindow, st: &mut Ui) {
+    let shown: Vec<(String, bool)> = std::mem::take(&mut st.more.ticks)
+        .into_iter()
+        .map(|(key, _, ticked)| (key, ticked))
+        .collect();
+    if let Err(e) = downloads::choose_playlists(&mut st.k, &shown) {
+        crate::say(win, st, &e, false);
+    }
+    crate::show_settings(win, st);
+    smart(st);
+}
+
+/// The custom equaliser for what's playing now (0.20.4's "Custom (This phone)" sliders).
+pub fn open_eq(win: &MusicWindow, st: &mut Ui) {
+    let (out, levels) = music_logic::pages::eq_custom(&st.k, st.phone.as_ref());
+    let bands: Vec<crate::MBand> = music::prefs::BANDS
+        .iter()
+        .zip(levels)
+        .map(|(hz, level)| {
+            let (short, spoken) = if *hz >= 1000.0 {
+                let k = format!("{}", hz / 1000.0);
+                (format!("{k} kHz"), fill("mu_kilohertz", &[&k]))
+            } else {
+                let n = format!("{hz}");
+                (format!("{n} Hz"), fill("mu_hertz", &[&n]))
+            };
+            crate::MBand {
+                label: s(&short),
+                spoken: s(&spoken),
+                level,
+            }
+        })
+        .collect();
+    win.set_eq_title(s(&fill("mu_custom_for", &[&out])));
+    win.set_eq_note(s(&if st.k.prefs.on("eq_on") {
+        w("mu_custom_line")
+    } else {
+        w("mu_eq_off_note")
+    }));
+    win.set_eq_bands(model(bands));
+    win.set_dialog(32);
+}
+
+/// A slider let go: its band kept, Custom made this output's sound, and heard straight away.
+pub fn eq_band_set(win: &MusicWindow, st: &mut Ui, band: i32, db: f32) {
+    let phone = st.phone.clone();
+    if let Err(e) =
+        music_logic::pages::eq_custom_band(&mut st.k, phone.as_ref(), band.max(0) as usize, db)
+    {
+        crate::say(win, st, &e, false);
+    }
+    crate::sound::apply_eq(&st.k, phone.as_ref());
+}
+
 // ------------------------------------------------------------------ small helpers
 
 /// Runs network work away from the screen's thread, then `then` on it with the answer.
@@ -85,7 +181,7 @@ fn net_job<R: Send + 'static>(
     });
 }
 
-fn choose(
+pub(crate) fn choose(
     win: &MusicWindow,
     st: &mut Ui,
     what: &str,
@@ -433,6 +529,8 @@ pub fn chose(win: &MusicWindow, st: &mut Ui, what: &str, i: i32) {
         return;
     };
     match what {
+        "pc_server" => crate::fromconnect::server_chosen(win, st, &id),
+        "pc_user" => crate::fromconnect::user_chosen(win, st, &id),
         "volume" => {
             let v: i64 = id.parse().unwrap_or(50);
             if let Some(sp) = st.more.speaker.clone() {

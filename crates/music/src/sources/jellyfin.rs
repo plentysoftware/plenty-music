@@ -143,6 +143,13 @@ impl<'a> Jellyfin<'a> {
         }
     }
 
+    /// Quick Connect's start answer: (secret, code).
+    pub fn quick_connect_started(v: &Value) -> Option<(String, String)> {
+        let o = v.as_object()?;
+        let (secret, code) = (json::s(o, "Secret"), json::s(o, "Code"));
+        (!secret.is_empty() && !code.is_empty()).then_some((secret, code))
+    }
+
     /// Quick Connect: has it been approved yet (`Authenticated`)?
     pub fn quick_connect_state(&self, secret: &str) -> Req {
         Req::get(
@@ -799,5 +806,24 @@ mod tests {
         );
         let (u, _) = jf(&a).stream("http://h", &t, Some(192), true);
         assert!(u.contains("AudioCodec=mp3") && u.contains("MaxStreamingBitrate=192000"));
+    }
+
+    #[test]
+    fn quick_connect() {
+        let v = serde_json::json!({"Secret": "s3cret", "Code": "123456", "Authenticated": false});
+        assert_eq!(
+            Jellyfin::quick_connect_started(&v),
+            Some(("s3cret".to_string(), "123456".to_string()))
+        );
+        assert_eq!(
+            Jellyfin::quick_connect_started(&serde_json::json!({"Code": "1"})),
+            None
+        );
+        let a = acc("jellyfin");
+        assert_eq!(jf(&a).quick_connect_start().path, "/QuickConnect/Initiate");
+        assert!(jf(&a)
+            .quick_connect_finish("s")
+            .path
+            .ends_with("AuthenticateWithQuickConnect"));
     }
 }

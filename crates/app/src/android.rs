@@ -446,21 +446,11 @@ fn media_hook(event: &Event, p: &ShellPhone) -> Option<String> {
             )))
         }
         Event::Find(q) => {
+            // Android Auto's typed search: songs, albums and artists, as 0.20.4 showed them
             let k = kept_for_auto(&phone)?;
-            let r = music::library::search(&k.merged(None), q);
-            let items: Vec<plenty_shell::playing::Item> = r
-                .tracks
-                .iter()
-                .take(20)
-                .map(|t| plenty_shell::playing::Item {
-                    id: format!("song:{}", t.key()),
-                    title: t.title.clone(),
-                    sub: t.artist.clone(),
-                    playable: true,
-                    ..Default::default()
-                })
-                .collect();
-            Some(plenty_shell::playing::items_json(&items))
+            Some(plenty_shell::playing::items_json(
+                &music_logic::player::auto_search(&k, &phone, q),
+            ))
         }
         Event::WakeChoices => {
             let k = Kept::load(&phone.app_dir()?, &phone);
@@ -1182,10 +1172,9 @@ fn head_media(h: &mut Head, phone: &Android<'_>, ev: Event) -> bool {
             if keys.is_empty() {
                 return false;
             }
-            let from = music::devices::AutoId::parse(&id)
-                .map(|a| a.from_label().to_string())
-                .unwrap_or_default();
-            p.play(keys, 0, &from, false, now as u64);
+            let from = music_logic::player::auto_from(&id);
+            let start = music_logic::player::auto_start(&id, &keys);
+            p.play(keys, start, &from, false, now as u64);
             p.playing = true;
         }
         Event::Search(said) => {

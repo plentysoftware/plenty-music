@@ -21,6 +21,16 @@ pub trait Server {
     fn hello(&self) -> Option<Value> {
         None
     }
+    /// A signed call whose refusal keeps its HTTP status (0 when none), code and message apart.
+    fn call_status(
+        &self,
+        method: &str,
+        path: &str,
+        body: Option<&Value>,
+    ) -> Result<Value, (u16, String, String)> {
+        self.call(method, path, body)
+            .map_err(|e| (0, String::new(), e))
+    }
 }
 
 fn missing(e: &str) -> bool {
@@ -304,6 +314,142 @@ pub fn round(k: &mut Kept, server: &dyn Server, now: i64) -> Option<String> {
     problem
 }
 
+// ------------------------------------------------------------------ Add from Plenty Connect
+
+/// Why the household's music servers couldn't be listed.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum SharedProblem {
+    /// The server can't share music servers yet (it needs an update).
+    NotOnServer,
+    /// Plenty Connect couldn't be reached, in words.
+    Other(String),
+}
+
+/// The music servers set up once on Plenty Connect (0.20.4's `LinkedAccounts.fetch`): the server's features are asked
+/// afresh first (nothing kept is changed), and a server without `music-accounts` (or that doesn't know the address)
+/// can't share them yet.
+pub fn shared_servers(server: &dyn Server) -> Result<Vec<rules::SharedServer>, SharedProblem> {
+    if let Some(h) = server.hello() {
+        if !rules::features(&h)
+            .iter()
+            .any(|f| f == rules::MUSIC_ACCOUNTS)
+        {
+            return Err(SharedProblem::NotOnServer);
+        }
+    }
+    match server.call_status("GET", "/api/v1/music/accounts", None) {
+        Ok(v) => Ok(rules::shared_servers(&v)),
+        Err((404 | 405, _, _)) => Err(SharedProblem::NotOnServer),
+        Err((_, code, m)) if missing(&code) || missing(&m) => Err(SharedProblem::NotOnServer),
+        Err((_, _, m)) => Err(SharedProblem::Other(if m.is_empty() {
+            crate::w("mu_connect_unreachable")
+        } else {
+            m
+        })),
+    }
+}
+
+/// A sign-in through Plenty Connect that didn't happen: its words, and whether the form, filled in, needing only the
+/// password, is the way on.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Refused {
+    /// Why, in plain words.
+    pub words: String,
+    /// Typing the password once is the way on.
+    pub password: bool,
+}
+
+/// How many times the phone asks Jellyfin whether Plenty Connect's approval has gone through, a second apart.
+pub const QUICK_CONNECT_TRIES: usize = 15;
+
+/// Signs this phone in to the household's Jellyfin with no password (0.20.4's `LinkedAccounts.connect`): Jellyfin's
+/// Quick Connect is started at whichever of its addresses works from here, Plenty Connect approves the code for the
+/// person (or the user they picked), and the phone signs in with its own key. `wait` sits between Jellyfin's
+/// answers (a second on the phone). The new source, ready to keep.
+pub fn sign_in_shared(
+    server: &dyn Server,
+    phone: &dyn Phone,
+    n: &crate::sources::Net<'_>,
+    s: &rules::SharedServer,
+    user_id: Option<&str>,
+    user_name: &str,
+    wait: &dyn Fn(),
+) -> Result<music::model::Account, Refused> {
+    use music::sources::jellyfin::Jellyfin;
+    let urls: Vec<&str> = [s.url.as_str(), s.away_url.as_str()]
+        .into_iter()
+        .filter(|u| !u.trim().is_empty())
+        .collect();
+    let mut last: Option<String> = None;
+    for url in &urls {
+        let a = music::model::Account {
+            kind: "jellyfin".into(),
+            name: s.name.clone(),
+            url: url.trim_end_matches('/').to_string(),
+            enabled: true,
+            ..Default::default()
+        };
+        let j = crate::sources::jf(&a, phone);
+        let started = crate::sources::get(n, &a, &j.quick_connect_start())
+            .map_err(|e| e.words())
+            .and_then(|v| {
+                Jellyfin::quick_connect_started(&v)
+                    .ok_or_else(|| crate::w("mu_jf_no_quick_connect"))
+            });
+        let (secret, code) = match started {
+            Ok(x) => x,
+            Err(e) => {
+                last = Some(e);
+                continue;
+            }
+        };
+        if let Err((status, c, m)) = server.call_status(
+            "POST",
+            "/api/v1/music/accounts/link",
+            Some(&rules::link_body(&s.id, &code, user_id)),
+        ) {
+            return Err(match rules::refusal(&c, status, Some(&m)) {
+                Some((words, password)) => Refused { words, password },
+                None => Refused {
+                    words: if m.is_empty() {
+                        crate::w("mu_connect_unreachable")
+                    } else {
+                        m
+                    },
+                    password: false,
+                },
+            });
+        }
+        // Jellyfin takes a moment to mark the code approved
+        for i in 0..QUICK_CONNECT_TRIES {
+            if let Ok(v) = crate::sources::get(n, &a, &j.quick_connect_finish(&secret)) {
+                if let Some((token, id, _)) = Jellyfin::signed_in(&v) {
+                    return Ok(music::model::Account {
+                        id: crate::phone::uuid(phone),
+                        away_url: urls
+                            .iter()
+                            .find(|u| *u != url)
+                            .map(|u| u.trim_end_matches('/').to_string())
+                            .unwrap_or_default(),
+                        user: user_name.to_string(),
+                        token,
+                        user_id: id,
+                        ..a.clone()
+                    });
+                }
+            }
+            if i + 1 < QUICK_CONNECT_TRIES {
+                wait();
+            }
+        }
+        last = Some(crate::w("mu_jf_not_in_time"));
+    }
+    Err(Refused {
+        words: last.unwrap_or_else(|| crate::w("mu_jf_unreachable")),
+        password: false,
+    })
+}
+
 /// A made-up body for checks.
 pub fn ping() -> Value {
     json!({})
@@ -313,7 +459,7 @@ pub fn ping() -> Value {
 mod tests {
     use super::*;
     use crate::fake::FakePhone;
-    use std::cell::RefCell;
+    use std::cell::{Cell, RefCell};
 
     struct S {
         calls: RefCell<Vec<(String, String)>>,
@@ -388,5 +534,200 @@ mod tests {
         assert!(carry::is_device_id(&s.device_id));
         k.prefs.put("carry_on", Val::Bool(false));
         assert!(session(&mut k, &phone, &p).is_none());
+    }
+
+    /// Plenty Connect as Add from Plenty Connect sees it: its features, and what each call answers.
+    struct P {
+        features: Vec<&'static str>,
+        answers: Vec<(&'static str, Result<Value, (u16, String, String)>)>,
+        calls: RefCell<Vec<(String, Option<Value>)>>,
+    }
+    impl Server for P {
+        fn call(&self, m: &str, p: &str, b: Option<&Value>) -> Result<Value, String> {
+            self.call_status(m, p, b).map_err(|e| e.2)
+        }
+        fn call_status(
+            &self,
+            _m: &str,
+            p: &str,
+            b: Option<&Value>,
+        ) -> Result<Value, (u16, String, String)> {
+            self.calls.borrow_mut().push((p.into(), b.cloned()));
+            self.answers
+                .iter()
+                .find(|(path, _)| *path == p)
+                .map(|(_, a)| a.clone())
+                .unwrap_or(Ok(json!({})))
+        }
+        fn hello(&self) -> Option<Value> {
+            Some(json!({ "features": self.features }))
+        }
+    }
+
+    fn p(
+        features: Vec<&'static str>,
+        answers: Vec<(&'static str, Result<Value, (u16, String, String)>)>,
+    ) -> P {
+        P {
+            features,
+            answers,
+            calls: RefCell::new(vec![]),
+        }
+    }
+
+    #[test]
+    fn listing_the_households_servers() {
+        // an older server: no music-accounts in its hello
+        let old = p(vec!["nowplaying"], vec![]);
+        assert_eq!(shared_servers(&old), Err(SharedProblem::NotOnServer));
+        assert!(old.calls.borrow().is_empty(), "the list isn't asked for");
+        // one that says it has it, but doesn't know the address
+        let gone = p(
+            vec!["music-accounts"],
+            vec![(
+                "/api/v1/music/accounts",
+                Err((404, "not-found".into(), String::new())),
+            )],
+        );
+        assert_eq!(shared_servers(&gone), Err(SharedProblem::NotOnServer));
+        let down = p(
+            vec!["music-accounts"],
+            vec![(
+                "/api/v1/music/accounts",
+                Err((503, String::new(), "Down for a moment".into())),
+            )],
+        );
+        assert_eq!(
+            shared_servers(&down),
+            Err(SharedProblem::Other("Down for a moment".into()))
+        );
+        let ok = p(
+            vec!["music-accounts"],
+            vec![(
+                "/api/v1/music/accounts",
+                Ok(
+                    json!({"accounts": [{"id": "a1", "name": "Home", "url": "http://jf", "quickConnect": true}]}),
+                ),
+            )],
+        );
+        let got = shared_servers(&ok).unwrap();
+        assert_eq!(got[0].name, "Home");
+        assert_eq!(ok.calls.borrow()[0].0, "/api/v1/music/accounts");
+    }
+
+    fn jellyfin(s: &rules::SharedServer) -> rules::SharedServer {
+        rules::SharedServer {
+            id: "a1".into(),
+            kind: "jellyfin".into(),
+            name: "Home".into(),
+            url: "http://jf.home:8096/".into(),
+            away_url: "https://jf.example.org".into(),
+            quick_connect: true,
+            ..s.clone()
+        }
+    }
+
+    #[test]
+    fn signing_in_with_no_password() {
+        let dir = tempfile::tempdir().unwrap();
+        let phone = FakePhone::new(dir.path());
+        let http: std::sync::Arc<dyn plenty_sync::http::Http> = crate::fake::FakeHttp::with(&[
+            (
+                "jf.home:8096/QuickConnect/Initiate",
+                200,
+                r#"{"Secret":"sec","Code":"123456"}"#,
+            ),
+            (
+                "jf.home:8096/Users/AuthenticateWithQuickConnect",
+                200,
+                r#"{"AccessToken":"tok","User":{"Id":"u1","Name":"sam"}}"#,
+            ),
+        ]);
+        let n = crate::sources::Net {
+            http: &http,
+            check: &crate::fake::any,
+        };
+        let s = jellyfin(&rules::SharedServer::default());
+        let srv = p(vec!["music-accounts"], vec![]);
+        let waits = Cell::new(0);
+        let a = sign_in_shared(&srv, &phone, &n, &s, Some("u1"), "Sam", &|| {
+            waits.set(waits.get() + 1)
+        })
+        .unwrap();
+        assert_eq!(
+            (a.kind.as_str(), a.name.as_str(), a.user.as_str()),
+            ("jellyfin", "Home", "Sam")
+        );
+        assert_eq!((a.token.as_str(), a.user_id.as_str()), ("tok", "u1"));
+        assert_eq!(a.url, "http://jf.home:8096");
+        assert_eq!(a.away_url, "https://jf.example.org");
+        assert!(a.password.is_empty() && a.enabled && !a.id.is_empty());
+        assert_eq!(waits.get(), 0);
+        let calls = srv.calls.borrow();
+        assert_eq!(calls[0].0, "/api/v1/music/accounts/link");
+        assert_eq!(
+            calls[0].1,
+            Some(json!({"account": "a1", "code": "123456", "userId": "u1"}))
+        );
+    }
+
+    #[test]
+    fn signing_in_tries_away_and_says_why_not() {
+        let dir = tempfile::tempdir().unwrap();
+        let phone = FakePhone::new(dir.path());
+        // home can't be reached; away answers but Jellyfin never approves
+        let http: std::sync::Arc<dyn plenty_sync::http::Http> = crate::fake::FakeHttp::with(&[
+            (
+                "jf.example.org/QuickConnect/Initiate",
+                200,
+                r#"{"Secret":"sec","Code":"9"}"#,
+            ),
+            ("jf.example.org/Users/AuthenticateWithQuickConnect", 401, ""),
+        ]);
+        let n = crate::sources::Net {
+            http: &http,
+            check: &crate::fake::any,
+        };
+        let s = jellyfin(&rules::SharedServer::default());
+        let waits = Cell::new(0);
+        let srv = p(vec!["music-accounts"], vec![]);
+        let e = sign_in_shared(&srv, &phone, &n, &s, None, "Sam", &|| {
+            waits.set(waits.get() + 1)
+        })
+        .unwrap_err();
+        assert_eq!(e.words, crate::w("mu_jf_not_in_time"));
+        assert!(!e.password);
+        assert_eq!(waits.get(), QUICK_CONNECT_TRIES - 1);
+        assert_eq!(
+            srv.calls.borrow()[0].1,
+            Some(json!({"account": "a1", "code": "9"}))
+        );
+        // Plenty Connect refuses: its words, and whether the password is the way on
+        let no_qc = p(
+            vec!["music-accounts"],
+            vec![(
+                "/api/v1/music/accounts/link",
+                Err((409, "no-quick-connect".into(), String::new())),
+            )],
+        );
+        let e = sign_in_shared(&no_qc, &phone, &n, &s, None, "Sam", &|| ()).unwrap_err();
+        assert!(e.password);
+        let not_linked = p(
+            vec!["music-accounts"],
+            vec![(
+                "/api/v1/music/accounts/link",
+                Err((403, "not-linked".into(), String::new())),
+            )],
+        );
+        let e = sign_in_shared(&not_linked, &phone, &n, &s, None, "Sam", &|| ()).unwrap_err();
+        assert!(!e.password && e.words.contains("Plenty Connect web page"));
+        // nothing reachable at all
+        let none: std::sync::Arc<dyn plenty_sync::http::Http> = crate::fake::FakeHttp::with(&[]);
+        let n = crate::sources::Net {
+            http: &none,
+            check: &crate::fake::any,
+        };
+        let e = sign_in_shared(&srv, &phone, &n, &s, None, "Sam", &|| ()).unwrap_err();
+        assert!(!e.password && !e.words.is_empty());
     }
 }

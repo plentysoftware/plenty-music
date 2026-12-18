@@ -1,9 +1,9 @@
 // Plenty Music in Rust: every screen (design handover 1.0.0 §5, §6, §7), on Plenty Core's plenty-ui pieces only.
 // The Rust in src/ fills the properties and answers the callbacks; nothing here decides anything.
 
-import { PlentyTheme, PlentyWindow, SettingsRowData, SettingsSectionData, ColourPicker, FirstOpen, LockScreen, JoinScreen, QrCode, TopBar, BottomBar, Tab, Card, Dialog, Choice, Message, SettingsPage, SettingsList, IconButton, PlentyMenu, MenuItem, RecycleBin, BinItem, ScreenshotBlocked, Row, Button, MainAction, EmptyScreen, TextBox, MiniPlayer, SeekBar, PlayerControls, Pill, TilePalette } from "@plenty/plenty.slint";
+import { PlentyTheme, PlentyWindow, SettingsRowData, SettingsSectionData, ColourPicker, FirstOpen, LockScreen, JoinScreen, QrCode, TopBar, BottomBar, Tab, Card, Dialog, Choice, Message, SettingsPage, SettingsList, IconButton, PlentyMenu, MenuItem, TickList, TickRowData, SliderRow, RecycleBin, BinItem, ScreenshotBlocked, Row, Button, MainAction, EmptyScreen, TextBox, MiniPlayer, SeekBar, PlayerControls, Pill, TilePalette } from "@plenty/plenty.slint";
 import { ScrollView } from "std-widgets.slint";
-export { PlentyTheme, SettingsSectionData, SettingsRowData, BinItem, MenuItem, Tab }
+export { PlentyTheme, SettingsSectionData, SettingsRowData, BinItem, MenuItem, TickRowData, Tab }
 
 // A tile: an album, artist, playlist, mix or pin. colour: a TilePalette colour, or -1 for the cover.
 export struct MTile { title: string, line: string, picture: image, has-picture: bool, round: bool, colour: int, heart: bool, spoken: string }
@@ -15,6 +15,8 @@ export struct MRow { title: string, line: string, number: string, picture: image
 export struct MSection { id: string, title: string, rows-of-tiles: [MTileRow], songs: [MRow], see-all: bool }
 // A lyric line.
 export struct MLyric { text: string, now: bool }
+// An equaliser band on the custom equaliser: "32 Hz", spoken "32 hertz", its level in dB (−12 to 12).
+export struct MBand { label: string, spoken: string, level: float }
 
 component TileView inherits Rectangle {
     in property <MTile> tile;
@@ -147,7 +149,8 @@ export component MusicWindow inherits PlentyWindow {
     // 15 a page of rows (Play on, Jam, Import a playlist, Share a playlist, Downloads), 16 car mode
     in-out property <int> screen: 2;
     callback screen-back();
-    // 0 none, 1 a choice, 5 confirm, 6 colour, 9 a code to scan, 14 a password, 22 words
+    // 0 none, 1 a choice, 5 confirm, 6 colour, 9 a code to scan, 14 a password, 22 words, 31 ticks (Chosen
+    // playlists), 32 the custom equaliser
     in-out property <int> dialog;
     in-out property <int> menu;
     in property <[MenuItem]> menu-items;
@@ -787,14 +790,14 @@ export component MusicWindow inherits PlentyWindow {
                     padding: 16px;
                     spacing: 10px;
                     for k[i] in root.as-kinds: Choice { label: k; chosen: root.as-kind == i; clicked => { root.as-kind = i; } }
-                    // the fields for the kind chosen (0 Jellyfin, 1 Emby, 2 Navidrome, 3 a WebDAV folder; 4 the songs on
-                    // this phone needs none)
-                    if root.as-kind < 4: TextBox { label: root.w-name; text <=> root.as-name; }
-                    if root.as-kind < 4: TextBox { label: root.w-address; input-type: InputType.text; text <=> root.as-url; }
+                    // the fields for the kind chosen (0 Jellyfin, 1 Emby, 2 Navidrome, 3 a WebDAV folder, 5 an SMB network
+                    // folder once Plenty Core's client is in; 4 the songs on this phone needs none)
+                    if root.as-kind != 4: TextBox { label: root.w-name; text <=> root.as-name; }
+                    if root.as-kind != 4: TextBox { label: root.w-address; input-type: InputType.text; text <=> root.as-url; }
                     if root.as-kind < 3: TextBox { label: root.w-away; text <=> root.as-away; }
-                    if root.as-kind < 4: TextBox { label: root.w-user; text <=> root.as-user; }
-                    if root.as-kind < 4: TextBox { label: root.w-password; input-type: InputType.password; text <=> root.as-password; }
-                    if root.as-kind == 3: TextBox { label: root.w-folder; text <=> root.as-path; }
+                    if root.as-kind != 4: TextBox { label: root.w-user; text <=> root.as-user; }
+                    if root.as-kind != 4: TextBox { label: root.w-password; input-type: InputType.password; text <=> root.as-password; }
+                    if root.as-kind == 3 || root.as-kind == 5: TextBox { label: root.w-folder; text <=> root.as-path; }
                     if root.as-note != "": Text { text: root.as-note; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }
                     if root.as-problem != "": Text { text: root.as-problem; color: PlentyTheme.danger; font-size: 0.929rem; wrap: word-wrap; }
                 }
@@ -1212,6 +1215,45 @@ export component MusicWindow inherits PlentyWindow {
         }
         main => { root.colour-use(); root.dialog = 0; }
         cancel => { root.dialog = 0; }
+    }
+    // Smart downloads' Chosen playlists (0.20.4's "Keep these playlists"): a tick for each playlist, kept on Save
+    in property <string> ticks-title;
+    in property <[TickRowData]> ticks;
+    callback tick-toggled(int);
+    callback ticks-saved();
+    if root.dialog == 31: Dialog {
+        title: root.ticks-title;
+        main-label: root.w-save;
+        TickList { rows: root.ticks; toggled(i) => { root.tick-toggled(i); } }
+        main => { root.dialog = 0; root.ticks-saved(); }
+        cancel => { root.dialog = 0; }
+    }
+    // The custom equaliser (0.20.4's ten sliders for this output, −12 to 12 dB): each slider is kept when let go, and
+    // makes Custom this output's sound
+    in property <string> eq-title;
+    in property <string> eq-note;
+    in property <[MBand]> eq-bands;
+    in property <string> w-done;
+    in property <string> w-plus;
+    in property <string> w-minus;
+    in property <string> w-decibels;
+    callback eq-band-set(int, float);
+    if root.dialog == 32: Dialog {
+        title: root.eq-title;
+        main-label: root.w-done;
+        cancel-label: "";
+        if root.eq-note != "": Text { text: root.eq-note; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }
+        for b[i] in root.eq-bands: SliderRow {
+            label: b.label;
+            minimum: -12;
+            maximum: 12;
+            step: 1;
+            value: b.level;
+            value-text: (self.value > 0 ? "+" : "") + round(self.value) + " dB";
+            spoken: b.spoken + ", " + (self.value >= 0 ? root.w-plus : root.w-minus) + " " + abs(round(self.value)) + " " + root.w-decibels;
+            released(v) => { root.eq-band-set(i, v); }
+        }
+        main => { root.dialog = 0; }
     }
     // the progress clock and work done away from the screen's thread
     Timer { interval: 500ms; running: root.playing || root.screen == 15; triggered => { root.tick(); } }

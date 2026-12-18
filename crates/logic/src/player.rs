@@ -355,6 +355,71 @@ pub fn auto_children(k: &Kept, phone: &dyn Phone, id: &str) -> Vec<Item> {
     }
 }
 
+/// Where a song found by Android Auto's typed search sits: its list is the search's songs, played from it.
+const FOUND: &str = "find:";
+
+/// Android Auto's typed search (0.20.4's `AutoLibrary.search`): up to 30 songs (each plays the songs found, from it),
+/// then 10 albums (playable) and 5 artists (opened).
+pub fn auto_search(k: &Kept, phone: &dyn Phone, query: &str) -> Vec<Item> {
+    let q = query.trim();
+    if q.is_empty() {
+        return vec![];
+    }
+    let r = music::library::search(&k.merged(None), q);
+    let art = |src: &str, c: &Option<String>| {
+        sources::cover_url(k, phone, src, c.as_deref(), 300).unwrap_or_default()
+    };
+    let songs = r.tracks.iter().take(30).map(|t| Item {
+        id: format!("{FOUND}{q}\n{}", t.key()),
+        title: t.title.clone(),
+        sub: t.artist.clone(),
+        art: art(&t.source_id, &t.cover),
+        playable: true,
+        browsable: false,
+        grid: false,
+    });
+    let albums = r.albums.iter().take(10).map(|a| Item {
+        id: AutoId::Album(a.key()).id(),
+        title: a.title.clone(),
+        sub: a.artist.clone(),
+        art: art(&a.source_id, &a.cover),
+        playable: true,
+        browsable: false,
+        grid: true,
+    });
+    let artists = r.artists.iter().take(5).map(|a| Item {
+        id: AutoId::Artist(a.key()).id(),
+        title: a.name.clone(),
+        sub: w("mu_artist"),
+        art: art(&a.source_id, &a.image),
+        playable: false,
+        browsable: true,
+        grid: true,
+    });
+    songs.chain(albums).chain(artists).collect()
+}
+
+/// Where in what [`auto_tracks`] gives a picked place starts: the song picked from a search, else the start.
+pub fn auto_start(id: &str, keys: &[String]) -> usize {
+    id.strip_prefix(FOUND)
+        .and_then(|rest| rest.rsplit_once('\n'))
+        .and_then(|(_, key)| keys.iter().position(|k| k == key))
+        .unwrap_or(0)
+}
+
+/// What Now playing says a place Android Auto picked came from (a typed search: what was typed).
+pub fn auto_from(id: &str) -> String {
+    match id.strip_prefix(FOUND) {
+        Some(rest) => rest
+            .rsplit_once('\n')
+            .map(|(q, _)| q.to_string())
+            .unwrap_or_default(),
+        None => AutoId::parse(id)
+            .map(|a| a.from_label().to_string())
+            .unwrap_or_default(),
+    }
+}
+
 /// The songs a playable place plays (playlists' songs come from their server, so the app fetches those).
 pub fn auto_tracks(k: &Kept, id: &str, now: i64, seed: u64) -> Vec<String> {
     let m = k.merged(None);
@@ -403,6 +468,19 @@ pub fn auto_tracks(k: &Kept, id: &str, now: i64, seed: u64) -> Vec<String> {
                 .collect(),
             _ => vec![],
         },
+        // a song from a typed search: the songs that search finds, as the car showed them
+        _ if id.starts_with(FOUND) => id
+            .strip_prefix(FOUND)
+            .and_then(|rest| rest.rsplit_once('\n'))
+            .map(|(q, _)| {
+                music::library::search(&m, q)
+                    .tracks
+                    .iter()
+                    .take(30)
+                    .map(Track::key)
+                    .collect()
+            })
+            .unwrap_or_default(),
         _ => id
             .strip_prefix("song:")
             .map(|k| vec![k.to_string()])
@@ -563,6 +641,20 @@ mod tests {
         );
         assert_eq!(auto_tracks(&k, "liked", 0, 1), vec!["a|1".to_string()]);
         assert_eq!(voice(&k, "night", 1).0.len(), 2);
+        // typed search: the songs, each playing the songs found from it, then the albums
+        let found = auto_search(&k, &phone, "  mira ");
+        let ids: Vec<&str> = found.iter().map(|i| i.id.as_str()).collect();
+        assert_eq!(ids, vec!["find:mira\na|1", "find:mira\na|2", "al:a|al"]);
+        assert!(found[0].playable && !found[0].browsable);
+        assert!(found[2].playable && found[2].grid);
+        let keys = auto_tracks(&k, &found[1].id, 0, 1);
+        assert_eq!(keys, vec!["a|1".to_string(), "a|2".to_string()]);
+        assert_eq!(auto_start(&found[1].id, &keys), 1);
+        assert_eq!(auto_start("al:a|al", &keys), 0);
+        assert_eq!(auto_from(&found[1].id), "mira");
+        assert_eq!(auto_from("al:a|al"), "Album");
+        assert!(auto_search(&k, &phone, " ").is_empty());
+        assert!(auto_search(&k, &phone, "nothing like it").is_empty());
         assert_eq!(voice(&k, "golden", 1).0, vec!["a|1".to_string()]);
     }
 }
