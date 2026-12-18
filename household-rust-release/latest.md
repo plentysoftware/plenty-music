@@ -1,142 +1,134 @@
 # household-rust-release: failure
 
-- commit: eb3373bc67070a2efb2ce202a3af4144d2fe518a
+- commit: 0f6341e19d2d7ada2948b8f436be5f4d579fc8ac
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/50373561804
-- time: 2026-12-18T19:45:25Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/50376824294
+- time: 2026-12-18T20:31:06Z
 
 ## Errors
 ```
-/home/runner/work/plenty-music/plenty-music/android/app/src/main/java/org/plentysoftware/music/WakePickActivity.java:4: error: cannot access MediaBrowserServiceCompat
-public class WakePickActivity extends org.plentysoftware.shell.PlentyPlaying.WakePick {}
-       ^
-  class file for androidx.media.MediaBrowserServiceCompat not found
-1 error
---
 FAILURE: Build failed with an exception.
 
 * What went wrong:
-Execution failed for task ':app:compileReleaseJavaWithJavac' (registered by plugin 'com.android.internal.application').
-> Compilation failed; see the compiler output below.
-  /home/runner/work/plenty-music/plenty-music/android/app/src/main/java/org/plentysoftware/music/WakePickActivity.java:4: error: cannot access MediaBrowserServiceCompat
-  public class WakePickActivity extends org.plentysoftware.shell.PlentyPlaying.WakePick {}
-         ^
-    class file for androidx.media.MediaBrowserServiceCompat not found
-  1 error
+Execution failed for task ':app:minifyReleaseWithR8' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing com.android.build.gradle.internal.tasks.R8Task$R8Runnable
+   > Compilation failed to complete
+
+* Try:
 ```
 ## End of the log
 ```
-   Compiling jiff v0.2.46
-warning: i-slint-backend-android-activity@1.20.0: ANDROID_BUILD_TOOLS_VERSION environment variable is not set, using '37.0.0'.
-   Compiling plenty-sync v0.33.0 (/home/runner/work/plenty-music/plenty-music/plenty-core/crates/plenty-sync)
-   Compiling plenty-store v0.33.0 (/home/runner/work/plenty-music/plenty-music/plenty-core/crates/plenty-store)
-   Compiling plenty-backup v0.33.0 (/home/runner/work/plenty-music/plenty-music/plenty-core/crates/plenty-backup)
-   Compiling slint-build v1.20.0 (/home/runner/work/plenty-music/slint/api/rs/build)
-   Compiling quick-xml v0.37.5
-   Compiling music v0.22.0 (/home/runner/work/plenty-music/plenty-music/crates/music)
-   Compiling plenty-music v0.22.0 (/home/runner/work/plenty-music/plenty-music/crates/app)
-   Compiling plenty-shell v0.33.0 (/home/runner/work/plenty-music/plenty-music/plenty-core/crates/plenty-shell)
-   Compiling plenty-player v0.33.0 (/home/runner/work/plenty-music/plenty-music/plenty-core/crates/plenty-player)
-   Compiling slint-macros v1.20.0 (/home/runner/work/plenty-music/slint/api/rs/macros)
-   Compiling music-logic v0.22.0 (/home/runner/work/plenty-music/plenty-music/crates/logic)
-   Compiling slint v1.20.0 (/home/runner/work/plenty-music/slint/api/rs/slint)
-warning: plenty-music@0.22.0: The property 'rotation-angle' has been deprecated: Please use 'transform-rotation' instead
-warning: plenty-music@0.22.0:     --> /home/runner/work/plenty-music/plenty-music/plenty-core/crates/plenty-ui/ui/plenty.slint:6304:175
-warning: plenty-music@0.22.0:      |
-warning: plenty-music@0.22.0: 6304 | ...px; height: 16px; y: (parent.height - self.height) / 2; rotation-angle: 90deg; accessible-role: none; }
-warning: plenty-music@0.22.0:      |                                                            ^^^^^^^^^^^^^^
-warning: plenty-music@0.22.0:      |
-warning: plenty-music@0.22.0: The property 'viewport-height' has been deprecated: Please use 'content-height' instead
-warning: plenty-music@0.22.0:     --> /home/runner/work/plenty-music/plenty-music/plenty-core/crates/plenty-ui/ui/plenty.slint:6377:13
-warning: plenty-music@0.22.0:      |
-warning: plenty-music@0.22.0: 6377 |             viewport-height: rows.preferred-height;
-warning: plenty-music@0.22.0:      |             ^^^^^^^^^^^^^^^
-    Finished `release` profile [optimized] target(s) in 4m 05s
-     Copying libraries to /home/runner/work/plenty-music/plenty-music/crates/app/jniLibs
+/home/runner/work/plenty-music/plenty-music/android/app/src/main/AndroidManifest.xml:23:5-94 Warning:
+	uses-permission#android.permission.USE_FINGERPRINT was tagged at AndroidManifest.xml:23 to remove other declarations but no other declaration present
 
-> Task :app:preBuild
-> Task :app:preReleaseBuild
-> Task :app:mergeReleaseJniLibFolders
-> Task :shell:preBuild UP-TO-DATE
-> Task :shell:preReleaseBuild UP-TO-DATE
-> Task :shell:mergeReleaseJniLibFolders
-> Task :shell:mergeReleaseNativeLibs NO-SOURCE
-> Task :shell-smb:preBuild UP-TO-DATE
-> Task :shell-smb:preReleaseBuild UP-TO-DATE
-> Task :shell:copyReleaseJniLibsProjectOnly
-> Task :shell-smb:mergeReleaseJniLibFolders
-> Task :shell-smb:mergeReleaseNativeLibs NO-SOURCE
-> Task :shell-smb:copyReleaseJniLibsProjectOnly
-> Task :shell:generateReleaseResources
-> Task :app:mergeReleaseNativeLibs
-> Task :shell:packageReleaseResources
-> Task :shell:processReleaseNavigationResources
+> Task :app:processReleaseManifest
+> Task :app:extractProguardFiles
+> Task :app:compressReleaseJavaRes NO-SOURCE
+> Task :shell:compressReleaseJavaRes NO-SOURCE
+> Task :shell-smb:compressReleaseJavaRes NO-SOURCE
+> Task :app:mergeReleaseStartupProfile
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :shell:generateReleaseAssets UP-TO-DATE
+> Task :shell:mergeReleaseAssets
+> Task :shell-smb:generateReleaseAssets UP-TO-DATE
+> Task :shell-smb:mergeReleaseAssets
+> Task :app:mergeReleaseJavaResource
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:processReleaseManifestForPackage
+> Task :shell:createFullJarRelease
+> Task :shell:extractProguardFiles
+> Task :app:processReleaseResources
+> Task :shell:generateReleaseLintModel
+> Task :app:mergeReleaseGeneratedProguardFiles
+> Task :shell:prepareLintJarForPublish
+> Task :shell-smb:createFullJarRelease
+> Task :shell-smb:extractProguardFiles
+> Task :shell-smb:generateReleaseLintModel
+> Task :shell-smb:prepareLintJarForPublish
+> Task :app:generateReleaseLintVitalReportModel
+> Task :shell:checkReleaseAarMetadata
+> Task :shell:extractDeepLinksForAarRelease
+> Task :app:expandReleaseArtProfileWildcards
+> Task :shell:extractReleaseAnnotations
+> Task :shell:mergeReleaseConsumerProguardFiles
+> Task :shell:mergeReleaseJavaResource
+> Task :shell-smb:checkReleaseAarMetadata
+> Task :shell:syncReleaseLibJars
+> Task :shell:bundleReleaseLocalLintAar
+> Task :shell-smb:extractDeepLinksForAarRelease
+> Task :shell-smb:extractReleaseAnnotations
+> Task :shell-smb:mergeReleaseConsumerProguardFiles
+> Task :shell-smb:mergeReleaseJavaResource
+> Task :shell-smb:syncReleaseLibJars
+> Task :shell-smb:bundleReleaseLocalLintAar
+> Task :shell:writeReleaseLintModelMetadata
+> Task :shell-smb:writeReleaseLintModelMetadata
+> Task :shell:generateReleaseLintVitalModel
+> Task :shell-smb:generateReleaseLintVitalModel
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:minifyReleaseWithR8
+> Task :shell:lintVitalAnalyzeRelease
+> Task :shell-smb:lintVitalAnalyzeRelease
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:lintVitalReportRelease
+> Task :app:lintVitalRelease
 
-> Task :app:stripReleaseDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libplenty_music.so. Run with --info option to learn more.
+> Task :app:minifyReleaseWithR8 FAILED
+ERROR: R8: java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.lang.StringUTF16.newBytesFor(StringUTF16.java:53)
+	at java.base/java.lang.StringUTF16.replace(StringUTF16.java:737)
+	at java.base/java.lang.String.replace(String.java:2978)
+	at com.android.tools.r8.keepradius.KeepRadiusHtmlReportGenerator.generateHtmlReport(R8_9.5.29_448fc88b2e1e1454a58e153c34e186eefdbb08ea62a6ecd8cac2398449934d89:6)
+	at com.android.tools.r8.R8Command.a(R8_9.5.29_448fc88b2e1e1454a58e153c34e186eefdbb08ea62a6ecd8cac2398449934d89:12)
+	at com.android.tools.r8.R8Command$$Lambda$4158/0x00007f4ed1a973d0.accept(Unknown Source)
+	at com.android.tools.r8.shaking.m0.a(R8_9.5.29_448fc88b2e1e1454a58e153c34e186eefdbb08ea62a6ecd8cac2398449934d89:1718)
+	at com.android.tools.r8.R8.a(R8_9.5.29_448fc88b2e1e1454a58e153c34e186eefdbb08ea62a6ecd8cac2398449934d89:1357)
+	at com.android.tools.r8.R8.a(R8_9.5.29_448fc88b2e1e1454a58e153c34e186eefdbb08ea62a6ecd8cac2398449934d89:225)
+	at com.android.tools.r8.R8.c(R8_9.5.29_448fc88b2e1e1454a58e153c34e186eefdbb08ea62a6ecd8cac2398449934d89:21)
+	at com.android.tools.r8.R8.a(R8_9.5.29_448fc88b2e1e1454a58e153c34e186eefdbb08ea62a6ecd8cac2398449934d89:66)
+	at com.android.tools.r8.R8$$Lambda$4166/0x00007f4ed1a9d148.run(Unknown Source)
+	at com.android.tools.r8.internal.zq0$$Lambda$4095/0x00007f4ed1a2bad0.run(Unknown Source)
+	at com.android.tools.r8.internal.zq0.a(R8_9.5.29_448fc88b2e1e1454a58e153c34e186eefdbb08ea62a6ecd8cac2398449934d89:29)
+	at com.android.tools.r8.R8.run(R8_9.5.29_448fc88b2e1e1454a58e153c34e186eefdbb08ea62a6ecd8cac2398449934d89:8)
+	at com.android.builder.dexing.R8Tool.runR8(r8Tool.kt:426)
+	at com.android.build.gradle.internal.tasks.BaseR8TaskKt.invokeRunR8(BaseR8Task.kt:506)
+	at com.android.build.gradle.internal.tasks.R8Task$Companion.shrink(R8Task.kt:439)
+	at com.android.build.gradle.internal.tasks.R8Task$R8Runnable.execute(R8Task.kt:533)
+	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:68)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:64)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:61)
+	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:103)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:61)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$$Lambda$3452/0x00007f4ed171fc08.execute(Unknown Source)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
 
-> Task :shell-smb:generateReleaseResources
-> Task :shell:javaPreCompileRelease
-> Task :app:extractReleaseNativeSymbolTables
-> Task :shell-smb:packageReleaseResources
-> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
-> Task :shell-smb:processReleaseNavigationResources
-> Task :shell-smb:javaPreCompileRelease
-> Task :shell-smb:parseReleaseLocalResources
-> Task :shell:parseReleaseLocalResources
-> Task :app:generateReleaseResources
-> Task :app:checkReleaseDuplicateClasses
-> Task :shell:generateReleaseRFile
-> Task :shell-smb:generateReleaseRFile
-> Task :app:packageReleaseResources
-> Task :shell:compileReleaseKotlin NO-SOURCE
-
-> Task :shell:compileReleaseJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :shell:mergeReleaseGeneratedProguardFiles
-> Task :shell:exportReleaseConsumerProguardFiles
-> Task :shell-smb:compileReleaseKotlin NO-SOURCE
-> Task :shell-smb:compileReleaseJavaWithJavac
-> Task :shell-smb:mergeReleaseGeneratedProguardFiles
-> Task :shell-smb:exportReleaseConsumerProguardFiles
-> Task :app:processReleaseNavigationResources
-> Task :app:javaPreCompileRelease
-> Task :shell:prepareReleaseArtProfile
-> Task :shell-smb:prepareReleaseArtProfile
-> Task :app:parseReleaseLocalResources
-> Task :shell-smb:bundleLibCompileToJarRelease
-> Task :shell:bundleLibCompileToJarRelease
-> Task :app:mergeReleaseArtProfile
-> Task :app:generateReleaseRFile
-> Task :shell:writeReleaseAarMetadata
-> Task :app:compileReleaseKotlin NO-SOURCE
-
-> Task :app:compileReleaseJavaWithJavac FAILED
-/home/runner/work/plenty-music/plenty-music/android/app/src/main/java/org/plentysoftware/music/WakePickActivity.java:4: error: cannot access MediaBrowserServiceCompat
-public class WakePickActivity extends org.plentysoftware.shell.PlentyPlaying.WakePick {}
-       ^
-  class file for androidx.media.MediaBrowserServiceCompat not found
-1 error
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797622787161.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797625429967.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-music/plenty-music/android/build/reports/problems/problems-report.html
 
 FAILURE: Build failed with an exception.
 
 * What went wrong:
-Execution failed for task ':app:compileReleaseJavaWithJavac' (registered by plugin 'com.android.internal.application').
-> Compilation failed; see the compiler output below.
-  /home/runner/work/plenty-music/plenty-music/android/app/src/main/java/org/plentysoftware/music/WakePickActivity.java:4: error: cannot access MediaBrowserServiceCompat
-  public class WakePickActivity extends org.plentysoftware.shell.PlentyPlaying.WakePick {}
-         ^
-    class file for androidx.media.MediaBrowserServiceCompat not found
-  1 error
+Execution failed for task ':app:minifyReleaseWithR8' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing com.android.build.gradle.internal.tasks.R8Task$R8Runnable
+   > Compilation failed to complete
 
 * Try:
-> Check your code and dependencies to fix the compilation error(s)
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -144,6 +136,6 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 5m 11s
-41 actionable tasks: 41 executed
+BUILD FAILED in 7m 7s
+109 actionable tasks: 109 executed
 ```
