@@ -1,9 +1,9 @@
 # household-rust-release: success
 
-- commit: ed6e19b61d8e1c78139b6c95d450f090837371d5
+- commit: 4b8c19a6c52cc64c1f3d903b0fdf78aa0ccb318d
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/50268346856
-- time: 2026-12-18T10:04:00Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/50279587306
+- time: 2026-12-18T11:11:48Z
 
 ## Errors
 ```
@@ -79,13 +79,13 @@ w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/
 > Task :app:mergeFossReleaseJavaResource
 > Task :app:expandFossReleaseArtProfileWildcards
 > Task :app:minifyFossReleaseWithR8
-> Task :app:convertShrunkResourcesToBinaryFossRelease
 > Task :app:compileFossReleaseArtProfile
+> Task :app:convertShrunkResourcesToBinaryFossRelease
 > Task :app:optimizeFossReleaseResources
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797587401208.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797591400461.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -95,7 +95,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 19s
+BUILD SUCCESSFUL in 4m 12s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 - screenshots allowed in org.plentysoftware.music before its first start (su)
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:bwusFugZG9_bcaofuKIOzL3L9_MhNuHVCoXVkzCurnHgyFICO4CIc3uKJgFlEaXuN0eN3B72", "dev_f1ILVpNj.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:z4UReHs2YYgN4WgF9z6UB5IXGrbnufsOy6sNAE3WZVzqPEOHSVXeV8uKx_BBxPeNAuwXVma3", "dev_raCGlwoc.", "on", null]], "records": {}}
 - screenshots allowed in org.plentysoftware.music before its first start (su)
-- uninstalled and installed again: {"devices": [["s1:bwusFugZG9_bcaofuKIOzL3L9_MhNuHVCoXVkzCurnHgyFICO4CIc3uKJgFlEaXuN0eN3B72", "dev_f1ILVpNj.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:z4UReHs2YYgN4WgF9z6UB5IXGrbnufsOy6sNAE3WZVzqPEOHSVXeV8uKx_BBxPeNAuwXVma3", "dev_raCGlwoc.", "on", null]], "records": {}}
 3 problems
 ```
