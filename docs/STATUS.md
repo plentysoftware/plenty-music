@@ -1,6 +1,36 @@
 # Plenty Music: status
 
-## Alignment round (18 Dec, on `rust`, goes out with 0.22.0)
+## Alignment round (18 Dec): 0.22.0 ready on `rust` (not released)
+
+**0.22.0 ready:** on Plenty Core 0.32.0 (Core `main` 43bf3ad), `VERSION_CODE` 11, release note `.github/release-note.md`. Runs on `rust`: Build 50247174366 and Household 50247174647 green at e865782. **Paused (18 Dec, the laptop's drive at 58°C).** Screens (now Plenty Core's check) queued; it needs Core v0.32.0 with the screens check's dialog fix (Plenty Clock's STATUS)..
+
+- **Core 0.32.0 (from 0.23.0):** WebDAV folders can be listed (Core 0.25.0's network piece takes PROPFIND; alignment 1); media buttons after Android has closed Music (Core 0.30.0; alignment 2); Transfer between devices' buttons and What's stored through `Tapped::Move` (Music answered each in `glue.rs`); Help, Plenty Software and the privacy policy through `Tapped::Open`; licence `GPL-3.0-only`; Slint from `plenty-core/tools/slint.sh` (Build, Release, `tools/build-rust.sh`); Household on `rust` too. With the move come Plenty Core's fixes for every app: About shows the Core version and Privacy is last; wrapped rows no longer drawn over the next; scrolling shared pages keep clear of the gesture bar; tap to type (a swipe over a text box no longer opens the keyboard); first open's buttons scroll with the words at large text; bottom-bar labels keep their room; the screens walk reaches Settings' end and reports one that stops early.
+- **Screens is Plenty Core's check** (it was plenty-apps' shared one; alignment 3): six screens, 180 minutes each, and `tools/screens-before.sh` (as `PLENTY_SCREENS_BEFORE`) writes Music's settings file before the first start with screenshots allowed and first open still to come (the old seed edited it after first open, so first open's pictures were black). Core's "dark" is plenty-apps' "dim-dark".
+- **Add a music source:** a Network folder (SMB) is hidden until Plenty Core's SMB client (it only said "later"); each kind shows its own boxes; Save sits clear of the gesture bar (finding 2).
+- **A playlist's name** is on its tile only (it was in the tile and under it; alignment 5).
+
+### Feature parity (0.22.0)
+
+Against 0.20.4 and everything agreed since; REWRITE.md has each line's marks (much of the third pass waits only for a phone check).
+
+- [x] Sources: Jellyfin, Emby, Navidrome/Subsonic, WebDAV folders, the songs on this phone; the library, search, Discover, Home
+- [x] Playback: gapless, crossfade, equaliser presets, levelling, the sleep timer, lyrics, the queue, plays reported
+- [x] Downloads and offline; the downloads notification; Smart downloads (liked, most played, new)
+- [x] Listen (the microphone's find), Request, Play on, Jam, Car mode, Android Auto, widgets and the tile
+- [x] Plenty Clock's hooks (WAKE_PLAY, PICK_WAKE, WAKE_PAUSE) — Clock's side isn't built yet (Plenty Clock's STATUS)
+- [x] Plenty Connect, Sync with another device; Your data, Backups, the recycle bin, App lock
+- [ ] **SMB network folders:** one SMB client in Plenty Core for Files and Music (family answer 81): Core.
+- [ ] **Smart downloads' chosen playlists, Add from Plenty Connect, and the custom equaliser's page:** hidden in the first pass (they reached "That isn't ready in this test build yet"). Not built: each is its own piece of work, not done in this round; reported to the main session.
+- [ ] **Android Auto's typed search:** a noted gap (Held).
+
+### Left, and why
+
+- The four above.
+- Library's "0 songs" on a new playlist until it's reopened, and the second line in capitals ("NAVIDROME / SUBSO…") (alignment 5): not found in the code from here; to see on the phone with a real server.
+- Home's empty screen keeps both ways to start (Add a music source, Use the songs on this phone; alignment 7): both are real first steps.
+- "Your requests are here" waits for Plenty Connect 0.35.0 (`music.requests.ready`).
+
+## Alignment round, first pass (18 Dec)
 
 - No row shows "That isn't ready in this test build yet." any more: Music Assistant's Forget works (the token and address cleared); Add from Plenty Connect, Chosen playlists (Smart downloads) and the custom equaliser's page are hidden until built; Space used only shows the size.
 - 746ffd2: Build 50074630284, Screens 50074631090 green.
