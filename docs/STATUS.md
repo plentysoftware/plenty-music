@@ -9,6 +9,8 @@
 - **Add a music source:** a Network folder (SMB) is hidden until Plenty Core's SMB client (it only said "later"); each kind shows its own boxes; Save sits clear of the gesture bar (finding 2).
 - **A playlist's name** is on its tile only (it was in the tile and under it; alignment 5).
 
+**Paused 18 Dec evening (the laptop's drive rose; the watcher stepped down).** The missing features are built and pushed: a46e5ff (features), ed6e19b (clippy), 4b8c19a (car mode's Screens problems). On 4b8c19a: Build 50279586365 and Household 50279587306 green; Screens (50279586371 4b8c19a in_progress ) was still running. On ed6e19b Screens 50268346235 failed only on car mode (two nameless buttons, Playlists leaving car mode), fixed in 4b8c19a. Next: see Screens' result on 4b8c19a, then add the run ids here and a row to the inbox log. Plenty Core PR #18 (Android Auto's typed search) waits to be merged.
+
 ### Feature parity (0.22.0)
 
 Against 0.20.4 and everything agreed since; REWRITE.md has each line's marks (much of the third pass waits only for a phone check).
@@ -19,13 +21,18 @@ Against 0.20.4 and everything agreed since; REWRITE.md has each line's marks (mu
 - [x] Listen (the microphone's find), Request, Play on, Jam, Car mode, Android Auto, widgets and the tile
 - [x] Plenty Clock's hooks (WAKE_PLAY, PICK_WAKE, WAKE_PAUSE) — Clock's side isn't built yet (Plenty Clock's STATUS)
 - [x] Plenty Connect, Sync with another device; Your data, Backups, the recycle bin, App lock
-- [ ] **SMB network folders:** one SMB client in Plenty Core for Files and Music (family answer 81): Core.
-- [ ] **Smart downloads' chosen playlists, Add from Plenty Connect, and the custom equaliser's page:** hidden in the first pass (they reached "That isn't ready in this test build yet"). Not built: each is its own piece of work, not done in this round; reported to the main session.
-- [ ] **Android Auto's typed search:** a noted gap (Held).
+- [ ] **SMB network folders:** one SMB client in Plenty Core for Files and Music (family answer 81). The Core features helper is building it now (`core-features`: `plenty_shell::smb::Share`, not on Core `main` yet). The hook is in: `music_logic::sources::SMB_READY` offers "Network folder (SMB)" in Add a music source (its fields are in the form: name, address, user, password, share and folder), and `sources::fetch`'s "smb" arm is where the share is listed once the client lands.
+- [x] **Smart downloads' Chosen playlists** (18 Dec evening): Settings › Streaming and downloads › Chosen playlists (with Smart downloads on) ("None" or "2 chosen") opens "Keep these playlists" with a tick per playlist; Save keeps them and smart downloads runs (their songs first, then liked, most played, new; never past the limit). A chosen playlist whose server is off stays chosen, as 0.20.4. Tests: `downloads::chosen_playlists`, `pages::the_rows_that_were_hidden_are_back`.
+- [x] **Add from Plenty Connect** (18 Dec evening): Settings › Music sources, once joined. Plenty Connect's `music-accounts` (`GET /api/v1/music/accounts`): an older server or none set up offers Add a source; several: "Which music server?"; linked already: straight on; people may pick: "Which one are you?"; else "Waiting for an admin" with Sign in myself. Jellyfin with Quick Connect: started at the home address, then the away one; Plenty Connect approves the code (`/accounts/link`), the phone signs in with its own key (15 tries a second apart), no password typed. Emby, Quick Connect off or refused with a password way on: Add a music source filled in, only the password to type. 0.20.4's refusal words (409, 403, 429). Tests: `connect::shared_servers_read`, `the_link_body`, `sign_in_words`, `jellyfin::quick_connect`, `listing_the_households_servers`, `signing_in_with_no_password`, `signing_in_tries_away_and_says_why_not`.
+- [x] **The custom equaliser** (18 Dec evening): Settings › Sound › "Custom (This phone)" (the output playing now) opens ten sliders, 32 Hz to 16 kHz, −12 to 12 dB, each spoken "32 hertz, plus 3 decibels"; letting go keeps it and makes Custom that output's sound, heard straight away (as 0.20.4's `eqSliders`). The equaliser's switch and preset are heard straight away too (they waited for the next song). Test: `pages::the_custom_equaliser`.
+- [x] **Android Auto's typed search** (18 Dec evening): 0.20.4's `AutoLibrary.search`: up to 30 songs, 10 albums (play) and 5 artists (open); a song plays the songs found from it, Now playing saying what was typed. Test: `player::android_auto`. **Needs Plenty Core PR #18** (`music-auto-search`: `PlentyPlaying.onSearch`, Java only): Core's media service said it could search but never passed the search on. Music's side answers as soon as the submodule has it.
+- **Screens' car mode problems (18 Dec evening, found by Plenty Core 0.32.0's stricter walk):** Shuffle and Repeat in car mode had no words with nothing playing (two nameless buttons); Playlists left car mode for the Library, so Back couldn't return. Both fixed: car mode's Shuffle and Repeat are named and work; Playlists picks a playlist over car mode and plays it.
 
 ### Left, and why
 
-- The four above.
+- SMB: waits for Plenty Core's SMB client (being built by the Core features helper now); Music's hook is in.
+- Android Auto's typed search reaches Music once Plenty Core PR #18 is merged and the submodule moved (Core, not Music).
+- Settings › Requests still says "join Plenty Connect" (it never reads the server's answer; 0.20.4 showed whether Lidarr was connected): found while doing this, not in this round's list.
 - Library's "0 songs" on a new playlist until it's reopened, and the second line in capitals ("NAVIDROME / SUBSO…") (alignment 5): not found in the code from here; to see on the phone with a real server.
 - Home's empty screen keeps both ways to start (Add a music source, Use the songs on this phone; alignment 7): both are real first steps.
 - "Your requests are here" waits for Plenty Connect 0.35.0 (`music.requests.ready`).
@@ -73,8 +80,7 @@ Released: **0.21.0 (beta), rewritten in Rust** (16 Dec 2026, `v0.21.0 at 310c2f0
 
 ## Held (waiting for Declan's go)
 
-- SMB (family answer 81: one SMB client for Files and Music in Plenty Core).
-- Android Auto's typed search: a noted gap.
+- Nothing (18 Dec evening: "you want to add all features straight away"; SMB is being built in Core, Auto search built).
 
 ## Part B on the Pixel 9a (16 Dec): done
 
