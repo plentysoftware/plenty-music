@@ -100,6 +100,33 @@ pub fn smart_playlists(k: &Kept) -> Vec<music::model::Playlist> {
         .collect()
 }
 
+/// Chosen playlists' picker ("Keep these playlists", 0.20.4's `pickPlaylists`): every playlist, as (key, name,
+/// chosen).
+pub fn playlist_choices(k: &Kept) -> Vec<(String, String, bool)> {
+    let chosen = k.prefs.set("smart_playlists");
+    k.merged(None)
+        .playlists
+        .iter()
+        .map(|p| (p.key(), p.name.clone(), chosen.contains(&p.key())))
+        .collect()
+}
+
+/// Keeps what the picker shows ticked (key, ticked). A chosen playlist that isn't shown (its server is off now) stays
+/// chosen, as 0.20.4 kept it. The setting is saved.
+pub fn choose_playlists(k: &mut Kept, shown: &[(String, bool)]) -> Result<(), String> {
+    let mut chosen = k.prefs.set("smart_playlists");
+    for (key, ticked) in shown {
+        if *ticked {
+            chosen.insert(key.clone());
+        } else {
+            chosen.remove(key);
+        }
+    }
+    k.prefs
+        .put("smart_playlists", music::prefs::Val::Set(chosen));
+    k.save_state().map_err(|e| e.0)
+}
+
 /// Works out what smart downloads should hold now: removes smart copies no longer wanted and queues what's missing.
 /// `playlist_songs`: the followed playlists' songs, fetched. True when something is waiting to download.
 pub fn plan_smart(k: &mut Kept, playlist_songs: Vec<Track>, now: i64) -> bool {
@@ -305,6 +332,52 @@ pub fn progress_words(done: usize, total: usize) -> String {
 mod tests {
     use super::*;
     use crate::fake::FakePhone;
+
+    #[test]
+    fn chosen_playlists() {
+        let dir = tempfile::tempdir().unwrap();
+        let phone = FakePhone::new(dir.path());
+        let mut k = Kept::load(dir.path(), &phone);
+        k.accounts.push(music::model::Account {
+            id: "s1".into(),
+            kind: "subsonic".into(),
+            name: "Home".into(),
+            url: "http://nd".into(),
+            enabled: true,
+            ..Default::default()
+        });
+        let pl = |id: &str, name: &str| music::model::Playlist {
+            source_id: "s1".into(),
+            id: id.into(),
+            name: name.into(),
+            ..Default::default()
+        };
+        k.libraries.push(music::model::Snapshot {
+            source_id: "s1".into(),
+            at: 1,
+            playlists: vec![pl("p1", "Road trip"), pl("p2", "Quiet")],
+            ..Default::default()
+        });
+        // one chosen before from a server that's gone now
+        k.prefs.put(
+            "smart_playlists",
+            music::prefs::Val::Set(["old|x".to_string(), "s1|p2".to_string()].into()),
+        );
+        let c = playlist_choices(&k);
+        assert_eq!(c.len(), 2);
+        let road = c.iter().find(|x| x.1 == "Road trip").unwrap();
+        assert!(!road.2);
+        assert!(c.iter().find(|x| x.1 == "Quiet").unwrap().2);
+        choose_playlists(&mut k, &[("s1|p1".into(), true), ("s1|p2".into(), false)]).unwrap();
+        let now = k.prefs.set("smart_playlists");
+        assert!(now.contains("s1|p1") && now.contains("old|x") && !now.contains("s1|p2"));
+        // smart downloads follows them
+        let followed: Vec<String> = smart_playlists(&k).iter().map(|p| p.name.clone()).collect();
+        assert_eq!(followed, vec!["Road trip".to_string()]);
+        // and they're kept
+        let again = Kept::load(dir.path(), &phone);
+        assert!(again.prefs.set("smart_playlists").contains("s1|p1"));
+    }
 
     #[test]
     fn by_hand_and_smart() {

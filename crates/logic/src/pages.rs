@@ -230,7 +230,16 @@ pub fn page(k: &Kept, phone: &dyn Phone, id: &str, joined: bool) -> Option<Page>
                     )
                 })
                 .collect();
-            // "Add from Plenty Connect" isn't offered until it's built (it reached "not ready" words)
+            // the household's Jellyfin or Emby, set up once on Plenty Connect (0.20.4's LinkedAccounts)
+            if joined {
+                rows.push(make::action(
+                    &w("mu_add_from_connect"),
+                    Some(&w("mu_add_from_connect_line")),
+                    "add_from_connect",
+                    None,
+                    false,
+                ));
+            }
             rows.push(make::action(
                 &w("mu_add_a_source"),
                 None,
@@ -366,7 +375,18 @@ pub fn page(k: &Kept, phone: &dyn Phone, id: &str, joined: bool) -> Option<Page>
                     k.prefs.on("smart_new"),
                     Some(&w("mu_smart_new_line")),
                 ));
-                // choosing the playlists isn't offered until its picker is built
+                let chosen = k.prefs.set("smart_playlists").len();
+                smart.push(make::action(
+                    &w("mu_chosen_playlists"),
+                    None,
+                    "smart_playlists",
+                    Some(&if chosen == 0 {
+                        w("mu_none")
+                    } else {
+                        fill("mu_n_chosen", &[&chosen.to_string()])
+                    }),
+                    false,
+                ));
                 smart.push(make::toggle(
                     &w("mu_only_wifi"),
                     None,
@@ -495,7 +515,14 @@ pub fn page(k: &Kept, phone: &dyn Phone, id: &str, joined: bool) -> Option<Page>
                 presets,
                 Value::Text(k.prefs.eq_preset(&output)),
             ));
-            // the custom equaliser's own page isn't offered until it's built
+            // the ten sliders for this output (0.20.4's "Custom (This phone)"): moving one makes Custom its sound
+            eq.push(make::action(
+                &fill("mu_custom_for", &[&output]),
+                Some(&w("mu_custom_line")),
+                "eq_custom",
+                None,
+                false,
+            ));
             make::page(
                 id,
                 &w("mu_sound"),
@@ -845,6 +872,44 @@ pub fn set(k: &mut Kept, phone: &dyn Phone, key: &str, v: &Value) -> Result<bool
     Ok(true)
 }
 
+/// The custom equaliser's sliders for what's playing now (0.20.4's `eqSliders`): the output's name and its ten custom
+/// levels (all 0 until moved), whichever preset is chosen.
+pub fn eq_custom(k: &Kept, phone: &dyn Phone) -> (String, [f32; 10]) {
+    let out = phone.output();
+    let levels = prefs::custom_levels(&k.prefs.text(&format!("eq_custom_{out}")));
+    (out, levels)
+}
+
+/// One slider moved: its band set (a whole number of dB, −12 to 12), and Custom becomes this output's sound, as
+/// 0.20.4 did. The settings are saved; the levels now.
+pub fn eq_custom_band(
+    k: &mut Kept,
+    phone: &dyn Phone,
+    band: usize,
+    db: f32,
+) -> Result<[f32; 10], String> {
+    let (out, mut levels) = eq_custom(k, phone);
+    match levels.get_mut(band) {
+        Some(level) if db.is_finite() => *level = db.round().clamp(-12.0, 12.0),
+        _ => return Ok(levels),
+    }
+    k.prefs.put(
+        &format!("eq_custom_{out}"),
+        Val::Text(prefs::custom_text(&levels)),
+    );
+    k.prefs
+        .put(&format!("eq_preset_{out}"), Val::Text("Custom".into()));
+    let mut met = k
+        .phone_only
+        .get("outputs")
+        .and_then(|o| o.as_set().cloned())
+        .unwrap_or_default();
+    met.insert(out);
+    k.phone_only.insert("outputs".into(), Val::Set(met));
+    k.save_state().map_err(|e| e.0)?;
+    Ok(levels)
+}
+
 /// Home and Library's "Put Home back the way it was".
 pub fn home_reset(k: &mut Kept) -> Result<(), String> {
     for key in ["home_sections", "start_tab", "library_top"] {
@@ -880,6 +945,69 @@ mod tests {
         let k = Kept::load(dir.path(), &phone);
         assert_eq!(all_pages(&k, &phone, true).len(), 8);
         assert_eq!(app().own.len(), 3);
+    }
+
+    fn action_ids(p: &Page) -> Vec<&'static str> {
+        p.sections
+            .iter()
+            .flat_map(|s| s.rows.iter())
+            .filter_map(|r| match r {
+                Row::Action { id, .. } => Some(*id),
+                _ => None,
+            })
+            .collect()
+    }
+
+    #[test]
+    fn the_rows_that_were_hidden_are_back() {
+        let dir = tempfile::tempdir().unwrap();
+        let phone = FakePhone::new(dir.path());
+        let mut k = Kept::load(dir.path(), &phone);
+        // Add from Plenty Connect only once this phone has joined
+        let joined = page(&k, &phone, SOURCES, true).unwrap();
+        assert!(action_ids(&joined).contains(&"add_from_connect"));
+        let alone = page(&k, &phone, SOURCES, false).unwrap();
+        assert!(!action_ids(&alone).contains(&"add_from_connect"));
+        // Chosen playlists with smart downloads on
+        k.prefs.put("smart_on", Val::Bool(true));
+        let st = page(&k, &phone, STREAMING, false).unwrap();
+        assert!(action_ids(&st).contains(&"smart_playlists"));
+        // the custom equaliser's sliders, whichever preset
+        let sound = page(&k, &phone, SOUND, false).unwrap();
+        assert!(action_ids(&sound).contains(&"eq_custom"));
+    }
+
+    #[test]
+    fn the_custom_equaliser() {
+        let dir = tempfile::tempdir().unwrap();
+        let phone = FakePhone::new(dir.path());
+        let mut k = Kept::load(dir.path(), &phone);
+        let (out, levels) = eq_custom(&k, &phone);
+        assert_eq!(out, "This phone");
+        assert_eq!(levels, [0.0; 10]);
+        assert_eq!(k.prefs.eq_preset(&out), "Flat");
+        let l = eq_custom_band(&mut k, &phone, 0, 3.4).unwrap();
+        assert_eq!(l[0], 3.0);
+        let l = eq_custom_band(&mut k, &phone, 9, -20.0).unwrap();
+        assert_eq!(l[9], -12.0);
+        // moving a slider makes Custom this output's sound, with these levels
+        assert_eq!(k.prefs.eq_preset(&out), "Custom");
+        assert_eq!(k.prefs.eq_levels(&out)[0], 3.0);
+        assert_eq!(k.prefs.eq_levels(&out)[9], -12.0);
+        // a band that isn't one changes nothing
+        assert_eq!(eq_custom_band(&mut k, &phone, 10, 5.0).unwrap(), l);
+        // another preset keeps the custom levels for later
+        assert!(set(&mut k, &phone, "eq_preset", &Value::Text("Car".into())).unwrap());
+        assert_eq!(eq_custom(&k, &phone).1, l);
+        // kept
+        let again = Kept::load(dir.path(), &phone);
+        assert_eq!(eq_custom(&again, &phone).1, l);
+        assert!(again
+            .phone_only
+            .get("outputs")
+            .and_then(|o| o.as_set().cloned())
+            .unwrap_or_default()
+            .contains("This phone"));
     }
 
     #[test]

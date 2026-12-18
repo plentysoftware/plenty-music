@@ -520,10 +520,9 @@ pub fn media_event(ev: &plenty_shell::playing::Event) {
                     crate::now_ms(),
                     crate::now_ms() as u64,
                 );
-                let from = music::devices::AutoId::parse(&id)
-                    .map(|a| a.from_label().to_string())
-                    .unwrap_or_default();
-                crate::play_keys(&w, u, keys, 0, &from, false);
+                let from = music_logic::player::auto_from(&id);
+                let start = music_logic::player::auto_start(&id, &keys);
+                crate::play_keys(&w, u, keys, start, &from, false);
                 return;
             }
             Event::Search(said) => {

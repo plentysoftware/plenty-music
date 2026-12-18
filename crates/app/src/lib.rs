@@ -45,6 +45,7 @@ plenty_ui::lock_glue!(MusicWindow);
 #[cfg(target_os = "android")]
 mod android;
 mod connect;
+mod fromconnect;
 mod glue;
 mod listen;
 pub mod more;
@@ -370,7 +371,11 @@ impl Ui {
         if let Some(p) = othersync::page(self, id) {
             return Some(p);
         }
-        pages::page(&self.k, self.phone.as_ref(), id, false)
+        // Music sources' Add from Plenty Connect and Home's Carry on need to know; Requests keeps its own words until
+        // it reads the server's answer
+        let joined = (id == pages::SOURCES || id == pages::HOME)
+            && self.phone.client().is_some_and(|c| c.is_joined());
+        pages::page(&self.k, self.phone.as_ref(), id, joined)
     }
 
     fn save(&mut self) {
@@ -1213,6 +1218,8 @@ fn set_setting(win: &MusicWindow, st: &mut Ui, key: &str, v: &Value) {
         }
     } else {
         match pages::set(&mut st.k, st.phone.as_ref(), key, v) {
+            // the equaliser's switch or preset: heard straight away, as 0.20.4's applyEq
+            Ok(true) if key.starts_with("eq_") => sound::apply_eq(&st.k, st.phone.as_ref()),
             Ok(true) => {}
             Ok(false) => say(win, st, "That value can't be used.", false),
             Err(e) => say(win, st, &e, false),
@@ -1279,6 +1286,10 @@ fn settings_action(win: &MusicWindow, st: &mut Ui, id: &str) {
         }
         "bin" => show_bin(win, st),
         "add_source" => open_add_source(win, st),
+        "add_from_connect" => fromconnect::start(win, st),
+        "pc_manual" => fromconnect::sign_in_myself(win, st),
+        "smart_playlists" => more::pick_playlists(win, st),
+        "eq_custom" => more::open_eq(win, st),
         "refresh_all" => {
             let ids: Vec<String> =
                 st.k.accounts
@@ -1601,12 +1612,21 @@ fn screen_back(win: &MusicWindow, st: &mut Ui) {
 // ------------------------------------------------------------------ add a music source
 
 /// The kinds Add a music source offers, in order (the form's fields follow the place in this list). A Network folder
-/// (SMB) is hidden until Plenty Core has its client (family answer 81): it only said "later".
-const KIND_IDS: [&str; 5] = ["jellyfin", "emby", "subsonic", "webdav", "local"];
+/// (SMB) comes last and is offered once Plenty Core's SMB client is in (family answer 81; `sources::SMB_READY`).
+const KIND_IDS: [&str; 6] = ["jellyfin", "emby", "subsonic", "webdav", "local", "smb"];
+
+/// The kinds offered now.
+fn kinds_offered() -> &'static [&'static str] {
+    if music_logic::sources::SMB_READY {
+        &KIND_IDS
+    } else {
+        KIND_IDS.get(..5).unwrap_or(&KIND_IDS)
+    }
+}
 
 fn open_add_source(win: &MusicWindow, st: &mut Ui) {
     win.set_as_title(s(&w("mu_add_source")));
-    let kinds: Vec<String> = KIND_IDS
+    let kinds: Vec<String> = kinds_offered()
         .iter()
         .map(|k| w(&format!("mu_kind_{k}")))
         .collect();
@@ -1849,6 +1869,10 @@ fn words(win: &MusicWindow) {
     win.set_w_password(s(&w("mu_password")));
     win.set_w_folder(s(&w("mu_folder")));
     win.set_w_save(s(&w("mu_save")));
+    win.set_w_done(s(&w("mu_done")));
+    win.set_w_plus(s(&w("mu_plus")));
+    win.set_w_minus(s(&w("mu_minus")));
+    win.set_w_decibels(s(&w("mu_decibels")));
     win.set_l_links_label(s(&w("mu_also_open")));
     win.set_ss_title(s("Blocked for privacy"));
     win.set_ss_body(s(""));
@@ -2160,6 +2184,15 @@ fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
         }
     }));
     win.on_qr_closed(othersync::code_closed);
+    win.on_tick_toggled(on!(win, st, |w, u, i: i32| {
+        more::tick_toggled(&w, u, i);
+    }));
+    win.on_ticks_saved(on!(win, st, |w, u| {
+        more::ticks_saved(&w, u);
+    }));
+    win.on_eq_band_set(on!(win, st, |w, u, i: i32, v: f32| {
+        more::eq_band_set(&w, u, i, v);
+    }));
     win.on_confirmed(on!(win, st, |w, u| {
         let asking = std::mem::replace(&mut u.asking, Asking::None);
         if let Asking::Confirm(then) = asking {
@@ -2392,7 +2425,7 @@ fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
     }));
     // add a source
     win.on_as_save(on!(win, st, |w, u| {
-        let kind = KIND_IDS
+        let kind = kinds_offered()
             .get(w.get_as_kind().max(0) as usize)
             .copied()
             .unwrap_or("jellyfin");

@@ -100,6 +100,13 @@ pub fn fade_out(ms: i64) {
     }
 }
 
+/// The equaliser as the settings say now (Sound's switch, preset or a custom slider), heard straight away.
+pub fn apply_eq(k: &Kept, phone: &dyn Phone) {
+    if let Some(deck) = DECK.get() {
+        deck.set_equaliser(k.prefs.on("eq_on"), k.prefs.eq_levels(&phone.output()));
+    }
+}
+
 /// Makes the deck play what the player says: the song (opened if it's another), play or pause, a jump within the
 /// song, the song to follow, crossfade and the equaliser. `remote`: a speaker on the Wi-Fi plays instead.
 pub fn follow(k: &Kept, p: &Player, phone: &dyn Phone, http: &Arc<dyn Http>, remote: bool) {
