@@ -150,30 +150,32 @@ Made-up content: tools/screens-before.sh (done).
   - Equaliser: switched on, then back
 - `069.png` tablet: Settings › Sound › This phone, Flat (a list of 10)
   - This phone, Flat: opened a list of 10 choices
-- `070.png` tablet: Settings › Sound › Crossfade, Off (a list of 9)
+- `070.png` tablet: Settings › Sound › Custom (This phone) (over the page)
+  - Custom (This phone): opened a dialog
+- `071.png` tablet: Settings › Sound › Crossfade, Off (a list of 9)
   - Crossfade, Off: opened a list of 9 choices
-- `071.png` tablet: Settings › Sound › Volume levelling, By album (over the page)
+- `072.png` tablet: Settings › Sound › Volume levelling, By album (over the page)
   - Volume levelling, By album: opened a dialog
-- `072.png` tablet: Settings › Sound › Play when headphones connect (switched)
+- `073.png` tablet: Settings › Sound › Play when headphones connect (switched)
   - Play when headphones connect: switched on, then back
-- `073.png` tablet: Settings › Sound › Keep the screen on with lyrics (switched)
+- `074.png` tablet: Settings › Sound › Keep the screen on with lyrics (switched)
   - Keep the screen on with lyrics: switched on, then back
-- `074.png` tablet: Settings › Speakers and Music Assistant
+- `075.png` tablet: Settings › Speakers and Music Assistant
   - Speakers and Music Assistant: opened Speakers and Music Assistant
   - Play on a speaker: did nothing on screen
-- `075.png` tablet: Settings › Speakers and Music Assistant › Use your household's (switched)
+- `076.png` tablet: Settings › Speakers and Music Assistant › Use your household's (switched)
   - Use your household's: switched on, then back
-- `076.png` tablet: Settings › Speakers and Music Assistant › Address (over the page)
+- `077.png` tablet: Settings › Speakers and Music Assistant › Address (over the page)
   - Address: opened a dialog
-- `077.png` tablet: Settings › Speakers and Music Assistant › Token, Not set (over the page)
+- `078.png` tablet: Settings › Speakers and Music Assistant › Token, Not set (over the page)
   - Token, Not set: opened a dialog
-- `078.png` tablet: Settings › In the car
+- `079.png` tablet: Settings › In the car
   - In the car: opened In the car
-- `079.png` tablet: Settings › In the car › Open by itself in the car (switched)
+- `080.png` tablet: Settings › In the car › Open by itself in the car (switched)
   - Open by itself in the car: switched on, then back
-- `080.png` tablet: Settings › In the car › Open car mode now
+- `081.png` tablet: Settings › In the car › Open car mode now
   - Open car mode now: opened Car mode
-- `081.png` tablet: Settings › In the car › Open car mode now › Exit (back to In the car)
+- `082.png` tablet: Settings › In the car › Open car mode now › Exit (back to In the car)
   - Exit: closed Car mode, back to In the car
   - (opened Car mode again to carry on)
   - Play: did nothing on screen
@@ -183,7 +185,7 @@ Made-up content: tools/screens-before.sh (done).
   - Liked mix: did nothing on screen
   - Shuffle everything: did nothing on screen
   - Downloads: did nothing on screen
-- `082.png` tablet: Settings › In the car › Open car mode now › Playlists
+- `083.png` tablet: Settings › In the car › Open car mode now › Playlists
   - Playlists: opened Library
   - (came back to Home, not Car mode)
   - (came back to , not In the car)
