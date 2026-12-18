@@ -133,14 +133,14 @@ Settings > Plenty Connect > Sync in the background, Every 15 minutes > Songs you
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:mFyIU-HmKxEY_9O0wmASONF5PBxyV0do2wZm81MiwyNynoDUWTFdtP_ts8zcYKDotWA61Idc", "dev_LqQYlte1.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:qWS2O-MeRNDdUxjDvLZm5vgFo7yaIBDqe92yzdxMZ4J1x3bvMeDadErra-Qda2xoqvWcFr-i", "dev_ojVqjERr.", "on", null]], "records": {}}
 
 - screenshots allowed in org.plentysoftware.music.debug before its first start (run-as)
 
 ![reinstalled: first open 1](shots/027-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-- uninstalled and installed again: {"devices": [["s1:mFyIU-HmKxEY_9O0wmASONF5PBxyV0do2wZm81MiwyNynoDUWTFdtP_ts8zcYKDotWA61Idc", "dev_LqQYlte1.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:qWS2O-MeRNDdUxjDvLZm5vgFo7yaIBDqe92yzdxMZ4J1x3bvMeDadErra-Qda2xoqvWcFr-i", "dev_ojVqjERr.", "on", null]], "records": {}}
 
 ![reinstalled: main screen](shots/028-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -167,5 +167,5 @@ Plenty Connect page: no Disconnect this app
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.34.0 on port 8787, data in /tmp/household-cf6I20
+Plenty Connect 0.34.0 on port 8787, data in /tmp/household-IOs48o
 ```
