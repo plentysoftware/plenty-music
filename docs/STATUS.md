@@ -20,7 +20,9 @@
 
 ### Runs (19 Dec)
 
-- (being run)
+- eb3373b: Build 50373560994 compiled and tested all the Rust, then failed at Java (androidx.media; Screens 50373561167 and Household 50373561804 the same). Fixed in 0f6341e.
+- 0f6341e: **Screens 50376823874 green** (all six screens, Core 0.33.0's check); Household 50376824294 debug green, release out of memory in R8; Build 50376823730 out of memory packaging. Gradle run with `-p android` never read the repo's gradle.properties: `android/gradle.properties` gives it 4 GB.
+- (next push: being run)
 
 ### Feature parity (0.22.0)
 
