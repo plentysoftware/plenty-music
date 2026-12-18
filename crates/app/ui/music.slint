@@ -921,13 +921,19 @@ export component MusicWindow inherits PlentyWindow {
                 spacing: 24px;
                 PlayerControls {
                     playing: root.playing;
+                    shuffle: root.np-shuffle;
+                    repeat: root.np-repeat;
                     play-label: root.w-play;
                     pause-label: root.w-pause;
                     next-label: root.w-next;
                     previous-label: root.w-previous;
+                    shuffle-label: root.np-shuffle-label;
+                    repeat-label: root.np-repeat-label;
                     toggled => { root.toggle-play(); }
                     next => { root.next(); }
                     previous => { root.previous(); }
+                    shuffled => { root.np-shuffled(); }
+                    repeated => { root.np-repeated(); }
                 }
             }
             Rectangle { vertical-stretch: 1; }

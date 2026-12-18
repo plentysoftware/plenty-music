@@ -1018,6 +1018,22 @@ fn refresh(win: &MusicWindow, st: &mut Ui) {
     work::fetch_covers(st);
 }
 
+/// Shuffle and repeat, with the words a screen reader says, for Now playing and car mode (even with nothing playing).
+fn show_modes(win: &MusicWindow, st: &Ui) {
+    win.set_np_shuffle(st.player.queue.shuffle);
+    win.set_np_shuffle_label(s(&w(if st.player.queue.shuffle {
+        "mu_shuffle_on"
+    } else {
+        "mu_shuffle_off"
+    })));
+    win.set_np_repeat(match st.player.queue.repeat {
+        music::queue::Repeat::Off => 0,
+        music::queue::Repeat::All => 1,
+        music::queue::Repeat::One => 2,
+    });
+    win.set_np_repeat_label(s(&st.player.repeat_words()));
+}
+
 fn show_now_playing(win: &MusicWindow, st: &mut Ui) {
     let Some(t) = st.player.current(&st.k).cloned() else {
         return;
@@ -1048,18 +1064,7 @@ fn show_now_playing(win: &MusicWindow, st: &mut Ui) {
     win.set_np_at(s(&music::matching::mmss(st.player.position_ms)));
     win.set_np_length(s(&music::matching::mmss(t.duration_ms)));
     win.set_np_label(s(&st.player.source_label(&st.k)));
-    win.set_np_shuffle(st.player.queue.shuffle);
-    win.set_np_shuffle_label(s(&w(if st.player.queue.shuffle {
-        "mu_shuffle_on"
-    } else {
-        "mu_shuffle_off"
-    })));
-    win.set_np_repeat(match st.player.queue.repeat {
-        music::queue::Repeat::Off => 0,
-        music::queue::Repeat::All => 1,
-        music::queue::Repeat::One => 2,
-    });
-    win.set_np_repeat_label(s(&st.player.repeat_words()));
+    show_modes(win, st);
     win.set_np_output(s(&st.phone.output()));
     win.set_np_sleeping(st.player.sleep.is_some());
     win.set_np_sleep_line(s(&st.player.sleep_words(now_ms()).unwrap_or_default()));
@@ -2302,10 +2307,12 @@ fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
     win.on_np_shuffled(on!(win, st, |w, u| {
         let on = !u.player.queue.shuffle;
         u.player.queue.set_shuffle(on, now_ms() as u64);
+        show_modes(&w, u);
         show_now_playing(&w, u);
     }));
     win.on_np_repeated(on!(win, st, |w, u| {
         u.player.cycle_repeat();
+        show_modes(&w, u);
         show_now_playing(&w, u);
     }));
     win.on_np_sleep_tapped(on!(win, st, |w, u| {
