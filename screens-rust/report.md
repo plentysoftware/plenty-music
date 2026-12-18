@@ -143,36 +143,23 @@ Made-up content: tools/screens-before.sh (done).
 - `065.png` normal: Settings › Streaming and downloads › Smart downloads (switched)
   - Smart downloads: switched on, then back
   - Space used, 0 MB · 0 songs: did nothing on screen
-- `066.png` normal: Settings › Sound
-  - Sound: opened Sound
-- `067.png` normal: Settings › Sound › Equaliser (switched)
-  - Equaliser: switched on, then back
-- `068.png` normal: Settings › Sound › This phone, Flat (a list of 9)
-  - This phone, Flat: opened a list of 9 choices
-- `069.png` normal: Settings › Sound › Crossfade, Off (a list of 9)
-  - Crossfade, Off: opened a list of 9 choices
-- `070.png` normal: Settings › Sound › Volume levelling, By album (over the page)
-  - Volume levelling, By album: opened a dialog
-- `071.png` normal: Settings › Sound › Play when headphones connect (switched)
-  - Play when headphones connect: switched on, then back
-- `072.png` normal: Settings › Sound › Keep the screen on with lyrics (switched)
-  - Keep the screen on with lyrics: switched on, then back
-- `073.png` normal: Settings › Speakers and Music Assistant
+  - Sound: did nothing on screen
+- `066.png` normal: Settings › Speakers and Music Assistant
   - Speakers and Music Assistant: opened Speakers and Music Assistant
   - Play on a speaker: did nothing on screen
-- `074.png` normal: Settings › Speakers and Music Assistant › Use your household's (switched)
+- `067.png` normal: Settings › Speakers and Music Assistant › Use your household's (switched)
   - Use your household's: switched on, then back
-- `075.png` normal: Settings › Speakers and Music Assistant › Address (over the page)
+- `068.png` normal: Settings › Speakers and Music Assistant › Address (over the page)
   - Address: opened a dialog
-- `076.png` normal: Settings › Speakers and Music Assistant › Token, Not set (over the page)
+- `069.png` normal: Settings › Speakers and Music Assistant › Token, Not set (over the page)
   - Token, Not set: opened a dialog
-- `077.png` normal: Settings › In the car
+- `070.png` normal: Settings › In the car
   - In the car: opened In the car
-- `078.png` normal: Settings › In the car › Open by itself in the car (switched)
+- `071.png` normal: Settings › In the car › Open by itself in the car (switched)
   - Open by itself in the car: switched on, then back
-- `079.png` normal: Settings › In the car › Open car mode now
+- `072.png` normal: Settings › In the car › Open car mode now
   - Open car mode now: opened Car mode
-- `080.png` normal: Settings › In the car › Open car mode now › Exit (back to In the car)
+- `073.png` normal: Settings › In the car › Open car mode now › Exit (back to In the car)
   - Exit: closed Car mode, back to In the car
   - (opened Car mode again to carry on)
   - Play: did nothing on screen
@@ -182,7 +169,7 @@ Made-up content: tools/screens-before.sh (done).
   - Liked mix: did nothing on screen
   - Shuffle everything: did nothing on screen
   - Downloads: did nothing on screen
-- `081.png` normal: Settings › In the car › Open car mode now › Playlists
+- `074.png` normal: Settings › In the car › Open car mode now › Playlists
   - Playlists: opened Library
   - (came back to Home, not Car mode)
   - (came back to , not In the car)
