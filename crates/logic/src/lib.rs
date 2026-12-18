@@ -37,6 +37,7 @@ pub mod phone;
 pub mod player;
 pub mod playlists;
 pub mod playon;
+pub mod smb;
 pub mod sources;
 pub mod takeover;
 pub mod views;

@@ -358,6 +358,7 @@ fn open(
         Some(Stream::Content(uri)) => Some(CONTENT.get().and_then(|f| f(uri))),
         _ => None,
     };
+    let account = k.account(&t.source_id).cloned();
     let _ = std::thread::Builder::new()
         .name("music-open".into())
         .spawn(move || {
@@ -374,9 +375,40 @@ fn open(
                 Some(Stream::Url { url, headers, .. }) => {
                     streamed(&http, &cache, &key, url, headers, &kind)
                 }
+                // a network folder's song: copied into the cache through the SMB client, then played
+                Some(Stream::Smb(path)) => from_share(account.as_ref(), &cache, &key, &path),
             };
             then(got.map(|(s, trim)| (Box::new(s) as Box<dyn Song>, trim)));
         });
+}
+
+/// A song on a network folder: fetched whole into the cache (kept for next time), then opened.
+fn from_share(
+    a: Option<&music::model::Account>,
+    cache: &std::path::Path,
+    key: &str,
+    path: &str,
+) -> Result<(Decoded, plenty_player::gapless::Trim), String> {
+    let a = a.ok_or_else(|| "its source was removed".to_string())?;
+    let c = music_logic::smb::client().ok_or_else(|| music_logic::w("mu_smb_later"))?;
+    let ad = music_logic::smb::address(a).ok_or_else(|| music_logic::w("mu_smb_bad_address"))?;
+    let safe: String = key
+        .chars()
+        .map(|c| if c.is_ascii_alphanumeric() { c } else { '_' })
+        .take(60)
+        .collect();
+    let ext = path.rsplit('.').next().unwrap_or("audio");
+    let file = cache.join(format!("smb-{safe}.{ext}"));
+    if !file.exists() {
+        std::fs::create_dir_all(cache).map_err(|e| e.to_string())?;
+        let part = cache.join(format!("smb-{safe}.part"));
+        if let Err(e) = c.download(a, &ad, &music_logic::smb::full_path(&ad, path), &part) {
+            let _ = std::fs::remove_file(&part);
+            return Err(e);
+        }
+        std::fs::rename(&part, &file).map_err(|e| e.to_string())?;
+    }
+    Decoded::open_file(&file)
 }
 
 /// Streams a song from its server into the cache, read while it arrives. A converted song is MP3 or AAC as the

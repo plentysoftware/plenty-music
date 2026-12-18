@@ -14,7 +14,9 @@ Fixed:
 
 Changed:
 
-- **Network folders (SMB)** are hidden from Add a music source until they work.
+- **Join Plenty Connect** is one page in every Plenty app: Use Plenty Connect? when another Plenty app here has joined, otherwise Scan the QR code or Paste a join link. The camera is asked for only when you tap Scan.
+- **Choices** (a setting's options, a playlist for car mode) act on one tap.
+- **Help** opens in the app, with Music's own answers first, and **Send feedback** writes an email or a GitHub report for you to send.
 
 New:
 
@@ -25,4 +27,7 @@ New:
 - **Chosen playlists** for Smart downloads: tick the playlists to keep on this phone, and they download and stay up to date by themselves.
 - **Your own equaliser**: Settings › Sound › Custom has ten sliders for whatever is playing now (this phone, a speaker, the car), heard as you let go.
 - **Android Auto search**: type in the car's search to find songs, albums and artists; a song plays the songs found from there.
+- **Network folders (SMB)**: a NAS or a PC's shared folder, as a music source (Settings › Music sources › Add a source).
+- **Settings › Requests** says whether your household's server has Lidarr ready, and lists your requests.
+- **On a tablet or sideways**, an album, artist or playlist opens beside your library.
 - Turning the equaliser on or off, or picking a preset, is heard straight away.

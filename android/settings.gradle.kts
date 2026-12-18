@@ -17,3 +17,6 @@ rootProject.name = "plenty-music"
 include(":app")
 include(":shell")
 project(":shell").projectDir = file("../plenty-core/crates/plenty-shell/android")
+// Plenty Core's SMB client (network folders)
+include(":shell-smb")
+project(":shell-smb").projectDir = file("../plenty-core/crates/plenty-shell/android-smb")

@@ -134,51 +134,44 @@ pub fn page(st: &Ui) -> Option<Page> {
     }))
 }
 
-/// Whether another Plenty app on this phone has joined (first open offers "Use Plenty Connect?").
-pub fn look_for_welcome(st: &Ui) -> bool {
-    if st.phone.client().is_some_and(|c| c.is_joined()) {
-        return false;
-    }
-    let found = st.phone.joined_here();
-    let has = found.is_some();
-    NOW.with(|n| n.borrow_mut().2 = found);
-    has
-}
-
-/// "Use Plenty Connect?" on first open.
-pub fn show_welcome(win: &MusicWindow) {
-    let (person, house) = NOW.with(|n| {
-        n.borrow()
-            .2
-            .as_ref()
-            .map(|(_, s)| (s.person.clone(), s.house.clone()))
-            .unwrap_or_default()
+/// Plenty Core's join flow's host: what it reads comes to Music's join screen; "Yes, use Plenty Connect" joins
+/// straight away.
+fn host(st: &Ui) -> Option<std::rc::Rc<dyn plenty_ui::join_start::Host>> {
+    let then: Box<dyn Fn(JoinLink, bool) -> Result<(), String>> = Box::new(|link, now| {
+        work::back(move |w, u| {
+            if now {
+                u.k.opened = true;
+                let _ = u.k.save_state();
+                join(w, u, link, None);
+            } else {
+                show_link(w, u, link);
+            }
+        });
+        Ok(())
     });
-    let (title, body, yes, no) = plenty_ui::join::welcome_back(person.as_deref(), house.as_deref());
-    win.set_fo_title(s(&title));
-    win.set_fo_body(s(&body));
-    win.set_fo_tagline(s(""));
-    win.set_fo_main(s(&yes));
-    win.set_fo_second(s(&no));
-    win.set_fo_card_title(s(""));
-    win.set_screen(8);
+    st.phone.join_host(
+        &music_logic::w("app_name"),
+        music_logic::connect::kinds(),
+        then,
+    )
 }
 
-/// "Yes": joins with a code from the app that has joined.
-pub fn welcome_yes(win: &MusicWindow, st: &mut Ui) {
-    let Some(pkg) = NOW.with(|n| n.borrow().2.as_ref().map(|(p, _)| p.clone())) else {
+/// Join Plenty Connect (Plenty Core 0.33.0's one join flow), from first open and Settings › Plenty Connect: "Use
+/// Plenty Connect?" when another Plenty app here is joined, else Scan the QR code and Paste a join link.
+pub fn open_join(win: &MusicWindow, st: &mut Ui) {
+    if let Some(h) = host(st) {
+        crate::join_open(win, h);
+    }
+}
+
+/// First open with another Plenty app here already joined (the Plenty Connect app, most often): the join flow opens
+/// over first open on "Use Plenty Connect?", as setup's first question (0.20.4 asked it first too).
+pub fn offer_at_first_open(win: &MusicWindow, st: &mut Ui) {
+    if st.phone.client().is_some_and(|c| c.is_joined()) {
         return;
-    };
-    match st.phone.code_from(&pkg) {
-        Ok(link) => {
-            st.k.opened = true;
-            let _ = st.k.save_state();
-            join(win, st, link, None);
-        }
-        Err(e) => {
-            win.set_screen(2);
-            say(win, st, &e, false);
-        }
+    }
+    if let Some(h) = host(st).filter(|h| h.joined_here().is_some()) {
+        crate::join_open(win, h);
     }
 }
 
@@ -220,12 +213,17 @@ fn show_join(
     win.set_j_status(s(&v.status));
 }
 
-/// A join link scanned, pasted or opened: the join screen, with the household's name fetched.
+/// A join link opened from outside (`plentyconnect://join`, or a message with one in it): the join screen.
 pub fn start_join(win: &MusicWindow, st: &mut Ui, text: &str) {
-    let Some(link) = JoinLink::parse(text.trim()) else {
+    let Some(link) = JoinLink::read(text) else {
         say(win, st, word("plenty_connect_bad_link"), false);
         return;
     };
+    show_link(win, st, link);
+}
+
+/// The join screen for a link, with the household's name fetched.
+fn show_link(win: &MusicWindow, st: &mut Ui, link: JoinLink) {
     NOW.with(|n| n.borrow_mut().0 = Some(link.clone()));
     show_join(win, &link, None, &plenty_ui::join::State::Checking);
     if win.get_screen() != 7 {
@@ -366,26 +364,6 @@ pub fn sync_now(win: &MusicWindow, st: &mut Ui) {
 /// The Plenty Connect page's actions; false when it isn't one.
 pub fn action(win: &MusicWindow, st: &mut Ui, id: &str) -> bool {
     match id {
-        "scan" | "connect_scan" => {
-            st.phone.scan_code(
-                word("plenty_scan_join_prompt"),
-                Box::new(|code| {
-                    if let Some(code) = code {
-                        work::back(move |w, u| start_join(w, u, &code));
-                    }
-                }),
-            );
-        }
-        "paste" => crate::ask_text(
-            win,
-            st,
-            crate::Asking::Own("join_paste".into()),
-            word("plenty_connect_paste"),
-            "",
-            "",
-            false,
-        ),
-        "connect_this" => welcome_yes(win, st),
         "sync_now" => sync_now(win, st),
         "leave" | "leave_all" => {
             crate::confirm(

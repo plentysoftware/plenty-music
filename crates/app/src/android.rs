@@ -337,12 +337,34 @@ impl crate::AppPhone for Android<'static> {
     fn device_name(&self) -> String {
         plenty_shell::phone::device_name(self.0)
     }
-    fn joined_here(&self) -> Option<(String, plenty_sync::family::Status)> {
-        plenty_shell::family::joined_here(self.0)
+    fn join_host(
+        &self,
+        app: &str,
+        syncs: Vec<String>,
+        join: Box<dyn Fn(plenty_sync::link::JoinLink, bool) -> Result<(), String>>,
+    ) -> Option<std::rc::Rc<dyn plenty_ui::join_start::Host>> {
+        let p: &'static ShellPhone = self.0;
+        Some(std::rc::Rc::new(
+            plenty_shell::join::ShellJoin::new(
+                p,
+                app,
+                move || client(p).is_some_and(|c| c.is_joined() && !c.needs_rejoin()),
+                join,
+            )
+            .with_syncs(syncs),
+        ))
     }
-    fn code_from(&self, package: &str) -> Result<plenty_sync::link::JoinLink, String> {
-        let answer = plenty_shell::family::ask(self.0, package, "code", None, None);
-        plenty_sync::family::code_from(answer.as_ref())
+    fn feedback_details(&self) -> String {
+        let a = plenty_shell::crash::about(self.0);
+        plenty_ui::feedback::details(
+            &a.name,
+            Some(&a.version),
+            None,
+            &a.android,
+            a.api,
+            &a.maker,
+            &a.model,
+        )
     }
     fn every(&self, job: &str, minutes: i64) {
         if minutes > 0 {
@@ -417,6 +439,66 @@ impl crate::AppPhone for Android<'static> {
             },
         );
     }
+}
+
+/// Plenty Core's SMB client for Music's network folders (Core 0.33.0's `smb::Share`): a share opened for each call,
+/// signed in as the source's user (a guest with none).
+struct ShellSmb(&'static ShellPhone);
+
+impl ShellSmb {
+    fn open(
+        &self,
+        a: &music::model::Account,
+        address: &plenty_shell::smb::Address,
+    ) -> Result<plenty_shell::smb::Share<'static>, String> {
+        let user = if a.user.is_empty() {
+            address.user.clone()
+        } else {
+            a.user.clone()
+        };
+        plenty_shell::smb::Share::open(self.0, address, &user, &a.password, false)
+            .map_err(|p| p.words().to_string())
+    }
+}
+
+impl music_logic::smb::Client for ShellSmb {
+    fn list(
+        &self,
+        a: &music::model::Account,
+        address: &plenty_shell::smb::Address,
+        folder: &str,
+    ) -> Result<Vec<music_logic::smb::Entry>, String> {
+        let share = self.open(a, address)?;
+        share
+            .list(folder)
+            .map(|items| {
+                items
+                    .into_iter()
+                    .map(|i| music_logic::smb::Entry {
+                        path: i.path,
+                        folder: i.folder,
+                        modified: i.modified,
+                    })
+                    .collect()
+            })
+            .map_err(|p| p.words().to_string())
+    }
+    fn download(
+        &self,
+        a: &music::model::Account,
+        address: &plenty_shell::smb::Address,
+        path: &str,
+        to: &std::path::Path,
+    ) -> Result<(), String> {
+        self.open(a, address)?
+            .download(path, to)
+            .map_err(|p| p.words().to_string())
+    }
+}
+
+/// Music's network folders reach their shares through the shell (once).
+fn smb_on(p: &'static ShellPhone) {
+    music_logic::smb::set(Box::new(ShellSmb(p)));
 }
 
 /// What the media hook reads Android Auto's lists from (loaded again after 30 seconds: the app may have changed it).
@@ -503,6 +585,8 @@ fn media_hook(event: &Event, p: &ShellPhone) -> Option<String> {
 fn background_hook(job: &str, p: &ShellPhone) -> bool {
     // offline mode, the proxy and What this app sent hold for a job run without the app open too
     crate::sent_dir(p.files());
+    // (a network folder's songs download once Music has been opened since the phone started: the SMB client needs
+    // the app's own phone, which a job alone doesn't have; until then they wait)
     if let Some(dir) = Android(p).app_dir() {
         let _ = crate::apply_outside(&crate::shared_of(&Kept::load(&dir, &Android(p))));
     }
@@ -935,6 +1019,7 @@ fn android_main(app: slint::android::AndroidApp) {
         return;
     };
     crate::sent_dir(phone.files());
+    smb_on(phone);
     let _ = plenty_shell::notify::channel(phone, "music_downloads", "Downloads", false);
     start_sound(phone);
     if let Ok(w) = MusicWindow::new() {

@@ -226,15 +226,36 @@ pub fn fetch(
     k2.downloads.clear();
     let stream = sources::stream(&k2, phone, t, None)
         .ok_or_else(|| Stopped::Skip("It can't be downloaded".into()))?;
-    let (url, headers) = match stream {
-        Stream::Url { url, headers, .. } => (url, headers),
-        _ => return Err(Stopped::Skip("It's already on this phone".into())),
-    };
-    let _ = a;
     std::fs::create_dir_all(dir).map_err(|_| Stopped::Wait(crate::w("mu_phone_full")))?;
     let safe = dl::safe_name(&t.key());
     let target = dir.join(&safe);
     let part = dir.join(format!("{safe}.part"));
+    let (url, headers) = match stream {
+        Stream::Url { url, headers, .. } => (url, headers),
+        // a network folder's song: copied through the SMB client
+        Stream::Smb(path) => {
+            let c = crate::smb::client().ok_or_else(|| Stopped::Skip(crate::w("mu_smb_later")))?;
+            let ad = crate::smb::address(a)
+                .ok_or_else(|| Stopped::Skip(crate::w("mu_smb_bad_address")))?;
+            if let Err(e) = c.download(a, &ad, &crate::smb::full_path(&ad, &path), &part) {
+                let _ = std::fs::remove_file(&part);
+                return Err(Stopped::Wait(e));
+            }
+            let size = std::fs::metadata(&part)
+                .map(|m| m.len() as i64)
+                .unwrap_or(0);
+            std::fs::rename(&part, &target)
+                .map_err(|_| Stopped::Wait(crate::w("mu_phone_full")))?;
+            return Ok(Entry {
+                key: t.key(),
+                file: target.to_string_lossy().into_owned(),
+                size,
+                manual,
+                at: phone.now(),
+            });
+        }
+        _ => return Err(Stopped::Skip("It's already on this phone".into())),
+    };
     if !(n.check)(&url) {
         return Err(Stopped::Skip(crate::w("mu_http_away")));
     }

@@ -41,6 +41,7 @@ pub use ui::*;
 plenty_ui::slint_glue!(MusicWindow, app_icon);
 plenty_ui::colour_glue!(MusicWindow, 6);
 plenty_ui::lock_glue!(MusicWindow);
+plenty_ui::join_glue!(MusicWindow);
 
 #[cfg(target_os = "android")]
 mod android;
@@ -209,13 +210,27 @@ pub trait AppPhone: Phone {
     fn device_name(&self) -> String {
         self.model()
     }
-    /// Another Plenty app on this phone that has joined, and how it's joined.
-    fn joined_here(&self) -> Option<(String, plenty_sync::family::Status)> {
+    /// Plenty Core's join flow's host for this phone (None on a computer): `join` gets what was read, and whether to
+    /// join straight away ("Yes, use Plenty Connect").
+    fn join_host(
+        &self,
+        _app: &str,
+        _syncs: Vec<String>,
+        _join: Box<dyn Fn(plenty_sync::link::JoinLink, bool) -> Result<(), String>>,
+    ) -> Option<Rc<dyn plenty_ui::join_start::Host>> {
         None
     }
-    /// A join code from the Plenty app that has joined.
-    fn code_from(&self, _package: &str) -> Result<plenty_sync::link::JoinLink, String> {
-        Err("That app couldn't be asked".into())
+    /// Send feedback's details: the app's version, Android's and the phone's model.
+    fn feedback_details(&self) -> String {
+        plenty_ui::feedback::details(
+            "Plenty Music",
+            Some(music_logic::VERSION),
+            None,
+            "",
+            0,
+            "",
+            "",
+        )
     }
     /// Runs a background job every so many minutes.
     fn every(&self, _job: &str, _minutes: i64) {}
@@ -373,8 +388,11 @@ impl Ui {
         }
         // Music sources' Add from Plenty Connect and Home's Carry on need to know; Requests keeps its own words until
         // it reads the server's answer
-        let joined = (id == pages::SOURCES || id == pages::HOME)
+        let joined = (id == pages::SOURCES || id == pages::HOME || id == pages::REQUESTS)
             && self.phone.client().is_some_and(|c| c.is_joined());
+        if id == pages::REQUESTS {
+            return Some(requests_page(self, joined));
+        }
         pages::page(&self.k, self.phone.as_ref(), id, joined)
     }
 
@@ -1204,6 +1222,8 @@ fn settings_tapped(win: &MusicWindow, st: &mut Ui, sec: usize, row: usize) {
         Tapped::Move(m) => settings_action(win, st, m.id()),
         // Help and About's links (Plenty Software, Help, the privacy policy)
         Tapped::Open(url) => st.phone.open_link(&url),
+        // Settings › Plenty Connect › Join Plenty Connect: Plenty Core's one join flow
+        Tapped::Join => connect::open_join(win, st),
         Tapped::Nothing => {}
     }
 }
@@ -1234,8 +1254,8 @@ fn set_setting(win: &MusicWindow, st: &mut Ui, key: &str, v: &Value) {
 }
 
 fn settings_action(win: &MusicWindow, st: &mut Ui, id: &str) {
-    if id == plenty_ui::privacy::CLEAR_SENT {
-        clear_sent();
+    // What this app sent's Clear this list
+    if plenty_shell::privacy_round::action(id) {
         return;
     }
     if glue::action(win, st, id) || connect::action(win, st, id) || othersync::action(win, st, id) {
@@ -1260,6 +1280,8 @@ fn settings_action(win: &MusicWindow, st: &mut Ui, id: &str) {
                 danger,
                 then,
             } => confirm(win, st, &title, &body, &button, danger, &then),
+            plenty_ui::actions::Do::Help => open_help(win, st),
+            plenty_ui::actions::Do::Feedback => open_feedback(win, st),
             plenty_ui::actions::Do::ResetSettings => {
                 st.shared = Shared::default();
                 let _ = music_logic::data::reset(&mut st.k);
@@ -1589,10 +1611,71 @@ fn ask_text(
     win.set_dialog(22);
 }
 
+/// What the household's server said for Requests: (when it was asked, the answer; None when it couldn't be reached).
+type RequestsAnswer = (
+    i64,
+    Option<(music::connect::Config, Vec<music::connect::Request>)>,
+);
+
+thread_local! {
+    /// Requests' check of the server: asked when the page opens (again after a minute), the page drawn again with it.
+    static REQUESTS: RefCell<(bool, Option<RequestsAnswer>)> = const { RefCell::new((false, None)) };
+}
+
+/// Settings › Requests, with what the household's server says (asked away from the screen when it's opened).
+fn requests_page(st: &Ui, joined: bool) -> Page {
+    let (asking, got) = REQUESTS.with(|r| r.borrow().clone());
+    let fresh = got.as_ref().is_some_and(|(at, _)| now_ms() - at < 60_000);
+    if joined && !asking && !fresh {
+        if let Some(c) = st.phone.client().filter(|c| c.is_joined()) {
+            REQUESTS.with(|r| r.borrow_mut().0 = true);
+            std::thread::spawn(move || {
+                let server = connect::ClientServer(&c);
+                let answer = music_logic::connect::config(&server)
+                    .map(|cfg| (cfg, music_logic::connect::requests(&server)));
+                work::back(move |w, u| {
+                    REQUESTS.with(|r| *r.borrow_mut() = (false, Some((now_ms(), answer))));
+                    if w.get_screen() == 1 {
+                        show_settings(w, u);
+                    }
+                });
+            });
+        }
+    }
+    let check = got
+        .as_ref()
+        .map(|(_, a)| a.as_ref().map(|(c, l)| (c, l.as_slice())));
+    pages::requests_page(&st.k, joined, if fresh || !asking { check } else { None })
+}
+
+/// Help: Music's own questions (docs/help.md), then the family's (Plenty Core 0.33.0's HelpScreen), with More help on
+/// the web and Send feedback.
+fn open_help(win: &MusicWindow, st: &mut Ui) {
+    let items: Vec<HelpItem> = plenty_ui::help::items(&pages::help_questions())
+        .into_iter()
+        .map(|(q, a)| HelpItem {
+            question: q.into(),
+            answer: a.into(),
+        })
+        .collect();
+    win.set_help_items(model(items));
+    push_screen(win, st, 17);
+}
+
+/// Send feedback (Plenty Core 0.33.0's FeedbackScreen): Email it or Report on GitHub, from the person's own app.
+fn open_feedback(win: &MusicWindow, st: &mut Ui) {
+    win.set_feedback_details(s(&st.phone.feedback_details()));
+    push_screen(win, st, 18);
+}
+
 fn push_screen(win: &MusicWindow, st: &mut Ui, screen: i32) {
     let now = win.get_screen();
     if now != screen || screen == 10 {
         st.screen_stack.push(now);
+    }
+    // an album, artist or playlist opened from the tabs (or from one beside them) shows beside them on a wide screen
+    if screen == 10 {
+        win.set_from_tabs(now == 0 || (now == 10 && win.get_from_tabs()));
     }
     win.set_screen(screen);
 }
@@ -1749,11 +1832,10 @@ pub fn run(win: &MusicWindow, phone: Rc<dyn AppPhone>) {
         if opened_before {
             win.set_screen(0);
             show_tabs(win, &mut u);
-        } else if connect::look_for_welcome(&u) {
-            connect::show_welcome(win);
         } else {
             first_open_words(win);
             win.set_screen(2);
+            connect::offer_at_first_open(win, &mut u);
         }
         connect::schedule(&u);
         othersync::schedule(&u);
@@ -1900,6 +1982,12 @@ macro_rules! on {
 
 fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
     win.on_tab_chosen(on!(win, st, |w, u, i: i32| {
+        // a tab chosen beside an open album (two columns): the album closes, the tab shows
+        if w.get_screen() == 10 {
+            u.screen_stack.clear();
+            u.opened.clear();
+            w.set_screen(0);
+        }
         u.tab = i.max(0) as usize;
         w.set_main_search(s(""));
         u.query.clear();
@@ -2175,7 +2263,6 @@ fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
                 }
                 show_settings(&w, u);
             }
-            Asking::Own(what) if what == "join_paste" => connect::start_join(&w, u, &t),
             Asking::Own(what) => more::typed(&w, u, &what, &t),
             _ => {}
         }
@@ -2488,19 +2575,38 @@ fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
     win.on_pw_cancelled(on!(win, st, |w, u| {
         glue::password(&w, u, None);
     }));
-    win.on_fo_join(on!(win, st, |w, u| {
-        if connect::look_for_welcome(u) {
-            connect::show_welcome(&w);
-        } else {
-            connect::action(&w, u, "scan");
+    // Help's More help on the web (the app's page on plentysoftware.org), and Send feedback's Email it and Report on
+    // GitHub
+    win.on_help_web(on!(win, st, |_w, u| {
+        u.phone.open_link(&plenty_ui::help::web_page(&pages::app()));
+    }));
+    win.on_help_feedback(on!(win, st, |w, u| {
+        open_feedback(&w, u);
+    }));
+    win.on_feedback_send(on!(
+        win,
+        st,
+        |w, u, email: bool, message: SharedString, details: bool| {
+            let form = plenty_ui::feedback::Form::new(&pages::app(), &u.phone.feedback_details());
+            let link = if email {
+                form.email(message.as_str(), details)
+            } else {
+                form.github(message.as_str(), details)
+            };
+            match link {
+                Some(l) => u.phone.open_link(&l),
+                None => say(
+                    &w,
+                    u,
+                    plenty_ui::words::word("plenty_core_feedback_empty"),
+                    false,
+                ),
+            }
         }
-    }));
-    win.on_uc_yes(on!(win, st, |w, u| {
-        connect::welcome_yes(&w, u);
-    }));
-    win.on_uc_no(on!(win, st, |w, _u| {
-        first_open_words(&w);
-        w.set_screen(2);
+    ));
+    win.on_fo_join(on!(win, st, |w, u| {
+        // Join Plenty Connect: Plenty Core's one join flow, over first open (Back closes it, back here)
+        connect::open_join(&w, u);
     }));
     win.on_join_back(on!(win, st, |w, u| {
         connect::join_back(&w, u);
@@ -2837,68 +2943,26 @@ pub fn media_items(k: &Kept, phone: &dyn Phone, id: &str) -> Vec<Item> {
 
 // ---------------------------------------------------------------- the privacy round
 
-/// What this app sent's list, in the app's files folder (never synced or sent).
-const SENT_FILE: &str = "privacy-sent.json";
-static SENT_DIR: std::sync::OnceLock<std::path::PathBuf> = std::sync::OnceLock::new();
-/// Share privately and plain file names, as last set (read where files are shared).
-static SHARE_SWITCHES: std::sync::Mutex<(bool, bool)> = std::sync::Mutex::new((true, true));
+/// The privacy round's pieces Music turns on (Plenty Core 0.33.0's `privacy_round`): offline mode, a proxy or Tor and
+/// What this app sent (Music goes online for your music servers, lyrics, Listen and Plenty Connect); it shares no
+/// files, so no Share privately or plain file names.
+fn privacy_pieces() -> plenty_ui::privacy::Pieces {
+    plenty_shell::privacy_round::online_pieces(false)
+}
 
-/// Where What this app sent's list is kept: the app's files folder (from the phone, once).
+/// The privacy round started: where What this app sent's list is kept (the app's files folder), and Music's pieces.
 pub(crate) fn sent_dir(dir: Option<std::path::PathBuf>) {
-    if let Some(d) = dir {
-        let _ = SENT_DIR.set(d);
-    }
+    plenty_shell::privacy_round::start(dir, privacy_pieces());
 }
 
-/// Offline mode and the proxy from the settings, What this app sent's recorder, and the sharing switches: at the
-/// start, when they change, and before a background job. A proxy that can't be used is refused and said.
+/// Offline mode and the proxy from the settings, and What this app sent's recorder: at the start, when they change,
+/// and before a background job. A proxy that can't be used is refused and said.
 pub(crate) fn apply_outside(shared: &plenty_ui::shared::Shared) -> Option<String> {
-    if let Ok(mut s) = SHARE_SWITCHES.lock() {
-        *s = (shared.share_privately, shared.plain_names);
-    }
-    let problem = plenty_sync::outside::set(shared.offline, &shared.proxy)
-        .err()
-        .map(|e| e.to_string());
-    plenty_sync::outside::set_recorder(SENT_DIR.get().map(|d| {
-        let p = d.join(SENT_FILE);
-        Box::new(move |address: &str| {
-            let now = std::time::SystemTime::now()
-                .duration_since(std::time::UNIX_EPOCH)
-                .map(|d| i64::try_from(d.as_millis()).unwrap_or(0))
-                .unwrap_or(0);
-            let _ = plenty_privacy::sent::record_in(&p, address, now);
-        }) as Box<dyn Fn(&str) + Send + Sync>
-    }));
-    problem
+    plenty_shell::privacy_round::apply(shared)
 }
 
-/// (Share privately, plain file names), as last set.
-#[allow(dead_code)]
-pub(crate) fn share_switches() -> (bool, bool) {
-    SHARE_SWITCHES.lock().map(|s| *s).unwrap_or((true, true))
-}
-
-/// What this app sent's Clear this list.
-fn clear_sent() {
-    if let Some(d) = SENT_DIR.get() {
-        let _ = std::fs::remove_file(d.join(SENT_FILE));
-    }
-}
-
-/// The privacy round's pieces this app turns on (Plenty Core's docs/PRIVACY-ROUND.md), Is this app genuine? and
-/// What this app sent: Music goes online for your music servers, lyrics, Listen and Plenty Connect; it shares no files.
+/// What Settings › Privacy and security and About show: Music's pieces, Is this app genuine? and What this app sent.
 fn privacy_now(genuine: Option<bool>) -> plenty_ui::privacy::Privacy {
-    let sent = SENT_DIR
-        .get()
-        .map(|d| plenty_privacy::sent::SentLog::load(&d.join(SENT_FILE)).summary())
-        .unwrap_or_default()
-        .into_iter()
-        .map(|x| plenty_ui::privacy::SentLine {
-            host: x.host,
-            times: x.times,
-            last: x.last,
-        })
-        .collect();
     let now = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| i64::try_from(d.as_millis()).unwrap_or(0))
@@ -2912,19 +2976,7 @@ fn privacy_now(genuine: Option<bool>) -> plenty_ui::privacy::Privacy {
         })
         .map(|z| i64::from(z.offset().seconds()) * 1000)
         .unwrap_or(0);
-    plenty_ui::privacy::Privacy {
-        pieces: plenty_ui::privacy::Pieces {
-            offline: true,
-            proxy: true,
-            sent: true,
-            share_privately: false,
-            plain_names: false,
-            ..Default::default()
-        },
-        genuine,
-        sent,
-        now: (now, offset),
-    }
+    plenty_shell::privacy_round::privacy(privacy_pieces(), genuine, now, offset)
 }
 
 #[allow(non_snake_case)]
