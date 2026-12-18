@@ -16,6 +16,7 @@ crate-type = ["cdylib", "rlib"]
 music = { path = "../music" }
 music-logic = { path = "../logic" }
 plenty-ui = { path = "../../plenty-core/crates/plenty-ui" }
+plenty-privacy = { path = "../../plenty-core/crates/plenty-privacy" }
 plenty-shell = { path = "../../plenty-core/crates/plenty-shell" }
 plenty-sync = { path = "../../plenty-core/crates/plenty-sync", features = ["http"] }
 plenty-player = { path = "../../plenty-core/crates/plenty-player", features = ["decode"] }

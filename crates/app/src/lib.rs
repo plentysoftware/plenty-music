@@ -72,6 +72,10 @@ const APP_ICON: &[u8] = include_bytes!("../../../docs/icon.svg");
 
 /// What the screens need from the phone besides what Music's logic needs (the shell on Android).
 pub trait AppPhone: Phone {
+    /// Is this app genuine? (About): Some(true) signed with the Plenty app key, Some(false) not, None unknown.
+    fn genuine(&self) -> Option<bool> {
+        None
+    }
     /// The network.
     fn http(&self) -> Arc<dyn Http>;
     /// Opens a link.
@@ -295,6 +299,8 @@ enum Asking {
 
 /// What's on screen and the state behind it.
 pub struct Ui {
+    /// Is this app genuine? (About), asked once at the start.
+    genuine: Option<bool>,
     phone: Rc<dyn AppPhone>,
     /// What's kept.
     pub k: Kept,
@@ -350,7 +356,7 @@ impl Ui {
                 (l.on, l.after_ms)
             },
             online: pages::online(),
-            privacy: Default::default(),
+            privacy: privacy_now(self.genuine),
         }
     }
 
@@ -1200,6 +1206,11 @@ fn set_setting(win: &MusicWindow, st: &mut Ui, key: &str, v: &Value) {
     if st.shared.set(key, v) {
         st.save();
         apply_look(win, st);
+        if key == "plenty_offline" || key == "plenty_proxy" {
+            if let Some(problem) = apply_outside(&st.shared) {
+                say(win, st, &problem, false);
+            }
+        }
     } else {
         match pages::set(&mut st.k, st.phone.as_ref(), key, v) {
             Ok(true) => {}
@@ -1211,6 +1222,10 @@ fn set_setting(win: &MusicWindow, st: &mut Ui, key: &str, v: &Value) {
 }
 
 fn settings_action(win: &MusicWindow, st: &mut Ui, id: &str) {
+    if id == plenty_ui::privacy::CLEAR_SENT {
+        clear_sent();
+        return;
+    }
     if glue::action(win, st, id) || connect::action(win, st, id) || othersync::action(win, st, id) {
         return;
     }
@@ -1617,6 +1632,16 @@ fn open_add_source(win: &MusicWindow, st: &mut Ui) {
 // ------------------------------------------------------------------ the start
 
 /// Starts the app on the window.
+/// The shared settings Music keeps in its state (as a JSON text under "shared").
+pub(crate) fn shared_of(k: &Kept) -> Shared {
+    k.state
+        .get("shared")
+        .and_then(|v| v.as_text().map(str::to_string))
+        .and_then(|t| serde_json::from_str::<serde_json::Map<String, serde_json::Value>>(&t).ok())
+        .map(|m| Shared::from_prefs(&m))
+        .unwrap_or_default()
+}
+
 pub fn run(win: &MusicWindow, phone: Rc<dyn AppPhone>) {
     let app_dir = phone
         .app_dir()
@@ -1625,13 +1650,7 @@ pub fn run(win: &MusicWindow, phone: Rc<dyn AppPhone>) {
     if let Err(e) = music_logic::takeover::run(&mut k, phone.as_ref()) {
         phone.log(&format!("takeover problem ({} words)", e.0.len()));
     }
-    let shared = k
-        .state
-        .get("shared")
-        .and_then(|v| v.as_text().map(str::to_string))
-        .and_then(|t| serde_json::from_str::<serde_json::Map<String, serde_json::Value>>(&t).ok())
-        .map(|m| Shared::from_prefs(&m))
-        .unwrap_or_default();
+    let shared = shared_of(&k);
     let mut player = Player::restore(&k);
     // the media service may be playing already (a widget, Plenty Clock): the screens take it as it is
     if let Some(d) = sound::status() {
@@ -1651,6 +1670,7 @@ pub fn run(win: &MusicWindow, phone: Rc<dyn AppPhone>) {
         .unwrap_or(0);
     let opened_before = k.opened || (k.taken_over && !k.accounts.iter().all(|a| a.kind == "local"));
     let st = Rc::new(RefCell::new(Ui {
+        genuine: phone.genuine(),
         http: phone.http(),
         phone: phone.clone(),
         k,
@@ -1682,6 +1702,8 @@ pub fn run(win: &MusicWindow, phone: Rc<dyn AppPhone>) {
         playlist_songs: HashMap::new(),
         more: more::More::default(),
     }));
+    // offline mode, the proxy, What this app sent and the sharing switches, from the start
+    let _ = apply_outside(&st.borrow().shared);
     work::set(win, &st);
     UI_ALIVE.store(true, std::sync::atomic::Ordering::SeqCst);
     words(win);
@@ -2771,4 +2793,101 @@ fn menu_picked(win: &MusicWindow, st: &mut Ui, what: MenuFor, id: &str) {
 /// Android Auto's lists and the media session's buttons (the shell's `media` hook).
 pub fn media_items(k: &Kept, phone: &dyn Phone, id: &str) -> Vec<Item> {
     music_logic::player::auto_children(k, phone, id)
+}
+
+// ---------------------------------------------------------------- the privacy round
+
+/// What this app sent's list, in the app's files folder (never synced or sent).
+const SENT_FILE: &str = "privacy-sent.json";
+static SENT_DIR: std::sync::OnceLock<std::path::PathBuf> = std::sync::OnceLock::new();
+/// Share privately and plain file names, as last set (read where files are shared).
+static SHARE_SWITCHES: std::sync::Mutex<(bool, bool)> = std::sync::Mutex::new((true, true));
+
+/// Where What this app sent's list is kept: the app's files folder (from the phone, once).
+pub(crate) fn sent_dir(dir: Option<std::path::PathBuf>) {
+    if let Some(d) = dir {
+        let _ = SENT_DIR.set(d);
+    }
+}
+
+/// Offline mode and the proxy from the settings, What this app sent's recorder, and the sharing switches: at the
+/// start, when they change, and before a background job. A proxy that can't be used is refused and said.
+pub(crate) fn apply_outside(shared: &plenty_ui::shared::Shared) -> Option<String> {
+    if let Ok(mut s) = SHARE_SWITCHES.lock() {
+        *s = (shared.share_privately, shared.plain_names);
+    }
+    let problem = plenty_sync::outside::set(shared.offline, &shared.proxy)
+        .err()
+        .map(|e| e.to_string());
+    plenty_sync::outside::set_recorder(SENT_DIR.get().map(|d| {
+        let p = d.join(SENT_FILE);
+        Box::new(move |address: &str| {
+            let now = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map(|d| i64::try_from(d.as_millis()).unwrap_or(0))
+                .unwrap_or(0);
+            let _ = plenty_privacy::sent::record_in(&p, address, now);
+        }) as Box<dyn Fn(&str) + Send + Sync>
+    }));
+    problem
+}
+
+/// (Share privately, plain file names), as last set.
+#[allow(dead_code)]
+pub(crate) fn share_switches() -> (bool, bool) {
+    SHARE_SWITCHES.lock().map(|s| *s).unwrap_or((true, true))
+}
+
+/// What this app sent's Clear this list.
+fn clear_sent() {
+    if let Some(d) = SENT_DIR.get() {
+        let _ = std::fs::remove_file(d.join(SENT_FILE));
+    }
+}
+
+/// The privacy round's pieces this app turns on (Plenty Core's docs/PRIVACY-ROUND.md), Is this app genuine? and
+/// What this app sent: Music goes online for your music servers, lyrics, Listen and Plenty Connect; it shares no files.
+fn privacy_now(genuine: Option<bool>) -> plenty_ui::privacy::Privacy {
+    let sent = SENT_DIR
+        .get()
+        .map(|d| plenty_privacy::sent::SentLog::load(&d.join(SENT_FILE)).summary())
+        .unwrap_or_default()
+        .into_iter()
+        .map(|x| plenty_ui::privacy::SentLine {
+            host: x.host,
+            times: x.times,
+            last: x.last,
+        })
+        .collect();
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| i64::try_from(d.as_millis()).unwrap_or(0))
+        .unwrap_or(0);
+    let offset = jiff::Timestamp::from_millisecond(now)
+        .ok()
+        .and_then(|t| {
+            zone_name()
+                .and_then(|z| jiff::tz::TimeZone::get(&z).ok())
+                .map(|tz| t.to_zoned(tz))
+        })
+        .map(|z| i64::from(z.offset().seconds()) * 1000)
+        .unwrap_or(0);
+    plenty_ui::privacy::Privacy {
+        pieces: plenty_ui::privacy::Pieces {
+            offline: true,
+            proxy: true,
+            sent: true,
+            share_privately: false,
+            plain_names: false,
+            ..Default::default()
+        },
+        genuine,
+        sent,
+        now: (now, offset),
+    }
+}
+
+#[allow(non_snake_case)]
+fn zone_name() -> Option<String> {
+    None
 }
