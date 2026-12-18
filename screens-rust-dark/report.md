@@ -1,0 +1,176 @@
+# Screens check: org.plentysoftware.music.debug
+
+## Problems
+
+- A button with no words at (244, 271, 292, 319) (a screen reader can't name it)
+- A button with no words at (28, 271, 76, 319) (a screen reader can't name it)
+- dark: the walk didn't come back to Settings (it ended on another app)
+
+The app's language: en-AU.
+Made-up content: tools/screens-before.sh (done).
+
+## dark
+
+- `001.png` dark: first open 1
+- `002.png` dark: first open 2
+- `003.png` dark: main screen
+- `004.png` dark: the Search tab
+  - Search tab: pictured
+- `005.png` dark: the Library tab
+  - Library tab: pictured
+- `006.png` dark: the Discover tab
+  - Discover tab: pictured
+- `007.png` dark: Settings
+- `008.png` dark: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+- `009.png` dark: Settings › Plenty Connect › Paste a join link (over the page)
+  - Paste a join link: opened a dialog
+- `010.png` dark: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `011.png` dark: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `012.png` dark: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `013.png` dark: Settings › Your data
+  - Your data: opened Your data
+- `014.png` dark: Settings › Your data › Choose what to export (over the page)
+  - Choose what to export: opened a dialog
+  - Choose what to import: opened another app or Android's own screen
+- `015.png` dark: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+- `016.png` dark: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog
+- `017.png` dark: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog
+- `018.png` dark: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
+  - Scan another device's code: opened another app or Android's own screen
+- `019.png` dark: Settings › Your data › Transfer between devices › OK (over the page)
+  - OK: changed the page
+- `020.png` dark: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `021.png` dark: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `022.png` dark: Settings › Backups › How often, Off (over the page)
+  - How often, Off: opened a dialog
+- `023.png` dark: Settings › Backups › Keep, The newest 7 (a list of 9)
+  - Keep, The newest 7: opened a list of 9 choices
+- `024.png` dark: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched on, then back
+- `025.png` dark: Settings › Backups › Cancel (over the page)
+  - Cancel: changed the page
+- `026.png` dark: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+- `027.png` dark: Settings › Backups › Back up now, A copy on Plenty Connect needs a backup password, so your server can't read it. Set one above. (over the page)
+  - Back up now, A copy on Plenty Connect needs a backup password, so your server can't read it. Set one above.: changed the page
+- `028.png` dark: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `029.png` dark: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `030.png` dark: Settings › Music sources
+  - Music sources: opened Music sources
+- `031.png` dark: Settings › Music sources › On this phone, 0 songs (over the page)
+  - On this phone, 0 songs: changed the page
+- `032.png` dark: Settings › Music sources › Refresh now (over the page)
+  - Refresh now: changed the page
+- `033.png` dark: Settings › Music sources › Add a source
+  - Add a source: opened Add a music source
+- `034.png` dark: Settings › Music sources › Add a source › Jellyfin (switched)
+  - Jellyfin: switched (no change shown), then back
+- `035.png` dark: Settings › Music sources › Add a source › Emby (switched)
+  - Emby: switched on, then back
+- `036.png` dark: Settings › Music sources › Add a source › Navidrome / Subsonic (switched)
+  - Navidrome / Subsonic: switched on, then back
+- `037.png` dark: Settings › Music sources › Add a source › WebDAV folder (switched)
+  - WebDAV folder: switched on, then back
+- `038.png` dark: Settings › Music sources › Add a source › On this phone (switched)
+  - On this phone: switched on, then back
+  - Save: did nothing on screen
+- `039.png` dark: Settings › Music sources › Merge duplicates (switched)
+  - Merge duplicates: switched on, then back
+- `040.png` dark: Settings › Music sources › Refresh every source now (over the page)
+  - Refresh every source now: changed the page
+- `041.png` dark: Settings › Home and Library
+  - Home and Library: opened Home and Library
+- `042.png` dark: Settings › Home and Library › Opens on, Home (over the page)
+  - Opens on, Home: opened a dialog
+- `043.png` dark: Settings › Home and Library › Pinned. Albums, artists and playlists you pinned (switched)
+  - Pinned. Albums, artists and playlists you pinned: switched on, then back
+- `044.png` dark: Settings › Home and Library › Pinned (switched)
+  - Pinned: switched on, then back
+- `045.png` dark: Settings › Home and Library › Jump back in. Liked songs and albums you played lately (switched)
+  - Jump back in. Liked songs and albums you played lately: switched on, then back
+- `046.png` dark: Settings › Home and Library › Jump back in (switched)
+  - Jump back in: switched on, then back
+- `047.png` dark: Settings › Home and Library › Mixes for you. Shuffled mixes made from your own library (switched)
+  - Mixes for you. Shuffled mixes made from your own library: switched on, then back
+- `048.png` dark: Settings › Home and Library › Mixes for you (switched)
+  - Mixes for you: switched on, then back
+- `049.png` dark: Settings › Home and Library › Recently added. New albums in your library (switched)
+  - Recently added. New albums in your library: switched (no change shown), then back
+- `050.png` dark: Settings › Home and Library › Recently added (switched)
+  - Recently added: switched (no change shown), then back
+- `051.png` dark: Settings › Home and Library › Recently played. The songs you played last (switched)
+  - Recently played. The songs you played last: switched on, then back
+- `052.png` dark: Settings › Home and Library › Recently played (switched)
+  - Recently played: switched on, then back
+- `053.png` dark: Settings › Home and Library › Carry on. Pick up where you left off on another phone or tablet (switched)
+  - Carry on. Pick up where you left off on another phone or tablet: switched on, then back
+- `054.png` dark: Settings › Home and Library › Carry on (switched)
+  - Carry on: switched on, then back
+- `055.png` dark: Settings › Home and Library › Pinned and recently played at the top (switched)
+  - Pinned and recently played at the top: switched on, then back
+- `056.png` dark: Settings › Home and Library › Carry on between your devices. Needs Plenty Connect (switched)
+  - Carry on between your devices. Needs Plenty Connect: switched on, then back
+- `057.png` dark: Settings › Home and Library › Carry on between your devices (switched)
+  - Carry on between your devices: switched on, then back
+- `058.png` dark: Settings › Home and Library › Put Home back the way it was (over the page)
+  - Put Home back the way it was: changed the page
+- `059.png` dark: Settings › Streaming and downloads
+  - Streaming and downloads: opened Streaming and downloads
+- `060.png` dark: Settings › Streaming and downloads › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `061.png` dark: Settings › Streaming and downloads › On Wi-Fi, Original (over the page)
+  - On Wi-Fi, Original: opened a dialog
+- `062.png` dark: Settings › Streaming and downloads › On mobile data, 192 kbps (over the page)
+  - On mobile data, 192 kbps: opened a dialog
+- `063.png` dark: Settings › Streaming and downloads › Downloads, Original (over the page)
+  - Downloads, Original: opened a dialog
+- `064.png` dark: Settings › Streaming and downloads › Download only on Wi-Fi (switched)
+  - Download only on Wi-Fi: switched on, then back
+- `065.png` dark: Settings › Streaming and downloads › Smart downloads (switched)
+  - Smart downloads: switched on, then back
+  - Space used, 0 MB · 0 songs: did nothing on screen
+  - Sound: did nothing on screen
+- `066.png` dark: Settings › Speakers and Music Assistant
+  - Speakers and Music Assistant: opened Speakers and Music Assistant
+  - Play on a speaker: did nothing on screen
+- `067.png` dark: Settings › Speakers and Music Assistant › Use your household's (switched)
+  - Use your household's: switched on, then back
+- `068.png` dark: Settings › Speakers and Music Assistant › Address (over the page)
+  - Address: opened a dialog
+- `069.png` dark: Settings › Speakers and Music Assistant › Token, Not set (over the page)
+  - Token, Not set: opened a dialog
+- `070.png` dark: Settings › In the car
+  - In the car: opened In the car
+- `071.png` dark: Settings › In the car › Open by itself in the car (switched)
+  - Open by itself in the car: switched on, then back
+- `072.png` dark: Settings › In the car › Open car mode now
+  - Open car mode now: opened Car mode
+- `073.png` dark: Settings › In the car › Open car mode now › Exit (back to In the car)
+  - Exit: closed Car mode, back to In the car
+  - (opened Car mode again to carry on)
+  - Play: did nothing on screen
+  - Previous: did nothing on screen
+  - Next: did nothing on screen
+  - Liked songs: did nothing on screen
+  - Liked mix: did nothing on screen
+  - Shuffle everything: did nothing on screen
+  - Downloads: did nothing on screen
+- `074.png` dark: Settings › In the car › Open car mode now › Playlists
+  - Playlists: opened Library
+  - (came back to Home, not Car mode)
+  - (came back to , not In the car)
+  - (came back to , not Settings)
