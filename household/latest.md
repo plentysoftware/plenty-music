@@ -1,20 +1,15 @@
 # household: success
 
-- commit: 39b0caa6864fccb862314216fa7b6fbf93fb3fdb
+- commit: 65b45a5288189b9729514fce619b38559307a8c7
 - ref: main
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/49732018807
-- time: 2026-12-16T07:04:48Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/50434455048
+- time: 2026-12-19T03:16:51Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:44:16 'field locale: Locale!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:333:38 'fun getDrawable(p0: Int): Drawable!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:385:22 'fun into(p0: Int, p1: Int): FutureTarget<Bitmap!>!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:28 'static field PROTOCOL_AIM: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:28 'static field PROTOCOL_YAHOO: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
@@ -88,7 +83,7 @@ w: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797403487603.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797649351509.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -98,36 +93,41 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 56s
+BUILD SUCCESSFUL in 2m 33s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+- screenshots allowed in org.plentysoftware.music.debug before its first start (run-as)
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Plenty Connect app first
 
+- screenshots allowed in org.plentysoftware.connect.debug before its first start (run-as)
 - the Plenty Connect app joined the test household
 
 ## light
 
 - light: tab Library: opened Liked songs
 - Settings > Plenty Connect: opened a new screen
-- Settings > Plenty Connect > Sync now: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a new screen
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes: **nothing happened**
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Songs you found with Listen, and music requests: opened a new screen
+- Settings > Plenty Connect > Join Plenty Connect: opened a new screen
+- Settings > Plenty Connect > Join Plenty Connect > Scan the QR code: opened a dialog
+- Settings > Plenty Connect > Join Plenty Connect > Paste: changed something on the page
+- Settings > Plenty Connect > Join Plenty Connect > Join: changed something on the page
+- Settings > Other ways to sync: opened a new screen
+- Settings > Other ways to sync > Sync with another device, Off: opened a new screen
+- Settings > Other ways to sync > Sync with another device, Off > Pair a device: opened a new screen
+- Settings > Your data: opened a new screen
+- Settings > Your data > Choose what to export: changed something on the page
+- Settings > Your data > Choose what to import: changed something on the page
+- Settings > Your data > Transfer between devices: opened another app (com.google.android.documentsui)
+- Settings > Your data > What's stored: changed something on the page
+- Settings > Backups: opened a new screen
+- Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
+- Settings > Backups > How often, Off: changed something on the page
+- Settings > Backups > Keep, The newest 7: opened a new screen
+- Settings > Backups > Keep, The newest 7 > The newest 2: opened a new screen
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:u7IyiKKJaBi7wV0JwMc-U-_LMMpkQhTRP2_llVPBNKxWzw8arZ86aXq4yLcV9boRIWqsqhsJ", "dev_r5zaEghz.", "on", null]], "records": {}}
-- uninstalled and installed again: {"devices": [["s1:u7IyiKKJaBi7wV0JwMc-U-_LMMpkQhTRP2_llVPBNKxWzw8arZ86aXq4yLcV9boRIWqsqhsJ", "dev_r5zaEghz.", "on", null]], "records": {}}
-32 problems
+- first install, after the Plenty Connect app: {"devices": [], "records": {}}
+1 problems
 ```
