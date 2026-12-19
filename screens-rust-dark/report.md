@@ -50,7 +50,7 @@ Made-up content: tools/screens-before.sh (done).
   - No password: opened another app or Android's own screen
 - `021.png` dark: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
   - Send to a device nearby: opened a dialog
-  - From a file: did nothing on screen
+  - From a file: opened another app or Android's own screen
 - `022.png` dark: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
 - `023.png` dark: Settings › Backups
@@ -148,192 +148,177 @@ Made-up content: tools/screens-before.sh (done).
 - `068.png` dark: Settings › Streaming and downloads › Smart downloads (switched)
   - Smart downloads: switched on, then back
   - Space used, 0 MB · 0 songs: did nothing on screen
-- `069.png` dark: Settings › Sound
-  - Sound: opened Sound
-- `070.png` dark: Settings › Sound › Equaliser (switched)
-  - Equaliser: switched on, then back
-- `071.png` dark: Settings › Sound › This phone, Flat (over the page)
-  - This phone, Flat: opened a dialog
-- `072.png` dark: Settings › Sound › Custom (This phone) (over the page)
-  - Custom (This phone): opened a dialog
-- `073.png` dark: Settings › Sound › Crossfade, Off (over the page)
-  - Crossfade, Off: opened a dialog
-- `074.png` dark: Settings › Sound › Volume levelling, By album (over the page)
-  - Volume levelling, By album: opened a dialog
-- `075.png` dark: Settings › Sound › Play when headphones connect (switched)
-  - Play when headphones connect: switched on, then back
-- `076.png` dark: Settings › Sound › Keep the screen on with lyrics (switched)
-  - Keep the screen on with lyrics: switched on, then back
-- `077.png` dark: Settings › Speakers and Music Assistant
+  - Sound: did nothing on screen
+- `069.png` dark: Settings › Speakers and Music Assistant
   - Speakers and Music Assistant: opened Speakers and Music Assistant
   - Play on a speaker: did nothing on screen
-- `078.png` dark: Settings › Speakers and Music Assistant › Use your household's (switched)
+- `070.png` dark: Settings › Speakers and Music Assistant › Use your household's (switched)
   - Use your household's: switched on, then back
-- `079.png` dark: Settings › Speakers and Music Assistant › Address (over the page)
+- `071.png` dark: Settings › Speakers and Music Assistant › Address (over the page)
   - Address: opened a dialog
-- `080.png` dark: Settings › Speakers and Music Assistant › Token, Not set (over the page)
+- `072.png` dark: Settings › Speakers and Music Assistant › Token, Not set (over the page)
   - Token, Not set: opened a dialog
-- `081.png` dark: Settings › In the car
+- `073.png` dark: Settings › In the car
   - In the car: opened In the car
-- `082.png` dark: Settings › In the car › Open by itself in the car (switched)
+- `074.png` dark: Settings › In the car › Open by itself in the car (switched)
   - Open by itself in the car: switched on, then back
-- `083.png` dark: Settings › In the car › Open car mode now
+- `075.png` dark: Settings › In the car › Open car mode now
   - Open car mode now: opened Car mode
-- `084.png` dark: Settings › In the car › Open car mode now › Exit (back to In the car)
+- `076.png` dark: Settings › In the car › Open car mode now › Exit (back to In the car)
   - Exit: closed Car mode, back to In the car
   - (opened Car mode again to carry on)
   - Play: did nothing on screen
-- `085.png` dark: Settings › In the car › Open car mode now › Shuffle: off (over the page)
+- `077.png` dark: Settings › In the car › Open car mode now › Shuffle: off (over the page)
   - Shuffle: off: changed the page
-- `086.png` dark: Settings › In the car › Open car mode now › Shuffle: on (over the page)
+- `078.png` dark: Settings › In the car › Open car mode now › Shuffle: on (over the page)
   - Shuffle: on: changed the page
   - Previous: did nothing on screen
   - Next: did nothing on screen
-- `087.png` dark: Settings › In the car › Open car mode now › Repeat: off (over the page)
+- `079.png` dark: Settings › In the car › Open car mode now › Repeat: off (over the page)
   - Repeat: off: changed the page
-- `088.png` dark: Settings › In the car › Open car mode now › Repeat: all (over the page)
+- `080.png` dark: Settings › In the car › Open car mode now › Repeat: all (over the page)
   - Repeat: all: changed the page
-- `089.png` dark: Settings › In the car › Open car mode now › Repeat: this song (over the page)
+- `081.png` dark: Settings › In the car › Open car mode now › Repeat: this song (over the page)
   - Repeat: this song: changed the page
   - Liked songs: did nothing on screen
   - Liked mix: did nothing on screen
   - Shuffle everything: did nothing on screen
   - Downloads: did nothing on screen
   - Playlists: did nothing on screen
-- `090.png` dark: Settings › In the car › Open car mode now › Listen
+- `082.png` dark: Settings › In the car › Open car mode now › Listen
   - Listen: opened Listen
-- `091.png` dark: Settings › Listen
+- `083.png` dark: Settings › Listen
   - Listen: opened Listen
-- `092.png` dark: Settings › Listen › Apple Music (switched)
+- `084.png` dark: Settings › Listen › Apple Music (switched)
   - Apple Music: switched on, then back
-- `093.png` dark: Settings › Listen › Spotify (switched)
+- `085.png` dark: Settings › Listen › Spotify (switched)
   - Spotify: switched on, then back
-- `094.png` dark: Settings › Listen › YouTube Music (switched)
+- `086.png` dark: Settings › Listen › YouTube Music (switched)
   - YouTube Music: switched on, then back
-- `095.png` dark: Settings › Listen › Qobuz (switched)
+- `087.png` dark: Settings › Listen › Qobuz (switched)
   - Qobuz: switched on, then back
-- `096.png` dark: Settings › Listen › Tidal (switched)
+- `088.png` dark: Settings › Listen › Tidal (switched)
   - Tidal: switched (no change shown), then back
-- `097.png` dark: Settings › Listen › Deezer (switched)
+- `089.png` dark: Settings › Listen › Deezer (switched)
   - Deezer: switched on, then back
-- `098.png` dark: Settings › Listen › Amazon Music (switched)
+- `090.png` dark: Settings › Listen › Amazon Music (switched)
   - Amazon Music: switched on, then back
-- `099.png` dark: Settings › Listen › SoundCloud (switched)
+- `091.png` dark: Settings › Listen › SoundCloud (switched)
   - SoundCloud: switched on, then back
-- `100.png` dark: Settings › Listen › Bandcamp (switched)
-  - Bandcamp: switched (no change shown), then back
-- `101.png` dark: Settings › Listen › Song finder, Shazam (over the page)
+- `092.png` dark: Settings › Listen › Bandcamp (switched)
+  - Bandcamp: switched on, then back
+- `093.png` dark: Settings › Listen › Song finder, Shazam (over the page)
   - Song finder, Shazam: opened a dialog
-- `102.png` dark: Settings › Listen › Odesli key, Not set (over the page)
+- `094.png` dark: Settings › Listen › Odesli key, Not set (over the page)
   - Odesli key, Not set: opened a dialog
-- `103.png` dark: Settings › Listen › Keep a list of finds (switched)
+- `095.png` dark: Settings › Listen › Keep a list of finds (switched)
   - Keep a list of finds: switched (no change shown), then back
-- `104.png` dark: Settings › Listen › Save with no internet (switched)
+- `096.png` dark: Settings › Listen › Save with no internet (switched)
   - Save with no internet: switched on, then back
   - Requests: did nothing on screen
-- `105.png` dark: Settings › Notifications
+- `097.png` dark: Settings › Notifications
   - Notifications: opened Notifications
-- `106.png` dark: Settings › Notifications › Downloads (switched)
+- `098.png` dark: Settings › Notifications › Downloads (switched)
   - Downloads: switched on, then back
   - Notification settings: opened another app or Android's own screen
-- `107.png` dark: Settings › Permissions
+- `099.png` dark: Settings › Permissions
   - Permissions: opened Permissions
   - Microphone, Not allowed. Listen hears the song playing near you, only while the Listen screen is listening. Nothing is recorded.: opened another app or Android's own screen
   - Music and audio, Not allowed. Plays the songs stored on this phone, alongside the music on your servers.: opened another app or Android's own screen
   - Nearby devices, Not allowed. Knows when your car's Bluetooth connects (for car mode), and which speaker or headphones are playing (each keeps its own sound).: opened another app or Android's own screen
   - Notifications, Not allowed. Shows what's playing, with play, pause and skip, on the lock screen and in the notification shade.: opened another app or Android's own screen
   - App permissions: opened another app or Android's own screen
-- `108.png` dark: Settings › Make it yours
+- `100.png` dark: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the Now playing widget: opened another app or Android's own screen
   - Add the Listen widget: opened another app or Android's own screen
-- `109.png` dark: Settings › Make it yours › Add Listen to quick settings (over the page)
+- `101.png` dark: Settings › Make it yours › Add Listen to quick settings (over the page)
   - Add Listen to quick settings: changed the page
-- `110.png` dark: Settings › Make it yours › Widget style, Match the app (over the page)
+- `102.png` dark: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-- `111.png` dark: Settings › Make it yours › Theme, True black (over the page)
+- `103.png` dark: Settings › Make it yours › Theme, True black (over the page)
   - Theme, True black: opened a dialog
-- `112.png` dark: Settings › Make it yours › App colour (a list of 10)
+- `104.png` dark: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `113.png` dark: Settings › Make it yours › Accent (a list of 10)
+- `105.png` dark: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `114.png` dark: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `106.png` dark: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `115.png` dark: Settings › Make it yours › Style, Plenty (over the page)
+- `107.png` dark: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `116.png` dark: Settings › Make it yours › Corners, Round (over the page)
+- `108.png` dark: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `117.png` dark: Settings › Make it yours › Spacing, Normal (over the page)
+- `109.png` dark: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `118.png` dark: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `110.png` dark: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `119.png` dark: Settings › Accessibility
+- `111.png` dark: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `120.png` dark: Settings › Accessibility › Text size, Normal (over the page)
+- `112.png` dark: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `121.png` dark: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `113.png` dark: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `122.png` dark: Settings › Accessibility › Bold text (switched)
+- `114.png` dark: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `123.png` dark: Settings › Accessibility › High contrast (switched)
+- `115.png` dark: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `124.png` dark: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `116.png` dark: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `125.png` dark: Settings › Accessibility › Easier reading spacing (switched)
+- `117.png` dark: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `126.png` dark: Settings › Accessibility › Show ticks on switches (switched)
+- `118.png` dark: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `127.png` dark: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `119.png` dark: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `128.png` dark: Settings › Accessibility › Bigger buttons (switched)
+- `120.png` dark: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `129.png` dark: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `121.png` dark: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `130.png` dark: Settings › Accessibility › No swiping (switched)
+- `122.png` dark: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `131.png` dark: Settings › Accessibility › Less motion (switched)
+- `123.png` dark: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `132.png` dark: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `124.png` dark: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `133.png` dark: Settings › Accessibility › Messages stay longer (switched)
+- `125.png` dark: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
-- `134.png` dark: Settings › Language and region
+- `126.png` dark: Settings › Language and region
   - Language and region: opened Language and region
-- `135.png` dark: Settings › Language and region › Language, English (over the page)
+- `127.png` dark: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `136.png` dark: Settings › Language and region › Region, As the phone: Australia (over the page)
+- `128.png` dark: Settings › Language and region › Region, As the phone: Australia (over the page)
   - Region, As the phone: Australia: opened a dialog
-- `137.png` dark: Settings › Language and region › Format
+- `129.png` dark: Settings › Language and region › Format
   - Format: opened Format
-- `138.png` dark: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `130.png` dark: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `139.png` dark: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `131.png` dark: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `140.png` dark: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+- `132.png` dark: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
   - Currency, Region default: AUD: opened a dialog
-- `141.png` dark: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `133.png` dark: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `142.png` dark: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `134.png` dark: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `143.png` dark: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
+- `135.png` dark: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
   - Date format, Region default: 18/12/2026: opened a dialog
-- `144.png` dark: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `136.png` dark: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `145.png` dark: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `137.png` dark: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `146.png` dark: Settings › Format
+- `138.png` dark: Settings › Format
   - Format: opened Format
-- `147.png` dark: Settings › Privacy and security
+- `139.png` dark: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `148.png` dark: Settings › Privacy and security › App lock, Off (a list of 16)
+- `140.png` dark: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
   - (came back to Settings, not Privacy and security)
-- `149.png` dark: Settings › Pattern (switched)
+- `141.png` dark: Settings › Pattern (switched)
   - Pattern: switched on, then back
-- `150.png` dark: Settings › PIN (switched)
+- `142.png` dark: Settings › PIN (switched)
   - PIN: switched (no change shown), then back
-- `151.png` dark: Settings › Fingerprint (switched)
+- `143.png` dark: Settings › Fingerprint (switched)
   - Fingerprint: switched on, then back
   - 1: did nothing on screen
   - 2: did nothing on screen
@@ -345,11 +330,11 @@ Made-up content: tools/screens-before.sh (done).
   - 8: did nothing on screen
   - 9: did nothing on screen
   - 0: did nothing on screen
-- `152.png` dark: Settings › OK (over the page)
+- `144.png` dark: Settings › OK (over the page)
   - OK: changed the page
-- `153.png` dark: Settings › Cancel (over the page)
+- `145.png` dark: Settings › Cancel (over the page)
   - Cancel: changed the page
-- `154.png` dark: Settings › Help
+- `146.png` dark: Settings › Help
   - Help: opened Help
   - Getting started: did nothing on screen
   - Playing: did nothing on screen
@@ -365,14 +350,14 @@ Made-up content: tools/screens-before.sh (done).
   - How do I keep my things safe?: did nothing on screen
   - How do I get updates?: did nothing on screen
   - More help on the web: opened another app or Android's own screen
-- `155.png` dark: Settings › About
+- `147.png` dark: Settings › About
   - About: opened About
-- `156.png` dark: Settings › About › App version, 0.22.0 (over the page)
+- `148.png` dark: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `157.png` dark: Settings › About › Core version, 0.33.0 (over the page)
+- `149.png` dark: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
-  - What's new: opened another app or Android's own screen
+  - What's new: did nothing on screen
   - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
   - Privacy: opened another app or Android's own screen
-  - Plenty Software: opened another app or Android's own screen
+  - Plenty Software: did nothing on screen

@@ -1,9 +1,9 @@
 # screens-rust-dark: success
 
-- commit: 0f6341e19d2d7ada2948b8f436be5f4d579fc8ac
+- commit: 65b45a5288189b9729514fce619b38559307a8c7
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/50376823874
-- time: 2026-12-18T22:46:08Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/50404744400
+- time: 2026-12-19T00:01:15Z
 
 ## Errors
 ```
@@ -129,5 +129,5 @@ walk: dark: Settings › About › What's new
 walk: dark: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: dark: Settings › About › Privacy
 walk: dark: Settings › Plenty Software
-157 screenshots, 0 problems: out/report.md
+149 screenshots, 0 problems: out/report.md
 ```
