@@ -1,16 +1,15 @@
 # screens-rust: success
 
-- commit: 0f6341e19d2d7ada2948b8f436be5f4d579fc8ac
+- commit: 65b45a5288189b9729514fce619b38559307a8c7
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/50376823874
-- time: 2026-12-18T22:46:42Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/50404744400
+- time: 2026-12-19T00:04:51Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: normal: Settings › In the car › Open car mode now › Shuffle: off
 walk: normal: Settings › In the car › Open car mode now › Shuffle: on
 walk: normal: Settings › In the car › Open car mode now › Previous
 walk: normal: Settings › In the car › Open car mode now › Next
@@ -38,6 +37,7 @@ walk: normal: Settings › Listen › Odesli key, Not set
 walk: normal: Settings › Listen › Keep a list of finds
 walk: normal: Settings › Listen › Save with no internet
 walk: normal: Settings › Requests
+walk: normal: Settings › Requests › Offer requests
 walk: normal: Settings › Notifications
 walk: normal: Settings › Notifications › Downloads
 walk: normal: Settings › Notifications › Notification settings
@@ -129,5 +129,5 @@ walk: normal: Settings › About › What's new
 walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: normal: Settings › About › Privacy
 walk: normal: Settings › Plenty Software
-156 screenshots, 0 problems: out/report.md
+150 screenshots, 0 problems: out/report.md
 ```

@@ -130,7 +130,7 @@ Made-up content: tools/screens-before.sh (done).
 - `059.png` normal: Settings › Home and Library › Carry on between your devices. Needs Plenty Connect (switched)
   - Carry on between your devices. Needs Plenty Connect: switched on, then back
 - `060.png` normal: Settings › Home and Library › Carry on between your devices (switched)
-  - Carry on between your devices: switched on, then back
+  - Carry on between your devices: switched (no change shown), then back
 - `061.png` normal: Settings › Home and Library › Put Home back the way it was (over the page)
   - Put Home back the way it was: changed the page
 - `062.png` normal: Settings › Streaming and downloads
@@ -148,191 +148,179 @@ Made-up content: tools/screens-before.sh (done).
 - `068.png` normal: Settings › Streaming and downloads › Smart downloads (switched)
   - Smart downloads: switched on, then back
   - Space used, 0 MB · 0 songs: did nothing on screen
-- `069.png` normal: Settings › Sound
-  - Sound: opened Sound
-- `070.png` normal: Settings › Sound › Equaliser (switched)
-  - Equaliser: switched on, then back
-- `071.png` normal: Settings › Sound › This phone, Flat (over the page)
-  - This phone, Flat: opened a dialog
-- `072.png` normal: Settings › Sound › Custom (This phone) (over the page)
-  - Custom (This phone): opened a dialog
-- `073.png` normal: Settings › Sound › Crossfade, Off (over the page)
-  - Crossfade, Off: opened a dialog
-- `074.png` normal: Settings › Sound › Volume levelling, By album (over the page)
-  - Volume levelling, By album: opened a dialog
-- `075.png` normal: Settings › Sound › Play when headphones connect (switched)
-  - Play when headphones connect: switched on, then back
-- `076.png` normal: Settings › Sound › Keep the screen on with lyrics (switched)
-  - Keep the screen on with lyrics: switched on, then back
-- `077.png` normal: Settings › Speakers and Music Assistant
+  - Sound: did nothing on screen
+- `069.png` normal: Settings › Speakers and Music Assistant
   - Speakers and Music Assistant: opened Speakers and Music Assistant
   - Play on a speaker: did nothing on screen
-- `078.png` normal: Settings › Speakers and Music Assistant › Use your household's (switched)
+- `070.png` normal: Settings › Speakers and Music Assistant › Use your household's (switched)
   - Use your household's: switched on, then back
-- `079.png` normal: Settings › Speakers and Music Assistant › Address (over the page)
+- `071.png` normal: Settings › Speakers and Music Assistant › Address (over the page)
   - Address: opened a dialog
-- `080.png` normal: Settings › Speakers and Music Assistant › Token, Not set (over the page)
+- `072.png` normal: Settings › Speakers and Music Assistant › Token, Not set (over the page)
   - Token, Not set: opened a dialog
-- `081.png` normal: Settings › In the car
+- `073.png` normal: Settings › In the car
   - In the car: opened In the car
-- `082.png` normal: Settings › In the car › Open by itself in the car (switched)
+- `074.png` normal: Settings › In the car › Open by itself in the car (switched)
   - Open by itself in the car: switched on, then back
-- `083.png` normal: Settings › In the car › Open car mode now
+- `075.png` normal: Settings › In the car › Open car mode now
   - Open car mode now: opened Car mode
-- `084.png` normal: Settings › In the car › Open car mode now › Exit (back to In the car)
+- `076.png` normal: Settings › In the car › Open car mode now › Exit (back to In the car)
   - Exit: closed Car mode, back to In the car
   - (opened Car mode again to carry on)
   - Play: did nothing on screen
-- `085.png` normal: Settings › In the car › Open car mode now › Shuffle: off (over the page)
+- `077.png` normal: Settings › In the car › Open car mode now › Shuffle: off (over the page)
   - Shuffle: off: changed the page
-- `086.png` normal: Settings › In the car › Open car mode now › Shuffle: on (over the page)
+- `078.png` normal: Settings › In the car › Open car mode now › Shuffle: on (over the page)
   - Shuffle: on: changed the page
   - Previous: did nothing on screen
   - Next: did nothing on screen
-- `087.png` normal: Settings › In the car › Open car mode now › Repeat: off (over the page)
+- `079.png` normal: Settings › In the car › Open car mode now › Repeat: off (over the page)
   - Repeat: off: changed the page
-- `088.png` normal: Settings › In the car › Open car mode now › Repeat: all (over the page)
+- `080.png` normal: Settings › In the car › Open car mode now › Repeat: all (over the page)
   - Repeat: all: changed the page
-- `089.png` normal: Settings › In the car › Open car mode now › Repeat: this song (over the page)
+- `081.png` normal: Settings › In the car › Open car mode now › Repeat: this song (over the page)
   - Repeat: this song: changed the page
   - Liked songs: did nothing on screen
   - Liked mix: did nothing on screen
   - Shuffle everything: did nothing on screen
   - Downloads: did nothing on screen
   - Playlists: did nothing on screen
-- `090.png` normal: Settings › In the car › Open car mode now › Listen
+- `082.png` normal: Settings › In the car › Open car mode now › Listen
   - Listen: opened Listen
-- `091.png` normal: Settings › Listen
+- `083.png` normal: Settings › Listen
   - Listen: opened Listen
-- `092.png` normal: Settings › Listen › Apple Music (switched)
+- `084.png` normal: Settings › Listen › Apple Music (switched)
   - Apple Music: switched on, then back
-- `093.png` normal: Settings › Listen › Spotify (switched)
+- `085.png` normal: Settings › Listen › Spotify (switched)
   - Spotify: switched on, then back
-- `094.png` normal: Settings › Listen › YouTube Music (switched)
+- `086.png` normal: Settings › Listen › YouTube Music (switched)
   - YouTube Music: switched on, then back
-- `095.png` normal: Settings › Listen › Qobuz (switched)
+- `087.png` normal: Settings › Listen › Qobuz (switched)
   - Qobuz: switched on, then back
-- `096.png` normal: Settings › Listen › Tidal (switched)
+- `088.png` normal: Settings › Listen › Tidal (switched)
   - Tidal: switched (no change shown), then back
-- `097.png` normal: Settings › Listen › Deezer (switched)
+- `089.png` normal: Settings › Listen › Deezer (switched)
   - Deezer: switched on, then back
-- `098.png` normal: Settings › Listen › Amazon Music (switched)
+- `090.png` normal: Settings › Listen › Amazon Music (switched)
   - Amazon Music: switched on, then back
-- `099.png` normal: Settings › Listen › SoundCloud (switched)
+- `091.png` normal: Settings › Listen › SoundCloud (switched)
   - SoundCloud: switched on, then back
-- `100.png` normal: Settings › Listen › Bandcamp (switched)
-  - Bandcamp: switched (no change shown), then back
-- `101.png` normal: Settings › Listen › Song finder, Shazam (over the page)
+- `092.png` normal: Settings › Listen › Bandcamp (switched)
+  - Bandcamp: switched on, then back
+- `093.png` normal: Settings › Listen › Song finder, Shazam (over the page)
   - Song finder, Shazam: opened a dialog
-- `102.png` normal: Settings › Listen › Odesli key, Not set (over the page)
+- `094.png` normal: Settings › Listen › Odesli key, Not set (over the page)
   - Odesli key, Not set: opened a dialog
-- `103.png` normal: Settings › Listen › Keep a list of finds (switched)
-  - Keep a list of finds: switched on, then back
-- `104.png` normal: Settings › Listen › Save with no internet (switched)
+- `095.png` normal: Settings › Listen › Keep a list of finds (switched)
+  - Keep a list of finds: switched (no change shown), then back
+- `096.png` normal: Settings › Listen › Save with no internet (switched)
   - Save with no internet: switched on, then back
-  - Requests: did nothing on screen
-- `105.png` normal: Settings › Notifications
+- `097.png` normal: Settings › Requests
+  - Requests: opened Requests
+- `098.png` normal: Settings › Requests › Offer requests (switched)
+  - Offer requests: switched on, then back
+- `099.png` normal: Settings › Notifications
   - Notifications: opened Notifications
-- `106.png` normal: Settings › Notifications › Downloads (switched)
+- `100.png` normal: Settings › Notifications › Downloads (switched)
   - Downloads: switched on, then back
   - Notification settings: opened another app or Android's own screen
-- `107.png` normal: Settings › Permissions
+- `101.png` normal: Settings › Permissions
   - Permissions: opened Permissions
   - Microphone, Not allowed. Listen hears the song playing near you, only while the Listen screen is listening. Nothing is recorded.: opened another app or Android's own screen
   - Music and audio, Not allowed. Plays the songs stored on this phone, alongside the music on your servers.: opened another app or Android's own screen
   - Nearby devices, Not allowed. Knows when your car's Bluetooth connects (for car mode), and which speaker or headphones are playing (each keeps its own sound).: opened another app or Android's own screen
   - Notifications, Not allowed. Shows what's playing, with play, pause and skip, on the lock screen and in the notification shade.: opened another app or Android's own screen
   - App permissions: opened another app or Android's own screen
-- `108.png` normal: Settings › Make it yours
+- `102.png` normal: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the Now playing widget: opened another app or Android's own screen
   - Add the Listen widget: opened another app or Android's own screen
-- `109.png` normal: Settings › Make it yours › Add Listen to quick settings (over the page)
+- `103.png` normal: Settings › Make it yours › Add Listen to quick settings (over the page)
   - Add Listen to quick settings: changed the page
-- `110.png` normal: Settings › Make it yours › Widget style, Match the app (over the page)
+- `104.png` normal: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-- `111.png` normal: Settings › Make it yours › Theme, True black (over the page)
+- `105.png` normal: Settings › Make it yours › Theme, True black (over the page)
   - Theme, True black: opened a dialog
   - App colour: did nothing on screen
-- `112.png` normal: Settings › Make it yours › Accent (a list of 10)
+- `106.png` normal: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `113.png` normal: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `107.png` normal: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `114.png` normal: Settings › Make it yours › Style, Plenty (over the page)
+- `108.png` normal: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `115.png` normal: Settings › Make it yours › Corners, Round (over the page)
+- `109.png` normal: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `116.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
+- `110.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `117.png` normal: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `111.png` normal: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `118.png` normal: Settings › Accessibility
+- `112.png` normal: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `119.png` normal: Settings › Accessibility › Text size, Normal (over the page)
+- `113.png` normal: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `120.png` normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `114.png` normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `121.png` normal: Settings › Accessibility › Bold text (switched)
+- `115.png` normal: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `122.png` normal: Settings › Accessibility › High contrast (switched)
+- `116.png` normal: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `123.png` normal: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `117.png` normal: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `124.png` normal: Settings › Accessibility › Easier reading spacing (switched)
+- `118.png` normal: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `125.png` normal: Settings › Accessibility › Show ticks on switches (switched)
+- `119.png` normal: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `126.png` normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `120.png` normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `127.png` normal: Settings › Accessibility › Bigger buttons (switched)
+- `121.png` normal: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `128.png` normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `122.png` normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `129.png` normal: Settings › Accessibility › No swiping (switched)
+- `123.png` normal: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `130.png` normal: Settings › Accessibility › Less motion (switched)
+- `124.png` normal: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `131.png` normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `125.png` normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `132.png` normal: Settings › Accessibility › Messages stay longer (switched)
+- `126.png` normal: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
-- `133.png` normal: Settings › Language and region
+- `127.png` normal: Settings › Language and region
   - Language and region: opened Language and region
-- `134.png` normal: Settings › Language and region › Language, English (over the page)
+- `128.png` normal: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `135.png` normal: Settings › Language and region › Region, As the phone: Australia (over the page)
+- `129.png` normal: Settings › Language and region › Region, As the phone: Australia (over the page)
   - Region, As the phone: Australia: opened a dialog
-- `136.png` normal: Settings › Language and region › Format
+- `130.png` normal: Settings › Language and region › Format
   - Format: opened Format
-- `137.png` normal: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `131.png` normal: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `138.png` normal: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `132.png` normal: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `139.png` normal: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+- `133.png` normal: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
   - Currency, Region default: AUD: opened a dialog
-- `140.png` normal: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `134.png` normal: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `141.png` normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `135.png` normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `142.png` normal: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
+- `136.png` normal: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
   - Date format, Region default: 18/12/2026: opened a dialog
-- `143.png` normal: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `137.png` normal: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `144.png` normal: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `138.png` normal: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `145.png` normal: Settings › Format
+- `139.png` normal: Settings › Format
   - Format: opened Format
-- `146.png` normal: Settings › Privacy and security
+- `140.png` normal: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `147.png` normal: Settings › Privacy and security › App lock, Off (a list of 16)
+- `141.png` normal: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
   - (came back to Settings, not Privacy and security)
-- `148.png` normal: Settings › Pattern (switched)
+- `142.png` normal: Settings › Pattern (switched)
   - Pattern: switched on, then back
-- `149.png` normal: Settings › PIN (switched)
+- `143.png` normal: Settings › PIN (switched)
   - PIN: switched (no change shown), then back
-- `150.png` normal: Settings › Fingerprint (switched)
+- `144.png` normal: Settings › Fingerprint (switched)
   - Fingerprint: switched on, then back
   - 1: did nothing on screen
   - 2: did nothing on screen
@@ -344,11 +332,11 @@ Made-up content: tools/screens-before.sh (done).
   - 8: did nothing on screen
   - 9: did nothing on screen
   - 0: did nothing on screen
-- `151.png` normal: Settings › OK (over the page)
+- `145.png` normal: Settings › OK (over the page)
   - OK: changed the page
-- `152.png` normal: Settings › Cancel (over the page)
+- `146.png` normal: Settings › Cancel (over the page)
   - Cancel: changed the page
-- `153.png` normal: Settings › Help
+- `147.png` normal: Settings › Help
   - Help: opened Help
   - Getting started: did nothing on screen
   - Playing: did nothing on screen
@@ -364,14 +352,14 @@ Made-up content: tools/screens-before.sh (done).
   - How do I keep my things safe?: did nothing on screen
   - How do I get updates?: did nothing on screen
   - More help on the web: opened another app or Android's own screen
-- `154.png` normal: Settings › About
+- `148.png` normal: Settings › About
   - About: opened About
-- `155.png` normal: Settings › About › App version, 0.22.0 (over the page)
+- `149.png` normal: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `156.png` normal: Settings › About › Core version, 0.33.0 (over the page)
+- `150.png` normal: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
-  - What's new: did nothing on screen
+  - What's new: opened another app or Android's own screen
   - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
-  - Privacy: opened another app or Android's own screen
+  - Privacy: did nothing on screen
   - Plenty Software: opened another app or Android's own screen
