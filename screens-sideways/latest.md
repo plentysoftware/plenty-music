@@ -1,133 +1,133 @@
 # screens-sideways: success
 
-- commit: 310c2f0b31a332ff2730874c2a6eba15b62e36ba
+- commit: 65b45a5288189b9729514fce619b38559307a8c7
 - ref: main
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/49688726220
-- time: 2026-12-16T01:39:19Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/50434454616
+- time: 2026-12-19T03:46:28Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-> Task :shell:writeDebugAarMetadata
-> Task :shell:bundleLibRuntimeToDirDebug
-> Task :app:checkDebugAarMetadata
-> Task :app:mapDebugSourceSetPaths
-> Task :app:compileDebugNavigationResources
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :shell:extractDeepLinksDebug
-
-> Task :shell:processDebugManifest
-/home/runner/work/plenty-music/plenty-music/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:79:9-80:96 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:79 to replace other declarations but no other declaration present
-
-> Task :app:mergeDebugResources
-> Task :app:mergeLibDexDebug
-
-> Task :app:processDebugMainManifest
-/home/runner/work/plenty-music/plenty-music/android/app/src/main/AndroidManifest.xml:25:37-70 Warning:
-	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
-The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
-/home/runner/work/plenty-music/plenty-music/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.USE_FINGERPRINT was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-
-> Task :app:processDebugManifest
-> Task :shell:mapDebugSourceSetPaths
-> Task :shell:compileDebugLibraryResources
-> Task :app:mergeDebugJniLibFolders
-> Task :shell:mergeDebugJniLibFolders
-> Task :app:processDebugManifestForPackage
-> Task :shell:mergeDebugNativeLibs NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectOnly
-> Task :app:mergeExtDexDebug
-> Task :app:processDebugResources
-> Task :app:validateSigningDebug
-> Task :app:dexBuilderDebug
-> Task :app:mergeProjectDexDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
-> Task :app:mergeDebugNativeLibs
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libplenty_music.so. Run with --info option to learn more.
-
-> Task :app:packageDebug
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
-> Task :app:checkDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797382857358.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-music/plenty-music/android/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 4m 46s
-53 actionable tasks: 53 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-Screen: sideways, 2400x1080, text 1x
-
-## light
-
-- Settings > Plenty Connect: opened a new screen
-- Settings > Plenty Connect > Scan the QR code: opened a dialog
-- Settings > Plenty Connect > Paste a join link: changed something on the page
-- Settings > Other ways to sync: opened a new screen
-- Settings > Other ways to sync > Sync with another device, Off: opened a new screen
-- Settings > Your data: opened a new screen
-- Settings > Your data > Choose what to export: changed something on the page
-- Settings > Music sources: opened a new screen
-- Settings > Music sources > On this phone, 0 songs: changed something on the page
-- Settings > Music sources > Add a source: opened a new screen
-- Settings > Music sources > Merge duplicates: changed something on the page
-- Settings > Music sources > Refresh every source now: changed something on the page
-- Settings > Listen: opened a new screen
-- Settings > Listen > More: changed something on the page
-- Settings > Listen > Tap to listen: changed something on the page
-- Settings > Add a music source: opened a new screen
-- Settings > Add a music source > Jellyfin: **nothing happened**
-- Settings > Add a music source > Emby: changed something on the page
-- Settings > Add a music source > Navidrome / Subsonic: changed something on the page
-- Settings > Add a music source > WebDAV folder: changed something on the page
-- Settings > Add a music source > Network folder (SMB): changed something on the page
-- Settings > Add a music source > Save: changed something on the page
-- Settings > Add a music source > On this phone: changed something on the page
-- Settings > Use the songs on this phone: changed something on the page
-- Settings > Home: changed something on the page
-- Settings > Search: changed something on the page
-- Settings > Library: opened a new screen
-- Settings > Library > Sort: changed something on the page
-- Settings > Library > Listen: opened a new screen
-- Settings > Library > More: changed something on the page
-- Settings > Library > Settings: opened a new screen
-- Settings > Library > Playlists: **nothing happened**
-- Settings > Library > Downloads: changed something on the page
-- Settings > Library > Albums: changed something on the page
-- Settings > Library > Artists: changed something on the page
-- Settings > Library > Songs: changed something on the page
-- Settings > Library > Genres: changed something on the page
-- Settings > Library > Home: opened a new screen
-
-## dark (true black)
-
-- Settings > Plenty Connect: opened a new screen
-- Settings > Other ways to sync: opened a new screen
-- Settings > Your data: opened a new screen
-- Settings > Music sources: opened a new screen
-- Settings > Listen: opened a new screen
-- Settings > Add a music source: opened a new screen
-- Settings > Use the songs on this phone: changed something on the page
-- Settings > Home: changed something on the page
-- Settings > Search: changed something on the page
-- Settings > Library: opened a new screen
-- Settings > Discover: opened a new screen
-
-## The icon on the home screen
-
-56 problems
+walk: sideways: Settings › Backups › Cancel
+walk: sideways: Settings › Backups › Back up now, Never
+walk: sideways: Settings › Recycle bin
+walk: sideways: Settings › Music sources
+walk: sideways: Settings › Music sources › On this phone, 0 songs
+walk: sideways: Settings › Music sources › Refresh now
+walk: sideways: Settings › Music sources › Add a source
+walk: sideways: Settings › Music sources › Add a source › Jellyfin
+walk: sideways: Settings › Music sources › Add a source › Emby
+walk: sideways: Settings › Music sources › Add a source › Navidrome / Subsonic
+walk: sideways: Settings › Music sources › Add a source › WebDAV folder
+walk: sideways: Settings › Music sources › Add a source › Save
+walk: sideways: Settings › Music sources › Add a source › On this phone
+walk: sideways: Settings › Music sources › Add a source › Network folder (SMB)
+walk: sideways: Settings › Music sources › Merge duplicates
+walk: sideways: Settings › Music sources › Refresh every source now
+walk: sideways: Settings › Home and Library
+walk: sideways: Settings › Streaming and downloads
+walk: sideways: Settings › Streaming and downloads › Offline mode
+walk: sideways: Settings › Streaming and downloads › On Wi-Fi, Original
+walk: sideways: Settings › Streaming and downloads › On mobile data, 192 kbps
+walk: sideways: Settings › Streaming and downloads › Downloads, Original
+walk: sideways: Settings › Streaming and downloads › Download only on Wi-Fi
+walk: sideways: Settings › Streaming and downloads › Smart downloads
+walk: sideways: Settings › Streaming and downloads › Space used, 0 MB · 0 songs
+walk: sideways: Settings › Sound
+walk: sideways: Settings › Sound › Equaliser
+walk: sideways: Settings › Sound › This phone, Flat
+walk: sideways: Settings › Sound › Custom (This phone)
+walk: sideways: Settings › Sound › Crossfade, Off
+walk: sideways: Settings › Sound › Volume levelling, By album
+walk: sideways: Settings › Sound › Play when headphones connect
+walk: sideways: Settings › Sound › Keep the screen on with lyrics
+walk: sideways: Settings › Speakers and Music Assistant
+walk: sideways: Settings › Speakers and Music Assistant › Play on a speaker
+walk: sideways: Settings › Speakers and Music Assistant › Use your household's
+walk: sideways: Settings › Speakers and Music Assistant › Address
+walk: sideways: Settings › Speakers and Music Assistant › Token, Not set
+walk: sideways: Settings › In the car
+walk: sideways: Settings › In the car › Open by itself in the car
+walk: sideways: Settings › In the car › Open car mode now
+walk: sideways: Settings › In the car › Open car mode now › Exit
+walk: sideways: Settings › In the car › Open car mode now › Play
+walk: sideways: Settings › In the car › Open car mode now › Shuffle: off
+walk: sideways: Settings › In the car › Open car mode now › Shuffle: on
+walk: sideways: Settings › In the car › Open car mode now › Previous
+walk: sideways: Settings › In the car › Open car mode now › Next
+walk: sideways: Settings › In the car › Open car mode now › Repeat: off
+walk: sideways: Settings › In the car › Open car mode now › Repeat: all
+walk: sideways: Settings › In the car › Open car mode now › Repeat: this song
+walk: sideways: Settings › In the car › Open car mode now › Liked songs
+walk: sideways: Settings › In the car › Open car mode now › Liked mix
+walk: sideways: Settings › Listen
+walk: sideways: Settings › Listen › Apple Music
+walk: sideways: Settings › Listen › Spotify
+walk: sideways: Settings › Listen › YouTube Music
+walk: sideways: Settings › Listen › Qobuz
+walk: sideways: Settings › Listen › Tidal
+walk: sideways: Settings › Listen › Deezer
+walk: sideways: Settings › Listen › Amazon Music
+walk: sideways: Settings › Listen › SoundCloud
+walk: sideways: Settings › Listen › Bandcamp
+walk: sideways: Settings › Listen › Song finder, Shazam
+walk: sideways: Settings › Listen › Odesli key, Not set
+walk: sideways: Settings › Listen › Keep a list of finds
+walk: sideways: Settings › Listen › Save with no internet
+walk: sideways: Settings › Requests
+walk: sideways: Settings › Requests › Offer requests
+walk: sideways: Settings › Notifications
+walk: sideways: Settings › Permissions
+walk: sideways: Settings › Permissions › Microphone, Not allowed. Listen hears the song playing near you, only while the Listen screen is listening. Nothing is recorded.
+walk: sideways: Settings › Permissions › Music and audio, Not allowed. Plays the songs stored on this phone, alongside the music on your servers.
+walk: sideways: Settings › Permissions › Nearby devices, Not allowed. Knows when your car's Bluetooth connects (for car mode), and which speaker or headphones are playing (each keeps its own sound).
+walk: sideways: Settings › Permissions › Notifications, Not allowed. Shows what's playing, with play, pause and skip, on the lock screen and in the notification shade.
+walk: sideways: Settings › Permissions › App permissions
+walk: sideways: Settings › Make it yours
+walk: sideways: Settings › Accessibility
+walk: sideways: Settings › Accessibility › Text size, Normal
+walk: sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: sideways: Settings › Accessibility › Bold text
+walk: sideways: Settings › Accessibility › High contrast
+walk: sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: sideways: Settings › Accessibility › Easier reading spacing
+walk: sideways: Settings › Accessibility › Show ticks on switches
+walk: sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: sideways: Settings › Accessibility › Bigger buttons
+walk: sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: sideways: Settings › Accessibility › No swiping
+walk: sideways: Settings › Accessibility › Less motion
+walk: sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: sideways: Settings › Accessibility › Messages stay longer
+walk: sideways: Settings › Accessibility › Phone's accessibility settings
+walk: sideways: Settings › Language and region
+walk: sideways: Settings › Language and region › Language, English
+walk: sideways: Settings › Language and region › Region, As the phone: Australia
+walk: sideways: Settings › Language and region › Format
+walk: sideways: Settings › Language and region › Format › Units, Region default: Metric
+walk: sideways: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: sideways: Settings › Language and region › Format › Currency, Region default: AUD
+walk: sideways: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: sideways: Settings › Language and region › Format › Date format, Region default: 19/12/2026
+walk: sideways: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: sideways: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: sideways: Settings › Format
+walk: sideways: Settings › Privacy and security
+walk: sideways: Settings › Privacy and security › App lock, Off
+walk: sideways: Settings › Pattern
+walk: sideways: Settings › PIN
+walk: sideways: Settings › Fingerprint
+walk: sideways: Settings › 1
+walk: sideways: Settings › 2
+walk: sideways: Settings › 3
+walk: sideways: Settings › 4
+walk: sideways: Settings › 5
+walk: sideways: Settings › 6
+walk: sideways: Settings › 7
+walk: sideways: Settings › 8
+walk: sideways: Settings › 9
+114 screenshots, 0 problems: out/report.md
 ```
