@@ -1,585 +1,378 @@
-# Screen check: org.plentysoftware.music.debug
+# Screens check: org.plentysoftware.music.debug
 
 ## Problems
 
-- The screenshot for **light: first open 1** came out empty
-- The screenshot for **light: main screen** came out empty
-- The screenshot for **light: tab Home** came out empty
-- The screenshot for **light: tab Search** came out empty
-- The screenshot for **light: tab Library** came out empty
-- The screenshot for **light: tab Library: Liked songs** came out empty
-- The screenshot for **light: tab Library: Liked songs > More (changed)** came out empty
-- The screenshot for **light: tab Discover** came out empty
-- The screenshot for **light: top bar Listen** came out empty
-- The screenshot for **light: top bar Your listening story** came out empty
-- The screenshot for **light: top bar New releases** came out empty
-- The screenshot for **light: settings** came out empty
-- The screenshot for **Settings > Plenty Connect** came out empty
-- The screenshot for **Settings > Plenty Connect > Paste a join link (changed)** came out empty
-- The screenshot for **Settings > Other ways to sync** came out empty
-- The screenshot for **Settings > Other ways to sync > Sync with another device, Off** came out empty
-- The screenshot for **Settings > Your data** came out empty
-- The screenshot for **Settings > Your data > Choose what to export (changed)** came out empty
-- The screenshot for **Settings > Your data > Choose what to import (changed)** came out empty
-- The screenshot for **Settings > Your data > What's stored (changed)** came out empty
-- The screenshot for **Settings > Backups** came out empty
-- The screenshot for **Settings > Backups > How often, Off (changed)** came out empty
-- The screenshot for **Settings > Backups > Keep, The newest 7 (changed)** came out empty
-- The screenshot for **Settings > Backups > Password for backups (changed)** came out empty
-- Nothing happened after tapping **Settings > Backups > Back up now, Never**
-- The screenshot for **Settings > Recycle bin** came out empty
-- The screenshot for **Settings > Recycle bin > Use the recycle bin (changed)** came out empty
-- The screenshot for **Settings > Music sources** came out empty
-- The screenshot for **Settings > Music sources > On this phone, 0 songs (changed)** came out empty
-- The screenshot for **Settings > Music sources > Add a source** came out empty
-- The screenshot for **Settings > Music sources > Merge duplicates (changed)** came out empty
-- The screenshot for **Settings > Music sources > Refresh every source now (changed)** came out empty
-- The screenshot for **Settings > Home and Library** came out empty
-- The screenshot for **Settings > Home and Library > Opens on, Home (changed)** came out empty
-- The screenshot for **Settings > Home and Library > Pinned. Albums, artists and playlists you pinned (changed)** came out empty
-- The screenshot for **Settings > Home and Library > Pinned (changed)** came out empty
-- The screenshot for **Settings > Home and Library > Jump back in. Liked songs and albums you played lately (changed)** came out empty
-- The screenshot for **Settings > Home and Library > Jump back in (changed)** came out empty
-- The screenshot for **Settings > Home and Library > Mixes for you. Shuffled mixes made from your own library (changed)** came out empty
-- The screenshot for **Settings > Home and Library > Mixes for you (changed)** came out empty
-- The screenshot for **Settings > Home and Library > Recently added. New albums in your library (changed)** came out empty
-- The screenshot for **Settings > Home and Library > Recently added (changed)** came out empty
-- The screenshot for **Settings > Home and Library > Recently played. The songs you played last (changed)** came out empty
-- The screenshot for **Settings > Home and Library > Recently played (changed)** came out empty
-- The screenshot for **Settings > Home and Library > Carry on. Pick up where you left off on another phone or tablet (changed)** came out empty
-- The screenshot for **Settings > Home and Library > Carry on (changed)** came out empty
-- The screenshot for **Settings > Streaming and downloads** came out empty
-- The screenshot for **Settings > Streaming and downloads > Offline mode (changed)** came out empty
-- The screenshot for **Settings > Streaming and downloads > On Wi-Fi, Original** came out empty
-- The screenshot for **Settings > Streaming and downloads > On mobile data, 192 kbps** came out empty
-- The screenshot for **Settings > Streaming and downloads > Downloads, Original** came out empty
-- The screenshot for **Settings > Streaming and downloads > Download only on Wi-Fi (changed)** came out empty
-- The screenshot for **Settings > Streaming and downloads > Smart downloads (changed)** came out empty
-- The screenshot for **Settings > Streaming and downloads > Space used, 0 MB · 0 songs (changed)** came out empty
-- The screenshot for **Settings > Sound** came out empty
-- The screenshot for **Settings > Sound > Equaliser (changed)** came out empty
-- The screenshot for **Settings > Sound > This phone, Flat** came out empty
-- The screenshot for **Settings > Sound > Crossfade, Off** came out empty
-- The screenshot for **Settings > Sound > Volume levelling, By album (changed)** came out empty
-- The screenshot for **Settings > Sound > Play when headphones connect (changed)** came out empty
-- The screenshot for **Settings > Sound > Keep the screen on with lyrics (changed)** came out empty
-- The screenshot for **Settings > Speakers and Music Assistant** came out empty
-- The screenshot for **Settings > Speakers and Music Assistant > Play on a speaker (changed)** came out empty
-- The screenshot for **Settings > Speakers and Music Assistant > Use your household's (changed)** came out empty
-- The screenshot for **Settings > Speakers and Music Assistant > Address (changed)** came out empty
-- The screenshot for **Settings > Speakers and Music Assistant > Token, Not set (changed)** came out empty
-- The screenshot for **Settings > Listen (changed)** came out empty
-- The screenshot for **Settings > Make it yours** came out empty
-- The screenshot for **Settings > Make it yours > Add Listen to quick settings (changed)** came out empty
-- The screenshot for **Settings > Make it yours > Widget style, Match the app (changed)** came out empty
-- The screenshot for **Settings > Make it yours > Theme, True black (changed)** came out empty
-- The screenshot for **Settings > Make it yours > App colour (changed)** came out empty
-- The screenshot for **Settings > About** came out empty
-- Nothing happened after tapping **Settings > About > App version, 0.21.0**
-- The screenshot for **Settings > About > Core version, 0.23.0 (changed)** came out empty
-- The screenshot for **dark (true black): first open 1** came out empty
-- The screenshot for **dark (true black): main screen** came out empty
-- The screenshot for **dark (true black): tab Home** came out empty
-- The screenshot for **dark (true black): tab Search** came out empty
-- The screenshot for **dark (true black): tab Library** came out empty
-- The screenshot for **dark (true black): tab Library: Liked songs** came out empty
-- The screenshot for **dark (true black): tab Library: Liked songs > More (changed)** came out empty
-- The screenshot for **dark (true black): tab Discover** came out empty
-- The screenshot for **dark (true black): top bar Listen** came out empty
-- The screenshot for **dark (true black): top bar Your listening story** came out empty
-- The screenshot for **dark (true black): top bar New releases** came out empty
-- The screenshot for **dark (true black): settings** came out empty
-- The screenshot for **Settings > Plenty Connect** came out empty
-- The screenshot for **Settings > Other ways to sync** came out empty
-- The screenshot for **Settings > Your data** came out empty
-- The screenshot for **Settings > Backups** came out empty
-- The screenshot for **Settings > Recycle bin** came out empty
-- The screenshot for **Settings > Music sources** came out empty
-- The screenshot for **Settings > Home and Library** came out empty
-- The screenshot for **Settings > Streaming and downloads** came out empty
-- The screenshot for **Settings > Sound** came out empty
-- The screenshot for **Settings > Speakers and Music Assistant** came out empty
-- The screenshot for **Settings > Listen (changed)** came out empty
-- The screenshot for **Settings > Make it yours** came out empty
-Screen: normal, 1080x2400, text 1x
-
-
-## light
-
-
-![light: first open 1](shots/001-light-first-open-1.png)  
-light: first open 1
-
-![light: main screen](shots/002-light-main-screen.png)  
-light: main screen
-
-![light: tab Home](shots/003-light-tab-home.png)  
-light: tab Home
-
-![light: tab Search](shots/004-light-tab-search.png)  
-light: tab Search
-
-![light: tab Library](shots/005-light-tab-library.png)  
-light: tab Library
-
-![light: tab Library: Liked songs](shots/006-light-tab-library-liked-songs.png)  
-light: tab Library: Liked songs
-
-- light: tab Library: opened Liked songs
-
-![light: tab Library: Liked songs > More (changed)](shots/007-light-tab-library-liked-songs-more-changed.png)  
-light: tab Library: Liked songs > More (changed)
-
-![light: tab Discover](shots/008-light-tab-discover.png)  
-light: tab Discover
-
-![light: top bar Listen](shots/009-light-top-bar-listen.png)  
-light: top bar Listen
-
-![light: top bar Your listening story](shots/010-light-top-bar-your-listening-story.png)  
-light: top bar Your listening story
-
-![light: top bar New releases](shots/011-light-top-bar-new-releases.png)  
-light: top bar New releases
-
-![light: settings](shots/012-light-settings.png)  
-light: settings
-
-![Settings > Plenty Connect](shots/013-settings-plenty-connect.png)  
-Settings > Plenty Connect
-
-- Settings > Plenty Connect: opened a new screen
-
-![Settings > Plenty Connect > Scan the QR code](shots/014-settings-plenty-connect-scan-the-qr-code.png)  
-Settings > Plenty Connect > Scan the QR code
-
-- Settings > Plenty Connect > Scan the QR code: opened a dialog
-
-- Settings > Plenty Connect > Paste a join link: changed something on the page
-
-![Settings > Plenty Connect > Paste a join link (changed)](shots/015-settings-plenty-connect-paste-a-join-link-changed.png)  
-Settings > Plenty Connect > Paste a join link (changed)
-
-![Settings > Other ways to sync](shots/016-settings-other-ways-to-sync.png)  
-Settings > Other ways to sync
-
-- Settings > Other ways to sync: opened a new screen
-
-![Settings > Other ways to sync > Sync with another device, Off](shots/017-settings-other-ways-to-sync-sync-with-another-device-off.png)  
-Settings > Other ways to sync > Sync with another device, Off
-
-- Settings > Other ways to sync > Sync with another device, Off: opened a new screen
-
-![Settings > Your data](shots/018-settings-your-data.png)  
-Settings > Your data
-
-- Settings > Your data: opened a new screen
-
-- Settings > Your data > Choose what to export: changed something on the page
-
-![Settings > Your data > Choose what to export (changed)](shots/019-settings-your-data-choose-what-to-export-changed.png)  
-Settings > Your data > Choose what to export (changed)
-
-- Settings > Your data > Choose what to import: changed something on the page
-
-![Settings > Your data > Choose what to import (changed)](shots/020-settings-your-data-choose-what-to-import-changed.png)  
-Settings > Your data > Choose what to import (changed)
-
-- Settings > Your data > Transfer between devices: opened another app (com.google.android.documentsui)
-
-- Settings > Your data > What's stored: changed something on the page
-
-![Settings > Your data > What's stored (changed)](shots/021-settings-your-data-what-s-stored-changed.png)  
-Settings > Your data > What's stored (changed)
-
-![Settings > Backups](shots/022-settings-backups.png)  
-Settings > Backups
-
-- Settings > Backups: opened a new screen
-
-- Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
-
-- Settings > Backups > How often, Off: changed something on the page
-
-![Settings > Backups > How often, Off (changed)](shots/023-settings-backups-how-often-off-changed.png)  
-Settings > Backups > How often, Off (changed)
-
-- Settings > Backups > Keep, The newest 7: changed something on the page
-
-![Settings > Backups > Keep, The newest 7 (changed)](shots/024-settings-backups-keep-the-newest-7-changed.png)  
-Settings > Backups > Keep, The newest 7 (changed)
-
-- Settings > Backups > Password for backups: changed something on the page
-
-![Settings > Backups > Password for backups (changed)](shots/025-settings-backups-password-for-backups-changed.png)  
-Settings > Backups > Password for backups (changed)
-
-- Settings > Backups > Back up now, Never: **nothing happened**
-
-![Settings > Recycle bin](shots/026-settings-recycle-bin.png)  
-Settings > Recycle bin
-
-- Settings > Recycle bin: opened a new screen
-
-- Settings > Recycle bin > Use the recycle bin: changed something on the page
-
-![Settings > Recycle bin > Use the recycle bin (changed)](shots/027-settings-recycle-bin-use-the-recycle-bin-changed.png)  
-Settings > Recycle bin > Use the recycle bin (changed)
-
-![Settings > Music sources](shots/028-settings-music-sources.png)  
-Settings > Music sources
-
-- Settings > Music sources: opened a new screen
-
-- Settings > Music sources > On this phone, 0 songs: changed something on the page
-
-![Settings > Music sources > On this phone, 0 songs (changed)](shots/029-settings-music-sources-on-this-phone-0-songs-changed.png)  
-Settings > Music sources > On this phone, 0 songs (changed)
-
-![Settings > Music sources > Add a source](shots/030-settings-music-sources-add-a-source.png)  
-Settings > Music sources > Add a source
-
-- Settings > Music sources > Add a source: opened a new screen
-
-- Settings > Music sources > Merge duplicates: changed something on the page
-
-![Settings > Music sources > Merge duplicates (changed)](shots/031-settings-music-sources-merge-duplicates-changed.png)  
-Settings > Music sources > Merge duplicates (changed)
-
-- Settings > Music sources > Refresh every source now: changed something on the page
-
-![Settings > Music sources > Refresh every source now (changed)](shots/032-settings-music-sources-refresh-every-source-now-changed.png)  
-Settings > Music sources > Refresh every source now (changed)
-
-![Settings > Home and Library](shots/033-settings-home-and-library.png)  
-Settings > Home and Library
-
-- Settings > Home and Library: opened a new screen
-
-- Settings > Home and Library > Opens on, Home: changed something on the page
-
-![Settings > Home and Library > Opens on, Home (changed)](shots/034-settings-home-and-library-opens-on-home-changed.png)  
-Settings > Home and Library > Opens on, Home (changed)
-
-- Settings > Home and Library > Pinned. Albums, artists and playlists you pinned: changed something on the page
-
-![Settings > Home and Library > Pinned. Albums, artists and playlists you pinned (changed)](shots/035-settings-home-and-library-pinned-albums-artists-and-playlist.png)  
-Settings > Home and Library > Pinned. Albums, artists and playlists you pinned (changed)
-
-- Settings > Home and Library > Pinned: changed something on the page
-
-![Settings > Home and Library > Pinned (changed)](shots/036-settings-home-and-library-pinned-changed.png)  
-Settings > Home and Library > Pinned (changed)
-
-- Settings > Home and Library > Jump back in. Liked songs and albums you played lately: changed something on the page
-
-![Settings > Home and Library > Jump back in. Liked songs and albums you played lately (changed)](shots/037-settings-home-and-library-jump-back-in-liked-songs-and-album.png)  
-Settings > Home and Library > Jump back in. Liked songs and albums you played lately (changed)
-
-- Settings > Home and Library > Jump back in: changed something on the page
-
-![Settings > Home and Library > Jump back in (changed)](shots/038-settings-home-and-library-jump-back-in-changed.png)  
-Settings > Home and Library > Jump back in (changed)
-
-- Settings > Home and Library > Mixes for you. Shuffled mixes made from your own library: changed something on the page
-
-![Settings > Home and Library > Mixes for you. Shuffled mixes made from your own library (changed)](shots/039-settings-home-and-library-mixes-for-you-shuffled-mixes-made-.png)  
-Settings > Home and Library > Mixes for you. Shuffled mixes made from your own library (changed)
-
-- Settings > Home and Library > Mixes for you: changed something on the page
-
-![Settings > Home and Library > Mixes for you (changed)](shots/040-settings-home-and-library-mixes-for-you-changed.png)  
-Settings > Home and Library > Mixes for you (changed)
-
-- Settings > Home and Library > Recently added. New albums in your library: changed something on the page
-
-![Settings > Home and Library > Recently added. New albums in your library (changed)](shots/041-settings-home-and-library-recently-added-new-albums-in-your-.png)  
-Settings > Home and Library > Recently added. New albums in your library (changed)
-
-- Settings > Home and Library > Recently added: changed something on the page
-
-![Settings > Home and Library > Recently added (changed)](shots/042-settings-home-and-library-recently-added-changed.png)  
-Settings > Home and Library > Recently added (changed)
-
-- Settings > Home and Library > Recently played. The songs you played last: changed something on the page
-
-![Settings > Home and Library > Recently played. The songs you played last (changed)](shots/043-settings-home-and-library-recently-played-the-songs-you-play.png)  
-Settings > Home and Library > Recently played. The songs you played last (changed)
-
-- Settings > Home and Library > Recently played: changed something on the page
-
-![Settings > Home and Library > Recently played (changed)](shots/044-settings-home-and-library-recently-played-changed.png)  
-Settings > Home and Library > Recently played (changed)
-
-- Settings > Home and Library > Carry on. Pick up where you left off on another phone or tablet: changed something on the page
-
-![Settings > Home and Library > Carry on. Pick up where you left off on another phone or tablet (changed)](shots/045-settings-home-and-library-carry-on-pick-up-where-you-left-of.png)  
-Settings > Home and Library > Carry on. Pick up where you left off on another phone or tablet (changed)
-
-- Settings > Home and Library > Carry on: changed something on the page
-
-![Settings > Home and Library > Carry on (changed)](shots/046-settings-home-and-library-carry-on-changed.png)  
-Settings > Home and Library > Carry on (changed)
-
-![Settings > Streaming and downloads](shots/047-settings-streaming-and-downloads.png)  
-Settings > Streaming and downloads
-
-- Settings > Streaming and downloads: opened a new screen
-
-- Settings > Streaming and downloads > Offline mode: changed something on the page
-
-![Settings > Streaming and downloads > Offline mode (changed)](shots/048-settings-streaming-and-downloads-offline-mode-changed.png)  
-Settings > Streaming and downloads > Offline mode (changed)
-
-![Settings > Streaming and downloads > On Wi-Fi, Original](shots/049-settings-streaming-and-downloads-on-wi-fi-original.png)  
-Settings > Streaming and downloads > On Wi-Fi, Original
-
-- Settings > Streaming and downloads > On Wi-Fi, Original: opened a new screen
-
-![Settings > Streaming and downloads > On mobile data, 192 kbps](shots/050-settings-streaming-and-downloads-on-mobile-data-192-kbps.png)  
-Settings > Streaming and downloads > On mobile data, 192 kbps
-
-- Settings > Streaming and downloads > On mobile data, 192 kbps: opened a new screen
-
-![Settings > Streaming and downloads > Downloads, Original](shots/051-settings-streaming-and-downloads-downloads-original.png)  
-Settings > Streaming and downloads > Downloads, Original
-
-- Settings > Streaming and downloads > Downloads, Original: opened a new screen
-
-- Settings > Streaming and downloads > Download only on Wi-Fi: changed something on the page
-
-![Settings > Streaming and downloads > Download only on Wi-Fi (changed)](shots/052-settings-streaming-and-downloads-download-only-on-wi-fi-chan.png)  
-Settings > Streaming and downloads > Download only on Wi-Fi (changed)
-
-- Settings > Streaming and downloads > Smart downloads: changed something on the page
-
-![Settings > Streaming and downloads > Smart downloads (changed)](shots/053-settings-streaming-and-downloads-smart-downloads-changed.png)  
-Settings > Streaming and downloads > Smart downloads (changed)
-
-- Settings > Streaming and downloads > Space used, 0 MB · 0 songs: changed something on the page
-
-![Settings > Streaming and downloads > Space used, 0 MB · 0 songs (changed)](shots/054-settings-streaming-and-downloads-space-used-0-mb-0-songs-cha.png)  
-Settings > Streaming and downloads > Space used, 0 MB · 0 songs (changed)
-
-![Settings > Sound](shots/055-settings-sound.png)  
-Settings > Sound
-
-- Settings > Sound: opened a new screen
-
-- Settings > Sound > Equaliser: changed something on the page
-
-![Settings > Sound > Equaliser (changed)](shots/056-settings-sound-equaliser-changed.png)  
-Settings > Sound > Equaliser (changed)
-
-![Settings > Sound > This phone, Flat](shots/057-settings-sound-this-phone-flat.png)  
-Settings > Sound > This phone, Flat
-
-- Settings > Sound > This phone, Flat: opened a new screen
-
-![Settings > Sound > Crossfade, Off](shots/058-settings-sound-crossfade-off.png)  
-Settings > Sound > Crossfade, Off
-
-- Settings > Sound > Crossfade, Off: opened a new screen
-
-- Settings > Sound > Volume levelling, By album: changed something on the page
-
-![Settings > Sound > Volume levelling, By album (changed)](shots/059-settings-sound-volume-levelling-by-album-changed.png)  
-Settings > Sound > Volume levelling, By album (changed)
-
-- Settings > Sound > Play when headphones connect: changed something on the page
-
-![Settings > Sound > Play when headphones connect (changed)](shots/060-settings-sound-play-when-headphones-connect-changed.png)  
-Settings > Sound > Play when headphones connect (changed)
-
-- Settings > Sound > Keep the screen on with lyrics: changed something on the page
-
-![Settings > Sound > Keep the screen on with lyrics (changed)](shots/061-settings-sound-keep-the-screen-on-with-lyrics-changed.png)  
-Settings > Sound > Keep the screen on with lyrics (changed)
-
-![Settings > Speakers and Music Assistant](shots/062-settings-speakers-and-music-assistant.png)  
-Settings > Speakers and Music Assistant
-
-- Settings > Speakers and Music Assistant: opened a new screen
-
-- Settings > Speakers and Music Assistant > Play on a speaker: changed something on the page
-
-![Settings > Speakers and Music Assistant > Play on a speaker (changed)](shots/063-settings-speakers-and-music-assistant-play-on-a-speaker-chan.png)  
-Settings > Speakers and Music Assistant > Play on a speaker (changed)
-
-- Settings > Speakers and Music Assistant > Use your household's: changed something on the page
-
-![Settings > Speakers and Music Assistant > Use your household's (changed)](shots/064-settings-speakers-and-music-assistant-use-your-household-s-c.png)  
-Settings > Speakers and Music Assistant > Use your household's (changed)
-
-- Settings > Speakers and Music Assistant > Address: changed something on the page
-
-![Settings > Speakers and Music Assistant > Address (changed)](shots/065-settings-speakers-and-music-assistant-address-changed.png)  
-Settings > Speakers and Music Assistant > Address (changed)
-
-- Settings > Speakers and Music Assistant > Token, Not set: changed something on the page
-
-![Settings > Speakers and Music Assistant > Token, Not set (changed)](shots/066-settings-speakers-and-music-assistant-token-not-set-changed.png)  
-Settings > Speakers and Music Assistant > Token, Not set (changed)
-
-- Settings > Listen: changed something on the page
-
-![Settings > Listen (changed)](shots/067-settings-listen-changed.png)  
-Settings > Listen (changed)
-
-![Settings > Make it yours](shots/068-settings-make-it-yours.png)  
-Settings > Make it yours
-
-- Settings > Make it yours: opened a new screen
-
-- Settings > Make it yours > Add the Now playing widget: opened another app (com.google.android.apps.nexuslauncher)
-
-- Settings > Make it yours > Add the Listen widget: opened another app (com.google.android.apps.nexuslauncher)
-
-- Settings > Make it yours > Add Listen to quick settings: changed something on the page
-
-![Settings > Make it yours > Add Listen to quick settings (changed)](shots/069-settings-make-it-yours-add-listen-to-quick-settings-changed.png)  
-Settings > Make it yours > Add Listen to quick settings (changed)
-
-- Settings > Make it yours > Widget style, Match the app: changed something on the page
-
-![Settings > Make it yours > Widget style, Match the app (changed)](shots/070-settings-make-it-yours-widget-style-match-the-app-changed.png)  
-Settings > Make it yours > Widget style, Match the app (changed)
-
-- Settings > Make it yours > Theme, True black: changed something on the page
-
-![Settings > Make it yours > Theme, True black (changed)](shots/071-settings-make-it-yours-theme-true-black-changed.png)  
-Settings > Make it yours > Theme, True black (changed)
-
-- Settings > Make it yours > App colour: changed something on the page
-
-![Settings > Make it yours > App colour (changed)](shots/072-settings-make-it-yours-app-colour-changed.png)  
-Settings > Make it yours > App colour (changed)
-
-- Settings > Help: opened another app (com.android.chrome)
-
-![Settings > About](shots/073-settings-about.png)  
-Settings > About
-
-- Settings > About: opened a new screen
-
-- Settings > About > App version, 0.21.0: **nothing happened**
-
-- Settings > About > Core version, 0.23.0: changed something on the page
-
-![Settings > About > Core version, 0.23.0 (changed)](shots/074-settings-about-core-version-0-23-0-changed.png)  
-Settings > About > Core version, 0.23.0 (changed)
-
-- Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
-
-- Settings > About > Privacy: opened another app (com.android.chrome)
-
-- Settings > About > What's new: opened another app (com.android.chrome)
-
-
-## dark (true black)
-
-
-![dark (true black): first open 1](shots/075-dark-true-black-first-open-1.png)  
-dark (true black): first open 1
-
-![dark (true black): main screen](shots/076-dark-true-black-main-screen.png)  
-dark (true black): main screen
-
-![dark (true black): tab Home](shots/077-dark-true-black-tab-home.png)  
-dark (true black): tab Home
-
-![dark (true black): tab Search](shots/078-dark-true-black-tab-search.png)  
-dark (true black): tab Search
-
-![dark (true black): tab Library](shots/079-dark-true-black-tab-library.png)  
-dark (true black): tab Library
-
-![dark (true black): tab Library: Liked songs](shots/080-dark-true-black-tab-library-liked-songs.png)  
-dark (true black): tab Library: Liked songs
-
-- dark (true black): tab Library: opened Liked songs
-
-![dark (true black): tab Library: Liked songs > More (changed)](shots/081-dark-true-black-tab-library-liked-songs-more-changed.png)  
-dark (true black): tab Library: Liked songs > More (changed)
-
-![dark (true black): tab Discover](shots/082-dark-true-black-tab-discover.png)  
-dark (true black): tab Discover
-
-![dark (true black): top bar Listen](shots/083-dark-true-black-top-bar-listen.png)  
-dark (true black): top bar Listen
-
-![dark (true black): top bar Your listening story](shots/084-dark-true-black-top-bar-your-listening-story.png)  
-dark (true black): top bar Your listening story
-
-![dark (true black): top bar New releases](shots/085-dark-true-black-top-bar-new-releases.png)  
-dark (true black): top bar New releases
-
-![dark (true black): settings](shots/086-dark-true-black-settings.png)  
-dark (true black): settings
-
-![Settings > Plenty Connect](shots/087-settings-plenty-connect.png)  
-Settings > Plenty Connect
-
-- Settings > Plenty Connect: opened a new screen
-
-![Settings > Other ways to sync](shots/088-settings-other-ways-to-sync.png)  
-Settings > Other ways to sync
-
-- Settings > Other ways to sync: opened a new screen
-
-![Settings > Your data](shots/089-settings-your-data.png)  
-Settings > Your data
-
-- Settings > Your data: opened a new screen
-
-![Settings > Backups](shots/090-settings-backups.png)  
-Settings > Backups
-
-- Settings > Backups: opened a new screen
-
-![Settings > Recycle bin](shots/091-settings-recycle-bin.png)  
-Settings > Recycle bin
-
-- Settings > Recycle bin: opened a new screen
-
-![Settings > Music sources](shots/092-settings-music-sources.png)  
-Settings > Music sources
-
-- Settings > Music sources: opened a new screen
-
-![Settings > Home and Library](shots/093-settings-home-and-library.png)  
-Settings > Home and Library
-
-- Settings > Home and Library: opened a new screen
-
-![Settings > Streaming and downloads](shots/094-settings-streaming-and-downloads.png)  
-Settings > Streaming and downloads
-
-- Settings > Streaming and downloads: opened a new screen
-
-![Settings > Sound](shots/095-settings-sound.png)  
-Settings > Sound
-
-- Settings > Sound: opened a new screen
-
-![Settings > Speakers and Music Assistant](shots/096-settings-speakers-and-music-assistant.png)  
-Settings > Speakers and Music Assistant
-
-- Settings > Speakers and Music Assistant: opened a new screen
-
-- Settings > Listen: changed something on the page
-
-![Settings > Listen (changed)](shots/097-settings-listen-changed.png)  
-Settings > Listen (changed)
-
-![Settings > Make it yours](shots/098-settings-make-it-yours.png)  
-Settings > Make it yours
-
-- Settings > Make it yours: opened a new screen
-
-
-## The icon on the home screen
-
-
-![app drawer](shots/099-app-drawer.png)  
-app drawer
+None.
+
+The app's language: en-AU.
+Made-up content: tools/screens-before.sh (done).
+
+## normal
+
+- `001.png` normal: first open 1
+- `002.png` normal: first open 2
+- `003.png` normal: Join Plenty Connect
+- `004.png` normal: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `005.png` normal: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `006.png` normal: main screen
+- `007.png` normal: the Search tab
+  - Search tab: pictured
+- `008.png` normal: the Library tab
+  - Library tab: pictured
+- `009.png` normal: the Discover tab
+  - Discover tab: pictured
+- `010.png` normal: Settings
+- `011.png` normal: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+- `012.png` normal: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `013.png` normal: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `014.png` normal: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `015.png` normal: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `016.png` normal: Settings › Your data
+  - Your data: opened Your data
+- `017.png` normal: Settings › Your data › Choose what to export (over the page)
+  - Choose what to export: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+  - Choose what to import: opened another app or Android's own screen
+- `018.png` normal: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+- `019.png` normal: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `020.png` normal: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `021.png` normal: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
+- `022.png` normal: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `023.png` normal: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `024.png` normal: Settings › Backups › How often, Off (over the page)
+  - How often, Off: opened a dialog
+- `025.png` normal: Settings › Backups › Keep, The newest 7 (over the page)
+  - Keep, The newest 7: opened a dialog
+- `026.png` normal: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched on, then back
+- `027.png` normal: Settings › Backups › Cancel (over the page)
+  - Cancel: changed the page
+- `028.png` normal: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+- `029.png` normal: Settings › Backups › Back up now, A copy on Plenty Connect needs a backup password, so your server can't read it. Set one above. (over the page)
+  - Back up now, A copy on Plenty Connect needs a backup password, so your server can't read it. Set one above.: changed the page
+- `030.png` normal: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `031.png` normal: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `032.png` normal: Settings › Music sources
+  - Music sources: opened Music sources
+- `033.png` normal: Settings › Music sources › On this phone, 0 songs (over the page)
+  - On this phone, 0 songs: changed the page
+- `034.png` normal: Settings › Music sources › Refresh now (over the page)
+  - Refresh now: changed the page
+- `035.png` normal: Settings › Music sources › Add a source
+  - Add a source: opened Add a music source
+- `036.png` normal: Settings › Music sources › Add a source › Jellyfin (switched)
+  - Jellyfin: switched (no change shown), then back
+- `037.png` normal: Settings › Music sources › Add a source › Emby (switched)
+  - Emby: switched on, then back
+- `038.png` normal: Settings › Music sources › Add a source › Navidrome / Subsonic (switched)
+  - Navidrome / Subsonic: switched on, then back
+- `039.png` normal: Settings › Music sources › Add a source › WebDAV folder (switched)
+  - WebDAV folder: switched on, then back
+- `040.png` normal: Settings › Music sources › Add a source › On this phone (switched)
+  - On this phone: switched on, then back
+- `041.png` normal: Settings › Music sources › Add a source › Network folder (SMB) (switched)
+  - Network folder (SMB): switched on, then back
+  - Save: did nothing on screen
+- `042.png` normal: Settings › Music sources › Merge duplicates (switched)
+  - Merge duplicates: switched on, then back
+- `043.png` normal: Settings › Music sources › Refresh every source now (over the page)
+  - Refresh every source now: changed the page
+- `044.png` normal: Settings › Home and Library
+  - Home and Library: opened Home and Library
+- `045.png` normal: Settings › Home and Library › Opens on, Home (over the page)
+  - Opens on, Home: opened a dialog
+- `046.png` normal: Settings › Home and Library › Pinned. Albums, artists and playlists you pinned (switched)
+  - Pinned. Albums, artists and playlists you pinned: switched on, then back
+- `047.png` normal: Settings › Home and Library › Pinned (switched)
+  - Pinned: switched on, then back
+- `048.png` normal: Settings › Home and Library › Jump back in. Liked songs and albums you played lately (switched)
+  - Jump back in. Liked songs and albums you played lately: switched on, then back
+- `049.png` normal: Settings › Home and Library › Jump back in (switched)
+  - Jump back in: switched on, then back
+- `050.png` normal: Settings › Home and Library › Mixes for you. Shuffled mixes made from your own library (switched)
+  - Mixes for you. Shuffled mixes made from your own library: switched on, then back
+- `051.png` normal: Settings › Home and Library › Mixes for you (switched)
+  - Mixes for you: switched on, then back
+- `052.png` normal: Settings › Home and Library › Recently added. New albums in your library (switched)
+  - Recently added. New albums in your library: switched (no change shown), then back
+- `053.png` normal: Settings › Home and Library › Recently added (switched)
+  - Recently added: switched (no change shown), then back
+- `054.png` normal: Settings › Home and Library › Recently played. The songs you played last (switched)
+  - Recently played. The songs you played last: switched on, then back
+- `055.png` normal: Settings › Home and Library › Recently played (switched)
+  - Recently played: switched on, then back
+- `056.png` normal: Settings › Home and Library › Carry on. Pick up where you left off on another phone or tablet (switched)
+  - Carry on. Pick up where you left off on another phone or tablet: switched on, then back
+- `057.png` normal: Settings › Home and Library › Carry on (switched)
+  - Carry on: switched on, then back
+- `058.png` normal: Settings › Home and Library › Pinned and recently played at the top (switched)
+  - Pinned and recently played at the top: switched on, then back
+- `059.png` normal: Settings › Home and Library › Carry on between your devices. Needs Plenty Connect (switched)
+  - Carry on between your devices. Needs Plenty Connect: switched on, then back
+- `060.png` normal: Settings › Home and Library › Carry on between your devices (switched)
+  - Carry on between your devices: switched on, then back
+- `061.png` normal: Settings › Home and Library › Put Home back the way it was (over the page)
+  - Put Home back the way it was: changed the page
+- `062.png` normal: Settings › Streaming and downloads
+  - Streaming and downloads: opened Streaming and downloads
+- `063.png` normal: Settings › Streaming and downloads › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `064.png` normal: Settings › Streaming and downloads › On Wi-Fi, Original (over the page)
+  - On Wi-Fi, Original: opened a dialog
+- `065.png` normal: Settings › Streaming and downloads › On mobile data, 192 kbps (over the page)
+  - On mobile data, 192 kbps: opened a dialog
+- `066.png` normal: Settings › Streaming and downloads › Downloads, Original (over the page)
+  - Downloads, Original: opened a dialog
+- `067.png` normal: Settings › Streaming and downloads › Download only on Wi-Fi (switched)
+  - Download only on Wi-Fi: switched on, then back
+- `068.png` normal: Settings › Streaming and downloads › Smart downloads (switched)
+  - Smart downloads: switched on, then back
+  - Space used, 0 MB · 0 songs: did nothing on screen
+- `069.png` normal: Settings › Sound
+  - Sound: opened Sound
+- `070.png` normal: Settings › Sound › Equaliser (switched)
+  - Equaliser: switched on, then back
+- `071.png` normal: Settings › Sound › This phone, Flat (over the page)
+  - This phone, Flat: opened a dialog
+- `072.png` normal: Settings › Sound › Custom (This phone) (over the page)
+  - Custom (This phone): opened a dialog
+- `073.png` normal: Settings › Sound › Crossfade, Off (over the page)
+  - Crossfade, Off: opened a dialog
+- `074.png` normal: Settings › Sound › Volume levelling, By album (over the page)
+  - Volume levelling, By album: opened a dialog
+- `075.png` normal: Settings › Sound › Play when headphones connect (switched)
+  - Play when headphones connect: switched on, then back
+- `076.png` normal: Settings › Sound › Keep the screen on with lyrics (switched)
+  - Keep the screen on with lyrics: switched on, then back
+- `077.png` normal: Settings › Speakers and Music Assistant
+  - Speakers and Music Assistant: opened Speakers and Music Assistant
+  - Play on a speaker: did nothing on screen
+- `078.png` normal: Settings › Speakers and Music Assistant › Use your household's (switched)
+  - Use your household's: switched on, then back
+- `079.png` normal: Settings › Speakers and Music Assistant › Address (over the page)
+  - Address: opened a dialog
+- `080.png` normal: Settings › Speakers and Music Assistant › Token, Not set (over the page)
+  - Token, Not set: opened a dialog
+- `081.png` normal: Settings › In the car
+  - In the car: opened In the car
+- `082.png` normal: Settings › In the car › Open by itself in the car (switched)
+  - Open by itself in the car: switched on, then back
+- `083.png` normal: Settings › In the car › Open car mode now
+  - Open car mode now: opened Car mode
+- `084.png` normal: Settings › In the car › Open car mode now › Exit (back to In the car)
+  - Exit: closed Car mode, back to In the car
+  - (opened Car mode again to carry on)
+  - Play: did nothing on screen
+- `085.png` normal: Settings › In the car › Open car mode now › Shuffle: off (over the page)
+  - Shuffle: off: changed the page
+- `086.png` normal: Settings › In the car › Open car mode now › Shuffle: on (over the page)
+  - Shuffle: on: changed the page
+  - Previous: did nothing on screen
+  - Next: did nothing on screen
+- `087.png` normal: Settings › In the car › Open car mode now › Repeat: off (over the page)
+  - Repeat: off: changed the page
+- `088.png` normal: Settings › In the car › Open car mode now › Repeat: all (over the page)
+  - Repeat: all: changed the page
+- `089.png` normal: Settings › In the car › Open car mode now › Repeat: this song (over the page)
+  - Repeat: this song: changed the page
+  - Liked songs: did nothing on screen
+  - Liked mix: did nothing on screen
+  - Shuffle everything: did nothing on screen
+  - Downloads: did nothing on screen
+  - Playlists: did nothing on screen
+- `090.png` normal: Settings › In the car › Open car mode now › Listen
+  - Listen: opened Listen
+- `091.png` normal: Settings › Listen
+  - Listen: opened Listen
+- `092.png` normal: Settings › Listen › Apple Music (switched)
+  - Apple Music: switched on, then back
+- `093.png` normal: Settings › Listen › Spotify (switched)
+  - Spotify: switched on, then back
+- `094.png` normal: Settings › Listen › YouTube Music (switched)
+  - YouTube Music: switched on, then back
+- `095.png` normal: Settings › Listen › Qobuz (switched)
+  - Qobuz: switched on, then back
+- `096.png` normal: Settings › Listen › Tidal (switched)
+  - Tidal: switched (no change shown), then back
+- `097.png` normal: Settings › Listen › Deezer (switched)
+  - Deezer: switched on, then back
+- `098.png` normal: Settings › Listen › Amazon Music (switched)
+  - Amazon Music: switched on, then back
+- `099.png` normal: Settings › Listen › SoundCloud (switched)
+  - SoundCloud: switched on, then back
+- `100.png` normal: Settings › Listen › Bandcamp (switched)
+  - Bandcamp: switched (no change shown), then back
+- `101.png` normal: Settings › Listen › Song finder, Shazam (over the page)
+  - Song finder, Shazam: opened a dialog
+- `102.png` normal: Settings › Listen › Odesli key, Not set (over the page)
+  - Odesli key, Not set: opened a dialog
+- `103.png` normal: Settings › Listen › Keep a list of finds (switched)
+  - Keep a list of finds: switched on, then back
+- `104.png` normal: Settings › Listen › Save with no internet (switched)
+  - Save with no internet: switched on, then back
+  - Requests: did nothing on screen
+- `105.png` normal: Settings › Notifications
+  - Notifications: opened Notifications
+- `106.png` normal: Settings › Notifications › Downloads (switched)
+  - Downloads: switched on, then back
+  - Notification settings: opened another app or Android's own screen
+- `107.png` normal: Settings › Permissions
+  - Permissions: opened Permissions
+  - Microphone, Not allowed. Listen hears the song playing near you, only while the Listen screen is listening. Nothing is recorded.: opened another app or Android's own screen
+  - Music and audio, Not allowed. Plays the songs stored on this phone, alongside the music on your servers.: opened another app or Android's own screen
+  - Nearby devices, Not allowed. Knows when your car's Bluetooth connects (for car mode), and which speaker or headphones are playing (each keeps its own sound).: opened another app or Android's own screen
+  - Notifications, Not allowed. Shows what's playing, with play, pause and skip, on the lock screen and in the notification shade.: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
+- `108.png` normal: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the Now playing widget: opened another app or Android's own screen
+  - Add the Listen widget: opened another app or Android's own screen
+- `109.png` normal: Settings › Make it yours › Add Listen to quick settings (over the page)
+  - Add Listen to quick settings: changed the page
+- `110.png` normal: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `111.png` normal: Settings › Make it yours › Theme, True black (over the page)
+  - Theme, True black: opened a dialog
+- `112.png` normal: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `113.png` normal: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `114.png` normal: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `115.png` normal: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `116.png` normal: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `117.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `118.png` normal: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `119.png` normal: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `120.png` normal: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `121.png` normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `122.png` normal: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `123.png` normal: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `124.png` normal: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `125.png` normal: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `126.png` normal: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `127.png` normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `128.png` normal: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `129.png` normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `130.png` normal: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `131.png` normal: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `132.png` normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `133.png` normal: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+- `134.png` normal: Settings › Language and region
+  - Language and region: opened Language and region
+- `135.png` normal: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `136.png` normal: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `137.png` normal: Settings › Language and region › Format
+  - Format: opened Format
+- `138.png` normal: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `139.png` normal: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `140.png` normal: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `141.png` normal: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `142.png` normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `143.png` normal: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
+  - Date format, Region default: 19/12/2026: opened a dialog
+- `144.png` normal: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `145.png` normal: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `146.png` normal: Settings › Format
+  - Format: opened Format
+- `147.png` normal: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `148.png` normal: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+  - (came back to Settings, not Privacy and security)
+- `149.png` normal: Settings › Pattern (switched)
+  - Pattern: switched on, then back
+- `150.png` normal: Settings › PIN (switched)
+  - PIN: switched (no change shown), then back
+- `151.png` normal: Settings › Fingerprint (switched)
+  - Fingerprint: switched on, then back
+  - 1: did nothing on screen
+  - 2: did nothing on screen
+  - 3: did nothing on screen
+  - 4: did nothing on screen
+  - 5: did nothing on screen
+  - 6: did nothing on screen
+  - 7: did nothing on screen
+  - 8: did nothing on screen
+  - 9: did nothing on screen
+  - 0: did nothing on screen
+- `152.png` normal: Settings › OK (over the page)
+  - OK: changed the page
+- `153.png` normal: Settings › Cancel (over the page)
+  - Cancel: changed the page
+- `154.png` normal: Settings › Help
+  - Help: opened Help
+  - Getting started: did nothing on screen
+  - Playing: did nothing on screen
+  - Home and Library: did nothing on screen
+  - Listen (what's this song?): did nothing on screen
+  - In the car: did nothing on screen
+  - Sharing and your other devices: did nothing on screen
+  - Widgets: did nothing on screen
+  - Which files play?: did nothing on screen
+  - Something's wrong: did nothing on screen
+  - Is it really free? What's the catch?: did nothing on screen
+  - Do I need a server or an account?: did nothing on screen
+  - How do I keep my things safe?: did nothing on screen
+  - How do I get updates?: did nothing on screen
+  - More help on the web: opened another app or Android's own screen
+- `155.png` normal: Settings › About
+  - About: opened About
+- `156.png` normal: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `157.png` normal: Settings › About › Core version, 0.33.0 (over the page)
+  - Core version, 0.33.0: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: did nothing on screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: did nothing on screen
+  - Plenty Software: did nothing on screen
