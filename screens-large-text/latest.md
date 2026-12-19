@@ -1,133 +1,133 @@
 # screens-large-text: success
 
-- commit: 310c2f0b31a332ff2730874c2a6eba15b62e36ba
+- commit: 65b45a5288189b9729514fce619b38559307a8c7
 - ref: main
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/49688726220
-- time: 2026-12-16T01:31:43Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/50434454616
+- time: 2026-12-19T04:07:00Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-> Task :shell:packageDebugResources
-> Task :shell:javaPreCompileDebug
-> Task :app:generateDebugAssets UP-TO-DATE
-> Task :shell:generateDebugAssets UP-TO-DATE
-> Task :app:javaPreCompileDebug
-> Task :shell:parseDebugLocalResources
-> Task :app:parseDebugLocalResources
-> Task :shell:mergeDebugAssets
-> Task :shell:generateDebugRFile
-> Task :app:generateDebugRFile
-> Task :app:mergeDebugAssets
-> Task :shell:compileDebugKotlin NO-SOURCE
-
-> Task :shell:compileDebugJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :app:compressDebugAssets
-> Task :shell:bundleLibCompileToJarDebug
-> Task :app:generateDebugGlobalSynthetics
-> Task :app:compileDebugKotlin NO-SOURCE
-> Task :app:compileDebugJavaWithJavac
-> Task :app:compressDebugJavaRes NO-SOURCE
-> Task :shell:compressDebugJavaRes NO-SOURCE
-> Task :app:mergeDebugJavaResource
-> Task :app:desugarDebugFileDependencies
-> Task :app:checkDebugDuplicateClasses
-> Task :shell:writeDebugAarMetadata
-> Task :shell:bundleLibRuntimeToDirDebug
-> Task :app:checkDebugAarMetadata
-> Task :app:mapDebugSourceSetPaths
-> Task :app:compileDebugNavigationResources
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :shell:extractDeepLinksDebug
-
-> Task :shell:processDebugManifest
-/home/runner/work/plenty-music/plenty-music/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:79:9-80:96 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:79 to replace other declarations but no other declaration present
-
-> Task :app:mergeDebugResources
-> Task :app:mergeLibDexDebug
-
-> Task :app:processDebugMainManifest
-/home/runner/work/plenty-music/plenty-music/android/app/src/main/AndroidManifest.xml:25:37-70 Warning:
-	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
-The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
-/home/runner/work/plenty-music/plenty-music/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.USE_FINGERPRINT was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-
-> Task :app:processDebugManifest
-> Task :shell:mapDebugSourceSetPaths
-> Task :shell:compileDebugLibraryResources
-> Task :app:mergeDebugJniLibFolders
-> Task :shell:mergeDebugJniLibFolders
-> Task :app:processDebugManifestForPackage
-> Task :shell:mergeDebugNativeLibs NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectOnly
-> Task :app:mergeExtDexDebug
-> Task :app:processDebugResources
-> Task :app:validateSigningDebug
-> Task :app:dexBuilderDebug
-> Task :app:mergeProjectDexDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
-> Task :app:mergeDebugNativeLibs
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libplenty_music.so. Run with --info option to learn more.
-
-> Task :app:packageDebug
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
-> Task :app:checkDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797382857358.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-music/plenty-music/android/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 4m 46s
-53 actionable tasks: 53 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-Screen: large-text, 1080x2400, text 1.5x
-
-## light
-
-- light: tab Library: opened Liked songs
-- Settings > Plenty Connect: opened a new screen
-- Settings > Plenty Connect > Scan the QR code: opened a dialog
-- Settings > Plenty Connect > Paste a join link: changed something on the page
-- Settings > Other ways to sync: opened a new screen
-- Settings > Other ways to sync > Sync with another device, Off: opened a new screen
-- Settings > Your data: opened a new screen
-- Settings > Your data > Choose what to export: changed something on the page
-- Settings > Your data > Choose what to import: changed something on the page
-- Settings > Your data > Transfer between devices: changed something on the page
-- Settings > Your data > What's stored: changed something on the page
-
-## dark (true black)
-
-- dark (true black): tab Library: opened Liked songs
-- Settings > Plenty Connect: opened a new screen
-- Settings > Other ways to sync: opened a new screen
-- Settings > Your data: opened a new screen
-- Settings > Backups: opened a new screen
-- Settings > Recycle bin: opened a new screen
-- Settings > Music sources: opened a new screen
-- Settings > Home and Library: opened a new screen
-- Settings > Streaming and downloads: opened a new screen
-- Settings > Sound: changed something on the page
-- Settings > Listen: opened a new screen
-
-## The icon on the home screen
-
-43 problems
+walk: large-text: Settings › In the car › Open car mode now › Play
+walk: large-text: Settings › In the car › Open car mode now › Shuffle: off
+walk: large-text: Settings › In the car › Open car mode now › Shuffle: on
+walk: large-text: Settings › In the car › Open car mode now › Previous
+walk: large-text: Settings › In the car › Open car mode now › Next
+walk: large-text: Settings › In the car › Open car mode now › Repeat: off
+walk: large-text: Settings › In the car › Open car mode now › Repeat: all
+walk: large-text: Settings › In the car › Open car mode now › Repeat: this song
+walk: large-text: Settings › In the car › Open car mode now › Liked songs
+walk: large-text: Settings › In the car › Open car mode now › Liked mix
+walk: large-text: Settings › In the car › Open car mode now › Shuffle everything
+walk: large-text: Settings › In the car › Open car mode now › Downloads
+walk: large-text: Settings › Listen
+walk: large-text: Settings › Listen › Apple Music
+walk: large-text: Settings › Listen › Spotify
+walk: large-text: Settings › Listen › YouTube Music
+walk: large-text: Settings › Listen › Qobuz
+walk: large-text: Settings › Listen › Tidal
+walk: large-text: Settings › Listen › Deezer
+walk: large-text: Settings › Listen › Amazon Music
+walk: large-text: Settings › Listen › SoundCloud
+walk: large-text: Settings › Listen › Bandcamp
+walk: large-text: Settings › Listen › Song finder, Shazam
+walk: large-text: Settings › Listen › Odesli key, Not set
+walk: large-text: Settings › Listen › Keep a list of finds
+walk: large-text: Settings › Listen › Save with no internet
+walk: large-text: Settings › Requests
+walk: large-text: Settings › Requests › Offer requests
+walk: large-text: Settings › Notifications
+walk: large-text: Settings › Notifications › Downloads
+walk: large-text: Settings › Notifications › Notification settings
+walk: large-text: Settings › Permissions
+walk: large-text: Settings › Permissions › Microphone, Not allowed. Listen hears the song playing near you, only while the Listen screen is listening. Nothing is recorded.
+walk: large-text: Settings › Permissions › Music and audio, Not allowed. Plays the songs stored on this phone, alongside the music on your servers.
+walk: large-text: Settings › Permissions › Nearby devices, Not allowed. Knows when your car's Bluetooth connects (for car mode), and which speaker or headphones are playing (each keeps its own sound).
+walk: large-text: Settings › Permissions › Notifications, Not allowed. Shows what's playing, with play, pause and skip, on the lock screen and in the notification shade.
+walk: large-text: Settings › Permissions › App permissions
+walk: large-text: Settings › Make it yours
+walk: large-text: Settings › Make it yours › Add the Now playing widget
+walk: large-text: Settings › Make it yours › Add the Listen widget
+walk: large-text: Settings › Make it yours › Add Listen to quick settings
+walk: large-text: Settings › Make it yours › Widget style, Match the app
+walk: large-text: Settings › Make it yours › Theme, True black
+walk: large-text: Settings › Make it yours › App colour
+walk: large-text: Settings › Make it yours › Accent
+walk: large-text: Settings › Make it yours › Same colours in every Plenty app
+walk: large-text: Settings › Make it yours › Style, Plenty
+walk: large-text: Settings › Make it yours › Corners, Round
+walk: large-text: Settings › Make it yours › Spacing, Normal
+walk: large-text: Settings › Make it yours › Names under the tabs, Always
+walk: large-text: Settings › Accessibility
+walk: large-text: Settings › Accessibility › Text size, Normal
+walk: large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: large-text: Settings › Accessibility › Bold text
+walk: large-text: Settings › Accessibility › High contrast
+walk: large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: large-text: Settings › Accessibility › Easier reading spacing
+walk: large-text: Settings › Accessibility › Show ticks on switches
+walk: large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: large-text: Settings › Accessibility › Bigger buttons
+walk: large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: large-text: Settings › Accessibility › No swiping
+walk: large-text: Settings › Accessibility › Less motion
+walk: large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: large-text: Settings › Accessibility › Messages stay longer
+walk: large-text: Settings › Accessibility › Phone's accessibility settings
+walk: large-text: Settings › Language and region
+walk: large-text: Settings › Language and region › Language, English
+walk: large-text: Settings › Language and region › Region, As the phone: Australia
+walk: large-text: Settings › Language and region › Format
+walk: large-text: Settings › Language and region › Format › Units, Region default: Metric
+walk: large-text: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: large-text: Settings › Language and region › Format › Currency, Region default: AUD
+walk: large-text: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: large-text: Settings › Language and region › Format › Date format, Region default: 19/12/2026
+walk: large-text: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: large-text: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: large-text: Settings › Format
+walk: large-text: Settings › Privacy and security
+walk: large-text: Settings › Privacy and security › App lock, Off
+walk: large-text: Settings › Pattern
+walk: large-text: Settings › PIN
+walk: large-text: Settings › Fingerprint
+walk: large-text: Settings › 1
+walk: large-text: Settings › 2
+walk: large-text: Settings › 3
+walk: large-text: Settings › 4
+walk: large-text: Settings › 5
+walk: large-text: Settings › 6
+walk: large-text: Settings › 7
+walk: large-text: Settings › 8
+walk: large-text: Settings › 9
+walk: large-text: Settings › 0
+walk: large-text: Settings › OK
+walk: large-text: Settings › Cancel
+walk: large-text: Settings › Help
+walk: large-text: Settings › Help › Getting started
+walk: large-text: Settings › Help › Playing
+walk: large-text: Settings › Help › Home and Library
+walk: large-text: Settings › Help › Listen (what's this song?)
+walk: large-text: Settings › Help › In the car
+walk: large-text: Settings › Help › Sharing and your other devices
+walk: large-text: Settings › Help › Widgets
+walk: large-text: Settings › Help › Which files play?
+walk: large-text: Settings › Help › Something's wrong
+walk: large-text: Settings › Help › Is it really free? What's the catch?
+walk: large-text: Settings › Help › Do I need a server or an account?
+walk: large-text: Settings › Help › How do I keep my things safe?
+walk: large-text: Settings › Help › How do I get updates?
+walk: large-text: Settings › Help › More help on the web
+walk: large-text: Settings › About
+walk: large-text: Settings › About › App version, 0.22.0
+walk: large-text: Settings › About › Core version, 0.33.0
+walk: large-text: Settings › About › Made by, Plenty Software
+walk: large-text: Settings › About › What's new
+walk: large-text: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: large-text: Settings › About › Privacy
+walk: large-text: Settings › Plenty Software
+126 screenshots, 0 problems: out/report.md
 ```
