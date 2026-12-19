@@ -1,6 +1,14 @@
 # Plenty Music: status
 
-## 0.22.0 on Plenty Core 0.33.0 (19 Dec), on `rust` (not released)
+## 0.22.0 released (19 Dec 2026)
+
+- **Released:** https://github.com/plentysoftware/plenty-music/releases/tag/v0.22.0 (pre-release, beta), from `main` 65b45a5, Release run 50434454956.
+- **Signing:** all three APKs (arm64, armv7, x86_64) checked with `apksigner verify --print-certs`: SHA-256 `1a5e1a45d5a311f2806e65d273ced968aea737f7d70c9c5c8eb4bfe62a45d83b`, the family key.
+- **F-Droid:** plenty-fdroid repo.yml 50436263675 green; https://apps.plentysoftware.org/repo/index-v1.json lists 0.22.0.
+- **Website:** plentysoftware.org deploy.yml 50438771366 green; plentysoftware.org/apps/music/ shows 0.22.0.
+- **Old releases:** 0.20.4 deleted; 0.21.0 kept as the fallback. Tags kept.
+
+## 0.22.0 on Plenty Core 0.33.0 (19 Dec), on `rust` (released 19 Dec, above)
 
 **Where it is:** Plenty Core submodule at `v0.33.0` (b75dbcd), `VERSION_CODE` 11, release note `.github/release-note.md`. Runs: see "Runs (19 Dec)" below.
 
