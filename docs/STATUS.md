@@ -22,7 +22,8 @@
 
 - eb3373b: Build 50373560994 compiled and tested all the Rust, then failed at Java (androidx.media; Screens 50373561167 and Household 50373561804 the same). Fixed in 0f6341e.
 - 0f6341e: **Screens 50376823874 green** (all six screens, Core 0.33.0's check); Household 50376824294 debug green, release out of memory in R8; Build 50376823730 out of memory packaging. Gradle run with `-p android` never read the repo's gradle.properties: `android/gradle.properties` gives it 4 GB.
-- (next push: being run)
+- **65b45a5: all green.** Build 50404744494, Household 50404744774 (debug and release), Screens 50404744400 (all six screens; small-phone first failed on GitHub's own checkout timing out fetching plenty-apps, with no problem found, and passed on its re-run).
+- **Ready to release:** 65b45a5 (0.22.0, VERSION_CODE 11, Core v0.33.0 b75dbcd); `main` fast-forwards to it. The push to `main` waits for Declan's own go in this session (the helper's push was refused by the permission check). After it: check every APK's fingerprint (`1a5e1a45…d83b`), keep 0.22.0 and 0.21.0 and delete 0.20.4's release (its tag stays), check plenty-fdroid's repo.yml and the website's deploy.yml.
 
 ### Feature parity (0.22.0)
 
