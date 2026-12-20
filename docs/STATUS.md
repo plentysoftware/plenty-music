@@ -22,7 +22,9 @@
 
 ## Runs
 
-- (filled in below as they finish)
+- e6f893d: **Build 50572737429 green** (fmt, clippy, tests, Android). Screens 50572739521 and Household 50572741955 were still running when paused.
+- Pixel 3a (debug, 20 Dec): first open's words, the form's labels per kind (Jellyfin, WebDAV, SMB), Save with only the away address tries it ("Can't reach the server right now"), Save with none asks for an address. Change not tried (needs a real server). Debug app uninstalled.
+- **Paused for laptop heat (20 Dec).** On resume: read Screens and Household; if red, one round of fixes and run all three again.
 
 ## Decisions made for Declan
 
