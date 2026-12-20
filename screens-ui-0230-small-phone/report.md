@@ -1,0 +1,379 @@
+# Screens check: org.plentysoftware.music.debug
+
+## Problems
+
+None.
+
+The app's language: en-AU.
+Made-up content: tools/screens-before.sh (done).
+
+## small-phone
+
+- `001.png` small-phone: first open 1
+- `002.png` small-phone: first open 2
+- `003.png` small-phone: Join Plenty Connect
+- `004.png` small-phone: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `005.png` small-phone: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `006.png` small-phone: main screen
+- `007.png` small-phone: the Search tab
+  - Search tab: pictured
+- `008.png` small-phone: the Library tab
+  - Library tab: pictured
+- `009.png` small-phone: the Discover tab
+  - Discover tab: pictured
+- `010.png` small-phone: Settings
+- `011.png` small-phone: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+- `012.png` small-phone: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `013.png` small-phone: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `014.png` small-phone: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `015.png` small-phone: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `016.png` small-phone: Settings › Your data
+  - Your data: opened Your data
+- `017.png` small-phone: Settings › Your data › Choose what to export (over the page)
+  - Choose what to export: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+  - Choose what to import: opened another app or Android's own screen
+- `018.png` small-phone: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+- `019.png` small-phone: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `020.png` small-phone: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `021.png` small-phone: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
+- `022.png` small-phone: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `023.png` small-phone: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `024.png` small-phone: Settings › Backups › How often, Off (over the page)
+  - How often, Off: opened a dialog
+- `025.png` small-phone: Settings › Backups › Keep, The newest 7 (over the page)
+  - Keep, The newest 7: opened a dialog
+- `026.png` small-phone: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched on, then back
+- `027.png` small-phone: Settings › Backups › Cancel (over the page)
+  - Cancel: changed the page
+- `028.png` small-phone: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+- `029.png` small-phone: Settings › Backups › Back up now, A copy on Plenty Connect needs a backup password, so your server can't read it. Set one above. (over the page)
+  - Back up now, A copy on Plenty Connect needs a backup password, so your server can't read it. Set one above.: changed the page
+- `030.png` small-phone: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `031.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `032.png` small-phone: Settings › Music sources
+  - Music sources: opened Music sources
+- `033.png` small-phone: Settings › Music sources › On this phone, 0 songs (over the page)
+  - On this phone, 0 songs: changed the page
+- `034.png` small-phone: Settings › Music sources › Refresh now (over the page)
+  - Refresh now: changed the page
+- `035.png` small-phone: Settings › Music sources › Add a source
+  - Add a source: opened Add a music source
+- `036.png` small-phone: Settings › Music sources › Add a source › Jellyfin (switched)
+  - Jellyfin: switched (no change shown), then back
+- `037.png` small-phone: Settings › Music sources › Add a source › Emby (switched)
+  - Emby: switched on, then back
+- `038.png` small-phone: Settings › Music sources › Add a source › Navidrome / Subsonic (switched)
+  - Navidrome / Subsonic: switched on, then back
+- `039.png` small-phone: Settings › Music sources › Add a source › WebDAV folder (switched)
+  - WebDAV folder: switched on, then back
+- `040.png` small-phone: Settings › Music sources › Add a source › On this phone (switched)
+  - On this phone: switched on, then back
+- `041.png` small-phone: Settings › Music sources › Add a source › Network folder (SMB) (switched)
+  - Network folder (SMB): switched on, then back
+  - Save: did nothing on screen
+- `042.png` small-phone: Settings › Music sources › Merge duplicates (switched)
+  - Merge duplicates: switched on, then back
+- `043.png` small-phone: Settings › Music sources › Refresh every source now (over the page)
+  - Refresh every source now: changed the page
+- `044.png` small-phone: Settings › Home and Library
+  - Home and Library: opened Home and Library
+- `045.png` small-phone: Settings › Home and Library › Opens on, Home (over the page)
+  - Opens on, Home: opened a dialog
+- `046.png` small-phone: Settings › Home and Library › Pinned. Albums, artists and playlists you pinned (switched)
+  - Pinned. Albums, artists and playlists you pinned: switched on, then back
+- `047.png` small-phone: Settings › Home and Library › Pinned (switched)
+  - Pinned: switched on, then back
+- `048.png` small-phone: Settings › Home and Library › Jump back in. Liked songs and albums you played lately (switched)
+  - Jump back in. Liked songs and albums you played lately: switched on, then back
+- `049.png` small-phone: Settings › Home and Library › Jump back in (switched)
+  - Jump back in: switched on, then back
+- `050.png` small-phone: Settings › Home and Library › Mixes for you. Shuffled mixes made from your own library (switched)
+  - Mixes for you. Shuffled mixes made from your own library: switched on, then back
+- `051.png` small-phone: Settings › Home and Library › Mixes for you (switched)
+  - Mixes for you: switched on, then back
+- `052.png` small-phone: Settings › Home and Library › Recently added. New albums in your library (switched)
+  - Recently added. New albums in your library: switched (no change shown), then back
+- `053.png` small-phone: Settings › Home and Library › Recently added (switched)
+  - Recently added: switched (no change shown), then back
+- `054.png` small-phone: Settings › Home and Library › Recently played. The songs you played last (switched)
+  - Recently played. The songs you played last: switched on, then back
+- `055.png` small-phone: Settings › Home and Library › Recently played (switched)
+  - Recently played: switched on, then back
+- `056.png` small-phone: Settings › Home and Library › Carry on. Pick up where you left off on another phone or tablet (switched)
+  - Carry on. Pick up where you left off on another phone or tablet: switched on, then back
+- `057.png` small-phone: Settings › Home and Library › Carry on (switched)
+  - Carry on: switched on, then back
+- `058.png` small-phone: Settings › Home and Library › Pinned and recently played at the top (switched)
+  - Pinned and recently played at the top: switched on, then back
+- `059.png` small-phone: Settings › Home and Library › Carry on between your devices. Needs Plenty Connect (switched)
+  - Carry on between your devices. Needs Plenty Connect: switched on, then back
+- `060.png` small-phone: Settings › Home and Library › Carry on between your devices (switched)
+  - Carry on between your devices: switched on, then back
+- `061.png` small-phone: Settings › Home and Library › Put Home back the way it was (over the page)
+  - Put Home back the way it was: changed the page
+- `062.png` small-phone: Settings › Streaming and downloads
+  - Streaming and downloads: opened Streaming and downloads
+- `063.png` small-phone: Settings › Streaming and downloads › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `064.png` small-phone: Settings › Streaming and downloads › On Wi-Fi, Original (over the page)
+  - On Wi-Fi, Original: opened a dialog
+- `065.png` small-phone: Settings › Streaming and downloads › On mobile data, 192 kbps (over the page)
+  - On mobile data, 192 kbps: opened a dialog
+- `066.png` small-phone: Settings › Streaming and downloads › Downloads, Original (over the page)
+  - Downloads, Original: opened a dialog
+- `067.png` small-phone: Settings › Streaming and downloads › Download only on Wi-Fi (switched)
+  - Download only on Wi-Fi: switched on, then back
+- `068.png` small-phone: Settings › Streaming and downloads › Smart downloads (switched)
+  - Smart downloads: switched on, then back
+  - Space used, 0 MB · 0 songs: did nothing on screen
+- `069.png` small-phone: Settings › Sound
+  - Sound: opened Sound
+- `070.png` small-phone: Settings › Sound › Equaliser (switched)
+  - Equaliser: switched on, then back
+- `071.png` small-phone: Settings › Sound › This phone, Flat (over the page)
+  - This phone, Flat: opened a dialog
+- `072.png` small-phone: Settings › Sound › Custom (This phone) (over the page)
+  - Custom (This phone): opened a dialog
+  - Crossfade, Off: did nothing on screen
+- `073.png` small-phone: Settings › Sound › Volume levelling, By album (over the page)
+  - Volume levelling, By album: opened a dialog
+- `074.png` small-phone: Settings › Sound › Play when headphones connect (switched)
+  - Play when headphones connect: switched on, then back
+- `075.png` small-phone: Settings › Sound › Keep the screen on with lyrics (switched)
+  - Keep the screen on with lyrics: switched on, then back
+- `076.png` small-phone: Settings › Speakers and Music Assistant
+  - Speakers and Music Assistant: opened Speakers and Music Assistant
+  - Play on a speaker: did nothing on screen
+- `077.png` small-phone: Settings › Speakers and Music Assistant › Use your household's (switched)
+  - Use your household's: switched on, then back
+- `078.png` small-phone: Settings › Speakers and Music Assistant › Server address (over the page)
+  - Server address: opened a dialog
+- `079.png` small-phone: Settings › Speakers and Music Assistant › Token, Not set (over the page)
+  - Token, Not set: opened a dialog
+- `080.png` small-phone: Settings › In the car
+  - In the car: opened In the car
+- `081.png` small-phone: Settings › In the car › Open by itself in the car (switched)
+  - Open by itself in the car: switched on, then back
+- `082.png` small-phone: Settings › In the car › Open car mode now
+  - Open car mode now: opened Car mode
+- `083.png` small-phone: Settings › In the car › Open car mode now › Exit (back to In the car)
+  - Exit: closed Car mode, back to In the car
+  - (opened Car mode again to carry on)
+  - Play: did nothing on screen
+- `084.png` small-phone: Settings › In the car › Open car mode now › Shuffle: off (over the page)
+  - Shuffle: off: changed the page
+- `085.png` small-phone: Settings › In the car › Open car mode now › Shuffle: on (over the page)
+  - Shuffle: on: changed the page
+  - Previous: did nothing on screen
+  - Next: did nothing on screen
+- `086.png` small-phone: Settings › In the car › Open car mode now › Repeat: off (over the page)
+  - Repeat: off: changed the page
+- `087.png` small-phone: Settings › In the car › Open car mode now › Repeat: all (over the page)
+  - Repeat: all: changed the page
+- `088.png` small-phone: Settings › In the car › Open car mode now › Repeat: this song (over the page)
+  - Repeat: this song: changed the page
+  - Liked songs: did nothing on screen
+  - Liked mix: did nothing on screen
+  - Shuffle everything: did nothing on screen
+  - Downloads: did nothing on screen
+  - Playlists: did nothing on screen
+- `089.png` small-phone: Settings › In the car › Open car mode now › Listen
+  - Listen: opened Listen
+- `090.png` small-phone: Settings › Listen
+  - Listen: opened Listen
+- `091.png` small-phone: Settings › Listen › Apple Music (switched)
+  - Apple Music: switched on, then back
+- `092.png` small-phone: Settings › Listen › Spotify (switched)
+  - Spotify: switched on, then back
+- `093.png` small-phone: Settings › Listen › YouTube Music (switched)
+  - YouTube Music: switched on, then back
+- `094.png` small-phone: Settings › Listen › Qobuz (switched)
+  - Qobuz: switched on, then back
+- `095.png` small-phone: Settings › Listen › Tidal (switched)
+  - Tidal: switched (no change shown), then back
+- `096.png` small-phone: Settings › Listen › Deezer (switched)
+  - Deezer: switched on, then back
+- `097.png` small-phone: Settings › Listen › Amazon Music (switched)
+  - Amazon Music: switched on, then back
+- `098.png` small-phone: Settings › Listen › SoundCloud (switched)
+  - SoundCloud: switched on, then back
+- `099.png` small-phone: Settings › Listen › Bandcamp (switched)
+  - Bandcamp: switched on, then back
+- `100.png` small-phone: Settings › Listen › Song finder, Shazam (over the page)
+  - Song finder, Shazam: opened a dialog
+- `101.png` small-phone: Settings › Listen › Odesli key, Not set (over the page)
+  - Odesli key, Not set: opened a dialog
+- `102.png` small-phone: Settings › Listen › Keep a list of finds (switched)
+  - Keep a list of finds: switched on, then back
+- `103.png` small-phone: Settings › Listen › Save with no internet (switched)
+  - Save with no internet: switched on, then back
+- `104.png` small-phone: Settings › Requests
+  - Requests: opened Requests
+- `105.png` small-phone: Settings › Requests › Offer requests (switched)
+  - Offer requests: switched on, then back
+- `106.png` small-phone: Settings › Notifications
+  - Notifications: opened Notifications
+- `107.png` small-phone: Settings › Notifications › Downloads (switched)
+  - Downloads: switched on, then back
+  - Notification settings: opened another app or Android's own screen
+- `108.png` small-phone: Settings › Permissions
+  - Permissions: opened Permissions
+  - Microphone, Not allowed. Listen hears the song playing near you, only while the Listen screen is listening. Nothing is recorded.: opened another app or Android's own screen
+  - Music and audio, Not allowed. Plays the songs stored on this phone, alongside the music on your servers.: opened another app or Android's own screen
+  - Nearby devices, Not allowed. Knows when your car's Bluetooth connects (for car mode), and which speaker or headphones are playing (each keeps its own sound).: opened another app or Android's own screen
+  - Notifications, Not allowed. Shows what's playing, with play, pause and skip, on the lock screen and in the notification shade.: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
+- `109.png` small-phone: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the Now playing widget: opened another app or Android's own screen
+  - Add the Listen widget: did nothing on screen
+- `110.png` small-phone: Settings › Make it yours › Add Listen to quick settings (over the page)
+  - Add Listen to quick settings: changed the page
+- `111.png` small-phone: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `112.png` small-phone: Settings › Make it yours › Theme, True black (over the page)
+  - Theme, True black: opened a dialog
+  - App colour: did nothing on screen
+- `113.png` small-phone: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `114.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `115.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `116.png` small-phone: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `117.png` small-phone: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `118.png` small-phone: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `119.png` small-phone: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `120.png` small-phone: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `121.png` small-phone: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `122.png` small-phone: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `123.png` small-phone: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `124.png` small-phone: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `125.png` small-phone: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `126.png` small-phone: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `127.png` small-phone: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `128.png` small-phone: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `129.png` small-phone: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `130.png` small-phone: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `131.png` small-phone: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `132.png` small-phone: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `133.png` small-phone: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+- `134.png` small-phone: Settings › Language and region
+  - Language and region: opened Language and region
+- `135.png` small-phone: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `136.png` small-phone: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `137.png` small-phone: Settings › Language and region › Format
+  - Format: opened Format
+- `138.png` small-phone: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `139.png` small-phone: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `140.png` small-phone: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `141.png` small-phone: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `142.png` small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `143.png` small-phone: Settings › Language and region › Format › Date format, Region default: 20/12/2026 (over the page)
+  - Date format, Region default: 20/12/2026: opened a dialog
+- `144.png` small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `145.png` small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `146.png` small-phone: Settings › Format
+  - Format: opened Format
+- `147.png` small-phone: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `148.png` small-phone: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+  - (came back to Settings, not Privacy and security)
+- `149.png` small-phone: Settings › Pattern (switched)
+  - Pattern: switched on, then back
+- `150.png` small-phone: Settings › PIN (switched)
+  - PIN: switched (no change shown), then back
+- `151.png` small-phone: Settings › Fingerprint (switched)
+  - Fingerprint: switched on, then back
+  - 1: did nothing on screen
+  - 2: did nothing on screen
+  - 3: did nothing on screen
+  - 4: did nothing on screen
+  - 5: did nothing on screen
+  - 6: did nothing on screen
+  - 7: did nothing on screen
+  - 8: did nothing on screen
+  - 9: did nothing on screen
+  - 0: did nothing on screen
+- `152.png` small-phone: Settings › OK (over the page)
+  - OK: changed the page
+- `153.png` small-phone: Settings › Cancel (over the page)
+  - Cancel: changed the page
+- `154.png` small-phone: Settings › Help
+  - Help: opened Help
+  - Getting started: did nothing on screen
+  - Playing: did nothing on screen
+  - Home and Library: did nothing on screen
+  - Listen (what's this song?): did nothing on screen
+  - In the car: did nothing on screen
+  - Sharing and your other devices: did nothing on screen
+  - Widgets: did nothing on screen
+  - Which files play?: did nothing on screen
+  - Something's wrong: did nothing on screen
+  - Is it really free? What's the catch?: did nothing on screen
+  - Do I need a server or an account?: did nothing on screen
+  - How do I keep my things safe?: did nothing on screen
+  - How do I get updates?: did nothing on screen
+  - More help on the web: opened another app or Android's own screen
+- `155.png` small-phone: Settings › About
+  - About: opened About
+- `156.png` small-phone: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `157.png` small-phone: Settings › About › Core version, 0.33.0 (over the page)
+  - Core version, 0.33.0: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen
