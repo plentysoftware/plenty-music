@@ -72,7 +72,7 @@ pub const SECTION_KEYS: [&str; 6] = [
 /// The app's Settings description.
 pub fn app() -> App {
     App {
-        name: "Music".into(),
+        name: w("app_home_name"),
         description: w("mu_settings_line"),
         connect: true,
         other_sync: true,
@@ -215,10 +215,10 @@ pub fn page(k: &Kept, phone: &dyn Phone, id: &str, joined: bool) -> Option<Page>
                     let info = format!(
                         "{} · {}",
                         music::model::Account::kind_name(&a.kind),
-                        if a.url.is_empty() {
+                        if a.address().is_empty() {
                             w("mu_this_phone")
                         } else {
-                            a.url.clone()
+                            a.address().to_string()
                         }
                     );
                     make::action(
@@ -254,7 +254,7 @@ pub fn page(k: &Kept, phone: &dyn Phone, id: &str, joined: bool) -> Option<Page>
                 vec![
                     make::section(None, rows),
                     make::section(
-                        Some("Library"),
+                        Some(&w("mu_sec_library")),
                         vec![
                             make::toggle(&w("mu_merge"), None, "merge", k.prefs.on("merge"), None),
                             make::action(&w("mu_refresh_all"), None, "refresh_all", None, false),
@@ -299,7 +299,7 @@ pub fn page(k: &Kept, phone: &dyn Phone, id: &str, joined: bool) -> Option<Page>
                     make::section(Some(&w("mu_home_shows")), section_rows),
                     make::section(Some(&w("mu_pinned")), pins),
                     make::section(
-                        Some("Library"),
+                        Some(&w("mu_sec_library")),
                         vec![make::toggle(
                             &w("mu_library_top"),
                             None,
@@ -309,7 +309,7 @@ pub fn page(k: &Kept, phone: &dyn Phone, id: &str, joined: bool) -> Option<Page>
                         )],
                     ),
                     make::section(
-                        Some("Carry on elsewhere"),
+                        Some(&w("mu_sec_carry")),
                         vec![make::toggle(
                             &w("mu_carry_between"),
                             Some(&w("mu_carry_info")),
@@ -419,7 +419,7 @@ pub fn page(k: &Kept, phone: &dyn Phone, id: &str, joined: bool) -> Option<Page>
                         )],
                     ),
                     make::section(
-                        Some("Streaming"),
+                        Some(&w("mu_sec_streaming")),
                         vec![
                             text_choice(
                                 k,
@@ -453,7 +453,7 @@ pub fn page(k: &Kept, phone: &dyn Phone, id: &str, joined: bool) -> Option<Page>
                     ),
                     make::section(Some(&w("mu_smart")), smart),
                     make::section(
-                        Some("On this phone"),
+                        Some(&w("mu_sec_on_phone")),
                         vec![
                             make::action(
                                 &w("mu_space_used"),
@@ -530,7 +530,7 @@ pub fn page(k: &Kept, phone: &dyn Phone, id: &str, joined: bool) -> Option<Page>
                 vec![
                     make::section(Some(&w("mu_equaliser")), eq),
                     make::section(
-                        Some("Playback"),
+                        Some(&w("mu_sec_playback")),
                         vec![
                             make::note(&w("mu_gapless_note")),
                             make::choice(
@@ -582,7 +582,7 @@ pub fn page(k: &Kept, phone: &dyn Phone, id: &str, joined: bool) -> Option<Page>
                     )],
                 ),
                 make::section(
-                    Some("Music Assistant from Plenty Connect (recommended)"),
+                    Some(&w("mu_sec_ma_connect")),
                     vec![make::toggle(
                         &w("mu_ma_connect"),
                         None,
@@ -592,7 +592,7 @@ pub fn page(k: &Kept, phone: &dyn Phone, id: &str, joined: bool) -> Option<Page>
                     )],
                 ),
                 make::section(
-                    Some("Music Assistant on this phone only"),
+                    Some(&w("mu_sec_ma_phone")),
                     vec![
                         make::action(
                             &w("mu_ma_address"),
@@ -761,23 +761,23 @@ pub fn page(k: &Kept, phone: &dyn Phone, id: &str, joined: bool) -> Option<Page>
         ),
         plenty_ui::settings::ids::PERMISSIONS => plenty_ui::settings::permissions_grouped(
             &[NeedGroup {
-                label: "Music".into(),
+                label: w("app_home_name"),
                 needs: vec![
                     Need {
                         id: "microphone",
-                        title: "Microphone".into(),
+                        title: w("plenty_perm_microphone"),
                         why: w("mu_perm_mic"),
                         allowed: phone.permission_allowed("microphone"),
                     },
                     Need {
                         id: "audio",
-                        title: "Music and audio".into(),
+                        title: w("plenty_perm_audio"),
                         why: w("mu_perm_audio"),
                         allowed: phone.permission_allowed("audio"),
                     },
                     Need {
                         id: "nearby",
-                        title: "Nearby devices".into(),
+                        title: w("plenty_perm_nearby"),
                         why: w("mu_perm_nearby"),
                         allowed: phone.permission_allowed("nearby"),
                     },

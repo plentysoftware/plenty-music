@@ -96,6 +96,11 @@ pub fn password(win: &MusicWindow, st: &mut Ui, typed: Option<String>) {
                 crate::show_settings(win, st);
             }
         }
+    } else if what == "backup_first" {
+        win.set_dialog(0);
+        if let Some(t) = typed.filter(|t| !t.trim().is_empty()) {
+            backups_on_first(win, st, &t);
+        }
     } else if what == "open" {
         let Some(p) = typed else {
             win.set_dialog(0);
@@ -469,6 +474,54 @@ pub fn backup_action(win: &MusicWindow, st: &mut Ui, id: &str) -> bool {
         _ => return false,
     }
     true
+}
+
+/// After the first music source is added (Add a music source, or Add from Plenty Connect): with no backup password
+/// yet, ask for one, since Music's backups hold the sources' sign-ins and are only ever made locked (MUS-04, Declan's
+/// decision 10). "Not now" leaves it for Settings › Backups.
+pub fn first_source_backup(win: &MusicWindow, st: &mut Ui) {
+    let servers = st.k.accounts.iter().filter(|a| a.kind != "local").count();
+    if servers != 1 || st.phone.has_backup_password() {
+        return;
+    }
+    ASKING.with(|a| *a.borrow_mut() = ("backup_first".into(), Vec::new()));
+    ask_password(
+        win,
+        &w("mu_backup_first_title"),
+        &w("mu_backup_first_body"),
+        word("plenty_default_later"),
+    );
+}
+
+/// The password chosen after the first source: kept, and when this phone has joined Plenty Connect and backups go
+/// nowhere yet, a daily backup to Plenty Connect is switched on (the default way is the best way).
+fn backups_on_first(win: &MusicWindow, st: &mut Ui, password: &str) {
+    use music::prefs::Val;
+    if let Err(e) = st.phone.set_backup_password(Some(password)) {
+        say(win, st, &e, false);
+        return;
+    }
+    let joined = st.phone.client().is_some_and(|c| c.is_joined());
+    let nowhere = st.k.state_text("backup_folder").is_empty()
+        && !st
+            .k
+            .state
+            .get("backup_to_connect")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(false);
+    if joined && nowhere {
+        st.k.state
+            .insert("backup_to_connect".into(), Val::Bool(true));
+        if every(&st.k) == "OFF" {
+            st.k.state
+                .insert("backup_every".into(), Val::Text("DAILY".into()));
+        }
+        let _ = st.k.save_state();
+        st.phone.every(BACKUP_JOB, 360);
+        say(win, st, &w("mu_backup_first_on"), false);
+    } else {
+        say(win, st, word("plenty_settings_saved"), false);
+    }
 }
 
 /// The backup password typed (Backups' switch).

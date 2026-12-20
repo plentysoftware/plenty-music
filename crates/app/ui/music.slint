@@ -783,6 +783,20 @@ export component MusicWindow inherits PlentyWindow {
     in-out property <string> as-password;
     in-out property <string> as-path;
     in property <string> as-note;
+    in property <string> as-phone-note;
+    // per kind, in the kinds' order: the address box's label and each box's example (MUS-05: every box says what
+    // goes in it)
+    in property <[string]> as-home-labels;
+    in property <[string]> as-name-hints;
+    in property <[string]> as-home-hints;
+    in property <[string]> as-folder-labels;
+    in property <[string]> as-folder-hints;
+    // editing a source (Change): its kind stays, and an empty password keeps the one it has
+    in property <bool> as-editing;
+    in property <string> as-password-hint;
+    in property <string> as-away-hint;
+    in property <string> as-user-hint;
+    in property <string> as-either;
     in property <string> as-problem;
     in property <bool> as-busy;
     in property <string> w-name;
@@ -803,15 +817,18 @@ export component MusicWindow inherits PlentyWindow {
                     alignment: start;
                     padding: 16px;
                     spacing: 10px;
-                    for k[i] in root.as-kinds: Choice { label: k; chosen: root.as-kind == i; clicked => { root.as-kind = i; } }
+                    for k[i] in root.as-kinds: Choice { label: k; chosen: root.as-kind == i; clicked => { if (!root.as-editing) { root.as-kind = i; } } }
                     // the fields for the kind chosen (0 Jellyfin, 1 Emby, 2 Navidrome, 3 a WebDAV folder, 5 an SMB network
                     // folder once Plenty Core's client is in; 4 the songs on this phone needs none)
-                    if root.as-kind != 4: TextBox { label: root.w-name; text <=> root.as-name; }
-                    if root.as-kind != 4: TextBox { label: root.w-address; input-type: InputType.text; text <=> root.as-url; }
-                    if root.as-kind < 3: TextBox { label: root.w-away; text <=> root.as-away; }
-                    if root.as-kind != 4: TextBox { label: root.w-user; text <=> root.as-user; }
-                    if root.as-kind != 4: TextBox { label: root.w-password; input-type: InputType.password; text <=> root.as-password; }
-                    if root.as-kind == 3 || root.as-kind == 5: TextBox { label: root.w-folder; text <=> root.as-path; }
+                    // either address alone is enough; each box shows an example while it's empty
+                    if root.as-kind != 4: TextBox { label: root.w-name; hint: root.as-name-hints[root.as-kind]; text <=> root.as-name; }
+                    if root.as-kind != 4: TextBox { label: root.as-home-labels[root.as-kind]; hint: root.as-home-hints[root.as-kind]; input-type: InputType.text; text <=> root.as-url; }
+                    if root.as-kind < 3: TextBox { label: root.w-away; hint: root.as-away-hint; text <=> root.as-away; }
+                    if root.as-kind < 3: Text { text: root.as-either; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }
+                    if root.as-kind != 4: TextBox { label: root.w-user; hint: root.as-user-hint; text <=> root.as-user; }
+                    if root.as-kind != 4: TextBox { label: root.w-password; hint: root.as-password-hint; input-type: InputType.password; text <=> root.as-password; }
+                    if root.as-kind == 3 || root.as-kind == 5: TextBox { label: root.as-folder-labels[root.as-kind]; hint: root.as-folder-hints[root.as-kind]; text <=> root.as-path; }
+                    if root.as-kind == 4: Text { text: root.as-phone-note; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }
                     if root.as-note != "": Text { text: root.as-note; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }
                     if root.as-problem != "": Text { text: root.as-problem; color: PlentyTheme.danger; font-size: 0.929rem; wrap: word-wrap; }
                 }

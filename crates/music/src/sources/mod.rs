@@ -157,13 +157,13 @@ pub fn iso_to_ms(s: &str) -> i64 {
 }
 
 /// A server's problem in plain words, from its status (0.20.4's `Library.friendly` for HTTP answers).
-pub fn problem_words(status: u16) -> &'static str {
-    match status {
-        401 | 403 => "The server didn't accept the sign-in. Check the user name and password.",
-        404 => "The server doesn't have that. Check the address.",
-        500..=599 => "The server had a problem. Try again later.",
-        _ => "The server said no",
-    }
+pub fn problem_words(status: u16) -> String {
+    crate::words::w(match status {
+        401 | 403 => "mu_problem_sign_in",
+        404 => "mu_problem_not_found",
+        500..=599 => "mu_problem_server",
+        _ => "mu_problem_said_no",
+    })
 }
 
 #[cfg(test)]

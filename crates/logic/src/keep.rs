@@ -40,7 +40,7 @@ impl std::fmt::Display for Problem {
 
 impl From<std::io::Error> for Problem {
     fn from(_: std::io::Error) -> Problem {
-        Problem("The phone's storage couldn't be written. Is it full?".into())
+        Problem(crate::w("mu_storage_full"))
     }
 }
 

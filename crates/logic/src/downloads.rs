@@ -216,7 +216,7 @@ pub fn fetch(
     }
     let a = k
         .account(&t.source_id)
-        .ok_or_else(|| Stopped::Skip("Its source was removed".into()))?;
+        .ok_or_else(|| Stopped::Skip(crate::w("mu_dl_source_removed")))?;
     // the Downloads quality, not the streaming one
     let mut k2 = k.clone();
     k2.prefs
@@ -225,7 +225,7 @@ pub fn fetch(
         .put("mobile_quality", music::prefs::Val::Text(quality));
     k2.downloads.clear();
     let stream = sources::stream(&k2, phone, t, None)
-        .ok_or_else(|| Stopped::Skip("It can't be downloaded".into()))?;
+        .ok_or_else(|| Stopped::Skip(crate::w("mu_dl_cant")))?;
     std::fs::create_dir_all(dir).map_err(|_| Stopped::Wait(crate::w("mu_phone_full")))?;
     let safe = dl::safe_name(&t.key());
     let target = dir.join(&safe);
@@ -254,7 +254,7 @@ pub fn fetch(
                 at: phone.now(),
             });
         }
-        _ => return Err(Stopped::Skip("It's already on this phone".into())),
+        _ => return Err(Stopped::Skip(crate::w("mu_dl_already"))),
     };
     if !(n.check)(&url) {
         return Err(Stopped::Skip(crate::w("mu_http_away")));
@@ -303,7 +303,7 @@ pub fn fetch(
         .map(|m| m.len() as i64)
         .unwrap_or(0);
     if size < 1024 {
-        return fail(Stopped::Skip("The file came back empty".into()));
+        return fail(Stopped::Skip(crate::w("mu_dl_empty")));
     }
     std::fs::rename(&part, &target).map_err(|_| Stopped::Wait(crate::w("mu_phone_full")))?;
     Ok(Entry {

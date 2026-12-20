@@ -8,6 +8,11 @@ Short answers for the things people ask most. Still stuck? Email **support@plent
 **Add your music.** Settings (the cog, top right) › **Music sources** › **Add a source**. Pick Jellyfin, Navidrome,
 Emby, a WebDAV folder or a network (SMB) folder and sign in. Songs on your phone are already in.
 
+**At home and away.** A server can have two addresses: **Server address (at home)**, such as
+`http://192.168.1.20:8096`, and **Server address (away from home)**, such as `https://music.example.com`. Either one
+alone is enough. With both, Music uses whichever answers, wherever you are. To add one later: Settings › Music
+sources, tap the source › **Change**.
+
 **Your household has Plenty Connect?** Settings › Music sources › **Add from Plenty Connect**. Pick who you are and
 you're signed in to the household's Jellyfin with no password.
 
@@ -25,7 +30,7 @@ you're signed in to the household's Jellyfin with no password.
 - **Pin** an album, artist or playlist: open it and tap the pin at the top. Pins show on Home, at the top of Library
   and in Android Auto.
 - **Change Home**: Settings › **Home and Library**. Turn sections on or off, move them up or down, and pick the tab
-  Plenty Music opens on.
+  Music opens on.
 
 ## Listen (what's this song?)
 
@@ -60,14 +65,14 @@ convert them as they play.
 
 ## Something's wrong
 
-- **A source says "Problem"**: Settings › Music sources, tap it › Change, and check the address and password. Try
+- **A source says "Problem"**: Settings › Music sources, tap it › Change, and check the addresses, username and password. Try
   the address in a web browser on the phone.
 - **A song won't play**: try Settings › Streaming and downloads › On Wi-Fi › 320 kbps, so the server converts it.
 - **Listen can't hear**: Settings › **Permissions** › Microphone should say Allowed (tap it to ask again).
 - **"Plain http is only used for addresses at home"**: away from home, use your server's https address (Settings ›
-  Music sources, tap it › Change › Address away from home). Plain http sends your sign-in in the open, so Plenty
+  Music sources, tap it › Change › Server address (away from home)). Plain http sends your sign-in in the open, so
   Music only uses it on your own network.
 - **Requests or Music Assistant say "not set up"**: an admin sets them up once on the Plenty Connect web page
   (Music tab).
 
-Your privacy: Settings › Privacy and security › **What Plenty Music sends**.
+Your privacy: Settings › Privacy and security › **What Music sends**.

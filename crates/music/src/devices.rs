@@ -29,7 +29,11 @@ pub fn source_from(data: &Obj, id: &str) -> Option<Account> {
     if !model::KINDS.contains(&a.kind.as_str()) || a.kind == "local" {
         return None;
     }
-    if a.url.trim().is_empty() || a.url.chars().count() > 2000 || a.name.chars().count() > 200 {
+    if a.address().is_empty()
+        || a.url.chars().count() > 2000
+        || a.away_url.chars().count() > 2000
+        || a.name.chars().count() > 200
+    {
         return None;
     }
     if !id.trim().is_empty() {
@@ -43,7 +47,7 @@ pub fn same_source(a: &Account, b: &Account) -> bool {
     let t = |s: &str| s.trim_end_matches('/').to_lowercase();
     a.kind == b.kind
         && a.user.to_lowercase() == b.user.to_lowercase()
-        && (t(&a.url) == t(&b.url)
+        && ((!a.url.trim().is_empty() && t(&a.url) == t(&b.url))
             || (!a.away_url.trim().is_empty() && t(&a.away_url) == t(&b.away_url)))
 }
 
@@ -289,6 +293,20 @@ mod tests {
                 kind: "emby".into(),
                 ..a.clone()
             }
+        ));
+        // two sources with only an away address each are the same only when those addresses are
+        let away = |u: &str| Account {
+            url: String::new(),
+            away_url: u.into(),
+            ..a.clone()
+        };
+        assert!(same_source(
+            &away("https://music.example.com"),
+            &away("https://music.example.com/")
+        ));
+        assert!(!same_source(
+            &away("https://music.example.com"),
+            &away("https://other.example.com")
         ));
         let here = Account {
             token: "mine".into(),

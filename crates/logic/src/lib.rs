@@ -55,7 +55,7 @@ pub const APP: &str = "music";
 /// The app's ID.
 pub const APP_ID: &str = "org.plentysoftware.music";
 /// The version.
-pub const VERSION: &str = "0.22.0";
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// A word: Music's own, else Plenty Core's.
 pub fn w(key: &str) -> String {
@@ -74,4 +74,29 @@ pub fn fill(key: &str, args: &[&str]) -> String {
 /// A counted word.
 pub fn count(key: &str, n: i64) -> String {
     music::words::count(key, n)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn version_matches_android() {
+        let props = include_str!("../../../gradle.properties");
+        let name = props
+            .lines()
+            .find_map(|l| l.strip_prefix("VERSION_NAME="))
+            .unwrap()
+            .trim();
+        assert_eq!(VERSION, name);
+    }
+
+    #[test]
+    fn settings_card_is_short_and_has_no_full_stop() {
+        let app = pages::app();
+        assert_eq!(app.name, "Music");
+        let d = app.description;
+        assert!(!d.trim_end().ends_with('.'), "{d}");
+        assert!(!d.contains("Plenty "), "{d}");
+    }
 }

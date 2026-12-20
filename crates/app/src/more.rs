@@ -310,7 +310,7 @@ pub fn show_page(win: &MusicWindow, st: &mut Ui) {
     let qr = v.qr.as_deref().and_then(qr_image);
     win.set_pg_has_qr(qr.is_some());
     win.set_pg_qr(qr.unwrap_or_default());
-    win.set_pg_qr_label(s("Code for guests to scan"));
+    win.set_pg_qr_label(s(&w("mu_jam_qr_label")));
     win.set_pg_sections(crate::settings_sections(&page));
     let labels: Vec<String> = v.buttons.iter().map(|b| b.0.clone()).collect();
     win.set_pg_buttons(strings(&labels));

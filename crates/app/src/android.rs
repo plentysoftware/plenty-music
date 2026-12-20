@@ -1020,7 +1020,12 @@ fn android_main(app: slint::android::AndroidApp) {
     };
     crate::sent_dir(phone.files());
     smb_on(phone);
-    let _ = plenty_shell::notify::channel(phone, "music_downloads", "Downloads", false);
+    let _ = plenty_shell::notify::channel(
+        phone,
+        "music_downloads",
+        &music_logic::w("mu_notif_downloads"),
+        false,
+    );
     start_sound(phone);
     if let Ok(w) = MusicWindow::new() {
         crate::run(&w, Rc::new(Android(phone)));

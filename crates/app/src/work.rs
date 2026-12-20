@@ -182,7 +182,9 @@ pub fn add_source(st: &mut Ui, mut a: Account) {
             check: &check,
         };
         let mut problem: Option<String> = None;
-        if a.kind == "jellyfin" || a.kind == "emby" {
+        // a changed source that kept its sign-in (no new password, the same username and address) isn't signed in again
+        let signed_in = !a.token.is_empty() && a.password.is_empty();
+        if (a.kind == "jellyfin" || a.kind == "emby") && !signed_in {
             let j = music::sources::jellyfin::Jellyfin {
                 account: &a,
                 device_id: outside.device_id(),
@@ -210,7 +212,7 @@ pub fn add_source(st: &mut Ui, mut a: Account) {
                         a.password = String::new();
                         a.server_name = server.unwrap_or_default();
                     }
-                    None => problem = Some("The server didn't accept the sign-in.".into()),
+                    None => problem = Some(music_logic::w("mu_sign_in_refused")),
                 },
                 Err(e) => problem = Some(e.words()),
             }
@@ -230,12 +232,23 @@ pub fn add_source(st: &mut Ui, mut a: Account) {
                 w.set_as_problem(p.clone().into());
                 return;
             }
-            let local =
-                u.k.accounts
-                    .iter()
-                    .position(|x| x.kind == "local")
-                    .unwrap_or(u.k.accounts.len());
-            u.k.accounts.insert(local, a.clone());
+            let changed = u.editing_source.take().is_some();
+            match u.k.accounts.iter().position(|x| x.id == a.id) {
+                // Change: kept in its place
+                Some(at) if changed => {
+                    if let Some(x) = u.k.accounts.get_mut(at) {
+                        *x = a.clone();
+                    }
+                }
+                _ => {
+                    let local =
+                        u.k.accounts
+                            .iter()
+                            .position(|x| x.kind == "local")
+                            .unwrap_or(u.k.accounts.len());
+                    u.k.accounts.insert(local, a.clone());
+                }
+            }
             let phone = u.phone.clone();
             let _ = u.k.save_accounts(phone.as_ref());
             if let Some(g) = got {
@@ -245,9 +258,23 @@ pub fn add_source(st: &mut Ui, mut a: Account) {
             crate::say(
                 w,
                 u,
-                &music_logic::fill("mu_added_source", &[&a.name]),
+                &music_logic::fill(
+                    if changed {
+                        "mu_changed_source"
+                    } else {
+                        "mu_added_source"
+                    },
+                    &[&a.name],
+                ),
                 false,
             );
+            if changed {
+                if w.get_screen() == 1 {
+                    crate::show_settings(w, u);
+                }
+            } else {
+                crate::glue::first_source_backup(w, u);
+            }
         });
     });
 }
@@ -435,7 +462,7 @@ pub fn song_radio(st: &mut Ui, t: Track) {
                     false,
                 );
             }
-            Ok(_) => crate::say(w, u, "No mix for this song.", false),
+            Ok(_) => crate::say(w, u, &music_logic::w("mu_no_mix"), false),
             Err(e) => crate::say(w, u, &e, false),
         });
     });

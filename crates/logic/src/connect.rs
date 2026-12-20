@@ -164,8 +164,8 @@ pub fn request(
             v.get("message")
                 .and_then(Value::as_str)
                 .filter(|s| !s.is_empty())
-                .unwrap_or("Requested")
-                .to_string()
+                .map(str::to_string)
+                .unwrap_or_else(|| crate::w("mu_requested"))
         })
 }
 

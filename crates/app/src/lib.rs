@@ -352,6 +352,8 @@ pub struct Ui {
     shown: listen::Shown,
     playlist_songs: HashMap<String, Vec<Track>>,
     more: more::More,
+    /// The source Add a music source is changing (Change in its menu), or None when adding one.
+    editing_source: Option<Account>,
 }
 
 impl Ui {
@@ -363,7 +365,7 @@ impl Ui {
             phone_country: self.phone.country(),
             phone_first_day: None,
             today: today(),
-            licence: "GPL-3.0-only".into(),
+            licence: "GPL-3.0-or-later".into(),
             credits: pages::credits(),
             internet: true,
             your_data: Vec::new(),
@@ -966,7 +968,11 @@ fn show_opened(win: &MusicWindow, st: &mut Ui) {
     secs.push(section(
         st,
         "o_songs",
-        if o.albums.is_empty() { "" } else { "Songs" },
+        &if o.albums.is_empty() {
+            String::new()
+        } else {
+            w("mu_songs")
+        },
         &[],
         &rows,
         false,
@@ -1164,15 +1170,15 @@ fn show_settings(win: &MusicWindow, st: &mut Ui) {
     win.set_settings_header_icon(img);
     win.set_settings_has_header_icon(has);
     win.set_settings_header_is_app(is_app);
-    win.set_settings_title(s(if st.nav.stack.is_empty() {
-        "Settings"
+    win.set_settings_title(s(&if st.nav.stack.is_empty() {
+        w("settings")
     } else {
-        &page.title
+        page.title.clone()
     }));
-    win.set_settings_header(s(if st.nav.stack.is_empty() {
-        "Music"
+    win.set_settings_header(s(&if st.nav.stack.is_empty() {
+        w("app_home_name")
     } else {
-        &page.title
+        page.title.clone()
     }));
     win.set_settings_line(s(&page.description));
     win.set_settings_sections(settings_sections(&page));
@@ -1246,7 +1252,7 @@ fn set_setting(win: &MusicWindow, st: &mut Ui, key: &str, v: &Value) {
             // the equaliser's switch or preset: heard straight away, as 0.20.4's applyEq
             Ok(true) if key.starts_with("eq_") => sound::apply_eq(&st.k, st.phone.as_ref()),
             Ok(true) => {}
-            Ok(false) => say(win, st, "That value can't be used.", false),
+            Ok(false) => say(win, st, &w("mu_value_cant_be_used"), false),
             Err(e) => say(win, st, &e, false),
         }
     }
@@ -1266,7 +1272,7 @@ fn settings_action(win: &MusicWindow, st: &mut Ui, id: &str) {
             plenty_ui::actions::Do::Open(u) => st.phone.open_link(&u),
             plenty_ui::actions::Do::Copy(t) => {
                 st.phone.copy(&t);
-                say(win, st, "Copied", false);
+                say(win, st, &w("mu_copied"), false);
             }
             plenty_ui::actions::Do::System(sys) => st.phone.open_system(match sys {
                 plenty_ui::actions::System::Accessibility => "accessibility",
@@ -1343,11 +1349,8 @@ fn settings_action(win: &MusicWindow, st: &mut Ui, id: &str) {
             true,
             "remove_downloads_now",
         ),
-        "clear_finds" => {
-            let keys: Vec<String> = st.k.finds.iter().map(|f| f.key()).collect();
-            let _ = music_logic::listen::remove(&mut st.k, &keys, now_ms());
-            say(win, st, &w("mu_moved_to_bin"), false);
-        }
+        "clear_finds" => ask_clear_finds(win, st),
+        "clear_finds_now" => clear_finds(win, st),
         "audd_token" | "acr_key" | "acr_secret" | "odesli_key" | "ma_token" => {
             let key: &'static str = match id {
                 "audd_token" => "audd_token",
@@ -1377,19 +1380,14 @@ fn settings_action(win: &MusicWindow, st: &mut Ui, id: &str) {
                 st,
                 Asking::Text("ma_url"),
                 &w("mu_ma_address"),
-                "",
+                &w("mu_ma_address_example"),
                 &now,
                 false,
             );
         }
         "add_np_widget" | "add_listen_widget" => {
             if !st.phone.add_widget(id) {
-                say(
-                    win,
-                    st,
-                    "Touch and hold your home screen, tap Widgets, and find Plenty Music.",
-                    true,
-                );
+                say(win, st, &w("mu_add_widget_how"), true);
             }
         }
         "car_now" => more::open_car(win, st),
@@ -1402,12 +1400,7 @@ fn settings_action(win: &MusicWindow, st: &mut Ui, id: &str) {
             };
             open_lock(win, purpose, &lock);
         }
-        "add_tile" => say(
-            win,
-            st,
-            "Swipe down twice, tap the pencil, and drag Listen in.",
-            true,
-        ),
+        "add_tile" => say(win, st, &w("mu_add_tile_how"), true),
         "ma_forget" => {
             st.k.set_secret(st.phone.as_ref(), "ma_token", "");
             st.k.prefs.put("ma_url", Val::Text(String::new()));
@@ -1452,6 +1445,7 @@ fn r_title(key: &str) -> String {
 
 fn source_menu(win: &MusicWindow, st: &mut Ui, a: &Account) {
     let items = vec![
+        (w("mu_source_menu_change"), false, "change"),
         (w("mu_refresh_now"), false, "refresh"),
         (
             if a.enabled {
@@ -1467,7 +1461,10 @@ fn source_menu(win: &MusicWindow, st: &mut Ui, a: &Account) {
         (w("mu_remove"), true, "remove"),
     ];
     let items: Vec<(String, bool, &str)> = if a.kind == "local" {
-        items.into_iter().filter(|i| i.2 != "remove").collect()
+        items
+            .into_iter()
+            .filter(|i| i.2 != "remove" && i.2 != "change")
+            .collect()
     } else {
         items
     };
@@ -1486,14 +1483,14 @@ fn source_menu(win: &MusicWindow, st: &mut Ui, a: &Account) {
 fn show_bin(win: &MusicWindow, st: &mut Ui) {
     st.k.tidy_bin(now_ms());
     win.set_bin_title(s(&w("plenty_bin")));
-    win.set_bin_explain(s(if st.k.bin_explained {
-        ""
+    win.set_bin_explain(s(&if st.k.bin_explained {
+        String::new()
     } else {
-        "Deleted things wait here for 30 days, then go for good."
+        w("mu_bin_line")
     }));
-    win.set_bin_nothing(s("Nothing in the bin"));
-    win.set_bin_empty_label(s("Empty bin"));
-    win.set_bin_restore(s("Bring it back"));
+    win.set_bin_nothing(s(&w("mu_bin_nothing")));
+    win.set_bin_empty_label(s(&w("plenty_bin_empty")));
+    win.set_bin_restore(s(&w("plenty_bin_restore")));
     let items: Vec<BinItem> =
         st.k.bin
             .iter()
@@ -1572,6 +1569,43 @@ fn say(win: &MusicWindow, st: &mut Ui, text: &str, undo: bool) {
         win.set_settings_message(s(text));
     } else {
         win.set_message(s(text));
+    }
+}
+
+/// Clearing the whole list of finds asks first (a big delete, Standard §6.5), saying how many go to the bin.
+fn ask_clear_finds(win: &MusicWindow, st: &mut Ui) {
+    let n = st.k.finds.len() as i64;
+    if n == 0 {
+        return;
+    }
+    confirm(
+        win,
+        st,
+        &fill("mu_clear_finds_q", &[&count("mu_finds_n", n)]),
+        &w("mu_clear_finds_body"),
+        &w("mu_clear"),
+        true,
+        "clear_finds_now",
+    );
+}
+
+/// The finds to the bin, with Undo.
+fn clear_finds(win: &MusicWindow, st: &mut Ui) {
+    let keys: Vec<String> = st.k.finds.iter().map(|f| f.key()).collect();
+    let before = st.k.bin.len();
+    let _ = music_logic::listen::remove(&mut st.k, &keys, now_ms());
+    st.undo = Some(
+        st.k.bin
+            .iter()
+            .take(st.k.bin.len().saturating_sub(before))
+            .cloned()
+            .collect(),
+    );
+    say(win, st, &w("mu_moved_to_bin"), true);
+    if win.get_screen() == 12 {
+        show_listen(win, st);
+    } else {
+        show_settings(win, st);
     }
 }
 
@@ -1712,6 +1746,24 @@ fn kinds_offered() -> &'static [&'static str] {
     }
 }
 
+/// Whether a kind has an away-from-home address (the servers; a WebDAV or network folder has one address).
+fn kind_has_away(kind: &str) -> bool {
+    matches!(kind, "jellyfin" | "emby" | "subsonic")
+}
+
+/// The away-from-home address's example (the family's server-form example).
+const AWAY_EXAMPLE: &str = "https://music.example.com";
+
+/// The address box's example for a kind: the server's own port at home.
+fn home_example(kind: &str) -> &'static str {
+    match kind {
+        "jellyfin" | "emby" => "http://192.168.1.20:8096",
+        "subsonic" => "http://192.168.1.20:4533",
+        "webdav" => "https://files.example.com/dav",
+        _ => "",
+    }
+}
+
 fn open_add_source(win: &MusicWindow, st: &mut Ui) {
     win.set_as_title(s(&w("mu_add_source")));
     let kinds: Vec<String> = kinds_offered()
@@ -1731,10 +1783,71 @@ fn open_add_source(win: &MusicWindow, st: &mut Ui) {
     for f in setters {
         f(win, s(""));
     }
-    win.set_as_note(s(&w("mu_phone_songs_in")));
+    win.set_as_note(s(""));
+    win.set_as_phone_note(s(&w("mu_phone_songs_in")));
+    let per_kind = |f: &dyn Fn(&str) -> String| -> slint::ModelRc<SharedString> {
+        strings(&kinds_offered().iter().map(|k| f(k)).collect::<Vec<_>>())
+    };
+    win.set_as_home_labels(per_kind(&|k: &str| {
+        w(match k {
+            "smb" => "mu_smb_computer",
+            k if kind_has_away(k) => "mu_address",
+            _ => "mu_server_address",
+        })
+    }));
+    win.set_as_name_hints(per_kind(&|k: &str| {
+        if k == "local" {
+            String::new()
+        } else {
+            w(&format!("mu_as_name_hint_{k}"))
+        }
+    }));
+    win.set_as_home_hints(per_kind(&|k: &str| {
+        if k == "smb" {
+            w("mu_as_smb_hint")
+        } else {
+            home_example(k).to_string()
+        }
+    }));
+    win.set_as_folder_labels(per_kind(&|k: &str| match k {
+        "webdav" => w("mu_webdav_folder"),
+        "smb" => w("mu_smb_share"),
+        _ => String::new(),
+    }));
+    win.set_as_folder_hints(per_kind(&|k: &str| match k {
+        "webdav" => w("mu_as_folder_hint"),
+        "smb" => w("mu_as_share_hint"),
+        _ => String::new(),
+    }));
+    win.set_as_editing(false);
+    win.set_as_password_hint(s(""));
+    st.editing_source = None;
+    win.set_as_away_hint(s(AWAY_EXAMPLE));
+    win.set_as_user_hint(s(&w("mu_as_user_hint")));
+    win.set_as_either(s(&w("mu_as_either")));
     win.set_as_problem(s(""));
     win.set_as_busy(false);
     push_screen(win, st, 14);
+}
+
+/// Change in a source's menu: Add a music source filled in with it (its kind fixed; the password left empty, and kept
+/// when nothing is typed), as 0.20.4's SourceActivity did. It's where an away-from-home address is added later.
+fn open_change_source(win: &MusicWindow, st: &mut Ui, a: Account) {
+    open_add_source(win, st);
+    win.set_as_title(s(&w("mu_change_source")));
+    let at = kinds_offered()
+        .iter()
+        .position(|k| *k == a.kind)
+        .unwrap_or(0);
+    win.set_as_kind(at as i32);
+    win.set_as_name(s(&a.name));
+    win.set_as_url(s(a.url.trim_end_matches('/')));
+    win.set_as_away(s(a.away_url.trim_end_matches('/')));
+    win.set_as_user(s(&a.user));
+    win.set_as_path(s(&a.path));
+    win.set_as_editing(true);
+    win.set_as_password_hint(s(&w("mu_as_password_keep")));
+    st.editing_source = Some(a);
 }
 
 // ------------------------------------------------------------------ the start
@@ -1809,6 +1922,7 @@ pub fn run(win: &MusicWindow, phone: Rc<dyn AppPhone>) {
         shown: listen::Shown::default(),
         playlist_songs: HashMap::new(),
         more: more::More::default(),
+        editing_source: None,
     }));
     // offline mode, the proxy, What this app sent and the sharing switches, from the start
     let _ = apply_outside(&st.borrow().shared);
@@ -1914,17 +2028,17 @@ fn wire_app_lock(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
 }
 
 fn first_open_words(win: &MusicWindow) {
-    win.set_fo_title(s("Plenty Music"));
+    win.set_fo_title(s(&w("app_name")));
     win.set_fo_body(s(&w("mu_first_body")));
-    win.set_fo_main(s("Start fresh"));
-    win.set_fo_second(s("Bring in a backup"));
-    win.set_fo_third(s("Join Plenty Connect"));
-    win.set_fo_link(s("Read the privacy policy"));
+    win.set_fo_main(s(&w("plenty_welcome_backup_no")));
+    win.set_fo_second(s(&w("plenty_welcome_backup_yes")));
+    win.set_fo_third(s(&w("mu_fo_join")));
+    win.set_fo_link(s(&w("mu_fo_privacy")));
 }
 
 fn words(win: &MusicWindow) {
-    win.set_w_settings(s("Settings"));
-    win.set_w_more(s("More"));
+    win.set_w_settings(s(&w("settings")));
+    win.set_w_more(s(&w("mu_more")));
     win.set_w_listen(s(&w("mu_listen")));
     win.set_w_filter(s(&w("mu_filter")));
     win.set_w_sort(s(&w("mu_sort")));
@@ -1936,14 +2050,14 @@ fn words(win: &MusicWindow) {
     win.set_w_previous(s(&w("mu_previous")));
     win.set_w_shuffle(s(&w("mu_shuffle")));
     win.set_w_close(s(&w("mu_close")));
-    win.set_w_use(s("Use"));
+    win.set_w_use(s(&w("mu_use")));
     win.set_w_turn_off(s(&w("mu_turn_off")));
     win.set_w_pin(s(&w("mu_pin")));
     win.set_w_like(s(&w("mu_like")));
     win.set_w_sleep(s(&w("mu_sleep_timer")));
     win.set_w_lyrics(s(&w("mu_lyrics")));
     win.set_w_up_next(s(&w("mu_up_next")));
-    win.set_w_now_playing(s("Now playing"));
+    win.set_w_now_playing(s(&w("mu_now_playing")));
     win.set_w_add_playlist(s(&w("mu_add_to_playlist")));
     win.set_w_download_all(s(&w("mu_download")));
     win.set_w_request(s(&w("mu_request")));
@@ -1961,7 +2075,7 @@ fn words(win: &MusicWindow) {
     win.set_w_minus(s(&w("mu_minus")));
     win.set_w_decibels(s(&w("mu_decibels")));
     win.set_l_links_label(s(&w("mu_also_open")));
-    win.set_ss_title(s("Blocked for privacy"));
+    win.set_ss_title(s(&w("mu_blocked_for_privacy")));
     win.set_ss_body(s(""));
 }
 
@@ -2529,8 +2643,12 @@ fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
             screen_back(&w, u);
             return;
         }
-        let a = Account {
-            id: music_logic::phone::uuid(u.phone.as_ref()),
+        let was = u.editing_source.clone();
+        let mut a = Account {
+            id: was
+                .as_ref()
+                .map(|e| e.id.clone())
+                .unwrap_or_else(|| music_logic::phone::uuid(u.phone.as_ref())),
             kind: kind.into(),
             name: {
                 let n = w.get_as_name().trim().to_string();
@@ -2540,17 +2658,41 @@ fn wire(win: &MusicWindow, st: &Rc<RefCell<Ui>>) {
                     n
                 }
             },
-            url: w.get_as_url().trim().trim_end_matches('/').to_string(),
-            away_url: w.get_as_away().trim().trim_end_matches('/').to_string(),
+            url: music_logic::net::typed_address(kind, &w.get_as_url()),
+            away_url: if kind_has_away(kind) {
+                music_logic::net::typed_address(kind, &w.get_as_away())
+            } else {
+                String::new()
+            },
             user: w.get_as_user().trim().to_string(),
             password: w.get_as_password().to_string(),
             path: w.get_as_path().trim().to_string(),
             enabled: true,
             ..Account::default()
         };
-        if a.url.is_empty() {
-            w.set_as_problem(s("Type the server's address."));
+        // either address alone is enough (the away one only, when away from home)
+        if a.url.is_empty() && a.away_url.is_empty() {
+            w.set_as_problem(s(&w_(if kind_has_away(kind) {
+                "mu_as_need_address"
+            } else {
+                "mu_as_need_one_address"
+            })));
             return;
+        }
+        w.set_as_problem(s(""));
+        if let Some(e) = &was {
+            // a change keeps what wasn't typed again: the sign-in (unless the password or username changed, or
+            // neither address is one it had), on or off, and the server's own name
+            a.enabled = e.enabled;
+            a.server_name = e.server_name.clone();
+            if a.password.is_empty() {
+                a.password = e.password.clone();
+                let old = e.bases();
+                if a.user == e.user && a.bases().iter().any(|b| old.contains(b)) {
+                    a.token = e.token.clone();
+                    a.user_id = e.user_id.clone();
+                }
+            }
         }
         w.set_as_busy(true);
         work::add_source(u, a);
@@ -2664,14 +2806,14 @@ fn w_all() -> String {
 fn tile_open(win: &MusicWindow, st: &mut Ui, open: &str) {
     if let Some(id) = open.strip_prefix("mix:") {
         let keys = views::mix_keys(&st.k, id, now_ms());
-        let from = format!(
-            "Mix · {}",
-            w(match id {
+        let from = fill(
+            "mu_from_mix",
+            &[&w(match id {
                 "liked" => "mu_liked_mix",
                 "fresh" => "mu_fresh",
                 "rediscover" => "mu_rediscover",
                 _ => "mu_everything",
-            })
+            })],
         );
         play_keys(win, st, keys, 0, &from, true);
     } else if open == "listen" {
@@ -2693,9 +2835,9 @@ fn tile_open(win: &MusicWindow, st: &mut Ui, open: &str) {
 
 fn open_story(win: &MusicWindow, st: &mut Ui) {
     let chips = vec![
-        "Month".to_string(),
-        "Year".to_string(),
-        "All time".to_string(),
+        w("mu_story_month"),
+        w("mu_story_year"),
+        w("mu_story_all_time"),
     ];
     win.set_st_chips(strings(&chips));
     win.set_st_chip(1);
@@ -2718,12 +2860,12 @@ fn show_story(win: &MusicWindow, st: &mut Ui) {
     win.set_st_artist(s(&if s_.top_artist.is_empty() {
         String::new()
     } else {
-        format!("Top artist: {}", s_.top_artist)
+        fill("mu_story_top_artist", &[&s_.top_artist])
     }));
     win.set_st_busiest(s(&if s_.plays == 0 {
         String::new()
     } else {
-        format!("Mostly around {}", hour_words(s_.busiest_hour))
+        fill("mu_story_busiest", &[&hour_words(s_.busiest_hour)])
     }));
     let rows: Vec<VRow> = s_
         .top
@@ -2737,17 +2879,15 @@ fn show_story(win: &MusicWindow, st: &mut Ui) {
         .collect();
     let made: Vec<MRow> = rows.iter().map(|r| song(st, r)).collect();
     win.set_st_top(model(made));
-    win.set_st_note(s(
-        "From what played in Plenty Music on this phone. It stays on your phone.",
-    ));
+    win.set_st_note(s(&w("mu_story_note")));
 }
 
 fn hour_words(h: usize) -> String {
     match h {
-        0 => "midnight".into(),
-        12 => "midday".into(),
-        h if h < 12 => format!("{h} am"),
-        h => format!("{} pm", h - 12),
+        0 => w("mu_midnight"),
+        12 => w("mu_midday"),
+        h if h < 12 => fill("mu_hour_am", &[&h.to_string()]),
+        h => fill("mu_hour_pm", &[&(h - 12).to_string()]),
     }
 }
 
@@ -2880,24 +3020,17 @@ fn menu_picked(win: &MusicWindow, st: &mut Ui, what: MenuFor, id: &str) {
                 push_screen(win, st, 1);
                 show_settings(win, st);
             }
-            _ => {
-                let keys: Vec<String> = st.k.finds.iter().map(|f| f.key()).collect();
-                let before = st.k.bin.len();
-                let _ = music_logic::listen::remove(&mut st.k, &keys, now_ms());
-                st.undo = Some(
-                    st.k.bin
-                        .iter()
-                        .take(st.k.bin.len() - before)
-                        .cloned()
-                        .collect(),
-                );
-                say(win, st, &w("mu_moved_to_bin"), true);
-                show_listen(win, st);
-            }
+            _ => ask_clear_finds(win, st),
         },
         MenuFor::Source(sid) => {
             let i = st.k.accounts.iter().position(|a| a.id == sid);
             match (id, i) {
+                ("change", Some(i)) => {
+                    if let Some(a) = st.k.accounts.get(i).cloned() {
+                        open_change_source(win, st, a);
+                    }
+                    return;
+                }
                 ("refresh", _) => work::refresh_source(st, &sid),
                 ("toggle", Some(i)) => {
                     if let Some(a) = st.k.accounts.get_mut(i) {

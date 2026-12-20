@@ -523,7 +523,7 @@ pub fn open(
             .collect::<Vec<_>>()
             .join(" · ");
             o.cover = cover(&al.source_id, &al.cover);
-            o.from = format!("Album · {}", al.title);
+            o.from = fill("mu_from_album", &[&al.title]);
             o.pin = Some(prefs::Pin {
                 kind: "album".into(),
                 source_id: al.source_id.clone(),
@@ -554,7 +554,7 @@ pub fn open(
             );
             o.cover = cover(&ar.source_id, &ar.image);
             o.round = true;
-            o.from = format!("Artist · {}", ar.name);
+            o.from = fill("mu_from_artist", &[&ar.name]);
             o.albums = albums.iter().map(album_tile).collect();
             o.pin = Some(prefs::Pin {
                 kind: "artist".into(),
@@ -583,7 +583,7 @@ pub fn open(
             .collect::<Vec<_>>()
             .join(" · ");
             o.cover = cover(&p.source_id, &p.cover);
-            o.from = format!("Playlist · {}", p.name);
+            o.from = fill("mu_from_playlist", &[&p.name]);
             o.pin = Some(prefs::Pin {
                 kind: "playlist".into(),
                 source_id: p.source_id.clone(),

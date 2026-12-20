@@ -101,15 +101,31 @@ impl Account {
         }
     }
 
-    /// The addresses to try, home first, then away (each without its last `/`).
+    /// The addresses to try, home first, then away (each without its last `/`). Either one alone is enough: an empty
+    /// one is left out (a source with only an away address tries just that one).
     pub fn bases(&self) -> Vec<String> {
-        let home = self.url.trim_end_matches('/').to_string();
-        let away = self.away_url.trim_end_matches('/').to_string();
-        let mut v = vec![home.clone()];
-        if !away.trim().is_empty() && away != home {
+        let home = self.url.trim().trim_end_matches('/').to_string();
+        let away = self.away_url.trim().trim_end_matches('/').to_string();
+        let mut v = Vec::new();
+        if !home.is_empty() {
+            v.push(home.clone());
+        }
+        if !away.is_empty() && away != home {
             v.push(away);
         }
+        if v.is_empty() {
+            v.push(String::new());
+        }
         v
+    }
+
+    /// The address to show or to build a folder's address on: the home one, else the away one.
+    pub fn address(&self) -> &str {
+        if self.url.trim().is_empty() {
+            self.away_url.trim()
+        } else {
+            self.url.trim()
+        }
     }
 }
 
@@ -565,6 +581,26 @@ mod tests {
             accounts_text(&a),
             r#"[{"id":"x","kind":"jellyfin","name":"Home","url":"","user":"","token":"","userId":"","password":"","awayUrl":"","path":"","enabled":true,"serverName":""}]"#
         );
+    }
+
+    #[test]
+    fn either_address_alone_is_enough() {
+        let away_only = Account {
+            away_url: "https://music.example.com/".into(),
+            ..Account::default()
+        };
+        assert_eq!(away_only.bases(), vec!["https://music.example.com"]);
+        assert_eq!(away_only.address(), "https://music.example.com/");
+        let both = Account {
+            url: "http://192.168.1.20:8096".into(),
+            away_url: "https://music.example.com".into(),
+            ..Account::default()
+        };
+        assert_eq!(
+            both.bases(),
+            vec!["http://192.168.1.20:8096", "https://music.example.com"]
+        );
+        assert_eq!(both.address(), "http://192.168.1.20:8096");
     }
 
     #[test]

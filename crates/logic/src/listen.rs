@@ -66,9 +66,7 @@ pub fn recognise(
                 k.secret(phone, "acr_secret"),
             );
             if host.is_empty() || key.is_empty() || secret.is_empty() {
-                return Outcome::Problem(
-                    "Add your ACRCloud host, key and secret in Listen settings".into(),
-                );
+                return Outcome::Problem(crate::w("mu_acr_needs_keys"));
             }
             let wav = listen::wav(pcm);
             let ts = (phone.now() / 1000).to_string();
@@ -168,9 +166,9 @@ pub fn wait(k: &Kept, phone: &dyn Phone, pcm: &[i16]) -> Result<bool, String> {
         return Ok(false);
     }
     let dir = k.waiting_dir();
-    std::fs::create_dir_all(&dir).map_err(|_| "The clip couldn't be kept".to_string())?;
+    std::fs::create_dir_all(&dir).map_err(|_| crate::w("mu_clip_not_kept"))?;
     std::fs::write(dir.join(format!("{}.wav", phone.now())), listen::wav(pcm))
-        .map_err(|_| "The clip couldn't be kept".to_string())?;
+        .map_err(|_| crate::w("mu_clip_not_kept"))?;
     Ok(true)
 }
 

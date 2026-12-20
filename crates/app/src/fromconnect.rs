@@ -242,4 +242,5 @@ fn added(win: &MusicWindow, st: &mut Ui, a: Account, server: &str, user_name: &s
         &fill("mu_pc_signed_in", &[server, user_name]),
         false,
     );
+    crate::glue::first_source_backup(win, st);
 }

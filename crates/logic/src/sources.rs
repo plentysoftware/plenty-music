@@ -408,7 +408,7 @@ pub fn stream(k: &Kept, phone: &dyn Phone, t: &Track, base: Option<&str>) -> Opt
     let plays = formats::phone_plays(&t.container);
     let base = base
         .map(str::to_string)
-        .unwrap_or_else(|| a.bases().into_iter().next().unwrap_or_default());
+        .unwrap_or_else(|| crate::net::bases(a).into_iter().next().unwrap_or_default());
     match a.kind.as_str() {
         "jellyfin" | "emby" => {
             let j = jf(a, phone);
@@ -450,7 +450,7 @@ pub fn cover_url(
         return Some(c.to_string());
     }
     let a = k.account(source_id)?;
-    let base = a.bases().into_iter().next()?;
+    let base = crate::net::bases(a).into_iter().next()?;
     match a.kind.as_str() {
         "jellyfin" | "emby" => Some(Jellyfin::cover_url(&base, c, size)),
         "subsonic" => Some(format!("{base}{}", sub(a, phone).cover(c, size))),
@@ -469,7 +469,7 @@ pub fn set_liked(
     let a = k
         .account(&t.source_id)
         .cloned()
-        .ok_or_else(|| "That source was removed".to_string())?;
+        .ok_or_else(|| crate::w("mu_source_removed"))?;
     let r = match a.kind.as_str() {
         "jellyfin" | "emby" => jf(&a, phone).set_liked(&t.id, liked),
         "subsonic" => sub(&a, phone).set_liked(&t.id, liked),
@@ -494,7 +494,7 @@ pub fn playlist_tracks(
 ) -> Result<Vec<Track>, String> {
     let a = k
         .account(&p.source_id)
-        .ok_or_else(|| "That source was removed".to_string())?;
+        .ok_or_else(|| crate::w("mu_source_removed"))?;
     match a.kind.as_str() {
         "jellyfin" | "emby" => {
             let j = jf(a, phone);
@@ -520,7 +520,7 @@ pub fn song_radio(
 ) -> Result<Vec<Track>, String> {
     let a = k
         .account(&t.source_id)
-        .ok_or_else(|| "That source was removed".to_string())?;
+        .ok_or_else(|| crate::w("mu_source_removed"))?;
     match a.kind.as_str() {
         "jellyfin" | "emby" => {
             let j = jf(a, phone);

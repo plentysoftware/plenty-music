@@ -26,7 +26,7 @@ pub struct Entry {
 /// The source's folder address.
 pub fn root(a: &Account) -> String {
     let p = a.path.trim_matches('/');
-    let base = a.url.trim_end_matches('/');
+    let base = a.address().trim_end_matches('/');
     if p.is_empty() {
         format!("{base}/")
     } else {

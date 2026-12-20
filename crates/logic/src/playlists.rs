@@ -42,7 +42,7 @@ pub fn create(
 ) -> Result<String, String> {
     let a = k
         .account(source_id)
-        .ok_or_else(|| "That source was removed".to_string())?;
+        .ok_or_else(|| crate::w("mu_source_removed"))?;
     let ids = ids_on(source_id, keys);
     match a.kind.as_str() {
         "jellyfin" | "emby" => {
@@ -85,7 +85,7 @@ pub fn add(
 ) -> Result<usize, String> {
     let a = k
         .account(&p.source_id)
-        .ok_or_else(|| "That source was removed".to_string())?;
+        .ok_or_else(|| crate::w("mu_source_removed"))?;
     let ids = ids_on(&p.source_id, keys);
     if ids.is_empty() {
         return Err(crate::w("mu_other_server"));
@@ -121,7 +121,7 @@ pub fn remove_songs(
 ) -> Result<(), String> {
     let a = k
         .account(&p.source_id)
-        .ok_or_else(|| "That source was removed".to_string())?;
+        .ok_or_else(|| crate::w("mu_source_removed"))?;
     match a.kind.as_str() {
         "jellyfin" | "emby" => {
             let entries: Vec<String> = at
@@ -165,7 +165,7 @@ pub fn rename(
     let a = k
         .account(&p.source_id)
         .cloned()
-        .ok_or_else(|| "That source was removed".to_string())?;
+        .ok_or_else(|| crate::w("mu_source_removed"))?;
     match a.kind.as_str() {
         "jellyfin" | "emby" => {
             send(n, &a, &jf(&a, phone).rename_playlist(&p.id, name))?;
@@ -220,7 +220,7 @@ pub fn delete(
     let a = k
         .account(&p.source_id)
         .cloned()
-        .ok_or_else(|| "That source was removed".to_string())?;
+        .ok_or_else(|| crate::w("mu_source_removed"))?;
     match a.kind.as_str() {
         "jellyfin" | "emby" => {
             send(n, &a, &jf(&a, phone).delete_playlist(&p.id))?;
@@ -265,7 +265,7 @@ pub fn restore(
         .iter()
         .find(|b| b.id == bin_id && b.kind == BIN_KIND)
         .cloned()
-        .ok_or_else(|| "That isn't in the bin any more".to_string())?;
+        .ok_or_else(|| crate::w("mu_not_in_bin"))?;
     let source = b.data.get("sourceId").and_then(Value::as_str).unwrap_or("");
     let name = b
         .data
@@ -350,7 +350,7 @@ pub fn sharing(
 ) -> Result<Vec<(String, String, i64)>, String> {
     let a = k
         .account(&p.source_id)
-        .ok_or_else(|| "That source was removed".to_string())?;
+        .ok_or_else(|| crate::w("mu_source_removed"))?;
     if !matches!(a.kind.as_str(), "jellyfin" | "emby") {
         return Err(music::sources::why_not(
             &a.kind,
@@ -406,7 +406,7 @@ pub fn save_sharing(
 ) -> Result<(), String> {
     let a = k
         .account(&p.source_id)
-        .ok_or_else(|| "That source was removed".to_string())?;
+        .ok_or_else(|| crate::w("mu_source_removed"))?;
     let j = jf(a, phone);
     for (id, level) in changes {
         let edit = match level {
@@ -429,7 +429,7 @@ pub fn set_public(
 ) -> Result<(), String> {
     let a = k
         .account(&p.source_id)
-        .ok_or_else(|| "That source was removed".to_string())?;
+        .ok_or_else(|| crate::w("mu_source_removed"))?;
     let v = send(n, a, &sub(a, phone).set_public(&p.id, public))?;
     subsonic_call(&v).map(|_| ())
 }

@@ -730,7 +730,7 @@ mod tests {
             account: a,
             device_id: "plenty-music-abc".into(),
             device: "Pixel \"9a\"".into(),
-            version: "0.21.0".into(),
+            version: env!("CARGO_PKG_VERSION").into(),
         }
     }
 
@@ -739,7 +739,13 @@ mod tests {
         let a = acc("jellyfin");
         let h = jf(&a).headers(Some("tok"));
         assert_eq!(h[0].0, "Authorization");
-        assert_eq!(h[0].1, "MediaBrowser Client=\"Plenty Music\", Device=\"Pixel 9a\", DeviceId=\"plenty-music-abc\", Version=\"0.21.0\", Token=\"tok\"");
+        assert_eq!(
+            h[0].1,
+            format!(
+                "MediaBrowser Client=\"Plenty Music\", Device=\"Pixel 9a\", DeviceId=\"plenty-music-abc\", Version=\"{}\", Token=\"tok\"",
+                env!("CARGO_PKG_VERSION")
+            )
+        );
         assert_eq!(
             h[1],
             ("X-MediaBrowser-Token".to_string(), "tok".to_string())

@@ -83,7 +83,7 @@ pub fn now_playing(k: &Kept, playing: bool) -> WidgetView {
     let p = Player::restore(k);
     let (title, artist) = match p.current(k) {
         Some(t) => (t.title.clone(), t.artist.clone()),
-        None => ("Plenty Music".to_string(), "Tap play to start".to_string()),
+        None => (crate::w("app_name"), crate::w("mu_widget_tap_play")),
     };
     WidgetView::new("widget_now_playing")
         .tint("w_bg", back)
@@ -95,7 +95,10 @@ pub fn now_playing(k: &Kept, playing: bool) -> WidgetView {
         .tint("w_next", ink)
         .tint("w_play", accent)
         .image("w_play", if playing { "mu_ic_pause" } else { "mu_ic_play" })
-        .spoken("w_play", if playing { "Pause" } else { "Play" })
+        .spoken(
+            "w_play",
+            &crate::w(if playing { "mu_pause" } else { "mu_play" }),
+        )
         .tap("w_play", "play")
         .tap("w_prev", "previous")
         .tap("w_next", "next")
