@@ -1,56 +1,15 @@
-# screens-dark: cancelled
+# screens-dark: success
 
 - commit: 9f3ac089abc4e78ab7273c883e9cb00f610c4fff
 - ref: main
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/52233190453
-- time: 2026-12-28T06:46:06Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/52526778764
+- time: 2026-12-29T14:13:33Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: dark: Settings › Home and Library › Jump back in. Liked songs and albums you played lately
-walk: dark: Settings › Home and Library › Jump back in
-walk: dark: Settings › Home and Library › Mixes for you. Shuffled mixes made from your own library
-walk: dark: Settings › Home and Library › Mixes for you
-walk: dark: Settings › Home and Library › Recently added. New albums in your library
-walk: dark: Settings › Home and Library › Recently added
-walk: dark: Settings › Home and Library › Recently played. The songs you played last
-walk: dark: Settings › Home and Library › Recently played
-walk: dark: Settings › Home and Library › Carry on. Pick up where you left off on another phone or tablet
-walk: dark: Settings › Home and Library › Carry on
-walk: dark: Settings › Home and Library › Pinned and recently played at the top
-walk: dark: Settings › Home and Library › Carry on between your devices. Needs Plenty Connect
-walk: dark: Settings › Home and Library › Carry on between your devices
-walk: dark: Settings › Home and Library › Put Home back the way it was
-walk: dark: Settings › Streaming and downloads
-walk: dark: Settings › Streaming and downloads › Offline mode
-walk: dark: Settings › Streaming and downloads › On Wi-Fi, Original
-walk: dark: Settings › Streaming and downloads › On mobile data, 192 kbps
-walk: dark: Settings › Streaming and downloads › Downloads, Original
-walk: dark: Settings › Streaming and downloads › Download only on Wi-Fi
-walk: dark: Settings › Streaming and downloads › Smart downloads
-walk: dark: Settings › Streaming and downloads › Space used, 0 MB · 0 songs
-walk: dark: Settings › Sound
-walk: dark: Settings › Sound › Equaliser
-walk: dark: Settings › Sound › This phone, Flat
-walk: dark: Settings › Sound › Custom (This phone)
-walk: dark: Settings › Sound › Crossfade, Off
-walk: dark: Settings › Sound › Volume levelling, By album
-walk: dark: Settings › Sound › Play when headphones connect
-walk: dark: Settings › Sound › Keep the screen on with lyrics
-walk: dark: Settings › Speakers and Music Assistant
-walk: dark: Settings › Speakers and Music Assistant › Play on a speaker
-walk: dark: Settings › Speakers and Music Assistant › Use your household's
-walk: dark: Settings › Speakers and Music Assistant › Address
-walk: dark: Settings › Speakers and Music Assistant › Token, Not set
-walk: dark: Settings › In the car
-walk: dark: Settings › In the car › Open by itself in the car
-walk: dark: Settings › In the car › Open car mode now
-walk: dark: Settings › In the car › Open car mode now › Exit
-walk: dark: Settings › In the car › Open car mode now › Play
-walk: dark: Settings › In the car › Open car mode now › Shuffle: off
 walk: dark: Settings › In the car › Open car mode now › Shuffle: on
 walk: dark: Settings › In the car › Open car mode now › Previous
 walk: dark: Settings › In the car › Open car mode now › Next
@@ -78,6 +37,7 @@ walk: dark: Settings › Listen › Odesli key, Not set
 walk: dark: Settings › Listen › Keep a list of finds
 walk: dark: Settings › Listen › Save with no internet
 walk: dark: Settings › Requests
+walk: dark: Settings › Requests › Offer requests
 walk: dark: Settings › Notifications
 walk: dark: Settings › Notifications › Downloads
 walk: dark: Settings › Notifications › Notification settings
@@ -125,9 +85,49 @@ walk: dark: Settings › Language and region › Format › Temperature, Region 
 walk: dark: Settings › Language and region › Format › Currency, Region default: AUD
 walk: dark: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: dark: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: dark: Settings › Language and region › Format › Date format, Region default: 28/12/2026
+walk: dark: Settings › Language and region › Format › Date format, Region default: 29/12/2026
 walk: dark: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: dark: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: dark: Settings › Format
 walk: dark: Settings › Privacy and security
+walk: dark: Settings › Privacy and security › App lock, Off
+walk: dark: Settings › Pattern
+walk: dark: Settings › PIN
+walk: dark: Settings › Fingerprint
+walk: dark: Settings › 1
+walk: dark: Settings › 2
+walk: dark: Settings › 3
+walk: dark: Settings › 4
+walk: dark: Settings › 5
+walk: dark: Settings › 6
+walk: dark: Settings › 7
+walk: dark: Settings › 8
+walk: dark: Settings › 9
+walk: dark: Settings › 0
+walk: dark: Settings › OK
+walk: dark: Settings › Cancel
+walk: dark: Settings › Help
+walk: dark: Settings › Help › Getting started
+walk: dark: Settings › Help › Playing
+walk: dark: Settings › Help › Home and Library
+walk: dark: Settings › Help › Listen (what's this song?)
+walk: dark: Settings › Help › In the car
+walk: dark: Settings › Help › Sharing and your other devices
+walk: dark: Settings › Help › Widgets
+walk: dark: Settings › Help › Which files play?
+walk: dark: Settings › Help › Something's wrong
+walk: dark: Settings › Help › Is it really free? What's the catch?
+walk: dark: Settings › Help › Do I need a server or an account?
+walk: dark: Settings › Help › How do I keep my things safe?
+walk: dark: Settings › Help › How do I get updates?
+walk: dark: Settings › Help › More help on the web
+walk: dark: Settings › About
+walk: dark: Settings › About › App version, 0.22.0
+walk: dark: Settings › About › Core version, 0.33.0
+walk: dark: Settings › About › Made by, Plenty Software
+walk: dark: Settings › About › What's new
+walk: dark: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: dark: Settings › About › Privacy
+walk: dark: Settings › Plenty Software
+159 screenshots, 0 problems: out/report.md
 ```
