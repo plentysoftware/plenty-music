@@ -1,35 +1,15 @@
-# screens-tablet: cancelled
+# screens-tablet: success
 
 - commit: 9f3ac089abc4e78ab7273c883e9cb00f610c4fff
 - ref: main
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/52233190453
-- time: 2026-12-28T06:46:05Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/52526778764
+- time: 2026-12-29T14:07:17Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: tablet: Settings › Streaming and downloads › Space used, 0 MB · 0 songs
-walk: tablet: Settings › Sound
-walk: tablet: Settings › Sound › Equaliser
-walk: tablet: Settings › Sound › This phone, Flat
-walk: tablet: Settings › Sound › Custom (This phone)
-walk: tablet: Settings › Sound › Crossfade, Off
-walk: tablet: Settings › Sound › Volume levelling, By album
-walk: tablet: Settings › Sound › Play when headphones connect
-walk: tablet: Settings › Sound › Keep the screen on with lyrics
-walk: tablet: Settings › Speakers and Music Assistant
-walk: tablet: Settings › Speakers and Music Assistant › Play on a speaker
-walk: tablet: Settings › Speakers and Music Assistant › Use your household's
-walk: tablet: Settings › Speakers and Music Assistant › Address
-walk: tablet: Settings › Speakers and Music Assistant › Token, Not set
-walk: tablet: Settings › In the car
-walk: tablet: Settings › In the car › Open by itself in the car
-walk: tablet: Settings › In the car › Open car mode now
-walk: tablet: Settings › In the car › Open car mode now › Exit
-walk: tablet: Settings › In the car › Open car mode now › Play
-walk: tablet: Settings › In the car › Open car mode now › Shuffle: off
 walk: tablet: Settings › In the car › Open car mode now › Shuffle: on
 walk: tablet: Settings › In the car › Open car mode now › Previous
 walk: tablet: Settings › In the car › Open car mode now › Next
@@ -105,7 +85,7 @@ walk: tablet: Settings › Language and region › Format › Temperature, Regio
 walk: tablet: Settings › Language and region › Format › Currency, Region default: AUD
 walk: tablet: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: tablet: Settings › Language and region › Format › Date format, Region default: 28/12/2026
+walk: tablet: Settings › Language and region › Format › Date format, Region default: 29/12/2026
 walk: tablet: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: tablet: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: tablet: Settings › Format
@@ -127,7 +107,27 @@ walk: tablet: Settings › 0
 walk: tablet: Settings › OK
 walk: tablet: Settings › Cancel
 walk: tablet: Settings › Help
+walk: tablet: Settings › Help › Getting started
+walk: tablet: Settings › Help › Playing
+walk: tablet: Settings › Help › Home and Library
+walk: tablet: Settings › Help › Listen (what's this song?)
+walk: tablet: Settings › Help › In the car
+walk: tablet: Settings › Help › Sharing and your other devices
+walk: tablet: Settings › Help › Widgets
+walk: tablet: Settings › Help › Which files play?
+walk: tablet: Settings › Help › Something's wrong
+walk: tablet: Settings › Help › Is it really free? What's the catch?
+walk: tablet: Settings › Help › Do I need a server or an account?
+walk: tablet: Settings › Help › How do I keep my things safe?
+walk: tablet: Settings › Help › How do I get updates?
+walk: tablet: Settings › Help › More help on the web
 walk: tablet: Settings › About
 walk: tablet: Settings › About › App version, 0.22.0
 walk: tablet: Settings › About › Core version, 0.33.0
+walk: tablet: Settings › About › Made by, Plenty Software
+walk: tablet: Settings › About › What's new
+walk: tablet: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: tablet: Settings › About › Privacy
+walk: tablet: Settings › Plenty Software
+158 screenshots, 0 problems: out/report.md
 ```
