@@ -1,53 +1,15 @@
-# screens-small-phone: cancelled
+# screens-small-phone: success
 
 - commit: 9f3ac089abc4e78ab7273c883e9cb00f610c4fff
 - ref: main
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/52233190453
-- time: 2026-12-28T06:46:05Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/52526778764
+- time: 2026-12-29T14:14:04Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: small-phone: Settings › Music sources › Refresh every source now
-walk: small-phone: Settings › Home and Library
-walk: small-phone: Settings › Home and Library › Opens on, Home
-walk: small-phone: Settings › Home and Library › Pinned. Albums, artists and playlists you pinned
-walk: small-phone: Settings › Home and Library › Pinned
-walk: small-phone: Settings › Home and Library › Jump back in. Liked songs and albums you played lately
-walk: small-phone: Settings › Home and Library › Jump back in
-walk: small-phone: Settings › Home and Library › Mixes for you. Shuffled mixes made from your own library
-walk: small-phone: Settings › Home and Library › Mixes for you
-walk: small-phone: Settings › Home and Library › Recently added. New albums in your library
-walk: small-phone: Settings › Home and Library › Recently added
-walk: small-phone: Settings › Home and Library › Recently played. The songs you played last
-walk: small-phone: Settings › Home and Library › Recently played
-walk: small-phone: Settings › Home and Library › Carry on. Pick up where you left off on another phone or tablet
-walk: small-phone: Settings › Home and Library › Carry on
-walk: small-phone: Settings › Home and Library › Pinned and recently played at the top
-walk: small-phone: Settings › Home and Library › Carry on between your devices. Needs Plenty Connect
-walk: small-phone: Settings › Home and Library › Carry on between your devices
-walk: small-phone: Settings › Home and Library › Put Home back the way it was
-walk: small-phone: Settings › Streaming and downloads
-walk: small-phone: Settings › Streaming and downloads › Offline mode
-walk: small-phone: Settings › Streaming and downloads › On Wi-Fi, Original
-walk: small-phone: Settings › Streaming and downloads › On mobile data, 192 kbps
-walk: small-phone: Settings › Streaming and downloads › Downloads, Original
-walk: small-phone: Settings › Streaming and downloads › Download only on Wi-Fi
-walk: small-phone: Settings › Streaming and downloads › Smart downloads
-walk: small-phone: Settings › Streaming and downloads › Space used, 0 MB · 0 songs
-walk: small-phone: Settings › Sound
-walk: small-phone: Settings › Speakers and Music Assistant
-walk: small-phone: Settings › Speakers and Music Assistant › Play on a speaker
-walk: small-phone: Settings › Speakers and Music Assistant › Use your household's
-walk: small-phone: Settings › Speakers and Music Assistant › Address
-walk: small-phone: Settings › Speakers and Music Assistant › Token, Not set
-walk: small-phone: Settings › In the car
-walk: small-phone: Settings › In the car › Open by itself in the car
-walk: small-phone: Settings › In the car › Open car mode now
-walk: small-phone: Settings › In the car › Open car mode now › Exit
-walk: small-phone: Settings › In the car › Open car mode now › Play
 walk: small-phone: Settings › In the car › Open car mode now › Shuffle: off
 walk: small-phone: Settings › In the car › Open car mode now › Shuffle: on
 walk: small-phone: Settings › In the car › Open car mode now › Previous
@@ -123,11 +85,49 @@ walk: small-phone: Settings › Language and region › Format › Temperature, 
 walk: small-phone: Settings › Language and region › Format › Currency, Region default: AUD
 walk: small-phone: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: small-phone: Settings › Language and region › Format › Date format, Region default: 28/12/2026
+walk: small-phone: Settings › Language and region › Format › Date format, Region default: 29/12/2026
 walk: small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: small-phone: Settings › Format
 walk: small-phone: Settings › Privacy and security
 walk: small-phone: Settings › Privacy and security › App lock, Off
 walk: small-phone: Settings › Pattern
+walk: small-phone: Settings › PIN
+walk: small-phone: Settings › Fingerprint
+walk: small-phone: Settings › 1
+walk: small-phone: Settings › 2
+walk: small-phone: Settings › 3
+walk: small-phone: Settings › 4
+walk: small-phone: Settings › 5
+walk: small-phone: Settings › 6
+walk: small-phone: Settings › 7
+walk: small-phone: Settings › 8
+walk: small-phone: Settings › 9
+walk: small-phone: Settings › 0
+walk: small-phone: Settings › OK
+walk: small-phone: Settings › Cancel
+walk: small-phone: Settings › Help
+walk: small-phone: Settings › Help › Getting started
+walk: small-phone: Settings › Help › Playing
+walk: small-phone: Settings › Help › Home and Library
+walk: small-phone: Settings › Help › Listen (what's this song?)
+walk: small-phone: Settings › Help › In the car
+walk: small-phone: Settings › Help › Sharing and your other devices
+walk: small-phone: Settings › Help › Widgets
+walk: small-phone: Settings › Help › Which files play?
+walk: small-phone: Settings › Help › Something's wrong
+walk: small-phone: Settings › Help › Is it really free? What's the catch?
+walk: small-phone: Settings › Help › Do I need a server or an account?
+walk: small-phone: Settings › Help › How do I keep my things safe?
+walk: small-phone: Settings › Help › How do I get updates?
+walk: small-phone: Settings › Help › More help on the web
+walk: small-phone: Settings › About
+walk: small-phone: Settings › About › App version, 0.22.0
+walk: small-phone: Settings › About › Core version, 0.33.0
+walk: small-phone: Settings › About › Made by, Plenty Software
+walk: small-phone: Settings › About › What's new
+walk: small-phone: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: small-phone: Settings › About › Privacy
+walk: small-phone: Settings › Plenty Software
+155 screenshots, 0 problems: out/report.md
 ```
