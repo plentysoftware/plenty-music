@@ -2,8 +2,8 @@
 
 ## Problems
 
-- The Plenty Connect app's join screen had no Join button
-- Fresh install after Plenty Connect was joined: the app didn't join through Use Plenty Connect?
+- The Plenty Connect app didn't join the test household
+- Leave and join again: the app got a new device instead of its own back (its things aren't its own any more)
 - screenshots allowed in org.plentysoftware.music before its first start (su)
 
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -14,8 +14,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 - screenshots allowed in org.plentysoftware.connect before its first start (su)
 
-![Plenty Connect app: no Join button](shots/001-plenty-connect-app-no-join-button.png)  
-Plenty Connect app: no Join button
+![Plenty Connect app: didn't join](shots/001-plenty-connect-app-didn-t-join.png)  
+Plenty Connect app: didn't join
 
 
 ## light
@@ -24,130 +24,124 @@ Plenty Connect app: no Join button
 ![light: first open 1](shots/002-light-first-open-1.png)  
 light: first open 1
 
-![light: main screen](shots/003-light-main-screen.png)  
+![light: after Use Plenty Connect](shots/003-light-after-use-plenty-connect.png)  
+light: after Use Plenty Connect
+
+![light: first open 2](shots/004-light-first-open-2.png)  
+light: first open 2
+
+![light: main screen](shots/005-light-main-screen.png)  
 light: main screen
 
-![light: tab Home](shots/004-light-tab-home.png)  
+![light: tab Home](shots/006-light-tab-home.png)  
 light: tab Home
 
-![light: tab Search](shots/005-light-tab-search.png)  
+![light: tab Search](shots/007-light-tab-search.png)  
 light: tab Search
 
-![light: tab Library](shots/006-light-tab-library.png)  
+![light: tab Library](shots/008-light-tab-library.png)  
 light: tab Library
 
-![light: tab Library: Liked songs](shots/007-light-tab-library-liked-songs.png)  
+![light: tab Library: Liked songs](shots/009-light-tab-library-liked-songs.png)  
 light: tab Library: Liked songs
 
 - light: tab Library: opened Liked songs
 
-![light: tab Library: Liked songs > More (changed)](shots/008-light-tab-library-liked-songs-more-changed.png)  
+![light: tab Library: Liked songs > More (changed)](shots/010-light-tab-library-liked-songs-more-changed.png)  
 light: tab Library: Liked songs > More (changed)
 
-![light: tab Discover](shots/009-light-tab-discover.png)  
+![light: tab Discover](shots/011-light-tab-discover.png)  
 light: tab Discover
 
-![light: top bar Listen](shots/010-light-top-bar-listen.png)  
+![light: top bar Listen](shots/012-light-top-bar-listen.png)  
 light: top bar Listen
 
-![light: top bar Your listening story](shots/011-light-top-bar-your-listening-story.png)  
+![light: top bar Your listening story](shots/013-light-top-bar-your-listening-story.png)  
 light: top bar Your listening story
 
-![light: top bar New releases](shots/012-light-top-bar-new-releases.png)  
+![light: top bar New releases](shots/014-light-top-bar-new-releases.png)  
 light: top bar New releases
 
-![light: settings](shots/013-light-settings.png)  
+![light: settings](shots/015-light-settings.png)  
 light: settings
 
-![Settings > Plenty Connect](shots/014-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/016-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen
 
-![Settings > Plenty Connect > Join Plenty Connect](shots/015-settings-plenty-connect-join-plenty-connect.png)  
-Settings > Plenty Connect > Join Plenty Connect
+- Settings > Plenty Connect > Sync now: changed something on the page
 
-- Settings > Plenty Connect > Join Plenty Connect: opened a new screen
+![Settings > Plenty Connect > Sync now (changed)](shots/017-settings-plenty-connect-sync-now-changed.png)  
+Settings > Plenty Connect > Sync now (changed)
 
-![Settings > Plenty Connect > Join Plenty Connect > Scan the QR code](shots/016-settings-plenty-connect-join-plenty-connect-scan-the-qr-code.png)  
-Settings > Plenty Connect > Join Plenty Connect > Scan the QR code
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes](shots/018-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes
 
-- Settings > Plenty Connect > Join Plenty Connect > Scan the QR code: opened a dialog
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a new screen
 
-- Settings > Plenty Connect > Join Plenty Connect > Paste: changed something on the page
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes: changed something on the page
 
-![Settings > Plenty Connect > Join Plenty Connect > Paste (changed)](shots/017-settings-plenty-connect-join-plenty-connect-paste-changed.png)  
-Settings > Plenty Connect > Join Plenty Connect > Paste (changed)
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes (changed)](shots/019-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes (changed)
 
-- Settings > Plenty Connect > Join Plenty Connect > Join: changed something on the page
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes: changed something on the page
 
-![Settings > Plenty Connect > Join Plenty Connect > Join (changed)](shots/018-settings-plenty-connect-join-plenty-connect-join-changed.png)  
-Settings > Plenty Connect > Join Plenty Connect > Join (changed)
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes (changed)](shots/020-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes (changed)
 
-![Settings > Other ways to sync](shots/019-settings-other-ways-to-sync.png)  
-Settings > Other ways to sync
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced: changed something on the page
 
-- Settings > Other ways to sync: opened a new screen
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced (changed)](shots/021-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced (changed)
 
-![Settings > Other ways to sync > Sync with another device, Off](shots/020-settings-other-ways-to-sync-sync-with-another-device-off.png)  
-Settings > Other ways to sync > Sync with another device, Off
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On: changed something on the page
 
-- Settings > Other ways to sync > Sync with another device, Off: opened a new screen
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On (changed)](shots/022-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On (changed)
 
-![Settings > Other ways to sync > Sync with another device, Off > Pair a device](shots/021-settings-other-ways-to-sync-sync-with-another-device-off-pai.png)  
-Settings > Other ways to sync > Sync with another device, Off > Pair a device
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Songs you found with Listen, and music requests: changed something on the page
 
-- Settings > Other ways to sync > Sync with another device, Off > Pair a device: opened a new screen
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Songs you found with Listen, and music requests (changed)](shots/023-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes > Songs you found with Listen, and music requests (changed)
 
-![Settings > Your data](shots/022-settings-your-data.png)  
-Settings > Your data
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > What's playing, so another device of yours can carry on: changed something on the page
 
-- Settings > Your data: opened a new screen
-
-- Settings > Your data > Choose what to export: changed something on the page
-
-![Settings > Your data > Choose what to export (changed)](shots/023-settings-your-data-choose-what-to-export-changed.png)  
-Settings > Your data > Choose what to export (changed)
-
-- Settings > Your data > Choose what to import: changed something on the page
-
-![Settings > Your data > Choose what to import (changed)](shots/024-settings-your-data-choose-what-to-import-changed.png)  
-Settings > Your data > Choose what to import (changed)
-
-- Settings > Your data > Transfer between devices: opened another app (com.google.android.documentsui)
-
-- Settings > Your data > What's stored: changed something on the page
-
-![Settings > Your data > What's stored (changed)](shots/025-settings-your-data-what-s-stored-changed.png)  
-Settings > Your data > What's stored (changed)
-
-![Settings > Backups](shots/026-settings-backups.png)  
-Settings > Backups
-
-- Settings > Backups: opened a new screen
-
-- Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
-
-- Settings > Backups > How often, Off: changed something on the page
-
-![Settings > Backups > How often, Off (changed)](shots/027-settings-backups-how-often-off-changed.png)  
-Settings > Backups > How often, Off (changed)
-
-![Settings > Backups > Keep, The newest 7](shots/028-settings-backups-keep-the-newest-7.png)  
-Settings > Backups > Keep, The newest 7
-
-- Settings > Backups > Keep, The newest 7: opened a new screen
-
-![Settings > Backups > Keep, The newest 7 > The newest 2](shots/029-settings-backups-keep-the-newest-7-the-newest-2.png)  
-Settings > Backups > Keep, The newest 7 > The newest 2
-
-- Settings > Backups > Keep, The newest 7 > The newest 2: opened a new screen
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > What's playing, so another device of yours can carry on (changed)](shots/024-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes > What's playing, so another device of yours can carry on (changed)
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:U8M7DV8f8dVNHpoXqrABob0cku0BBVZdirZ5olfOYs0DrgjwPNzkrpeRzlHrWp7GSmIq2Fk3", "dev_tXAEIi_b.", "on", null]], "records": {}}
+
+- screenshots allowed in org.plentysoftware.music before its first start (su)
+
+![reinstalled: first open 1](shots/025-reinstalled-first-open-1.png)  
+reinstalled: first open 1
+
+![reinstalled: after Use Plenty Connect](shots/026-reinstalled-after-use-plenty-connect.png)  
+reinstalled: after Use Plenty Connect
+
+![reinstalled: first open 2](shots/027-reinstalled-first-open-2.png)  
+reinstalled: first open 2
+
+- uninstalled and installed again: {"devices": [["s1:U8M7DV8f8dVNHpoXqrABob0cku0BBVZdirZ5olfOYs0DrgjwPNzkrpeRzlHrWp7GSmIq2Fk3", "dev_tXAEIi_b.", "removed", "dev_qWQuASG9XBX1"], ["s1:U8M7DV8f8dVNHpoXqrABob0cku0BBVZdirZ5olfOYs0DrgjwPNzkrpeRzlHrWp7GSmIq2Fk3", "dev_qWQuASG9.", "on", null]], "records": {}}
+
+![reinstalled: main screen](shots/028-reinstalled-main-screen.png)  
+reinstalled: main screen
+
+![Plenty Connect page](shots/029-plenty-connect-page.png)  
+Plenty Connect page
+
+![left Plenty Connect](shots/030-left-plenty-connect.png)  
+left Plenty Connect
+
+![join screen](shots/031-join-screen.png)  
+join screen
+
+- left and joined again: {"devices": [["s1:U8M7DV8f8dVNHpoXqrABob0cku0BBVZdirZ5olfOYs0DrgjwPNzkrpeRzlHrWp7GSmIq2Fk3", "dev_tXAEIi_b.", "removed", "dev_qWQuASG9XBX1"], ["s1:U8M7DV8f8dVNHpoXqrABob0cku0BBVZdirZ5olfOYs0DrgjwPNzkrpeRzlHrWp7GSmIq2Fk3", "dev_qWQuASG9.", "on", null], ["s1:U8M7DV8f8dVNHpoXqrABob0cku0BBVZdirZ5olfOYs0DrgjwPNzkrpeRzlHrWp7GSmIq2Fk3", "dev_Z4hujIkk.", "on", null]], "records": {}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
