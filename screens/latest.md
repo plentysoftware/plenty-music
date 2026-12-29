@@ -1,57 +1,15 @@
-# screens: cancelled
+# screens: success
 
 - commit: 9f3ac089abc4e78ab7273c883e9cb00f610c4fff
 - ref: main
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/52233190453
-- time: 2026-12-28T06:46:06Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/52526778764
+- time: 2026-12-29T14:12:41Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: normal: Settings › Music sources › Add a source › On this phone
-walk: normal: Settings › Music sources › Add a source › Network folder (SMB)
-walk: normal: Settings › Music sources › Add a source › Save
-walk: normal: Settings › Music sources › Merge duplicates
-walk: normal: Settings › Music sources › Refresh every source now
-walk: normal: Settings › Home and Library
-walk: normal: Settings › Home and Library › Opens on, Home
-walk: normal: Settings › Home and Library › Pinned. Albums, artists and playlists you pinned
-walk: normal: Settings › Home and Library › Pinned
-walk: normal: Settings › Home and Library › Jump back in. Liked songs and albums you played lately
-walk: normal: Settings › Home and Library › Jump back in
-walk: normal: Settings › Home and Library › Mixes for you. Shuffled mixes made from your own library
-walk: normal: Settings › Home and Library › Mixes for you
-walk: normal: Settings › Home and Library › Recently added. New albums in your library
-walk: normal: Settings › Home and Library › Recently added
-walk: normal: Settings › Home and Library › Recently played. The songs you played last
-walk: normal: Settings › Home and Library › Recently played
-walk: normal: Settings › Home and Library › Carry on. Pick up where you left off on another phone or tablet
-walk: normal: Settings › Home and Library › Carry on
-walk: normal: Settings › Home and Library › Pinned and recently played at the top
-walk: normal: Settings › Home and Library › Carry on between your devices. Needs Plenty Connect
-walk: normal: Settings › Home and Library › Carry on between your devices
-walk: normal: Settings › Home and Library › Put Home back the way it was
-walk: normal: Settings › Streaming and downloads
-walk: normal: Settings › Streaming and downloads › Offline mode
-walk: normal: Settings › Streaming and downloads › On Wi-Fi, Original
-walk: normal: Settings › Streaming and downloads › On mobile data, 192 kbps
-walk: normal: Settings › Streaming and downloads › Downloads, Original
-walk: normal: Settings › Streaming and downloads › Download only on Wi-Fi
-walk: normal: Settings › Streaming and downloads › Smart downloads
-walk: normal: Settings › Streaming and downloads › Space used, 0 MB · 0 songs
-walk: normal: Settings › Sound
-walk: normal: Settings › Speakers and Music Assistant
-walk: normal: Settings › Speakers and Music Assistant › Play on a speaker
-walk: normal: Settings › Speakers and Music Assistant › Use your household's
-walk: normal: Settings › Speakers and Music Assistant › Address
-walk: normal: Settings › Speakers and Music Assistant › Token, Not set
-walk: normal: Settings › In the car
-walk: normal: Settings › In the car › Open by itself in the car
-walk: normal: Settings › In the car › Open car mode now
-walk: normal: Settings › In the car › Open car mode now › Exit
-walk: normal: Settings › In the car › Open car mode now › Play
 walk: normal: Settings › In the car › Open car mode now › Shuffle: off
 walk: normal: Settings › In the car › Open car mode now › Shuffle: on
 walk: normal: Settings › In the car › Open car mode now › Previous
@@ -127,7 +85,49 @@ walk: normal: Settings › Language and region › Format › Temperature, Regio
 walk: normal: Settings › Language and region › Format › Currency, Region default: AUD
 walk: normal: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: normal: Settings › Language and region › Format › Date format, Region default: 28/12/2026
+walk: normal: Settings › Language and region › Format › Date format, Region default: 29/12/2026
 walk: normal: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: normal: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: normal: Settings › Format
+walk: normal: Settings › Privacy and security
+walk: normal: Settings › Privacy and security › App lock, Off
+walk: normal: Settings › Pattern
+walk: normal: Settings › PIN
+walk: normal: Settings › Fingerprint
+walk: normal: Settings › 1
+walk: normal: Settings › 2
+walk: normal: Settings › 3
+walk: normal: Settings › 4
+walk: normal: Settings › 5
+walk: normal: Settings › 6
+walk: normal: Settings › 7
+walk: normal: Settings › 8
+walk: normal: Settings › 9
+walk: normal: Settings › 0
+walk: normal: Settings › OK
+walk: normal: Settings › Cancel
+walk: normal: Settings › Help
+walk: normal: Settings › Help › Getting started
+walk: normal: Settings › Help › Playing
+walk: normal: Settings › Help › Home and Library
+walk: normal: Settings › Help › Listen (what's this song?)
+walk: normal: Settings › Help › In the car
+walk: normal: Settings › Help › Sharing and your other devices
+walk: normal: Settings › Help › Widgets
+walk: normal: Settings › Help › Which files play?
+walk: normal: Settings › Help › Something's wrong
+walk: normal: Settings › Help › Is it really free? What's the catch?
+walk: normal: Settings › Help › Do I need a server or an account?
+walk: normal: Settings › Help › How do I keep my things safe?
+walk: normal: Settings › Help › How do I get updates?
+walk: normal: Settings › Help › More help on the web
+walk: normal: Settings › About
+walk: normal: Settings › About › App version, 0.22.0
+walk: normal: Settings › About › Core version, 0.33.0
+walk: normal: Settings › About › Made by, Plenty Software
+walk: normal: Settings › About › What's new
+walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: normal: Settings › About › Privacy
+walk: normal: Settings › Plenty Software
+148 screenshots, 0 problems: out/report.md
 ```
