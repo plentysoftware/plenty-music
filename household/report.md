@@ -114,7 +114,7 @@ Settings > Plenty Connect > Sync in the background, Every 15 minutes > What's pl
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:xQl52BQBFaBXqkgoWsFtpOnRRzQDU_afP3VOBPcmv5SGtYGLrZ9oqeaL-j7tqXN7tsVNi_v9", "dev_ZcIt42GK.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:ncrKXryT8u3TWPriMYgNSMtX3IyWlCp5Uh3ZUrfy9PuhYAMfa3T_TaTO7DZK94z4Rbinkm9H", "dev_2VJ4V0uf.", "on", null]], "records": {}}
 
 - screenshots allowed in org.plentysoftware.music.debug before its first start (run-as)
 
@@ -127,7 +127,7 @@ reinstalled: after Use Plenty Connect
 ![reinstalled: first open 2](shots/027-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-- uninstalled and installed again: {"devices": [["s1:xQl52BQBFaBXqkgoWsFtpOnRRzQDU_afP3VOBPcmv5SGtYGLrZ9oqeaL-j7tqXN7tsVNi_v9", "dev_ZcIt42GK.", "removed", "dev_1GImQn1usZJu"], ["s1:xQl52BQBFaBXqkgoWsFtpOnRRzQDU_afP3VOBPcmv5SGtYGLrZ9oqeaL-j7tqXN7tsVNi_v9", "dev_1GImQn1u.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:ncrKXryT8u3TWPriMYgNSMtX3IyWlCp5Uh3ZUrfy9PuhYAMfa3T_TaTO7DZK94z4Rbinkm9H", "dev_2VJ4V0uf.", "removed", "dev_aZTrZLmqd56c"], ["s1:ncrKXryT8u3TWPriMYgNSMtX3IyWlCp5Uh3ZUrfy9PuhYAMfa3T_TaTO7DZK94z4Rbinkm9H", "dev_aZTrZLmq.", "on", null]], "records": {}}
 
 ![reinstalled: main screen](shots/028-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -141,7 +141,7 @@ left Plenty Connect
 ![join screen](shots/031-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:xQl52BQBFaBXqkgoWsFtpOnRRzQDU_afP3VOBPcmv5SGtYGLrZ9oqeaL-j7tqXN7tsVNi_v9", "dev_ZcIt42GK.", "removed", "dev_1GImQn1usZJu"], ["s1:xQl52BQBFaBXqkgoWsFtpOnRRzQDU_afP3VOBPcmv5SGtYGLrZ9oqeaL-j7tqXN7tsVNi_v9", "dev_1GImQn1u.", "on", null], ["s1:xQl52BQBFaBXqkgoWsFtpOnRRzQDU_afP3VOBPcmv5SGtYGLrZ9oqeaL-j7tqXN7tsVNi_v9", "dev__7rymb56.", "on", null]], "records": {}}
+- left and joined again: {"devices": [["s1:ncrKXryT8u3TWPriMYgNSMtX3IyWlCp5Uh3ZUrfy9PuhYAMfa3T_TaTO7DZK94z4Rbinkm9H", "dev_2VJ4V0uf.", "removed", "dev_aZTrZLmqd56c"], ["s1:ncrKXryT8u3TWPriMYgNSMtX3IyWlCp5Uh3ZUrfy9PuhYAMfa3T_TaTO7DZK94z4Rbinkm9H", "dev_aZTrZLmq.", "on", null], ["s1:ncrKXryT8u3TWPriMYgNSMtX3IyWlCp5Uh3ZUrfy9PuhYAMfa3T_TaTO7DZK94z4Rbinkm9H", "dev_-y7wkhlj.", "on", null]], "records": {}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.

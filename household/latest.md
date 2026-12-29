@@ -2,20 +2,20 @@
 
 - commit: 9f3ac089abc4e78ab7273c883e9cb00f610c4fff
 - ref: main
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/52233190989
-- time: 2026-12-28T06:17:33Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/52526785733
+- time: 2026-12-29T13:30:37Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-> Task :app:generateDebugAssets UP-TO-DATE
 
 > Task :shell:compileDebugJavaWithJavac
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
+> Task :app:generateDebugAssets UP-TO-DATE
 > Task :shell:generateDebugAssets UP-TO-DATE
 > Task :shell:mergeDebugAssets
 > Task :shell:bundleLibCompileToJarDebug
@@ -32,23 +32,22 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :shell:bundleLibRuntimeToDirDebug
 > Task :app:mergeExtDexDebug
 > Task :shell:writeDebugAarMetadata
+> Task :app:mergeLibDexDebug
 > Task :app:checkDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
 > Task :app:compileDebugNavigationResources
-> Task :app:mergeDebugResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :shell:extractDeepLinksDebug
-> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugResources
 > Task :shell:mapDebugSourceSetPaths
 > Task :shell:compileDebugLibraryResources
-> Task :app:mergeDebugJniLibFolders
 
 > Task :shell:processDebugManifest
 /home/runner/work/plenty-music/plenty-music/.household/plenty-connect/app/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:139:9-140:96 Warning:
 	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:139 to replace other declarations but no other declaration present
 
-> Task :shell:mergeDebugJniLibFolders
+> Task :app:mergeDebugJniLibFolders
 
 > Task :app:processDebugMainManifest
 /home/runner/work/plenty-music/plenty-music/.household/plenty-connect/app/android/app/src/main/AndroidManifest.xml:7:86-119 Warning:
@@ -56,6 +55,7 @@ Note: Recompile with -Xlint:deprecation for details.
 The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
 
 > Task :app:processDebugManifest
+> Task :shell:mergeDebugJniLibFolders
 > Task :shell:mergeDebugNativeLibs NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectOnly
 > Task :app:processDebugManifestForPackage
@@ -90,7 +90,7 @@ There are no .so files available to package in the APK for arm64-v8a.
 
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798437402815.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798550112935.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-music/plenty-music/.household/plenty-connect/app/android/build/reports/problems/problems-report.html
 
@@ -100,7 +100,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 38s
+BUILD SUCCESSFUL in 21s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 - screenshots allowed in org.plentysoftware.music.debug before its first start (run-as)
@@ -125,9 +125,9 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:xQl52BQBFaBXqkgoWsFtpOnRRzQDU_afP3VOBPcmv5SGtYGLrZ9oqeaL-j7tqXN7tsVNi_v9", "dev_ZcIt42GK.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:ncrKXryT8u3TWPriMYgNSMtX3IyWlCp5Uh3ZUrfy9PuhYAMfa3T_TaTO7DZK94z4Rbinkm9H", "dev_2VJ4V0uf.", "on", null]], "records": {}}
 - screenshots allowed in org.plentysoftware.music.debug before its first start (run-as)
-- uninstalled and installed again: {"devices": [["s1:xQl52BQBFaBXqkgoWsFtpOnRRzQDU_afP3VOBPcmv5SGtYGLrZ9oqeaL-j7tqXN7tsVNi_v9", "dev_ZcIt42GK.", "removed", "dev_1GImQn1usZJu"], ["s1:xQl52BQBFaBXqkgoWsFtpOnRRzQDU_afP3VOBPcmv5SGtYGLrZ9oqeaL-j7tqXN7tsVNi_v9", "dev_1GImQn1u.", "on", null]], "records": {}}
-- left and joined again: {"devices": [["s1:xQl52BQBFaBXqkgoWsFtpOnRRzQDU_afP3VOBPcmv5SGtYGLrZ9oqeaL-j7tqXN7tsVNi_v9", "dev_ZcIt42GK.", "removed", "dev_1GImQn1usZJu"], ["s1:xQl52BQBFaBXqkgoWsFtpOnRRzQDU_afP3VOBPcmv5SGtYGLrZ9oqeaL-j7tqXN7tsVNi_v9", "dev_1GImQn1u.", "on", null], ["s1:xQl52BQBFaBXqkgoWsFtpOnRRzQDU_afP3VOBPcmv5SGtYGLrZ9oqeaL-j7tqXN7tsVNi_v9", "dev__7rymb56.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:ncrKXryT8u3TWPriMYgNSMtX3IyWlCp5Uh3ZUrfy9PuhYAMfa3T_TaTO7DZK94z4Rbinkm9H", "dev_2VJ4V0uf.", "removed", "dev_aZTrZLmqd56c"], ["s1:ncrKXryT8u3TWPriMYgNSMtX3IyWlCp5Uh3ZUrfy9PuhYAMfa3T_TaTO7DZK94z4Rbinkm9H", "dev_aZTrZLmq.", "on", null]], "records": {}}
+- left and joined again: {"devices": [["s1:ncrKXryT8u3TWPriMYgNSMtX3IyWlCp5Uh3ZUrfy9PuhYAMfa3T_TaTO7DZK94z4Rbinkm9H", "dev_2VJ4V0uf.", "removed", "dev_aZTrZLmqd56c"], ["s1:ncrKXryT8u3TWPriMYgNSMtX3IyWlCp5Uh3ZUrfy9PuhYAMfa3T_TaTO7DZK94z4Rbinkm9H", "dev_aZTrZLmq.", "on", null], ["s1:ncrKXryT8u3TWPriMYgNSMtX3IyWlCp5Uh3ZUrfy9PuhYAMfa3T_TaTO7DZK94z4Rbinkm9H", "dev_-y7wkhlj.", "on", null]], "records": {}}
 2 problems
 ```
