@@ -1,43 +1,15 @@
-# screens-large-text: cancelled
+# screens-large-text: success
 
 - commit: 9f3ac089abc4e78ab7273c883e9cb00f610c4fff
 - ref: main
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/52233190453
-- time: 2026-12-28T06:46:06Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/52526778764
+- time: 2026-12-29T14:11:31Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: large-text: Settings › Backups
-walk: large-text: Settings › Recycle bin
-walk: large-text: Settings › Recycle bin › Use the recycle bin
-walk: large-text: Settings › Music sources
-walk: large-text: Settings › Music sources › On this phone, 0 songs
-walk: large-text: Settings › Music sources › Refresh now
-walk: large-text: Settings › Music sources › Add a source
-walk: large-text: Settings › Music sources › Add a source › Jellyfin
-walk: large-text: Settings › Music sources › Add a source › Emby
-walk: large-text: Settings › Music sources › Add a source › Navidrome / Subsonic
-walk: large-text: Settings › Music sources › Add a source › WebDAV folder
-walk: large-text: Settings › Music sources › Add a source › On this phone
-walk: large-text: Settings › Music sources › Add a source › Network folder (SMB)
-walk: large-text: Settings › Music sources › Add a source › Save
-walk: large-text: Settings › Music sources › Merge duplicates
-walk: large-text: Settings › Music sources › Refresh every source now
-walk: large-text: Settings › Home and Library
-walk: large-text: Settings › Streaming and downloads
-walk: large-text: Settings › Streaming and downloads › Offline mode
-walk: large-text: Settings › Streaming and downloads › On Wi-Fi, Original
-walk: large-text: Settings › Streaming and downloads › On mobile data, 192 kbps
-walk: large-text: Settings › Streaming and downloads › Downloads, Original
-walk: large-text: Settings › Streaming and downloads › Download only on Wi-Fi
-walk: large-text: Settings › Streaming and downloads › Smart downloads
-walk: large-text: Settings › Streaming and downloads › Space used, 0 MB · 0 songs
-walk: large-text: Settings › Sound
-walk: large-text: Settings › Sound › Equaliser
-walk: large-text: Settings › Sound › This phone, Flat
 walk: large-text: Settings › Sound › Custom (This phone)
 walk: large-text: Settings › Sound › Crossfade, Off
 walk: large-text: Settings › Sound › Volume levelling, By album
@@ -127,7 +99,35 @@ walk: large-text: Settings › Language and region › Format › Temperature, R
 walk: large-text: Settings › Language and region › Format › Currency, Region default: AUD
 walk: large-text: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: large-text: Settings › Language and region › Format › Date format, Region default: 28/12/2026
+walk: large-text: Settings › Language and region › Format › Date format, Region default: 29/12/2026
 walk: large-text: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: large-text: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: large-text: Settings › Format
+walk: large-text: Settings › Privacy and security
+walk: large-text: Settings › Privacy and security › App lock, Off
+walk: large-text: Settings › Pattern
+walk: large-text: Settings › PIN
+walk: large-text: Settings › Fingerprint
+walk: large-text: Settings › 1
+walk: large-text: Settings › 2
+walk: large-text: Settings › 3
+walk: large-text: Settings › 4
+walk: large-text: Settings › 5
+walk: large-text: Settings › 6
+walk: large-text: Settings › 7
+walk: large-text: Settings › 8
+walk: large-text: Settings › 9
+walk: large-text: Settings › 0
+walk: large-text: Settings › OK
+walk: large-text: Settings › Cancel
+walk: large-text: Settings › Help
+walk: large-text: Settings › About
+walk: large-text: Settings › About › App version, 0.22.0
+walk: large-text: Settings › About › Core version, 0.33.0
+walk: large-text: Settings › About › Made by, Plenty Software
+walk: large-text: Settings › About › What's new
+walk: large-text: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: large-text: Settings › About › Privacy
+walk: large-text: Settings › Plenty Software
+128 screenshots, 0 problems: out/report.md
 ```
