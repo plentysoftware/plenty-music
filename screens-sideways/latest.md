@@ -2,14 +2,28 @@
 
 - commit: 9f3ac089abc4e78ab7273c883e9cb00f610c4fff
 - ref: main
-- run: https://github.com/plentysoftware/plenty-music/actions/runs/52233190453
-- time: 2026-12-28T06:40:24Z
+- run: https://github.com/plentysoftware/plenty-music/actions/runs/52526778764
+- time: 2026-12-29T13:49:46Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: sideways: Settings › Your data
+walk: sideways: Settings › Your data › Choose what to export
+walk: sideways: Settings › Your data › Choose what to import
+walk: sideways: Settings › Your data › Transfer between devices
+walk: sideways: Settings › Your data › What's stored
+walk: sideways: Settings › Backups
+walk: sideways: Settings › Backups › Backup folder, Not chosen
+walk: sideways: Settings › Backups › How often, Off
+walk: sideways: Settings › Backups › Keep, The newest 7
+walk: sideways: Settings › Backups › Password for backups
+walk: sideways: Settings › Backups › Cancel
+walk: sideways: Settings › Backups › Back up now, Never
+walk: sideways: Settings › Recycle bin
+walk: sideways: Settings › Music sources
 walk: sideways: Settings › Music sources › On this phone, 0 songs
 walk: sideways: Settings › Music sources › Refresh now
 walk: sideways: Settings › Music sources › Add a source
@@ -68,8 +82,6 @@ walk: sideways: Settings › Listen › Save with no internet
 walk: sideways: Settings › Requests
 walk: sideways: Settings › Requests › Offer requests
 walk: sideways: Settings › Notifications
-walk: sideways: Settings › Notifications › Downloads
-walk: sideways: Settings › Notifications › Notification settings
 walk: sideways: Settings › Permissions
 walk: sideways: Settings › Permissions › Microphone, Not allowed. Listen hears the song playing near you, only while the Listen screen is listening. Nothing is recorded.
 walk: sideways: Settings › Permissions › Music and audio, Not allowed. Plays the songs stored on this phone, alongside the music on your servers.
@@ -77,18 +89,6 @@ walk: sideways: Settings › Permissions › Nearby devices, Not allowed. Knows 
 walk: sideways: Settings › Permissions › Notifications, Not allowed. Shows what's playing, with play, pause and skip, on the lock screen and in the notification shade.
 walk: sideways: Settings › Permissions › App permissions
 walk: sideways: Settings › Make it yours
-walk: sideways: Settings › Make it yours › Add the Now playing widget
-walk: sideways: Settings › Make it yours › Add the Listen widget
-walk: sideways: Settings › Make it yours › Add Listen to quick settings
-walk: sideways: Settings › Make it yours › Widget style, Match the app
-walk: sideways: Settings › Make it yours › Theme, True black
-walk: sideways: Settings › Make it yours › App colour
-walk: sideways: Settings › Make it yours › Accent
-walk: sideways: Settings › Make it yours › Same colours in every Plenty app
-walk: sideways: Settings › Make it yours › Style, Plenty
-walk: sideways: Settings › Make it yours › Corners, Round
-walk: sideways: Settings › Make it yours › Spacing, Normal
-walk: sideways: Settings › Make it yours › Names under the tabs, Always
 walk: sideways: Settings › Accessibility
 walk: sideways: Settings › Accessibility › Text size, Normal
 walk: sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
@@ -112,7 +112,7 @@ walk: sideways: Settings › Format › Temperature, Region default: Celsius (°
 walk: sideways: Settings › Format › Currency, Region default: AUD
 walk: sideways: Settings › Format › Thousands marks, $1,234.00
 walk: sideways: Settings › Format › Energy, Region default: Kilojoules (kJ)
-walk: sideways: Settings › Format › Date format, Region default: 28/12/2026
+walk: sideways: Settings › Format › Date format, Region default: 29/12/2026
 walk: sideways: Settings › Format › Time format, Region default: 12-hour
 walk: sideways: Settings › Format › First day of the week, Region default: Monday
 walk: sideways: Settings › Privacy and security
@@ -129,5 +129,5 @@ walk: sideways: Settings › 6
 walk: sideways: Settings › 7
 walk: sideways: Settings › 8
 walk: sideways: Settings › 9
-109 screenshots, 0 problems: out/report.md
+99 screenshots, 0 problems: out/report.md
 ```
